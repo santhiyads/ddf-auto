@@ -1,7 +1,7 @@
 """Before / after numbers of a test list (offline: cache + output files, no search, no model).
 
-    python tools\\watch_report.py --items-file input\\watch_test_items.txt --out output\\watch_baseline.xlsx
-    python tools\\watch_report.py --items-file input\\watch_test_items.txt --compare output\\watch_baseline.xlsx
+    python tools\\watch_report.py --input input\products.xlsx --items-file input\\watch_test_items.txt --out output\\watch_baseline.xlsx
+    python tools\\watch_report.py --input input\products.xlsx --items-file input\\watch_test_items.txt --compare output\\watch_baseline.xlsx
 
 Per product: status, photo source site (brand site or not), photos saved / HD / link-only,
 compulsory template cells filled (Product ID and front face image are left empty on purpose and
@@ -66,9 +66,9 @@ def template_cells(review_path) -> dict:
     return out
 
 
-def build(items_file, review_path) -> pd.DataFrame:
+def build(items_file, review_path, input_path=None) -> pd.DataFrame:
     keys = [x.strip() for x in Path(items_file).read_text(encoding="utf-8").splitlines() if x.strip()]
-    products = read_products(str(config.INPUT_FILE))
+    products = read_products(str(input_path or config.INPUT_FILE))
     products = products[products["_KEY"].isin(keys) | products["BARCODE"].isin(keys)].drop_duplicates("_KEY")
     cache, cells, rows = Cache(), template_cells(review_path), []
     for _, p in products.iterrows():
@@ -112,11 +112,12 @@ def summary(df) -> dict:
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--items-file", required=True)
+    ap.add_argument("--input", help="the input Excel of the run (default config.INPUT_FILE)")
     ap.add_argument("--review", default=str(Path(config.OUTPUT_DIR) / "template_review.xlsx"))
     ap.add_argument("--out", help="save the table (xlsx) - e.g. the baseline")
     ap.add_argument("--compare", help="an earlier --out file: print before -> after")
     args = ap.parse_args()
-    df = build(args.items_file, args.review)
+    df = build(args.items_file, args.review, args.input)
     pd.set_option("display.width", 250)
     print(df.drop(columns=["ITEM_DESC"]).to_string(index=False, max_colwidth=60))
     now = summary(df)
