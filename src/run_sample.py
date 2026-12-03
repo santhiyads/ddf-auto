@@ -24,7 +24,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT), str(ROOT / "src")]
 
 import config  # noqa: E402
-import ddf_categories as D  # noqa: E402
+from search_queries import ddf_classify  # noqa: E402
 import main as M  # noqa: E402
 from template_filling.template_file import read_template, required_columns  # noqa: E402
 from template_filling import write_files  # noqa: E402
@@ -216,7 +216,7 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     cache = Cache()
     df = read_products(args.input)
-    D.annotate(df)
+    ddf_classify.annotate(df)
     if args.keys:
         want = [k.strip() for k in Path(args.keys).read_text(encoding="utf-8").splitlines() if k.strip()]
         by = {r["_KEY"]: r.to_dict() for _, r in df.iterrows()}

@@ -1,10 +1,10 @@
 r"""Brands of more than one word that are not known yet, from an input file.
 
-A description's first word is taken as the brand unless config.MULTIWORD_BRANDS (or a
+A description's first word is taken as the brand unless temporary_rules.MULTIWORD_BRANDS (or a
 TRUSTED_DOMAINS key) names a longer one. This lists first words that are almost always followed
 by the same second word ('PRETTY MISS' 16/16, 'MERLIN CRAFT' 30/30) - likely two-word brands.
 Some are a brand + product range instead ('OMEGA MA', 'GARMIN FORERUNNER'): check each one, then
-add the real brands to config.MULTIWORD_BRANDS (and an abbreviated one, like 'E ARDEN', also to
+add the real brands to temporary_rules.MULTIWORD_BRANDS (and an abbreviated one, like 'E ARDEN', also to
 BRAND_SEARCH_NAMES with its full name).
 
 Run from the project root:  python tools\brand_candidates.py [--input other.xlsx] [--min 3] [--share 0.8]
@@ -19,8 +19,10 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT), str(ROOT / "src")]
 
 import config  # noqa: E402
+
+import temporary_rules  # noqa: E402
 from excel_reader import read_products  # noqa: E402
-from query_builder import brand_of  # noqa: E402
+from search_queries.item_description import brand_of  # noqa: E402
 
 
 def main():
@@ -47,7 +49,7 @@ def main():
     print(f"{'candidate':<28}{'products':>9}   (check each: a brand, or a brand + product range?)")
     for k, n, name in sorted(rows, reverse=True):
         print(f"{name:<28}{k:>4}/{n:<4}")
-    print(f"\n{len(rows)} candidates. Known multi-word brands: {len(config.MULTIWORD_BRANDS)} in config.MULTIWORD_BRANDS")
+    print(f"\n{len(rows)} candidates. Known multi-word brands: {len(temporary_rules.MULTIWORD_BRANDS)} in temporary_rules.MULTIWORD_BRANDS")
 
 
 if __name__ == "__main__":

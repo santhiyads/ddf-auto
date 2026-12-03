@@ -128,33 +128,34 @@ def read_written_workbooks(template_dir: Path) -> dict:
 # ---------------------------------------------------------------- search queries and ranking
 def planned_queries(p) -> list:
     """The queries App.process_product plans (CATEGORY_QUERIES_MODE 'primary'), without Ollama."""
-    import ddf_categories as DDF
-    from query_builder import build_queries, search_barcode
+    from search_queries import category_search, ddf_classify
+    from search_queries.barcode_numbers import search_barcode
+    from search_queries.query_list import build_queries
     older_queries = build_queries(p["BARCODE"], p["ITEM_DESC"])
     if getattr(config, "CATEGORY_QUERIES_MODE", "primary") != "primary":
         return older_queries
     barcode = search_barcode(p["BARCODE"])
     first = [barcode] if barcode else []
-    category_queries = DDF.category_queries(p, first)
-    older = [DDF.expand_shorthand(p.get("DDF_CATEGORY") or DDF.OTHER, q) for q in older_queries]
-    return DDF.drop_redundant(first + category_queries + older)
+    category_queries = category_search.category_queries(p, first)
+    older = [category_search.expand_shorthand(p.get("DDF_CATEGORY") or ddf_classify.OTHER, q) for q in older_queries]
+    return category_search.drop_redundant(first + category_queries + older)
 
 
 def snapshot_search(input_path, cache) -> dict:
     """Queries of every valid product; ranked links of every product with saved searches."""
-    import ddf_categories as DDF
+    from search_queries import ddf_classify
     from excel_reader import read_products
     from main import App
     from result_extractor import merge_dedupe
 
     products = read_products(str(input_path))
-    DDF.annotate(products, None, cache)
+    ddf_classify.annotate(products, None, cache)
     queries, ranking = {}, {}
     for _, row in products.iterrows():
         p = row.to_dict()
         if not p["_VALID"] or p["_DUP"]:
             continue
-        p.setdefault("DDF_CATEGORY", DDF.OTHER)
+        p.setdefault("DDF_CATEGORY", ddf_classify.OTHER)
         product_queries = planned_queries(p)
         queries[p["_KEY"]] = product_queries
         for engine in ("ecosia", "google"):

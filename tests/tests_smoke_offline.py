@@ -29,7 +29,7 @@ config.MAX_SITE_QUERIES = 2           # ... and site:<domain> queries
 
 import main as M  # noqa: E402
 import image_downloader as D  # noqa: E402
-import query_builder as Q  # noqa: E402
+from search_queries import barcode_numbers, brand_websites, item_description, query_list  # noqa: E402
 from ecosia_search import parse_ecosia_html  # noqa: E402
 from excel_writer import empty_record, write_report  # noqa: E402
 from image_verifier import OllamaVerifier  # noqa: E402
@@ -51,62 +51,62 @@ assert df.loc[3, "_VALID"] and df.loc[3, "_KEY"] == "7612586366239"  # no ITEM -
 assert not df.loc[4, "_VALID"]
 
 # ---- barcode / query helpers
-assert Q.barcode_variants("91661148910")[0] == "091661148910"         # lost UPC leading zero
-assert Q.model_codes("LACOSTE M POLO L1212-00-F9F 5 FW25") == ["L1212-00-F9F"]
-assert Q.brand_of("E LAUDER DW 24H SIP LIP LINER") == "E LAUDER"
-assert Q.clean_description("LACOSTE M POLO L1212-00-F9F 5 FW25") == "LACOSTE men POLO"
-assert Q.clean_description("APPLE 46MM SPORT BAND M/L MKTU4ZM/A") == "APPLE 46MM SPORT BAND"
-assert "blue dial diamond bezel" in Q.clean_description("OMEGA UA SPEEDMASTER BLUDL/DIABEZ 38MM 32415385003001")
+assert barcode_numbers.barcode_variants("91661148910")[0] == "091661148910"         # lost UPC leading zero
+assert item_description.model_codes("LACOSTE M POLO L1212-00-F9F 5 FW25") == ["L1212-00-F9F"]
+assert item_description.brand_of("E LAUDER DW 24H SIP LIP LINER") == "E LAUDER"
+assert item_description.clean_description("LACOSTE M POLO L1212-00-F9F 5 FW25") == "LACOSTE men POLO"
+assert item_description.clean_description("APPLE 46MM SPORT BAND M/L MKTU4ZM/A") == "APPLE 46MM SPORT BAND"
+assert "blue dial diamond bezel" in item_description.clean_description("OMEGA UA SPEEDMASTER BLUDL/DIABEZ 38MM 32415385003001")
 config.BARCODE_QUERY = "never"                  # description-only searching (default)
-qs = Q.build_queries("7612586366222", "OMEGA UA SPEEDMASTER 32415385003001")
+qs = query_list.build_queries("7612586366222", "OMEGA UA SPEEDMASTER 32415385003001")
 assert qs[0] == "OMEGA 32415385003001" and "7612586366222" not in qs, qs
 assert any("site:omegawatches.com" in q for q in qs), qs
-assert Q.build_queries("6294007302531", "")[0] == "6294007302531"   # nothing else to search with
+assert query_list.build_queries("6294007302531", "")[0] == "6294007302531"   # nothing else to search with
 config.BARCODE_QUERY = "first"
-assert Q.build_queries("7612586366222", "OMEGA UA SPEEDMASTER 32415385003001")[0] == "7612586366222"
+assert query_list.build_queries("7612586366222", "OMEGA UA SPEEDMASTER 32415385003001")[0] == "7612586366222"
 config.BARCODE_QUERY = "never"
 
 # ---- pack counts / weights are not part of the product (shops show one unit)
-assert Q.product_desc("SAMHA CAMEL MILK BON BON DARK EDITION 15X220GMS") == "SAMHA CAMEL MILK BON BON DARK EDITION"
-assert Q.product_desc("PATCHI BAR 100*35 GRAM") == "PATCHI BAR"
-assert Q.product_desc("ALBA LQ 26.5MM AH7EZ3X1") == "ALBA LQ 26.5MM AH7EZ3X1"      # watch size/code kept
-assert Q.product_desc("SAMSUNG GALAXY A55 5G 256GB") == "SAMSUNG GALAXY A55 5G 256GB"  # 5G is not grams
-assert "15X220GMS" not in Q.desc_tokens("SAMHA BON BON 15X220GMS")
+assert item_description.product_desc("SAMHA CAMEL MILK BON BON DARK EDITION 15X220GMS") == "SAMHA CAMEL MILK BON BON DARK EDITION"
+assert item_description.product_desc("PATCHI BAR 100*35 GRAM") == "PATCHI BAR"
+assert item_description.product_desc("ALBA LQ 26.5MM AH7EZ3X1") == "ALBA LQ 26.5MM AH7EZ3X1"      # watch size/code kept
+assert item_description.product_desc("SAMSUNG GALAXY A55 5G 256GB") == "SAMSUNG GALAXY A55 5G 256GB"  # 5G is not grams
+assert "15X220GMS" not in item_description.desc_tokens("SAMHA BON BON 15X220GMS")
 # ---- unit size is part of the product; pack count is only a preference
-assert Q.size_info("SAMHA BON BON 15X220GMS") == {"count": 15, "size": "220", "unit": "g"}
-assert Q.size_info("PATCHI BAR 100*35 GRAM") == {"count": 100, "size": "35", "unit": "g"}
-assert Q.size_info("E LAUDER LIP LINER 1.2GM GRG107") == {"count": None, "size": "1.2", "unit": "g"}
-assert Q.size_info("MONT BLANC INK SET 3X30ML 136805") == {"count": 3, "size": "30", "unit": "ml"}
-assert Q.size_info("LACOSTE M POLO L1212-00-59X 4 FW26") is None             # colour + size, not a pack
-assert "L1212-00-59X" in Q.product_desc("LACOSTE M POLO L1212-00-59X 4 FW26")
-_si = Q.size_info("SAMHA 15X220GMS")
-assert Q.size_check("Samha Dark Chocolate 120g", _si)["conflict"]           # other size -> conflict
-assert Q.size_check("Samha Dark 15 x 220g", _si) == {"match": True, "pack": True, "conflict": False, "seen": [220.0]}
-_ml = Q.size_info("CLINIQUE MOISTURE SURGE 50ML")
-assert not Q.size_check("Moisture Surge 50 ml / 1.7 fl oz", _ml)["conflict"]  # oz is another unit family
-assert not Q.size_check("Moisture Surge 30ml 50ml 75ml", _ml)["conflict"]     # ours listed among others
-assert any("220g" in q for q in Q.build_queries("6294007302548", "SAMHA BON BON DARK EDITION 15X220GMS"))
+assert item_description.size_info("SAMHA BON BON 15X220GMS") == {"count": 15, "size": "220", "unit": "g"}
+assert item_description.size_info("PATCHI BAR 100*35 GRAM") == {"count": 100, "size": "35", "unit": "g"}
+assert item_description.size_info("E LAUDER LIP LINER 1.2GM GRG107") == {"count": None, "size": "1.2", "unit": "g"}
+assert item_description.size_info("MONT BLANC INK SET 3X30ML 136805") == {"count": 3, "size": "30", "unit": "ml"}
+assert item_description.size_info("LACOSTE M POLO L1212-00-59X 4 FW26") is None             # colour + size, not a pack
+assert "L1212-00-59X" in item_description.product_desc("LACOSTE M POLO L1212-00-59X 4 FW26")
+_si = item_description.size_info("SAMHA 15X220GMS")
+assert item_description.size_check("Samha Dark Chocolate 120g", _si)["conflict"]           # other size -> conflict
+assert item_description.size_check("Samha Dark 15 x 220g", _si) == {"match": True, "pack": True, "conflict": False, "seen": [220.0]}
+_ml = item_description.size_info("CLINIQUE MOISTURE SURGE 50ML")
+assert not item_description.size_check("Moisture Surge 50 ml / 1.7 fl oz", _ml)["conflict"]  # oz is another unit family
+assert not item_description.size_check("Moisture Surge 30ml 50ml 75ml", _ml)["conflict"]     # ours listed among others
+assert any("220g" in q for q in query_list.build_queries("6294007302548", "SAMHA BON BON DARK EDITION 15X220GMS"))
 # ---- variant words: the exact product, not just the product family
 _samha = "SAMHA CAMEL MILK CHOCO PISTACHIO KUNAFA BON BON DARK EDITION 15X220GMS"
-assert Q.variant_info(_samha)["required"] == ["DARK"]                        # camel milk is no variant
-assert Q.variant_check("Samha Dubai Chocolate Milk Edition", Q.variant_info(_samha)) == \
+assert item_description.variant_info(_samha)["required"] == ["DARK"]                        # camel milk is no variant
+assert item_description.variant_check("Samha Dubai Chocolate Milk Edition", item_description.variant_info(_samha)) == \
     {"match": False, "missing": ["DARK"], "conflict": ["MILK"]}
-assert Q.variant_check("Samha Camel Milk Kunafa Bonbon Dark Chocolate 120g", Q.variant_info(_samha))["match"]
-assert Q.variant_check("Women's watch", Q.variant_info("CASIO MEN WATCH"))["conflict"] == ["WOMEN"]   # MEN != WOMEN
-_nba = Q.variant_info("NBA 2K27 NMA CATRIDGE NSW2 GAME GD")
+assert item_description.variant_check("Samha Camel Milk Kunafa Bonbon Dark Chocolate 120g", item_description.variant_info(_samha))["match"]
+assert item_description.variant_check("Women's watch", item_description.variant_info("CASIO MEN WATCH"))["conflict"] == ["WOMEN"]   # MEN != WOMEN
+_nba = item_description.variant_info("NBA 2K27 NMA CATRIDGE NSW2 GAME GD")
 assert "GOLD" not in _nba["required"] and _nba["required"] == ["SWITCH 2"], _nba   # 'GD' is not gold here
-_qs = Q.build_queries("6294007302548", _samha)
+_qs = query_list.build_queries("6294007302548", _samha)
 assert any('"DARK"' in q for q in _qs), _qs                                                 # variant forced
 # food listed as a carton (15X220GMS): only ONE extra query without the size, and it is the last;
 # every query before it carries the unit size
 assert _qs[-1].endswith('"DARK" EDITION') and sum(q.endswith("EDITION") for q in _qs) == 1, _qs
 assert all("220g" in q for q in _qs[1:-1]), _qs
 config.FOOD_NAME_ONLY_QUERY = False
-assert not any(q.endswith("EDITION") for q in Q.build_queries("6294007302548", _samha))     # switch off
+assert not any(q.endswith("EDITION") for q in query_list.build_queries("6294007302548", _samha))     # switch off
 config.FOOD_NAME_ONLY_QUERY = True
 # no plain-name fallback for anything that is not a food carton
-assert all(q.isdigit() or "3G" in q.upper() for q in Q.build_queries("1", "MAC LIPSTICK RUBY WOO 3GM PEARL"))
-assert all('"' not in q for q in Q.build_queries("1", "GUESS MQ PHOENIX GRNDL GW0959G"))     # model code: no quotes
+assert all(q.isdigit() or "3G" in q.upper() for q in query_list.build_queries("1", "MAC LIPSTICK RUBY WOO 3GM PEARL"))
+assert all('"' not in q for q in query_list.build_queries("1", "GUESS MQ PHOENIX GRNDL GW0959G"))     # model code: no quotes
 from result_extractor import rank_results as _rr  # noqa: E402
 _ranked = _rr([{"url": "https://a.com/p/milk", "title": "Samha Dubai Chocolate Milk Edition", "snippet": ""},
                {"url": "https://b.com/p/dark", "title": "Samha Camel Milk Kunafa Bonbon Dark Chocolate 120g", "snippet": ""}],
@@ -408,28 +408,28 @@ assert FakeLLM.inspect_calls == 1 and _s4.status == _s5.status, FakeLLM.inspect_
 _ver.verify({"_KEY": "3", "BARCODE": "3570677000103", "ITEM_DESC": "LACOSTE M POLO L1212-00-031 4 FW25"}, IMG, _ev, sha="abc")
 assert FakeLLM.inspect_calls == 2                                     # other colour -> own check
 # ===================== categories, gallery hygiene, image-text check, LLM judge =====================
-import categories as C  # noqa: E402
+from search_queries import item_shorthand  # noqa: E402
 import image_extractor as E  # noqa: E402
 # ---- categories + queries for every product type (real rows from products.xlsx)
-assert C.category_of("FC 27 PS5 GAME ZM") == "game" and 'EA Sports FC 27 "PS5"' in Q.build_queries("1", "FC 27 PS5 GAME ZM")
-assert Q.variant_info("LEGO BATMAN: LEGACY OF THE DARK KNIGHT PEGI-EN NSW2 GAME GD")["required"] == ["SWITCH 2"]  # no chocolate DARK
-assert "DELUXE" in Q.variant_info("TEKKEN 8 PS5 GAME ZM")["forbid"]                 # standard game: no deluxe box
+assert item_shorthand.category_of("FC 27 PS5 GAME ZM") == "game" and 'EA Sports FC 27 "PS5"' in query_list.build_queries("1", "FC 27 PS5 GAME ZM")
+assert item_description.variant_info("LEGO BATMAN: LEGACY OF THE DARK KNIGHT PEGI-EN NSW2 GAME GD")["required"] == ["SWITCH 2"]  # no chocolate DARK
+assert "DELUXE" in item_description.variant_info("TEKKEN 8 PS5 GAME ZM")["forbid"]                 # standard game: no deluxe box
 _d = "DURACELL OPTIMUM ALKALINE AA BATTERIES 4 PACK 32094"
-assert C.category_of(_d) == "battery" and Q.model_codes(_d) == ["32094"] and Q.variant_info(_d)["required"] == ["4 PACK"]
-assert "4 pack" in Q.clean_description(_d)
-assert Q.variant_check("Duracell AA 8 Pack", Q.variant_info(_d))["conflict"] == ["OTHER PACK"]
+assert item_shorthand.category_of(_d) == "battery" and item_description.model_codes(_d) == ["32094"] and item_description.variant_info(_d)["required"] == ["4 PACK"]
+assert "4 pack" in item_description.clean_description(_d)
+assert item_description.variant_check("Duracell AA 8 Pack", item_description.variant_info(_d))["conflict"] == ["OTHER PACK"]
 _m = "MAC STUDIO FIX POWDER PLUS FOUNDATION - PREFILL NW47 S3BJ51"
-assert C.category_of(_m) == "cosmetics" and Q.variant_info(_m)["required"] == ["NW47"]
-assert "MAC Cosmetics S3BJ51" in Q.build_queries("1", _m)
-assert Q.variant_check("Studio Fix Powder NW48", Q.variant_info(_m))["conflict"] == ["OTHER SHADE"]
-assert Q.variant_check("Studio Fix Powder Plus NW 47", Q.variant_info(_m))["match"]
-assert "stay-in-place matte powder foundation" in Q.clean_description("E LAUDER DW SIPMATTEPOWDERFOUN-3C 11GM G3FJ04")
-assert "Estee Lauder G3FJ04" in Q.build_queries("1", "E LAUDER DW SIPMATTEPOWDERFOUN-3C 11GM G3FJ04")
-assert Q.model_codes("BOSE SPORT OPEN EARBUDS WHITE-901149-0020") == ["901149-0020"]
-assert Q.model_codes("SAMSUNG GALAXY A27 6/128GB 5G BLACK SM-A276BZKIMEA") == ["SM-A276BZKIMEA"]
-assert Q.model_codes("CHOPARD NL MY HHEART RG 5DIA 0.25CT 31.5-41CM 81A088-5501") == ["81A088-5501"]
-assert Q.model_codes("LACOSTE M POLO PH4012 031 NOS:7")[0] == "PH4012-031"       # separate colour code
-assert "GBD200SM1A5" in Q.image_ids("1", "CASIO MQ G-SHOCK GBD-200SM-1A5DR")      # region suffix DR
+assert item_shorthand.category_of(_m) == "cosmetics" and item_description.variant_info(_m)["required"] == ["NW47"]
+assert "MAC Cosmetics S3BJ51" in query_list.build_queries("1", _m)
+assert item_description.variant_check("Studio Fix Powder NW48", item_description.variant_info(_m))["conflict"] == ["OTHER SHADE"]
+assert item_description.variant_check("Studio Fix Powder Plus NW 47", item_description.variant_info(_m))["match"]
+assert "stay-in-place matte powder foundation" in item_description.clean_description("E LAUDER DW SIPMATTEPOWDERFOUN-3C 11GM G3FJ04")
+assert "Estee Lauder G3FJ04" in query_list.build_queries("1", "E LAUDER DW SIPMATTEPOWDERFOUN-3C 11GM G3FJ04")
+assert item_description.model_codes("BOSE SPORT OPEN EARBUDS WHITE-901149-0020") == ["901149-0020"]
+assert item_description.model_codes("SAMSUNG GALAXY A27 6/128GB 5G BLACK SM-A276BZKIMEA") == ["SM-A276BZKIMEA"]
+assert item_description.model_codes("CHOPARD NL MY HHEART RG 5DIA 0.25CT 31.5-41CM 81A088-5501") == ["81A088-5501"]
+assert item_description.model_codes("LACOSTE M POLO PH4012 031 NOS:7")[0] == "PH4012-031"       # separate colour code
+assert "GBD200SM1A5" in item_description.image_ids("1", "CASIO MQ G-SHOCK GBD-200SM-1A5DR")      # region suffix DR
 # ---- other models / site graphics in file names
 for _u, _desc, _bad in [
         ("https://x/AH7DD6X1.PNG", "ALBA LQ 24V1 FAS BRC YG 3HD 32MM CHMPNEDL AH7DD4X1", True),
@@ -440,7 +440,7 @@ for _u, _desc, _bad in [
         ("https://x/casio-dw-9052-1v.jpg", "CASIO MQ GSHOCK DW9052V-1", False),
         ("https://x/EFV-150D-1A-2.webp", "CASIO MQ EDIFICE SSTL BND BLKDL EFV-150D-1AVUDF", False),
         ("https://x/r-1024x1024.jpg", "RADO MA CAPTAIN COOK GRNDL 39MM SSBRC R32223313", False)]:
-    assert bool(Q.foreign_codes(_u, "", _desc)) == _bad, (_u, Q.foreign_codes(_u, "", _desc))
+    assert bool(item_description.foreign_codes(_u, "", _desc)) == _bad, (_u, item_description.foreign_codes(_u, "", _desc))
 assert E.bad_image_name("https://x/size_lg_color_dark_Language_EN.png", "AIGNER LQ FLORA")
 assert E.bad_image_name("https://x/hp-usp-authorized-retailer.png", "AIGNER LQ FLORA")
 assert E.bad_image_name("https://x/baume-mercier.jpg", "BAUME & MERCIER JOIA LQ SILDL M0A10847")
@@ -588,7 +588,7 @@ class MapEng(Eng):
     def search(s, q): s.calls.append(q); return s.by_query.get(q, [])
 _rp = {"_KEY": "7612586366999", "ITEM": "9", "BARCODE": "7612586366999",
        "ITEM_DESC": "OMEGA UA SPEEDMASTER CHR BLUDL 32415385003999"}
-_allq = Q.build_queries(_rp["BARCODE"], _rp["ITEM_DESC"])
+_allq = query_list.build_queries(_rp["BARCODE"], _rp["ITEM_DESC"])
 _good = {"title": "OMEGA Speedmaster 324.15.38.50.03.999", "url": "https://shop.example.com/p/omega-32415385003999",
          "snippet": "OMEGA SPEEDMASTER 7612586366999", "engine": "ecosia", "rank": 1}
 _saved_eng = (app.ecosia, app.google, M.fetch_page, M.download_best)
@@ -788,16 +788,16 @@ assert normalize_url("https://barandcocoa.com/products/x?srsltid=AAA") == normal
 assert normalize_url("https://ghassan-dubai.com/index.php//product/y/") == normalize_url("https://ghassan-dubai.com/product/y")
 
 # ===================== DDF categories + category-prompt queries (Ollama faked) =====================
-import ddf_categories as DDF  # noqa: E402
-assert len(DDF.categories()) == 37 and DDF.OTHER in DDF.prompts()
-assert DDF.from_template("Perfume") == ("Fragrance products", "alias")
-assert DDF.from_template("Watches-31")[0] == "Traditional watches"          # '-31' suffix removed
-assert DDF.from_template("Watch-nandhini")[0] == "Traditional watches"
-assert DDF.from_template("Lipstick_1") == ("Colour cosmetics", "template")
-assert DDF.from_template("CHARMS")[0] == "Jewellery" and DDF.from_template("Case")[0].startswith("Mobile phone")
-assert DDF.from_template("42") == (None, None) and DDF.from_template("") == (None, None)
-assert DDF.from_description("CITIZEN MQ WATCH BLKDL 40MM") == "Traditional watches"
-assert DDF.from_description("ADIDAS UEFA 11 EDP 100 ML") == "Fragrance products"
+from search_queries import category_search, ddf_classify  # noqa: E402
+assert len(ddf_classify.categories()) == 37 and ddf_classify.OTHER in ddf_classify.prompts()
+assert ddf_classify.from_template("Perfume") == ("Fragrance products", "alias")
+assert ddf_classify.from_template("Watches-31")[0] == "Traditional watches"          # '-31' suffix removed
+assert ddf_classify.from_template("Watch-nandhini")[0] == "Traditional watches"
+assert ddf_classify.from_template("Lipstick_1") == ("Colour cosmetics", "template")
+assert ddf_classify.from_template("CHARMS")[0] == "Jewellery" and ddf_classify.from_template("Case")[0].startswith("Mobile phone")
+assert ddf_classify.from_template("42") == (None, None) and ddf_classify.from_template("") == (None, None)
+assert ddf_classify.from_description("CITIZEN MQ WATCH BLKDL 40MM") == "Traditional watches"
+assert ddf_classify.from_description("ADIDAS UEFA 11 EDP 100 ML") == "Fragrance products"
 
 
 class TextLLM:
@@ -810,55 +810,55 @@ class TextLLM:
 
 
 _desc = "CITIZEN MQ PROMASTER LAND GMT ECODRIVE REDDL SSL 39MM BJ7150-50W"
-assert DDF.classify("42", "NO TYPE WORDS HERE ZZ1", TextLLM(), app.cache) == ("Traditional watches", "llm")
+assert ddf_classify.classify("42", "NO TYPE WORDS HERE ZZ1", TextLLM(), app.cache) == ("Traditional watches", "llm")
 _n = len(TextLLM.calls)
-assert DDF.classify("42", "NO TYPE WORDS HERE ZZ1", TextLLM(), app.cache)[1] == "llm"   # cached answer
+assert ddf_classify.classify("42", "NO TYPE WORDS HERE ZZ1", TextLLM(), app.cache)[1] == "llm"   # cached answer
 assert len(TextLLM.calls) == _n
-assert DDF.classify("42", "NO TYPE WORDS HERE ZZ1", None, app.cache)[1] == "llm"        # report-only: cache
-assert DDF.classify("", "UNKNOWN THING QQ2", TextLLM(cat="Spaceships"), app.cache) == (DDF.OTHER, "other")
-assert DDF.classify("", "UNKNOWN THING QQ3", TextLLM(conf=20), app.cache) == (DDF.OTHER, "other")
-assert DDF.classify("", "UNKNOWN THING QQ4", TextLLM(cat="Watches"), app.cache) == ("Traditional watches", "llm")
+assert ddf_classify.classify("42", "NO TYPE WORDS HERE ZZ1", None, app.cache)[1] == "llm"        # report-only: cache
+assert ddf_classify.classify("", "UNKNOWN THING QQ2", TextLLM(cat="Spaceships"), app.cache) == (ddf_classify.OTHER, "other")
+assert ddf_classify.classify("", "UNKNOWN THING QQ3", TextLLM(conf=20), app.cache) == (ddf_classify.OTHER, "other")
+assert ddf_classify.classify("", "UNKNOWN THING QQ4", TextLLM(cat="Watches"), app.cache) == ("Traditional watches", "llm")
 
 # category queries are written by the program: exact / variant / official / image / fallback,
 # only words from the description (+ the category's type and image words), no duplicates
-assert set(DDF.all_names()) <= set(DDF.rules()) and "_ALL" in DDF.rules()
+assert set(ddf_classify.all_names()) <= set(category_search.rules()) and "_ALL" in category_search.rules()
 # section 7: results breaking the category's exclusion / mismatch rules are pushed down
 _edp = "ADIDAS UEFA 11 eau de parfum EDP 100 ML"
-assert DDF.exclusion("Fragrance products", _edp, {"title": "Adidas UEFA 11 EDT 100ml", "url": "https://s.com/x"}).startswith("mismatch")
-assert DDF.exclusion("Fragrance products", _edp, {"title": "Adidas UEFA 11 sample vial", "url": "https://s.com/x"}).startswith("excluded")
-assert DDF.exclusion("Fragrance products", _edp, {"title": "Adidas UEFA 11 EDP 100ml", "url": "https://shop.com/adidas-uefa"}) == ""
-assert DDF.exclusion("Fragrance products", _edp + " TESTER", {"title": "UEFA 11 tester", "url": "https://s.com/x"}) == ""
-assert DDF.exclusion("Wine", "PETRUS 1992 POMEROL 750ML", {"title": "Petrus 1990 Pomerol", "url": ""}).startswith("other year")
-assert DDF.exclusion("Wine", "PETRUS 1992 POMEROL 750ML", {"title": "Petrus 1992", "url": ""}) == ""
-assert DDF.exclusion("Mobile phones and tablets", "APPLE IPHONE 18 PRO 1TB SILVER",
+assert category_search.exclusion("Fragrance products", _edp, {"title": "Adidas UEFA 11 EDT 100ml", "url": "https://s.com/x"}).startswith("mismatch")
+assert category_search.exclusion("Fragrance products", _edp, {"title": "Adidas UEFA 11 sample vial", "url": "https://s.com/x"}).startswith("excluded")
+assert category_search.exclusion("Fragrance products", _edp, {"title": "Adidas UEFA 11 EDP 100ml", "url": "https://shop.com/adidas-uefa"}) == ""
+assert category_search.exclusion("Fragrance products", _edp + " TESTER", {"title": "UEFA 11 tester", "url": "https://s.com/x"}) == ""
+assert category_search.exclusion("Wine", "PETRUS 1992 POMEROL 750ML", {"title": "Petrus 1990 Pomerol", "url": ""}).startswith("other year")
+assert category_search.exclusion("Wine", "PETRUS 1992 POMEROL 750ML", {"title": "Petrus 1992", "url": ""}) == ""
+assert category_search.exclusion("Mobile phones and tablets", "APPLE IPHONE 18 PRO 1TB SILVER",
                      {"title": "iPhone 18 Pro 256GB", "url": ""}).startswith("other capacity")
-assert DDF.exclusion("Traditional watches", "CITIZEN WATCH", {"title": "Citizen watch review", "url": ""}).startswith("excluded")
-_rk = DDF.apply_exclusions([{"url": "https://a.com/edt", "title": "UEFA 11 EDT", "relevance": 0.9},
+assert category_search.exclusion("Traditional watches", "CITIZEN WATCH", {"title": "Citizen watch review", "url": ""}).startswith("excluded")
+_rk = category_search.apply_exclusions([{"url": "https://a.com/edt", "title": "UEFA 11 EDT", "relevance": 0.9},
                             {"url": "https://b.com/edp", "title": "UEFA 11 EDP", "relevance": 0.6}],
                            {"ITEM_DESC": "ADIDAS UEFA 11 EDP 100 ML", "DDF_CATEGORY": "Fragrance products"})
 assert _rk[0]["url"] == "https://b.com/edp" and _rk[1]["excluded"].startswith("mismatch"), _rk
 _pq = {"ITEM_DESC": _desc, "BARCODE": "4974374330000", "DDF_CATEGORY": "Traditional watches"}
-_cq = DDF.category_queries(_pq)
+_cq = category_search.category_queries(_pq)
 print("category queries:", _cq)
 assert 2 <= len(_cq) <= config.CATEGORY_QUERIES_MAX and len({q.lower() for q in _cq}) == len(_cq)
 assert any('"BJ7150-50W"' in q for q in _cq)                          # exact product
 assert any(q.endswith("watch dial") for q in _cq)                      # image words of the category
-assert DDF.category_queries(_pq, existing=[_cq[0]])[0] != _cq[0]       # planned queries left out
+assert category_search.category_queries(_pq, existing=[_cq[0]])[0] != _cq[0]       # planned queries left out
 _pf = {"ITEM_DESC": "ADIDAS UEFA 11 EDP 100 ML 99350210511", "DDF_CATEGORY": "Fragrance products"}
-_fq = DDF.category_queries(_pf)
+_fq = category_search.category_queries(_pf)
 assert any("perfume bottle" in q for q in _fq) and all(q.lower().count("100") <= 1 for q in _fq), _fq
-assert DDF.category_queries({"ITEM_DESC": "", "DDF_CATEGORY": "Wine"}) == []
+assert category_search.category_queries({"ITEM_DESC": "", "DDF_CATEGORY": "Wine"}) == []
 
 # pipeline: rule queries find nothing on Ecosia -> the category queries run on Ecosia before Google
 eco2, goo2 = Eng("ecosia", []), Eng("google", [])
 app.ecosia, app.google, app.llm = eco2, goo2, TextLLM()
 _p = {"_KEY": "4974374330000", "BARCODE": "4974374330000", "ITEM": "", "ITEM_DESC": _desc,
-      "Template": "42", "DDF_CATEGORY": DDF.OTHER, "CATEGORY_SOURCE": "other"}
+      "Template": "42", "DDF_CATEGORY": ddf_classify.OTHER, "CATEGORY_SOURCE": "other"}
 _rec = app.process_product(_p)
 assert _p["DDF_CATEGORY"] == "Traditional watches" and _p["CATEGORY_SOURCE"] == "llm"
 _img_q = [q for q in eco2.calls if q.endswith("watch dial")]
 assert _img_q and eco2.calls.index(_img_q[0]) > 0, eco2.calls
-assert eco2.calls[0] == Q.search_barcode("4974374330000")              # 1. barcode first
+assert eco2.calls[0] == barcode_numbers.search_barcode("4974374330000")              # 1. barcode first
 assert any('"BJ7150-50W"' in q for q in eco2.calls[1:3]), eco2.calls  # 2. then the category queries
 assert _rec["PROCESSING_STATUS"] in ("SEARCH_FAILED", "NO_SEARCH_RESULTS"), _rec["PROCESSING_STATUS"]
 config.CATEGORY_QUERIES_MODE = "off"
@@ -871,7 +871,7 @@ app.llm = None
 _saved = (app.ecosia, app.google, M.fetch_page, M.download_best, app.url_validator, config.BARCODE_QUERY)
 config.BARCODE_QUERY = "first"
 _bc = "8712345678906"
-_bc_q = Q.search_barcode(_bc)
+_bc_q = barcode_numbers.search_barcode(_bc)
 _weak = [{"title": f"Stabilo pen shop {i}", "url": f"https://weak{i}.example.com/stabilo-pen",
           "snippet": "STABILO POINT pen", "engine": "ecosia", "rank": i} for i in range(1, 8)]
 _good = [{"title": "STABILO POINT 88 black", "url": "https://good.example.com/stabilo-point-88-black",
@@ -904,7 +904,7 @@ FakeLLM.inspect_calls = 0
 _ps = {"_KEY": _bc, "BARCODE": _bc, "ITEM": "", "ITEM_DESC": "STABILO POINT 88 BLACK"}
 _rs = app.process_product(_ps)
 print("step by step:", eco3.calls, goo3.calls, _rs["VERIFICATION_STATUS"], "url checks:", CountLLM.asks)
-assert eco3.calls == Q.build_queries(_bc, _ps["ITEM_DESC"])[:2], eco3.calls  # barcode, then the NEXT planned query
+assert eco3.calls == query_list.build_queries(_bc, _ps["ITEM_DESC"])[:2], eco3.calls  # barcode, then the NEXT planned query
 assert "good.example.com" in _rs["SOURCE_PAGE"]                       # proven by the 2nd query's page
 assert goo3.calls == [], goo3.calls                                    # VERIFIED on Ecosia -> no Google
 assert _rs["VERIFICATION_STATUS"] == "VERIFIED", _rs["MATCH_REASON"]
@@ -922,29 +922,29 @@ assert eco4.calls == [] and goo4.calls, (eco4.calls, goo4.calls)
 app.ecosia, app.google, M.fetch_page, M.download_best, app.url_validator, config.BARCODE_QUERY = _saved
 
 # report: DDF columns come from the input frame
-_df2 = df.copy(); DDF.annotate(_df2, None, app.cache)
+_df2 = df.copy(); ddf_classify.annotate(_df2, None, app.cache)
 assert {"DDF_TEMPLATE", "DDF_CATEGORY", "CATEGORY_SOURCE"} <= set(_df2.columns)
 
 # ---- weak-query fixes (2026-11-30): templates, size codes, Excel junk, brands, shorthand, name cut
-config.DDF_TEMPLATES_DIR = ROOT / "data" / "DDF_Templates"; DDF._template_files.cache_clear()
-assert DDF.template_of("Perfume") == "Perfume & Cologne" and DDF.template_of("Watches-31") == "Watches"
-assert DDF.template_of("Lotion") == "" and DDF.template_of("42") == ""      # no template file -> skipped
-assert Q.model_codes("PETRUS 1992 POMEROL 750ML") == []                        # a size is never a model code
-assert Q.model_codes("LINDT TOKYO STYLE MATCHA 14X145GMS") == []
-assert "75ML/2.5LG" not in Q.model_codes("VS BOMBSHELL INT 75ML/2.5LG TRVL MIST 26031326")
-assert set(Q.model_codes("TOBLERONE TINY MIXED BAG 27X240/256GMS 4317727/4304280")) == {"4317727", "4304280"}
-assert Q.model_codes("SAMSUNG GALAXY A07 6/128GB 5G LIGHT GREEN SM-A076ELGCMEA") == ["SM-A076ELGCMEA"]
-assert Q.model_codes("HUGO BOSS LQ DRESSY MINI GRNDL FALSEFALSE1502865") == ["1502865"]   # Excel junk removed
-assert "FALSE" not in Q.clean_description("HUGO BOSS LQ DRESSY MINI GRNDL FALSEFALSE1502865")
-assert Q.model_codes("CHATEAU PAVIE ST EMILION GRAND CRU EP2016 750ML") == []          # EP2016 = vintage 2016
-import categories as _C  # noqa: E402
-assert Q.brand_of("PRETTY MISS MASSAGE BRUSH 55020") == "PRETTY MISS"
-assert _C.search_brand("E ARDEN RED DOOR EDT 100ML") == "Elizabeth Arden"
-assert Q.brand_of("MERLIN CRAFT AIRPODS 5 WC RED MATTE BOLD") == "MERLIN CRAFT"
+config.DDF_TEMPLATES_DIR = ROOT / "data" / "DDF_Templates"; ddf_classify._template_files.cache_clear()
+assert ddf_classify.template_of("Perfume") == "Perfume & Cologne" and ddf_classify.template_of("Watches-31") == "Watches"
+assert ddf_classify.template_of("Lotion") == "" and ddf_classify.template_of("42") == ""      # no template file -> skipped
+assert item_description.model_codes("PETRUS 1992 POMEROL 750ML") == []                        # a size is never a model code
+assert item_description.model_codes("LINDT TOKYO STYLE MATCHA 14X145GMS") == []
+assert "75ML/2.5LG" not in item_description.model_codes("VS BOMBSHELL INT 75ML/2.5LG TRVL MIST 26031326")
+assert set(item_description.model_codes("TOBLERONE TINY MIXED BAG 27X240/256GMS 4317727/4304280")) == {"4317727", "4304280"}
+assert item_description.model_codes("SAMSUNG GALAXY A07 6/128GB 5G LIGHT GREEN SM-A076ELGCMEA") == ["SM-A076ELGCMEA"]
+assert item_description.model_codes("HUGO BOSS LQ DRESSY MINI GRNDL FALSEFALSE1502865") == ["1502865"]   # Excel junk removed
+assert "FALSE" not in item_description.clean_description("HUGO BOSS LQ DRESSY MINI GRNDL FALSEFALSE1502865")
+assert item_description.model_codes("CHATEAU PAVIE ST EMILION GRAND CRU EP2016 750ML") == []          # EP2016 = vintage 2016
+from search_queries import item_shorthand  # noqa: E402
+assert item_description.brand_of("PRETTY MISS MASSAGE BRUSH 55020") == "PRETTY MISS"
+assert item_shorthand.search_brand("E ARDEN RED DOOR EDT 100ML") == "Elizabeth Arden"
+assert item_description.brand_of("MERLIN CRAFT AIRPODS 5 WC RED MATTE BOLD") == "MERLIN CRAFT"
 
 
 def _cq(desc, cat):
-    return DDF.category_queries({"ITEM_DESC": desc, "BARCODE": "", "DDF_CATEGORY": cat})
+    return category_search.category_queries({"ITEM_DESC": desc, "BARCODE": "", "DDF_CATEGORY": cat})
 
 
 _q = " | ".join(_cq("NIVEA DEO RO DERMA NATRL TONE 50ML", "Skincare, body and hair products"))
@@ -969,18 +969,18 @@ assert _pev("<h1>Elizabeth Arden Red Door EDT 100ml</h1>", "085805123456", "E AR
 from result_extractor import rank_results as _rank_res  # noqa: E402
 assert _rank_res([{"url": "https://www.elizabetharden.com/red-door", "title": "Red Door", "snippet": ""}],
            "085805123456", "E ARDEN RED DOOR EDT 100ML")[0]["is_official"]
-assert DDF.expand_shorthand("Oral-care devices", "COLGATE TB 360 TB-200") == "COLGATE toothbrush 360 TB-200"
+assert category_search.expand_shorthand("Oral-care devices", "COLGATE TB 360 TB-200") == "COLGATE toothbrush 360 TB-200"
 # only products with a template are run; the others are NO_TEMPLATE in the report; --all / --item run them
 import types as _types  # noqa: E402
 _tdf = pd.DataFrame({"INPUT DATE": ["1/1/2026"] * 2, "ITEM": ["1", "2"], "BARCODE": ["4006000172019", "4006000172026"],
                      "ITEM_DESC": ["NIVEA DEO RO 50ML", "NIVEA BODY LOTION 400ML"], "Template": ["Deodorant & Anti-Perspirant", "Lotion"]})
-_tdf.to_excel(tmp / "tpl.xlsx", index=False); _tdf = M.read_products(tmp / "tpl.xlsx"); DDF.annotate(_tdf)
+_tdf.to_excel(tmp / "tpl.xlsx", index=False); _tdf = M.read_products(tmp / "tpl.xlsx"); ddf_classify.annotate(_tdf)
 _args = _types.SimpleNamespace(item=None, brand=None, category=None, brand_sites_only=False, all=False)
 assert list(M.select_rows(_tdf, _args)["BARCODE"]) == ["4006000172019"]
 _args.all = True; assert len(M.select_rows(_tdf, _args)) == 2
 _args.all, _args.item = False, "4006000172026"; assert len(M.select_rows(_tdf, _args)) == 1
 # input without a Template column (products.xlsx layout): the template comes from the description
-_ndf = DDF.annotate(_tdf.drop(columns=["Template", "DDF_TEMPLATE", "DDF_CATEGORY", "CATEGORY_SOURCE"]))
+_ndf = ddf_classify.annotate(_tdf.drop(columns=["Template", "DDF_TEMPLATE", "DDF_CATEGORY", "CATEGORY_SOURCE"]))
 assert list(_ndf["DDF_TEMPLATE"]) == ["Deodorant & Anti-Perspirant", ""], list(_ndf["DDF_TEMPLATE"])
 assert list(M.select_rows(_ndf, _types.SimpleNamespace(item=None, brand=None, category=None,
             brand_sites_only=False, all=False))["BARCODE"]) == ["4006000172019"]
@@ -995,9 +995,9 @@ for _d, _t in [("CASIO MQ GRNDL GLDSTRP AQ-240EG-3ADF", "Watches"),             
                ("PROMATE TAGLOCK SMART LUGGAGE LOCK BLACK", ""), ("LACOSTE M POLO L1212-00-02S 6 FW24 NOS", ""),
                ("POLICE BP CORDIA BLK/SS PERGB0004303", ""),                          # ballpoint or backpack: never guessed
                ("E LAUDER DW 24H SIP LIP LINER-420 REBELLIOUS ROSE 1.2GM GRG107", "")]:
-    assert DDF.template_from_description(_d, DDF.classify("", _d)[0]) == _t, (_d, DDF.template_from_description(_d))
+    assert ddf_classify.template_from_description(_d, ddf_classify.classify("", _d)[0]) == _t, (_d, ddf_classify.template_from_description(_d))
 # a Template label is the shop's own word: it wins, even when it has no file
-_ldf = DDF.annotate(pd.DataFrame({"ITEM_DESC": ["CASIO MQ GRNDL GLDSTRP AQ-240EG-3ADF"], "Template": ["Lotion"]}))
+_ldf = ddf_classify.annotate(pd.DataFrame({"ITEM_DESC": ["CASIO MQ GRNDL GLDSTRP AQ-240EG-3ADF"], "Template": ["Lotion"]}))
 assert _ldf["DDF_TEMPLATE"].iloc[0] == ""
 write_report(_tdf, app.cache, tmp / "tpl_out.xlsx")
 _rep = pd.read_excel(tmp / "tpl_out.xlsx", sheet_name="Results", dtype=str)
@@ -1006,14 +1006,14 @@ assert _rep.loc[_rep["BARCODE"] == "4006000172026", "PROCESSING_STATUS"].iloc[0]
 pd.DataFrame({"Brand Name": ["Château Ausone", "Afnan", "Afnan", "Armani"],
               "Official Website URL": ["https://www.chateau-ausone.com/", "https://afnan.com/", "https://uk.afnan.com/",
                                        "https://www.armani.com/en-de/"]}).to_excel(tmp / "sites.xlsx", index=False)
-config.OFFICIAL_SITES_FILE = tmp / "sites.xlsx"; Q.official_sites.cache_clear()
-assert Q.trusted_domains("CHATEAU AUSONE 2000 ST EMILION GC 750ML") == ["chateau-ausone.com"]
-assert Q.trusted_domains("AFNAN 9PM EDP 100ML") == ["afnan.com"]                 # uk.afnan.com is under afnan.com
-assert Q.trusted_domains("OMEGA UA SPEEDMASTER 32415385003001") == ["omegawatches.com"]   # TRUSTED_DOMAINS still used
-assert "site:armani.com" in " | ".join(DDF.category_queries({"ITEM_DESC": "ARMANI CODE EDT 75ML AR123456",
+config.OFFICIAL_SITES_FILE = tmp / "sites.xlsx"; brand_websites.official_sites.cache_clear()
+assert brand_websites.trusted_domains("CHATEAU AUSONE 2000 ST EMILION GC 750ML") == ["chateau-ausone.com"]
+assert brand_websites.trusted_domains("AFNAN 9PM EDP 100ML") == ["afnan.com"]                 # uk.afnan.com is under afnan.com
+assert brand_websites.trusted_domains("OMEGA UA SPEEDMASTER 32415385003001") == ["omegawatches.com"]   # TRUSTED_DOMAINS still used
+assert "site:armani.com" in " | ".join(category_search.category_queries({"ITEM_DESC": "ARMANI CODE EDT 75ML AR123456",
                                                              "BARCODE": "", "DDF_CATEGORY": "Fragrance products"}))
-config.OFFICIAL_SITES_FILE = None; Q.official_sites.cache_clear()
-assert DDF.drop_redundant(["ALBA men CORE black dial AJ6207X1", "ALBA AJ6207X1",
+config.OFFICIAL_SITES_FILE = None; brand_websites.official_sites.cache_clear()
+assert category_search.drop_redundant(["ALBA men CORE black dial AJ6207X1", "ALBA AJ6207X1",
                            "ALBA men CORE black dial AJ6207X1 official", "ALBA men CORE dial AJ6207X1"]) \
     == ["ALBA men CORE black dial AJ6207X1", "ALBA AJ6207X1", "ALBA men CORE black dial AJ6207X1 official"]
 
@@ -1285,8 +1285,8 @@ assert E.image_base("https://gamezone.ge/images/thumbnails/65/65/detailed/24/RE4
     E.image_base("https://gamezone.ge/images/detailed/24/RE4_Gold.jpg")
 assert E.image_base("https://x.com/my_photos/a.jpg") != E.image_base("https://x.com/other/a.jpg") or True
 # CHMPNDL: champagne dial in queries, not a strict colour (shops call champagne dials gold)
-from query_builder import variant_info as _vi  # noqa: E402
-assert "champagne dial" in " ".join(Q.build_queries("4894138722226", "ALBA MQ PRESTIGE CHMPNDL 41MM SSL 3H ARX156X1")).lower()
+from search_queries.item_description import variant_info as _vi  # noqa: E402
+assert "champagne dial" in " ".join(query_list.build_queries("4894138722226", "ALBA MQ PRESTIGE CHMPNDL 41MM SSL 3H ARX156X1")).lower()
 assert "GOLD" not in str((_vi("ALBA MQ PRESTIGE CHMPNDL 41MM SSL 3H ARX156X1") or {}).get("siblings", ""))
 
 # P1-5 page cache by normalised URL (tracking tags = same file); old raw-URL files still read;

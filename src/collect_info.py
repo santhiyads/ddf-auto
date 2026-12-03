@@ -17,7 +17,7 @@ from pathlib import Path
 sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).resolve().parent)]
 
 import config  # noqa: E402
-import ddf_categories as D  # noqa: E402
+from search_queries import ddf_classify  # noqa: E402
 from template_filling.info_pages import collect_information_pages  # noqa: E402
 from cache_manager import Cache  # noqa: E402
 from excel_reader import read_products  # noqa: E402
@@ -37,7 +37,7 @@ def main():
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)-7s %(message)s",
                         handlers=[logging.StreamHandler(sys.stdout)])
     df = read_products(args.input)
-    D.annotate(df)
+    ddf_classify.annotate(df)
     df = df[df["_VALID"] & ~df["_DUP"] & (df["DDF_TEMPLATE"] != "")]
     if args.template:
         df = df[df["DDF_TEMPLATE"].str.lower() == args.template.lower()]

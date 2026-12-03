@@ -16,7 +16,7 @@ from urllib.parse import unquote, urlparse
 from bs4 import BeautifulSoup
 
 import fuzzy
-import query_builder
+from search_queries import item_description
 import temporary_rules as rules
 from template_filling.template_file import normalize_text
 from template_filling.text_checks import clean_spaces
@@ -191,7 +191,7 @@ def sibling_model_code(product, title, url) -> str:
     own code is not: the page is another model. '' when none."""
     text = f"{title or ''} {unquote(urlparse(url or '').path)}".upper()
     flat = re.sub(r"[^A-Z0-9]", "", text)
-    for code in query_builder.model_codes(product.get("ITEM_DESC", "")):
+    for code in item_description.model_codes(product.get("ITEM_DESC", "")):
         ours = re.sub(r"[^A-Z0-9]", "", code.upper())
         if len(ours) < 6 or ours in flat:
             continue
@@ -243,7 +243,7 @@ def why_record_is_not_this_product(product, record) -> str:
     other = sibling_model_code(product, record.get("title", ""), record.get("url", ""))
     if other:
         return f"the page is another model ({other})"
-    if query_builder.size_check(head, query_builder.size_info(description))["conflict"]:
+    if item_description.size_check(head, item_description.size_info(description))["conflict"]:
         return "another size"
     if rules.is_wine(product):
         why = rules.wine_conflict(description, head)

@@ -10,7 +10,6 @@
 The model then reads the English line, and its answer is checked against that line as usual; the
 value's note keeps the original text as evidence (fill_by_model)."""
 import hashlib
-import json
 import logging
 import re
 

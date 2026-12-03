@@ -1,19 +1,24 @@
-"""Product categories: what kind of product a description is, and the category's own rules.
+"""The rule category of a description (watch, wine, perfume, cosmetics ...) and the shop shorthand
+it uses: abbreviations per category, glued tokens ('BLKLTHRSTRP'), tokens that are never model codes,
+sizes, and the variant words (shade, edition, pack) a page must show.
 
-Every category decides
-  - which retail shorthand is expanded (watch 'M' = men, game 'NSW2' = Nintendo Switch 2, ...),
-  - which tokens are model codes and which never are ('6/128GB', '0.10CT', '2-IN-1'),
-  - which VARIANT attributes must match on a page / image (colour, cosmetic shade, game platform
-    and edition, pack count, chocolate type),
-  - how the brand is written in a search query ('E LAUDER' -> 'Estee Lauder').
-The data (brand lists, abbreviations) lives in config.py; this module holds the logic.
-query_builder imports this module; this module imports query_builder only inside functions."""
+    category_of / search_brand    'CASIO MQ ...' -> 'watch'; the brand as written in a search
+    abbreviations / split_glued   category shorthand -> words a page uses
+    adjust_codes / never_code     which description tokens are real model codes
+    variant_spec / label_found    the variant a page must name (shade 'TERRA', 'PS5', '15X440G')
+Word lists: temporary_rules.py section 10."""
 import re
 
 import config
+import temporary_rules
+
 
 LEGACY_ABBREV_CATS = ("watch", "jewellery", "apparel")   # the original (watch) shorthand applies
+
+
 _COLOUR_CATS = ("watch", "jewellery", "apparel", "electronics", "accessory", "pen", "other")
+
+
 _GENDER_CATS = ("watch", "apparel")
 
 
@@ -24,21 +29,21 @@ def _upper(desc):
 def category_of(desc: str) -> str:
     """watch | jewellery | apparel | cosmetics | electronics | battery | accessory | game | food |
     pen | health | other"""
-    from query_builder import brand_of
+    from search_queries.item_description import brand_of
     d = _upper(desc)
     if not d:
         return "other"
-    kw = getattr(config, "CATEGORY_KEYWORDS", [])
+    kw = temporary_rules.CATEGORY_KEYWORDS
     for cat, rx in kw:
         if cat == "game" and re.search(rx, d):
             return "game"
     brand = brand_of(d)
     words = d.split()
     rng = words[len(brand.split())] if len(words) > len(brand.split()) else ""
-    by_range = getattr(config, "BRAND_RANGE_CATEGORY", {}).get((brand, rng))
+    by_range = temporary_rules.BRAND_RANGE_CATEGORY.get((brand, rng))
     if by_range:
         return by_range
-    by_brand = getattr(config, "BRAND_CATEGORY", {}).get(brand)
+    by_brand = temporary_rules.BRAND_CATEGORY.get(brand)
     if by_brand:
         return by_brand
     for cat, rx in kw:
@@ -52,18 +57,18 @@ def category_of(desc: str) -> str:
 def search_brand(desc: str, cat: str = None) -> str:
     """The brand as a page would write it: 'E LAUDER' -> 'Estee Lauder', MAC (cosmetics) ->
     'MAC Cosmetics', 'FC' (game) -> 'EA Sports FC'."""
-    from query_builder import brand_of
+    from search_queries.item_description import brand_of
     brand = brand_of(desc)
     cat = cat or category_of(desc)
-    return (getattr(config, "BRAND_SEARCH_NAMES_BY_CATEGORY", {}).get((brand, cat))
-            or getattr(config, "BRAND_SEARCH_NAMES", {}).get(brand) or brand)
+    return (temporary_rules.BRAND_SEARCH_NAMES_BY_CATEGORY.get((brand, cat))
+            or temporary_rules.BRAND_SEARCH_NAMES.get(brand) or brand)
 
 
 def abbreviations(cat: str) -> dict:
     """Shorthand -> words for this category. Watch-style shorthand (M = men, GD = gold, L = women)
     is used only where it means that (watches, jewellery, apparel)."""
-    from query_builder import ABBREV
-    own = getattr(config, "CATEGORY_ABBREV", {}).get(cat, {})
+    from search_queries.item_description import ABBREV
+    own = temporary_rules.CATEGORY_ABBREV.get(cat, {})
     if cat in LEGACY_ABBREV_CATS:
         return {**ABBREV, **own}
     return dict(own)
@@ -72,7 +77,7 @@ def abbreviations(cat: str) -> dict:
 def split_glued(token: str):
     """Glued cosmetics shorthand -> words, or None when it can't be fully split.
     'SIPMATTEPOWDERFOUN' -> 'stay-in-place matte powder foundation'"""
-    frags = getattr(config, "COSMETIC_FRAGMENTS", {})
+    frags = temporary_rules.COSMETIC_FRAGMENTS
     t = re.sub(r"[^A-Z]", "", token.upper())
     if len(t) < 8 or not frags:
         return None
@@ -112,6 +117,8 @@ def never_code(tok: str) -> bool:
 
 
 _COLOUR_PREFIX = re.compile(r"^[A-Z]+-(\d{5,}-\d{3,})$")     # Bose 'WHITE-897806-0020'
+
+
 # a size or a pack, never a model code: 750ML, 3X750ML, 14X145GMS, 27X240/256GMS, 8.4OZ, 1X6, 72X12`S
 SIZE_TOKEN = re.compile(r"^\d+(?:[.,]\d+)?(?:/\d+(?:[.,]\d+)?)?(?:ML|CL|L|LTR|G|GM|GMS|GR|KG|OZ|MG)(?:/.*)?$"
                         r"|^\d+\s*[X*]\s*\d", re.I)       # also '75ML/2.5LG' (one size written two ways)
@@ -119,11 +126,13 @@ SIZE_TOKEN = re.compile(r"^\d+(?:[.,]\d+)?(?:/\d+(?:[.,]\d+)?)?(?:ML|CL|L|LTR|G|
 
 def is_size_token(tok: str) -> bool:
     return bool(SIZE_TOKEN.match(tok.strip(",;").upper()))
+
+
 _LAST_TOKEN_CATS = ("electronics", "accessory", "battery", "health", "pen", "other", "cosmetics")
 
 
 def adjust_codes(desc: str, cat: str, codes: list) -> list:
-    """Category corrections to the generic model-code list (query_builder.model_codes)."""
+    """Category corrections to the generic model-code list (item_description.model_codes)."""
     d = _upper(desc)
     out = []
     for c in codes:
@@ -145,8 +154,8 @@ def adjust_codes(desc: str, cat: str, codes: list) -> list:
                      or (re.fullmatch(r"[A-Z0-9]+", last) and re.search(r"\d", last)
                          and re.search(r"[A-Z]", last)))):
             out.append(last)
-    from query_builder import brand_of
-    if brand_of(d) in getattr(config, "STYLE_COLOUR_BRANDS", []):
+    from search_queries.item_description import brand_of
+    if brand_of(d) in temporary_rules.STYLE_COLOUR_BRANDS:
         # 'LACOSTE M POLO PH4012 001 NOS:8' / 'NF2991AA A91 OSZ' -> style + separate colour code
         for i, t in enumerate(toks[:-1]):
             nxt = toks[i + 1].split(":")[0]
@@ -174,8 +183,11 @@ _PLATFORMS = {   # label -> (regex in a description, regex on a page)
     "XBOX SERIES X": (r"\bXBSX\b|XBOX SERIES", r"XBOX\s*SERIES|XBSX|XSX"),
     "XBOX ONE": (r"\bXB1\b|XBOX ONE", r"XBOX\s*ONE|XB1"),
 }
+
+
 _EDITIONS = ["DELUXE", "GOLD", "ULTIMATE", "LAUNCH", "DEFINITIVE", "COMPLETE", "PREMIUM", "COLLECTOR",
              "D1", "STANDARD"]
+
 
 _SHADE_RX = [   # (shade regex in a description, family regex for other shades on a page)
     (r"(?<![A-Z0-9])((?:NC|NW|CN|WN)\s?\d{1,2}(?:\.\d)?)(?![0-9])", r"(?<![A-Z0-9])(?:NC|NW|CN|WN)\s?\d{1,2}(?:\.\d)?(?![0-9])"),
@@ -183,13 +195,15 @@ _SHADE_RX = [   # (shade regex in a description, family regex for other shades o
     (r"(?<![A-Z0-9])(\d[NWC]\d)(?![0-9A-Z])", r"(?<![A-Z0-9])\d[NWC]\d(?![0-9A-Z])"),
     (r"(?<![A-Z0-9.])(\d{1,2}[NWC])(?![0-9A-Z])", r"(?<![A-Z0-9.])\d{1,2}[NWC](?![0-9A-Z])"),
 ]
+
+
 _SHADE_WORDS = {"USLIGHT": "LIGHT", "USMED": "MEDIUM", "USDEEP": "DEEP", "MED": "MEDIUM", "DP": "DEEP"}
 
 
 def _shade(desc, codes):
     """Cosmetics shade: a shade code (NW47, 2N2, 8W) and/or the words after ' - '."""
     d = _upper(desc)
-    from query_builder import _MEASURE
+    from search_queries.item_description import _MEASURE
     items = {}
     for rx, fam in _SHADE_RX:
         m = re.search(rx, d.replace("-", " "))

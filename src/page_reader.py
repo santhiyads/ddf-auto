@@ -12,9 +12,9 @@ import re
 
 from bs4 import BeautifulSoup
 
-import categories
+from search_queries import item_shorthand
 import config
-from query_builder import size_info, size_label, variant_info
+from search_queries.item_description import size_info, size_label, variant_info
 
 log = logging.getLogger(__name__)
 
@@ -127,10 +127,10 @@ def read_page(llm, cache, product: dict, html: str, url: str, cands: list):
     if ans is not None:
         log.info("    page reader: page already read - reusing answer (0 s)")
     else:
-        cat = categories.category_of(desc)
+        cat = item_shorthand.category_of(desc)
         vi, si = variant_info(desc), size_info(desc)
         prompt = READ_PROMPT.format(
-            desc=desc, brand=categories.search_brand(desc, cat), cat=cat,
+            desc=desc, brand=item_shorthand.search_brand(desc, cat), cat=cat,
             variant=", ".join(vi["required"]) if vi and vi.get("required") else "nothing special",
             size=size_label(si) if si else "not given",
             summary=page_summary(html, url, desc), images=_image_list(cands))

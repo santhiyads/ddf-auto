@@ -31,10 +31,11 @@ from image_extractor import (extract_candidates, extract_gallery, fetch_page,  #
 from image_verifier import (STATUS_RANK, OllamaVerifier, VerificationResult,  # noqa: E402
                             size_guard, variant_guard)
 from local_llm import OllamaVision  # noqa: E402
-from categories import category_of  # noqa: E402
-import ddf_categories as DDF  # noqa: E402
-from query_builder import (brand_of, build_queries, model_codes, search_barcode, site_queries, product_desc, size_info,  # noqa: E402
-                           size_label, variant_info)
+from search_queries.item_shorthand import category_of  # noqa: E402
+from search_queries import category_search, ddf_classify  # noqa: E402
+from search_queries.barcode_numbers import search_barcode
+from search_queries.item_description import brand_of, model_codes, product_desc, size_info, size_label, variant_info
+from search_queries.query_list import build_queries, site_queries
 from result_extractor import is_listing_url, is_sufficient, merge_dedupe, normalize_url, rank_results  # noqa: E402
 from search_base import SearchBlocked  # noqa: E402
 from page_reader import read_page  # noqa: E402
@@ -193,7 +194,7 @@ class App:
     def rank(p, found):
         """rank_results + the category's section-7 rules (data/CATEGORY_SEARCH_RULES.py):
         results that break them are pushed to the bottom."""
-        return DDF.apply_exclusions(rank_results(found, p["BARCODE"], p["ITEM_DESC"]), p)
+        return category_search.apply_exclusions(rank_results(found, p["BARCODE"], p["ITEM_DESC"]), p)
 
     @staticmethod
     def rec_rank(rec):
@@ -216,9 +217,9 @@ class App:
     def ddf_category(self, p):
         """The product's DDF category; Ollama is asked only when the rules found none."""
         if p.get("CATEGORY_SOURCE") in (None, "", "other") and getattr(self, "llm", None):
-            cat, src = DDF.classify(p.get("Template", ""), p["ITEM_DESC"], self.llm, self.cache)
+            cat, src = ddf_classify.classify(p.get("Template", ""), p["ITEM_DESC"], self.llm, self.cache)
             p["DDF_CATEGORY"], p["CATEGORY_SOURCE"] = cat, src
-        p.setdefault("DDF_CATEGORY", DDF.OTHER)
+        p.setdefault("DDF_CATEGORY", ddf_classify.OTHER)
         return p["DDF_CATEGORY"]
 
     def ddf_queries(self, p, existing):
@@ -226,7 +227,7 @@ class App:
         if getattr(config, "CATEGORY_QUERIES_MODE", "primary") == "off":
             return []
         self.ddf_category(p)
-        out = DDF.category_queries(p, existing)
+        out = category_search.category_queries(p, existing)
         log.info("  category queries (%s): %s", p["DDF_CATEGORY"], out or "none")
         return out
 
@@ -267,8 +268,8 @@ class App:
             first = [bc] if bc else []
             cat_qs = self.ddf_queries(p, first)
             # older queries that add nothing (all their words already planned) are dropped
-            older = [DDF.expand_shorthand(p.get("DDF_CATEGORY") or DDF.OTHER, q) for q in all_queries]
-            all_queries = DDF.drop_redundant(first + cat_qs + older)
+            older = [category_search.expand_shorthand(p.get("DDF_CATEGORY") or ddf_classify.OTHER, q) for q in all_queries]
+            all_queries = category_search.drop_redundant(first + cat_qs + older)
         elif mode == "always":
             all_queries = all_queries + self.ddf_queries(p, all_queries)
         si = size_info(p["ITEM_DESC"])
@@ -1164,7 +1165,7 @@ def main():
     ap.add_argument("--template", help='only these DDF templates, separated by ";", e.g. "Watches;Wine"')
     ap.add_argument("--items-file", help="only the products listed in this text file (one barcode / ITEM key per line)")
     ap.add_argument("--category", help='only these categories: rule categories, e.g. cosmetics,game '
-                    '(src/categories.py), or DDF categories separated by ";", e.g. '
+                    '(src/search_queries/item_shorthand.py), or DDF categories separated by ";", e.g. '
                     '"Wine;Jewellery" (data/search_quries.py)')
     ap.add_argument("--brand", help='only these brands as written in ITEM_DESC, e.g. "E LAUDER,CLINIQUE"')
     ap.add_argument("--per-category", type=int,
@@ -1189,7 +1190,7 @@ def main():
 
     df = read_products(args.input)
     cache = Cache()
-    DDF.annotate(df, None, cache)        # rules + cached Ollama answers; new LLM calls per product
+    ddf_classify.annotate(df, None, cache)        # rules + cached Ollama answers; new LLM calls per product
     log.info("DDF categories: %s", dict(Counter(df["CATEGORY_SOURCE"])))
     log.info("DDF templates: %d of %d products have a template file%s", int((df["DDF_TEMPLATE"] != "").sum()),
              len(df), "" if not getattr(config, "ONLY_WITH_TEMPLATE", False) or args.all

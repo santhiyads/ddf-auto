@@ -11,9 +11,8 @@ from bs4 import BeautifulSoup
 
 import config
 import http_health
-from query_builder import (barcode_variants, brand_forms, brand_of, compact, desc_tokens, foreign_codes,
-                           image_ids, model_codes, size_check, size_info, url_has_id,
-                           variant_check, variant_info)
+from search_queries.barcode_numbers import barcode_variants
+from search_queries.item_description import brand_forms, brand_of, compact, desc_tokens, foreign_codes, image_ids, model_codes, size_check, size_info, url_has_id, variant_check, variant_info
 
 log = logging.getLogger(__name__)
 BAD_HINTS = ("logo", "icon", "sprite", "banner", "favicon", "avatar", "flag", "pixel",

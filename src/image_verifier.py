@@ -12,12 +12,12 @@ import time
 from dataclasses import dataclass, field
 from urllib.parse import unquote, urlparse
 
-import categories
+from search_queries import item_shorthand
 import config
 from local_llm import OllamaVision
-from query_builder import (brand_forms, brand_of, desc_tokens, image_ids, model_codes, product_desc,
-                           size_check, size_info, size_label, url_has_id, variant_check,
-                           variant_info)
+from search_queries.item_description import (
+    brand_forms, desc_tokens, image_ids, model_codes, product_desc, size_check, size_info,
+    size_label, url_has_id, variant_check, variant_info)
 
 log = logging.getLogger(__name__)
 STATUS_RANK = {"VERIFIED": 3, "LIKELY_MATCH": 2, "REVIEW_REQUIRED": 1, "NOT_FOUND": 0}
@@ -219,7 +219,7 @@ class OllamaVerifier(BaseVerifier):
         match alone is not enough: big pages can mention other products' codes, and og:image is
         often a banner - those cases still go to the vision model."""
         from urllib.parse import urlparse
-        from query_builder import image_ids, url_has_id
+        from search_queries.item_description import image_ids, url_has_id
         page_hit = evidence.get("barcode_match") or evidence.get("model_match")
         ids = image_ids(product.get("BARCODE", ""), product.get("ITEM_DESC", ""))
         if not (page_hit and url_has_id(urlparse(image_url).path, ids)):
@@ -247,7 +247,7 @@ class OllamaVerifier(BaseVerifier):
             if vc["conflict"]:
                 what = (f"image text names another variant ({'/'.join(vc['conflict'])}"
                         f"{', wanted ' + '/'.join(vc['missing']) if vc['missing'] else ''}): {text[:120]}")
-                if categories.category_of(desc) in PROVEN_VARIANT_CATS:
+                if item_shorthand.category_of(desc) in PROVEN_VARIANT_CATS:
                     # chocolate type, cosmetic shade, game platform/edition, pack count: a file
                     # name / alt text naming another one is proof -> never the chosen image
                     return VerificationResult("REVIEW_REQUIRED", 20.0, "no vision: " + what,
@@ -284,7 +284,7 @@ class OllamaVerifier(BaseVerifier):
         if not getattr(config, "LLM_JUDGE_ENABLED", True) or not self.llm or not hasattr(self.llm, "judge"):
             return None
         desc = product.get("ITEM_DESC", "")
-        cat = categories.category_of(desc)
+        cat = item_shorthand.category_of(desc)
         vi = variant_info(desc)
         variant = ", ".join(vi["required"]) if vi and vi.get("required") else "nothing special"
         mc = ("yes" if evidence.get("model_match") else "no") if evidence.get("model_match") is not None else "no code known"
@@ -297,7 +297,7 @@ class OllamaVerifier(BaseVerifier):
         else:
             ex = pick_examples(self.cache, product, cat, getattr(config, "LLM_EXAMPLES", 4))
             prompt = JUDGE_PROMPT.format(
-                desc=product_desc(desc), cat=cat, brand=categories.search_brand(desc, cat),
+                desc=product_desc(desc), cat=cat, brand=item_shorthand.search_brand(desc, cat),
                 codes=", ".join(model_codes(desc)[:3]) or "none", variant=variant,
                 examples=format_examples(ex), title=evidence.get("page_title", "")[:160] or "?",
                 file=file_words(cand_url)[:120] or "?", ctx=(ctx or "none")[:240],
@@ -347,7 +347,7 @@ class OllamaVerifier(BaseVerifier):
         if not self.cache:
             return
         desc = product.get("ITEM_DESC", "")
-        self.cache.add_example(product.get("_KEY", ""), categories.category_of(desc), desc,
+        self.cache.add_example(product.get("_KEY", ""), item_shorthand.category_of(desc), desc,
                                example_context(evidence, cand_url, ctx), verdict, source)
 
     def verify(self, product, image_bytes, evidence, sha=None) -> VerificationResult:

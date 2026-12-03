@@ -82,12 +82,12 @@ def fill_all_templates(input_path=None, template=None, item=None, limit=None, ll
     leaves its templates next to its images. prefilled = {product key: fill_product_template result}
     of products main.py already filled in this run: used as they are, not filled a second time.
     Returns the number of products filled."""
-    import ddf_categories
+    from search_queries import ddf_classify
     from cache_manager import Cache
     from excel_reader import read_products
     prefilled = prefilled or {}
     products = read_products(input_path or str(config.INPUT_FILE))
-    ddf_categories.annotate(products)
+    ddf_classify.annotate(products)
     products = products[products["_VALID"] & ~products["_DUP"] & (products["DDF_TEMPLATE"] != "")]
     if template:
         products = products[products["DDF_TEMPLATE"].str.lower() == template.lower()]

@@ -37,14 +37,14 @@ python tools\make_template_prompts.py        :: regenerate data/template_prompts
 - Brand official sites come from `data/Official_Brand_Worldwide_Websites.xlsx`, which is read on every run.
 
 **Image search flow** (`main.App.process_product`, then `scan_pages`):
-- `query_builder` and `ddf_categories` parse `ITEM_DESC` into brand, model code, size and variant, and assign a DDF category: Template label, then aliases, then description rules, then an Ollama fallback.
+- `src/search_queries/` (`item_description`, `item_shorthand`, `ddf_classify`, `category_search`, `query_list`; its `__init__.py` shows the flow) parse `ITEM_DESC` into brand, model code, size and variant, and assign a DDF category: Template label, then aliases, then description rules, then an Ollama fallback.
 - `ecosia_search` and `google_search` (both subclass `search_base.BaseSearch`, driven by `browser_session`) run one query at a time, barcode first. The search stops as soon as a page gives a VERIFIED result.
 - `result_extractor` scores the links, `page_reader` and `image_extractor` read the pages, and `image_verifier` decides on each image, cheapest check first: rules (barcode or model code on the page and in the image name), then image alt/name text (`fuzzy`), then the page ceiling, then the text LLM, then the vision LLM as the last resort (`VISION_MODE`).
 - `brand_sites` looks products up on brand sitemaps without any search engine.
 - `image_downloader` saves the photos, and `excel_writer` writes the report.
 
 **Template filling.** The order is cheapest source first, and every value carries its source and evidence:
-- Everything lives in `src/template_filling/` (its `__init__.py` shows the flow); hard-coded product rules (watch, wine, gender, origin, column synonyms) are in `src/temporary_rules.py` on purpose - temporary, kept together.
+- Everything lives in `src/template_filling/` (its `__init__.py` shows the flow); hard-coded product rules (watch, wine, gender, origin, column synonyms, brand and category word lists, template aliases) are in `src/temporary_rules.py` on purpose - temporary, kept together.
 - `template_file` parses a template: headers in row 2, guidance in row 3, compulsory columns marked by header colour, and the code sheets. Its `encode_value()` is the only authority for codes, so invalid values become `''`.
 - `fill_by_rules.fill_by_rules` runs the known columns, then description rules, then page rules. Page rules only use pages that pass `page_facts.why_page_is_not_this_product`, which rejects pages with another barcode, size, variant or sibling model code.
 - `fill_by_model.fill_empty_columns_with_models` asks local Ollama first, then Groq (with several keys `GROQ_API_KEY`, `_2`, …), then Gemini as a fallback. Models answer `{"value","line"}` against numbered source lines, and `answer_checks.accept_answer()` drops any answer whose quoted line doesn't state the value.
