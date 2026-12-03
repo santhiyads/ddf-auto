@@ -6,7 +6,8 @@ verdicts are cached in SQLite. If Ollama is down the check is skipped (rules alo
 import logging
 
 import config
-from query_builder import brand_forms, brand_of, model_codes, product_desc, search_barcode, size_info, size_label
+from search_queries.barcode_numbers import search_barcode
+from search_queries.item_description import brand_forms, model_codes, product_desc, size_info, size_label
 
 log = logging.getLogger(__name__)
 

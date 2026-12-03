@@ -21,7 +21,7 @@ sys.path[:0] = [str(ROOT), str(ROOT / "src")]
 
 import config  # noqa: E402
 from cache_manager import Cache  # noqa: E402
-from categories import category_of  # noqa: E402
+from search_queries.item_shorthand import category_of  # noqa: E402
 from excel_reader import read_products  # noqa: E402
 from PIL import Image  # noqa: E402
 

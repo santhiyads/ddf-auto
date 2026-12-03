@@ -61,7 +61,7 @@ def candidate_urls(saved_record) -> list:
 
 def information_score(product, template, page, evidence, url) -> int:
     """How much a page (already checked to be this product) tells for the product's template."""
-    import query_builder
+    from search_queries import brand_websites
     score = 0
     for column in required_columns(template):
         if column["kind"] in SKIPPED_COLUMN_KINDS:
@@ -80,7 +80,7 @@ def information_score(product, template, page, evidence, url) -> int:
     score += bool(evidence.get("product_cards"))
     score += bool(evidence.get("barcode_match"))
     host = urlparse(url).netloc.lower().removeprefix("www.")
-    if any(host == d or host.endswith("." + d) for d in query_builder.official_domains(product.get("ITEM_DESC", ""))):
+    if any(host == d or host.endswith("." + d) for d in brand_websites.official_domains(product.get("ITEM_DESC", ""))):
         score += 1
     return score
 

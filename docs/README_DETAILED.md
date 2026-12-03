@@ -88,13 +88,12 @@ Product_Image_Project/
 │
 ├── src/
 │   ├── main.py                # entry point, CLI, App class, per-product pipeline, run loop
-│   ├── ddf_categories.py      # DDF category (37 + Other) + rule-based category search queries + section-7 exclusions
+│   ├── search_queries/        # ITEM_DESC -> brand, codes, size, variant; rule category + shorthand; barcode forms;
+│   │                          #   official sites; DDF category/template; category queries + exclusions; query list
 │   ├── ddf_product_category_mapper.py  # stand-alone: input -> output/ddf_input_categorized.xlsx
-│   ├── categories.py          # watch / cosmetics / game ... rules for codes, variants, sizes
 │   ├── page_reader.py         # text-LLM page reader (picks the product's photos)
 │   ├── excel_reader.py        # read input Excel as text, build _KEY / _VALID / _DUP
 │   ├── excel_writer.py        # build output Excel (Results + Links sheets) from the cache
-│   ├── query_builder.py       # barcode forms, brand, model codes, cleaned text, search queries
 │   ├── brand_sites.py         # brand-website lookup through product sitemaps (no search engine)
 │   ├── http_health.py         # counts 401/403/429 per host -> "rest this site"
 │   ├── browser_session.py     # one shared visible Chrome (persistent profile, consent click)
@@ -166,11 +165,11 @@ flowchart TD
     OK1 -- no --> SE
     LH -- no --> SE
     BS -- no --> SE
-    SE[1 barcode<br/>2 ddf_categories.category_queries<br/>3 build_queries not yet planned<br/>CATEGORY_QUERIES_MODE = primary] --> EC[Ecosia: get_ranked<br/>queries in order until is_sufficient]
+    SE[1 barcode<br/>2 category_search.category_queries<br/>3 build_queries not yet planned<br/>CATEGORY_QUERIES_MODE = primary] --> EC[Ecosia: get_ranked<br/>queries in order until is_sufficient]
     EC --> SP2[url_validator.check + scan_pages<br/>full Ecosia answer, image saved]
     SP2 --> GOOD{status in<br/>GOOD_ENOUGH_STATUSES?<br/>default: VERIFIED}
     GOOD -- yes --> OUT
-    GOOD -- no --> LQ[only with CATEGORY_QUERIES_MODE = fallback:<br/>ddf_categories.category_queries]
+    GOOD -- no --> LQ[only with CATEGORY_QUERIES_MODE = fallback:<br/>category_search.category_queries]
     LQ --> SPL[Ecosia: new pages only<br/>scan_pages must_beat]
     SPL --> GOOD2{good enough now?}
     GOOD2 -- yes --> OUT
@@ -264,8 +263,8 @@ The single place for every setting: paths, Chrome and driver paths, delays, retr
 - `main()`: argument parsing, the pass loop (`1 + RETRY_PASSES`), per-product `try/except`, periodic report writing, and the final report in `finally`.
 - `COMPLETE` = statuses that are not retried: `DONE`, `NO_SEARCH_RESULTS`, `NO_IMAGE_CANDIDATES`, `NO_MATCH`, `SKIPPED_MISSING_DATA`.
 
-### `src/ddf_categories.py`: DDF search category + category-prompt queries
-A second category layer, kept apart from `categories.py` (whose watch/cosmetics/game rules drive model codes, variants and sizes for verification). It decides which search prompt a product gets and the category shown in the report.
+### `src/search_queries/ddf_classify.py` + `category_search.py`: DDF search category + category-prompt queries
+A second category layer, kept apart from `search_queries/item_shorthand.py` (whose watch/cosmetics/game rules drive model codes, variants and sizes for verification). It decides which search prompt a product gets and the category shown in the report.
 - Data files, read with `ast.literal_eval` (never executed): `data/search_quries.py` (`DDF_SEARCH_CATEGORIES`, 37 categories) and `data/CATEGORY_SEARCH_QUERY_PROMPTS.py` (a prompt per category + `Other Product Categories`).
 - `classify(template, desc, llm, cache)` returns `(category, source)`; the first answer wins:
   1. the Template label is a DDF template or category name (`template`); suffixes like `Watches-31`, `Watches_4`, `Watch-nandhini` are removed;
@@ -281,7 +280,7 @@ A second category layer, kept apart from `categories.py` (whose watch/cosmetics/
   - `expand_shorthand(cat, text)` applies the category's `"abbrev"` table (whole words only, never inside a code) to the category queries and to the older `build_queries` queries;
   - `_cut` sets how much of the product line is kept (see `name_words` in the rules file);
   - `drop_redundant(queries)` removes a query with the same words as an earlier one, or a 4+-word query that adds no new word. Short brand + code queries such as `ALBA AJ6207X1` are kept, because they search differently.
-- `category_queries(p, existing)`: search queries written by the program (no LLM). They follow the order every prompt in `data/CATEGORY_SEARCH_QUERY_PROMPTS.py` sets out, built from `query_builder` / `categories` facts (brand, product line, model code, size, variant, trusted domain):
+- `category_queries(p, existing)`: search queries written by the program (no LLM). They follow the order every prompt in `data/CATEGORY_SEARCH_QUERY_PROMPTS.py` sets out, built from `item_description` / `item_shorthand` facts (brand, product line, model code, size, variant, trusted domain):
   1. exact product: `brand + line + "CODE" + size`;
   2. variant: `+ variant words + size + code`;
   3. official site: `CODE site:<trusted domain>`, else `... official`;
@@ -313,7 +312,7 @@ A second category layer, kept apart from `categories.py` (whose watch/cosmetics/
 - `empty_record(status, ...)`: a blank result with a processing status.
 - `write_report(df, cache)`: rebuilds the **whole** report from SQLite. It writes the **Results** sheet (one row per input row, plus `ALSO_USED_BY` for shared images) and the **Links** sheet (every collected link per product). It writes to a `.tmp.xlsx` first and then replaces the old file, so a crash never leaves a half-written report. Column widths are set automatically, BARCODE/ITEM are formatted as text, and the header row is frozen.
 
-### `src/query_builder.py`: product understanding
+### `src/search_queries/` (item_description, barcode_numbers, brand_websites, query_list): product understanding
 | Function | Purpose / example |
 |---|---|
 | `barcode_variants(b)` | All GTIN forms. An 11-digit code becomes `0` + code when the **check digit** is valid (restores the lost UPC zero). A 12-digit code also gets the 13-digit EAN form. |
@@ -376,7 +375,7 @@ Uses the `BaseSearch` flow: human-like typing, CAPTCHA detection and cooldown.
   - Pages scoring below `OPEN_MIN_RELEVANCE` (0.2) are never opened, so no time is spent downloading or checking their images.
 - **Sizes:** the unit size (220 g, 50 ml) is part of the product; the pack count is only a preference.
   - Preference order: the exact multipack (15 × 220 g), then one single 220 g unit. A different size (120 g) is never accepted.
-  - `query_builder.size_info()` reads the size from the description; searches add it (`... DARK EDITION 220g`), and the plain name is the fallback.
+  - `item_description.size_info()` reads the size from the description; searches add it (`... DARK EDITION 220g`), and the plain name is the fallback.
   - The page title, heading and address are checked for the size:
     - right size → bonus points;
     - another size → REVIEW_REQUIRED, unless the barcode is on the page (the barcode proves the exact size).
@@ -477,7 +476,7 @@ Module map (Stage 1 rewrite, same behaviour; old names in brackets):
 `product_title` (template_title) · `write_files` (template_writer) · `info_pages` (info_collector) ·
 `fill_product` (fill_templates.fill_one / run). Watch, wine, gender, origin and column-word rules: `temporary_rules.py`.
 
-**Template from the description (input without a Template column).** `ddf_categories.template_from_description` takes the first `config.TEMPLATE_DESC_RULES` rule that matches (retail shorthand included: `FP`/`RB` pens, `NL`/`NLC` necklaces, `ER` earrings, `PNDT`/`PE` pendants, `BRC`/`BNGL` bracelets, `EDP`/`EDT` perfume, watch codes `MQ ... 41MM`), only for the product's rule category, else the template of a DDF category that has exactly one. A Template label in the input always wins. On `input\products.xlsx` (2,586 rows) 1,006 products get a template; the rest have none that fits (1,282 clothing items, rings, skincare, batteries, Mac mini, `POLICE BP ...` which may be a pen or a backpack) and show `NO_TEMPLATE`.
+**Template from the description (input without a Template column).** `ddf_classify.template_from_description` takes the first `temporary_rules.TEMPLATE_DESC_RULES` rule that matches (retail shorthand included: `FP`/`RB` pens, `NL`/`NLC` necklaces, `ER` earrings, `PNDT`/`PE` pendants, `BRC`/`BNGL` bracelets, `EDP`/`EDT` perfume, watch codes `MQ ... 41MM`), only for the product's rule category, else the template of a DDF category that has exactly one. A Template label in the input always wins. On `input\products.xlsx` (2,586 rows) 1,006 products get a template; the rest have none that fits (1,282 clothing items, rings, skincare, batteries, Mac mini, `POLICE BP ...` which may be a pen or a backpack) and show `NO_TEMPLATE`.
 
 **Empty compulsory cells are highlighted.** `write_files.write_template` gives every compulsory cell that nothing could fill a solid `TEMPLATE_HIGHLIGHT_EMPTY` fill (default light red `FFC7CE`) and a comment, so the person who finishes the file sees at once what is left. Filled cells keep the template's own look.
 
@@ -530,7 +529,7 @@ Query quality without searching. For every product (default: only those with a t
 ### `tools/brand_candidates.py`
 Lists first words that are almost always followed by the same second word (`PRETTY MISS` 16/16): likely two-word brands for `config.MULTIWORD_BRANDS`. Some are a brand + product range (`OMEGA MA`), so check each one.
 
-### Reading a description (query_builder / categories)
+### Reading a description (search_queries: item_description / item_shorthand)
 - `dejunk(desc)` removes Excel `TRUE`/`FALSE` junk glued to a code (`FALSEFALSE1502865` → `1502865`) and applies `config.DESC_REWRITES` (`EP2016` → `2016`).
 - `categories.is_size_token` says a token is a size or pack (`750ML`, `3X750ML`, `14X145GMS`, `75ML/2.5LG`). Such a token is never a model code; otherwise a size printed on a page and in an image name could pass the VERIFIED rule.
 - Two item codes joined by `/` (`4317727/4304280`) count as two codes; `6/128GB` (RAM/storage) never does.
@@ -553,8 +552,8 @@ An offline end-to-end test. See [section 10](#10-testing).
 | # | Technique | Where | Why |
 |---|---|---|---|
 | 1 | **Barcode as primary key**, text-only Excel reading | `excel_reader` | Excel turns barcodes into numbers and loses leading zeros. |
-| 2 | **GTIN check-digit restoration** (UPC-A ↔ EAN-13) | `query_builder.barcode_variants` | Finds the barcode on pages that print it in another form. |
-| 3 | **Model-code extraction with regex filters** (sizes, units, seasons, glued words) | `query_builder.model_codes` | The model code is the most precise search and match key. |
+| 2 | **GTIN check-digit restoration** (UPC-A ↔ EAN-13) | `barcode_numbers.barcode_variants` | Finds the barcode on pages that print it in another form. |
+| 3 | **Model-code extraction with regex filters** (sizes, units, seasons, glued words) | `item_description.model_codes` | The model code is the most precise search and match key. |
 | 4 | **Retail shorthand expansion** (`ABBREV`, `COLOURS`) | `clean_description` | `BLKDL SSBRC` → `black dial stainless steel bracelet`: searchable text. |
 | 5 | **Separator-insensitive matching** (`compact`) | everywhere | `GDG-B100-1DR` = `GDGB1001DR` = `gdg_b100_1dr`. |
 | 6 | **Sitemap indexing** of brand sites (direct lookup, no search) | `brand_sites` | About 1,040 rows are solved without any search engine, so there are no robot checks. |

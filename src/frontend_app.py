@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT), str(ROOT / "src")]
 
 import config  # noqa: E402
-import ddf_categories as D  # noqa: E402
+from search_queries import ddf_classify  # noqa: E402
 from template_filling.template_file import read_template, required_columns  # noqa: E402
 from template_filling import write_files  # noqa: E402
 from cache_manager import Cache  # noqa: E402
@@ -34,7 +34,7 @@ if "results" not in st.session_state:
 @st.cache_data(show_spinner="Reading the product file ...")
 def load_products(path: str, mtime: float) -> pd.DataFrame:
     df = read_products(path)
-    D.annotate(df)
+    ddf_classify.annotate(df)
     return df
 
 

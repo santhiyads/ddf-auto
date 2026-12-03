@@ -17,7 +17,7 @@ import requests
 
 import config
 import http_health
-from query_builder import brand_of, compact, model_codes
+from search_queries.item_description import brand_of, compact, model_codes
 
 log = logging.getLogger(__name__)
 

@@ -136,8 +136,8 @@ def _case(word: str, keep: bool = False) -> str:
 def build_title(p: dict, tpl: dict, values: dict) -> str:
     """Clean title from our description in the template's order. values: the filled template values
     ({column index: value dict}) - only brand, gender and colour-free facts of it are used."""
-    import categories as C
-    import query_builder as Q
+    from search_queries import item_shorthand
+    from search_queries import item_description
     desc = " ".join(str(p.get("ITEM_DESC", "")).replace(" ", " ").split())
     if not desc:
         return ""
@@ -148,13 +148,13 @@ def build_title(p: dict, tpl: dict, values: dict) -> str:
         v = values.get(c["index"]) or values.get(str(c["index"]))
         if v and v.get("value"):
             by_attr.setdefault(normalize_text(c["attribute"]), v["value"])
-    brand = by_attr.get("brand name") or Q.brand_of(desc)
-    bw = Q.brand_of(desc).split()
+    brand = by_attr.get("brand name") or item_description.brand_of(desc)
+    bw = item_description.brand_of(desc).split()
     words = desc.split()
     if bw and [w.upper() for w in words[:len(bw)]] == [w.upper() for w in bw]:
         words = words[len(bw):]
-    refs = {re.sub(r"[^A-Za-z0-9]", "", c).upper() for c in Q.model_codes(desc)}
-    ab = C.abbreviations(C.category_of(desc))
+    refs = {re.sub(r"[^A-Za-z0-9]", "", c).upper() for c in item_description.model_codes(desc)}
+    ab = item_shorthand.abbreviations(item_shorthand.category_of(desc))
     colours = _colours()
     food = normalize_text(tpl.get("name", "")) in {"candy chocolate", "cookies", "chips", "cheese", "honey", "dried fruits",
                                             "bakery assortments"}
@@ -253,9 +253,9 @@ def build_title(p: dict, tpl: dict, values: dict) -> str:
 def _clean_in_order(words, desc, ab) -> str:
     """Our description in its own order: shorthand expanded, Title Case, codes as written, shop
     season / stock codes left out. Used where the template's titles don't start with the brand."""
-    import query_builder as Q
+    from search_queries import item_description
     full = [w for w in desc.split() if not _SEASON.match(w.upper())]
-    refs = {re.sub(r"[^A-Za-z0-9]", "", c).upper() for c in Q.model_codes(desc)}
+    refs = {re.sub(r"[^A-Za-z0-9]", "", c).upper() for c in item_description.model_codes(desc)}
     out = []
     for w in full:
         u = w.upper()

@@ -3,8 +3,9 @@ import re
 from urllib.parse import urlparse, urlunparse, parse_qsl, urlencode
 
 import config
-from query_builder import (barcode_variants, brand_forms, brand_of, compact, desc_tokens, model_codes,
-                           size_check, size_info, trusted_domains, variant_check, variant_info)
+from search_queries.barcode_numbers import barcode_variants
+from search_queries.brand_websites import trusted_domains
+from search_queries.item_description import brand_forms, compact, desc_tokens, model_codes, size_check, size_info, variant_check, variant_info
 
 JUNK_DOMAINS = ("facebook.", "instagram.", "twitter.", "x.com", "youtube.", "youtu.be",
                 "tiktok.", "reddit.", "pinterest.", "linkedin.", "quora.", "wikipedia.",

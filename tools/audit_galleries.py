@@ -25,7 +25,7 @@ from excel_reader import read_products  # noqa: E402
 from image_downloader import dhash, same_picture  # noqa: E402
 from image_extractor import bad_image_name, image_base, looks_like_image_url  # noqa: E402
 from PIL import Image  # noqa: E402
-from query_builder import foreign_codes, image_ids, url_has_id  # noqa: E402
+from search_queries.item_description import foreign_codes, image_ids, url_has_id  # noqa: E402
 
 UNCERTAIN = "uncertain: shop names its main file by code, this one lacks ours"
 SAVED = re.compile(r"file saved: (.+?[\\/](\w+)_(\d\d)\.\w+) \(.*? from (\S+)")

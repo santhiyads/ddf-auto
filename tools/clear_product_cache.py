@@ -23,7 +23,8 @@ from cache_manager import Cache, _norm  # noqa: E402
 from ecosia_search import html_path  # noqa: E402
 from excel_reader import read_products  # noqa: E402
 from image_verifier import vision_identity  # noqa: E402
-from query_builder import barcode_variants, build_queries  # noqa: E402
+from search_queries.barcode_numbers import barcode_variants  # noqa: E402
+from search_queries.query_list import build_queries
 
 
 def product_queries(barcode, desc, record):

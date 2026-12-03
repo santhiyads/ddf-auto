@@ -13,9 +13,9 @@ not written: the column stays in 'missing' for the model step (fill_by_model.py)
 import re
 from pathlib import Path
 
-import categories
+from search_queries import item_shorthand
 import config
-import query_builder
+from search_queries import brand_websites, item_description
 import temporary_rules as rules
 from template_filling.page_facts import product_page_records
 from template_filling.template_file import encode_value, normalize_text, required_columns
@@ -61,10 +61,10 @@ def fill_known_columns(product, template, saved_record=None) -> dict:
             item = _item_id(product)
             if item and item.lower() not in ("nan", "none") and item != barcode:   # ITEM = the shop's product id
                 values[index] = make_value(item, source="input (ITEM)", method="auto")
-        elif normalize_text(column["attribute"]) in MANUFACTURER_CODE_COLUMNS and query_builder.model_codes(description):
+        elif normalize_text(column["attribute"]) in MANUFACTURER_CODE_COLUMNS and item_description.model_codes(description):
             # the maker's reference is the model code in our description ('129768'), never a shop's
             # own SKU ('5700008129768' on salvadori.it)
-            values[index] = make_value(query_builder.model_codes(description)[0], source="description",
+            values[index] = make_value(item_description.model_codes(description)[0], source="description",
                                        method="desc", note=description)
         elif header == "gtin" and barcode:
             values[index] = make_value(barcode, source="input", method="auto")
@@ -72,7 +72,7 @@ def fill_known_columns(product, template, saved_record=None) -> dict:
             label = config.TEMPLATE_STATUS
             values[index] = make_value(label, encode_value(column, label), "config", "auto")
         elif header == "brand name":
-            brand = categories.search_brand(description) or query_builder.brand_of(description)
+            brand = item_shorthand.search_brand(description) or item_description.brand_of(description)
             if brand:
                 values[index] = make_value(brand.title() if brand.isupper() else brand, source="input", method="auto")
         elif header == "description" and description:
@@ -103,13 +103,13 @@ def _item_id(product) -> str:
 def description_in_words(product) -> str:
     """Our description in words: shorthand expanded for its category ('MQ BLKDL' -> 'men black dial'),
     glued watch words split ('BLKLTHRSTRP' -> 'black leather strap')."""
-    import ddf_categories
+    from search_queries import category_search, ddf_classify
     description = product.get("ITEM_DESC", "")
-    category = product.get("DDF_CATEGORY") or ddf_categories.OTHER
+    category = product.get("DDF_CATEGORY") or ddf_classify.OTHER
     raw = rules.watch_words_of_description(description) if rules.is_watch_product(product) else description
-    cleaned = query_builder.clean_description(description) or description
-    return (ddf_categories.expand_shorthand(category, cleaned) + " | "
-            + ddf_categories.expand_shorthand(category, raw))
+    cleaned = item_description.clean_description(description) or description
+    return (category_search.expand_shorthand(category, cleaned) + " | "
+            + category_search.expand_shorthand(category, raw))
 
 
 def fill_from_description(product, template, values):
@@ -143,14 +143,14 @@ def fill_from_description(product, template, values):
             fill_column_from_text(column, text, "description", "desc", template, values)
         elif name in SIZE_COLUMNS:
             if name.startswith("size"):
-                size = query_builder.size_info(description)
+                size = item_description.size_info(description)
                 if size:
                     fill_column_from_text(column, f"{size['size']}{size['unit']}", "description", "desc",
                                           template, values)
             else:
                 fill_column_from_text(column, text, "description", "desc", template, values)
         elif name == "model number":
-            model_codes = query_builder.model_codes(description)
+            model_codes = item_description.model_codes(description)
             if model_codes:
                 values[column["index"]] = make_value(model_codes[0], source="description", method="desc")
         elif name in rules.WATCH_DESCRIPTION_COLUMNS:
@@ -240,8 +240,8 @@ def brand_for_template(product, template, records=()) -> tuple:
     3. a wine: the estate's name = our description up to its appellation, year, size, grape or
        classification ('LES CARRUADES DE LAFITE PAUILLAC 2017' -> Les Carruades de Lafite), never
        just 'Chateau'."""
-    description = query_builder.dejunk(product.get("ITEM_DESC", ""))
-    base = categories.search_brand(description) or query_builder.brand_of(description)
+    description = item_description.dejunk(product.get("ITEM_DESC", ""))
+    base = item_shorthand.search_brand(description) or item_description.brand_of(description)
     brand_words = normalize_text(base).split()
     description_words = set(normalize_text(description).split())
     for page in records:
@@ -250,13 +250,13 @@ def brand_for_template(product, template, records=()) -> tuple:
             if (normalize_text(label) in rules.BRAND_LABELS and len(brand_words) < len(words) <= 6
                     and words[:len(brand_words)] == brand_words and set(words) <= description_words):
                 return " ".join(str(value).split()), page.get("url", ""), f"{label}: {value}"
-    known = {k.upper() for k in list(config.TRUSTED_DOMAINS) + list(config.MULTIWORD_BRANDS)
-             + list(config.BRAND_SEARCH_NAMES)}
+    known = {k.upper() for k in list(config.TRUSTED_DOMAINS) + list(rules.MULTIWORD_BRANDS)
+             + list(rules.BRAND_SEARCH_NAMES)}
     try:
-        known |= {k.upper() for k in query_builder.official_sites()}
+        known |= {k.upper() for k in brand_websites.official_sites()}
     except Exception:                                   # the sites file is optional
         pass
-    if rules.is_wine(product, template) and query_builder.brand_of(description).upper() not in known:
+    if rules.is_wine(product, template) and item_description.brand_of(description).upper() not in known:
         name = rules.wine_name(description, template)
         if name:
             return name, "input", "wine name from the description"

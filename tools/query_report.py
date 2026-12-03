@@ -25,9 +25,9 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT), str(ROOT / "src")]
 
 import config  # noqa: E402
-import categories as C  # noqa: E402
-import ddf_categories as D  # noqa: E402
-import query_builder as Q  # noqa: E402
+from search_queries import item_shorthand  # noqa: E402
+from search_queries import category_search, ddf_classify  # noqa: E402
+from search_queries import barcode_numbers, item_description, query_list  # noqa: E402
 from excel_reader import read_products  # noqa: E402
 
 SIZE_CODE = re.compile(r"^\d+\s*X\s*\d|^\d+(?:[.,]\d+)?(?:ML|CL|L|G|GM|GMS|GR|KG|OZ|MG)$", re.I)
@@ -44,26 +44,26 @@ FLAGS = ["size code", "excel junk", "vague brand", "shorthand", "no code"]
 
 def queries(p):
     """(all queries in run order, category queries, older rule queries)."""
-    bc = Q.search_barcode(p["BARCODE"])
+    bc = barcode_numbers.search_barcode(p["BARCODE"])
     first = [bc] if bc else []
-    cat_qs = D.category_queries(p, first)
-    older = [D.expand_shorthand(p.get("DDF_CATEGORY") or D.OTHER, q)
-             for q in Q.build_queries(p["BARCODE"], p["ITEM_DESC"])]
-    allq = D.drop_redundant(first + cat_qs + older)
+    cat_qs = category_search.category_queries(p, first)
+    older = [category_search.expand_shorthand(p.get("DDF_CATEGORY") or ddf_classify.OTHER, q)
+             for q in query_list.build_queries(p["BARCODE"], p["ITEM_DESC"])]
+    allq = category_search.drop_redundant(first + cat_qs + older)
     return allq, cat_qs, allq[len(first) + len(cat_qs):]
 
 
 def check(p, allq):
     desc = p["ITEM_DESC"]
     words = {w.strip('".,()+') .upper() for q in allq[1:] for w in q.split()}
-    brand = C.search_brand(desc, C.category_of(desc)) or ""
+    brand = item_shorthand.search_brand(desc, item_shorthand.category_of(desc)) or ""
     return {
-        "size code": any(SIZE_CODE.match(c) for c in Q.model_codes(desc)),
+        "size code": any(SIZE_CODE.match(c) for c in item_description.model_codes(desc)),
         "excel junk": any(JUNK.search(q) for q in allq),
         "vague brand": (len(brand.split()) == 1 and brand.upper() in VAGUE and len(desc.split()) > 2
-                        and not D._profile(p.get("DDF_CATEGORY") or D.OTHER)["no_brand"]),
+                        and not category_search._profile(p.get("DDF_CATEGORY") or ddf_classify.OTHER)["no_brand"]),
         "shorthand": bool((words & SHORTHAND) - set(brand.upper().split())),   # 'GC' the brand is not shorthand
-        "no code": not [c for c in Q.model_codes(desc) if not SIZE_CODE.match(c)],
+        "no code": not [c for c in item_description.model_codes(desc) if not SIZE_CODE.match(c)],
     }
 
 
@@ -76,7 +76,7 @@ def main():
     args = ap.parse_args()
     logging.disable(logging.CRITICAL)
     df = read_products(args.input)
-    D.annotate(df)
+    ddf_classify.annotate(df)
     df = df[df["_VALID"] & ~df["_DUP"]]
     if not args.all:
         df = df[df["DDF_TEMPLATE"] != ""]

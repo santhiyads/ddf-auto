@@ -5,7 +5,7 @@ What it does
 ------------
 1. Reads an input .xlsx workbook.
 2. Maps each product to one of the DDF search categories (data/search_quries.py).
-3. Checks the input template label first (then config.TEMPLATE_ALIASES). If that does
+3. Checks the input template label first (then temporary_rules.TEMPLATE_ALIASES). If that does
    not match, applies conservative keyword rules to the product description.
 4. With --use-llm, asks Ollama for the rest (cached in cache/cache.sqlite); products that
    still cannot be classified go to "Other Product Categories".
@@ -58,16 +58,16 @@ except ImportError as exc:
 
 
 # -----------------------------------------------------------------------------
-# 1. THE DDF SEARCH CATEGORIES (one source of truth: src/ddf_categories.py,
-#    data/search_quries.py and config.TEMPLATE_ALIASES)
+# 1. THE DDF SEARCH CATEGORIES (one source of truth: src/search_queries/ddf_classify.py,
+#    data/search_quries.py and temporary_rules.TEMPLATE_ALIASES)
 # -----------------------------------------------------------------------------
 
 ROOT = Path(__file__).resolve().parent.parent          # project root (this file is in src/)
 sys.path[:0] = [str(ROOT), str(ROOT / "src")]
-import ddf_categories  # noqa: E402
+from search_queries import ddf_classify  # noqa: E402
 
-DDF_SEARCH_CATEGORIES = ddf_categories.categories()
-OTHER_CATEGORY = ddf_categories.OTHER
+DDF_SEARCH_CATEGORIES = ddf_classify.categories()
+OTHER_CATEGORY = ddf_classify.OTHER
 _LLM = None      # set by --use-llm
 _CACHE = None
 
@@ -99,12 +99,12 @@ DESCRIPTION_HEADER_CANDIDATES = (
 
 
 # -----------------------------------------------------------------------------
-# 3. CLASSIFICATION (see src/ddf_categories.py)
+# 3. CLASSIFICATION (see src/search_queries/ddf_classify.py)
 # -----------------------------------------------------------------------------
 
 def classify_product(template_value: Any, description: Any) -> tuple[str, str, str]:
     """Return (search_category, mapping_status, mapping_source)."""
-    category, source = ddf_categories.classify(template_value, description, _LLM, _CACHE)
+    category, source = ddf_classify.classify(template_value, description, _LLM, _CACHE)
     status = "Needs review" if category == OTHER_CATEGORY else "Mapped"
     return category, status, SOURCE_LABELS[source]
 

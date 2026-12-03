@@ -62,9 +62,9 @@ def _compact(text) -> str:
 def key_tokens(desc) -> list:
     """The product's identifying words: brand, product line, model codes, years - from the
     cleaned description (shorthand expanded), without generic words."""
-    import query_builder as Q
-    words = fold(Q.clean_description(desc) or desc).split()
-    words += [fold(c).replace(" ", "") for c in Q.model_codes(desc)]
+    from search_queries import item_description
+    words = fold(item_description.clean_description(desc) or desc).split()
+    words += [fold(c).replace(" ", "") for c in item_description.model_codes(desc)]
     words += _YEAR.findall(desc or "")
     out = []
     for w in words:
@@ -108,8 +108,8 @@ def conflict(text, desc, checks=("year", "variant")) -> str:
     image_verifier.context_verify - another hard variant (chocolate type, shade, platform), or ''.
     Sizes and colours are NOT judged here: another size of the right product is kept for review,
     and colour words in an alt text often describe the strap / case (context_verify handles both)."""
-    import categories
-    import query_builder as Q
+    from search_queries import item_shorthand
+    from search_queries import item_description
     if not text:
         return ""
     if "year" in checks:
@@ -118,9 +118,9 @@ def conflict(text, desc, checks=("year", "variant")) -> str:
             return f"other year {'/'.join(sorted(got))}"
     if "variant" in checks:
         from image_verifier import PROVEN_VARIANT_CATS
-        vi = Q.variant_info(desc)
-        if (vi and categories.category_of(desc) in PROVEN_VARIANT_CATS
-                and Q.variant_check(str(text).upper(), vi).get("conflict")):
+        vi = item_description.variant_info(desc)
+        if (vi and item_shorthand.category_of(desc) in PROVEN_VARIANT_CATS
+                and item_description.variant_check(str(text).upper(), vi).get("conflict")):
             return "other variant"
     return ""
 
@@ -129,8 +129,8 @@ def _siblings(text, desc) -> list:
     """Code-like words in `text` of our code's family that are not ours: same first 3 characters,
     about the same length ('M0A10480' next to our 'M0A10878'). Our own shortened / longer forms
     ('GAB21001A1' for 'GAB21001A1DR') are ours, not siblings."""
-    import query_builder as Q
-    ours = [re.sub(r"[^A-Z0-9]", "", c.upper()) for c in Q.model_codes(desc)]
+    from search_queries import item_description
+    ours = [re.sub(r"[^A-Z0-9]", "", c.upper()) for c in item_description.model_codes(desc)]
     ours = [w for w in ours if len(w) >= 5]
     if not ours:
         return []
@@ -155,10 +155,10 @@ def judge(text, desc, checks=("year", "variant")):
     why = conflict(text, desc, checks)
     if why:
         return "other", why
-    import query_builder as Q
+    from search_queries import item_description
     # a code of OUR family that is not ours (Classima M0A10480 for M0A10878, ALBA AJ6209X1 for
     # AJ6207X1): a sibling model - the same check the file names already get (foreign_codes)
-    sib = Q.foreign_codes("https://x/" + re.sub(r"[/\\?#]", " ", text) + ".txt", "", desc) or _siblings(text, desc)
+    sib = item_description.foreign_codes("https://x/" + re.sub(r"[/\\?#]", " ", text) + ".txt", "", desc) or _siblings(text, desc)
     if sib:
         return "other", f"another model code {'/'.join(sib[:2])}"
     cov = coverage(text, desc)

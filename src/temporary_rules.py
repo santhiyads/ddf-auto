@@ -352,9 +352,9 @@ def split_watch_token(token):
 
 def watch_gender_and_movement(description):
     """('men', 'Quartz') from the code after the brand ('MQ', 'LQ', 'MA', 'UQ', 'KQ'), else (None, None)."""
-    import query_builder
+    from search_queries import item_description
     words = str(description or "").upper().split()
-    for word in words[len(query_builder.brand_of(description).split()):][:2]:
+    for word in words[len(item_description.brand_of(description).split()):][:2]:
         m = re.fullmatch(r"([MLUKG])([QA])", word.strip(",."))
         if m:
             return WATCH_GENDER_CODES.get(m.group(1)), WATCH_MOVEMENT_CODES.get(m.group(2))
@@ -552,8 +552,8 @@ def wine_conflict(description, page_text) -> str:
     """Why a wine page (title + URL) is another wine than our description, else ''.
     A second wine (Chapelle d'Ausone for Chateau Ausone - or the other way round) or another bottle
     (double magnum for a 750 ml)."""
-    import query_builder
-    ours, theirs = normalize_text(query_builder.dejunk(description)), normalize_text(page_text)
+    from search_queries import item_description
+    ours, theirs = normalize_text(item_description.dejunk(description)), normalize_text(page_text)
     for pattern in WINE_IDENTITY_WORDS:
         if bool(re.search(pattern, ours)) != bool(re.search(pattern, theirs)):
             return "another wine (second wine)"
@@ -594,8 +594,8 @@ def is_wine_classification_only(text) -> bool:
 def wine_name(description, template) -> str:
     """The wine's name: description words before the first appellation / year / size / grape /
     classification word, at most 5 words, in title case ('de', 'du', 'des' lower case)."""
-    import query_builder
-    words = query_builder.dejunk(description).split()
+    from search_queries import item_description
+    words = item_description.dejunk(description).split()
     stop = {w.lower() for w in WINE_NAME_STOP}
     places = [n for names in WINE_REGION_COUNTRY.values() for n in names] + list(WINE_APPELLATION_REGION)
     grape_column = next((c for c in template["columns"] if normalize_text(c["attribute"]) == "grape variety"), None)
@@ -635,3 +635,257 @@ GENERIC_LABEL_WORDS = {"color", "colour", "material", "materials", "finish", "si
 PROPERTY_OF_WORD = {"color": "colour", "colour": "colour", "colors": "colour", "colours": "colour",
                     "finish": "finish", "material": "material", "materials": "material", "size": "size",
                     "shape": "shape", "width": "size", "diameter": "size", "thickness": "thickness"}
+
+
+# =====================================================================================================
+# 10. BRANDS AND CATEGORIES (search)
+# TEMPORARY (hard-coded): brand spellings, multi-word brands, the rule category of a description,
+# category shorthand, region suffixes. Used by src/search_queries/.
+# =====================================================================================================
+# Ingredient phrases that contain a variant word but are not the variant ('camel milk' chocolate
+# can be the DARK edition). Removed before variant words are looked for.
+NON_VARIANT_PHRASES = ["CAMEL MILK", "COCONUT MILK", "ALMOND MILK", "OAT MILK", "WHITE BOX"]
+# ---- Product categories (src/search_queries/item_shorthand.py). Each category has its own abbreviations, model-code
+# rules, variant attributes (what must match: colour, shade, platform, edition, pack) and queries.
+# Brand -> category; brands not listed are found by keywords (CATEGORY_KEYWORDS), else "other".
+BRAND_CATEGORY = {
+    "LACOSTE": "apparel",
+    "MAC": "cosmetics", "E LAUDER": "cosmetics", "ESTEE LAUDER": "cosmetics", "CLINIQUE": "cosmetics",
+    "CHOPARD": "jewellery",
+    **{b: "watch" for b in ["CASIO", "GUESS", "ALBA", "ORIENT", "MOVADO", "WESTAR", "VERSACE", "TISSOT",
+                            "CONTINENTAL", "SWATCH", "MIDO", "KENNETH COLE", "OMEGA", "AIGNER",
+                            "FLIK FLAK", "BAUME & MERCIER", "SEIKO", "RADO", "CERRUTI", "ICE WATCH",
+                            "LONGINES", "TAG HEUER", "CITIZEN", "HUGO BOSS"]},
+    **{b: "electronics" for b in ["APPLE", "SAMSUNG", "BOSE", "SKULLCANDY", "XIAOMI", "PANASONIC",
+                                  "BEATS", "KINDLE", "LOGITECH", "DYSON", "NINTENDO", "LENOVO", "NOKIA",
+                                  "THERABODY", "HTC", "MICROSOFT", "GOOGLE"]},
+    **{b: "accessory" for b in ["PANZERGLASS", "PROMATE", "INVISIBLE", "MR LIGHT"]},
+    "DURACELL": "battery",
+    "ACCU-CHEK": "health", "ACCUCHECK": "health",
+    "PATCHI": "food", "SAMHA": "food",
+    "MONT BLANC": "pen", "MONTBLANC": "pen",
+}
+# (category, regex on the upper-case description), first match wins; checked BEFORE the brand
+# when the regex is decisive (a game title starts with any word, e.g. "CALL OF DUTY ... PS5 GAME")
+CATEGORY_KEYWORDS = [
+    ("game", r"\bGAME\b|\b(PS4|PS5|NSW2|XBSX|XB1)\b.*\bGAME"),
+    ("battery", r"\bBATTER(Y|IES)\b"),
+    ("food", r"\b(CHOC|CHOCO|CHOCOLATE|KUNAFA|BON BON|BISCUIT|DATES)\b"),
+    ("cosmetics", r"\b(LIPSTICK|FOUNDATION|CONCEALER|MASCARA|EDP|EDT|EAU DE PARFUM|SERUM|BLUSH|LIP OIL)\b"),
+]
+# Category of POLICE depends on the range code: 'BP' = bags/belts/pens (leather goods)
+BRAND_RANGE_CATEGORY = {("POLICE", "BP"): "accessory", ("POLICE", "MQ"): "watch",
+                        ("POLICE", "MA"): "watch", ("POLICE", "LQ"): "watch"}
+# How to write the brand in a search query (the description's shorthand finds little)
+BRAND_SEARCH_NAMES = {"E LAUDER": "Estee Lauder", "MONT BLANC": "Montblanc", "MONTBLANC": "Montblanc",
+                      "ACCUCHECK": "Accu-Chek", "FC": "EA Sports FC", "MR LIGHT": "Mr Light",
+                      "INVISIBLE": "InvisibleShield",
+                      # shop abbreviations of brands (input file, 2026-11-30)
+                      "B BROWN": "Bobbi Brown", "E ARDEN": "Elizabeth Arden", "T MUGLER": "Mugler",
+                      "P RABANNE": "Rabanne", "N RODRIGUEZ": "Narciso Rodriguez", "H BOSS": "Hugo Boss",
+                      "NIV": "Nivea", "LAMER": "La Mer", "L OREAL": "L'Oreal", "VS": "Victoria's Secret",
+                      "MUFE": "Make Up For Ever", "MAKEUP FOREVER": "Make Up For Ever",
+                      "D&G": "Dolce & Gabbana", "JPG": "Jean Paul Gaultier", "CK": "Calvin Klein",
+                      "GLOW & LOVELY": "Glow & Lovely", "COOL & COOL": "Cool & Cool",
+                      "DAVID BECHAM": "David Beckham"}     # typo in the input
+# Shop notations rewritten before a description is read (codes, sizes, search text):
+# (regex, replacement). 'EP2016' = en primeur 2016 -> the vintage 2016, not a model code.
+DESC_REWRITES = [(r"\bEP((?:19|20)\d{2})\b", r"\1")]
+# Brands of more than one word: the first word alone would be ambiguous ('PRETTY', 'MY', 'LA').
+# tools\brand_candidates.py lists candidates from a new input file.
+MULTIWORD_BRANDS = ["E LAUDER", "ESTEE LAUDER", "MONT BLANC", "KENNETH COLE", "FLIK FLAK",
+                    "MR LIGHT", "BAUME & MERCIER", "ICE WATCH", "TOMMY HILFIGER",
+                    "MICHAEL KORS", "CALVIN KLEIN", "HUGO BOSS", "ARMANI EXCHANGE",
+                    "B BROWN", "E ARDEN", "T MUGLER", "P RABANNE", "N RODRIGUEZ", "H BOSS", "L OREAL",
+                    "LA MER", "MERLIN CRAFT", "ELIE SAAB", "PRETTY MISS", "EMIRATES PRIDE", "SOL DE JANEIRO",
+                    "FREDERIQUE CONSTANT", "AMAZING CREATION", "JUST CAVALLI", "COLOUR ME", "BOBBI BROWN",
+                    "DAVID BECKHAM", "DAVID BECHAM", "DR PAWPAW", "KARL LAGERFELD", "MAKEUP FOREVER", "TOXIC WASTE",
+                    "GRAND SEIKO", "BANANA BOAT", "JIMMY CHOO", "MARC JACOBS", "PACO RABANNE",
+                    "ROBERTO CAVALLI", "JELLY BELLY", "MOUTON CADET", "CLOS FOURTET", "MAISON MARGIELA",
+                    "MY ARCADE", "LE LABO", "GLOW & LOVELY", "GLOW&LOVELY", "COOL & COOL", "COOL&COOL", "CREME 21",
+                    "KINGDOM DATES"]
+BRAND_SEARCH_NAMES_BY_CATEGORY = {("MAC", "cosmetics"): "MAC Cosmetics"}
+# Category shorthand -> words a page uses ("" = drop). The global ABBREV in search_queries/item_description (watch
+# shorthand: M=men, GD=gold, ...) is used only for watch / jewellery / apparel.
+CATEGORY_ABBREV = {
+    "cosmetics": {"DW": "double wear", "FU": "futurist", "FUT": "futurist", "ESSNTL": "essential",
+                  "RN": "re-nutriv", "UD": "ultimate diamond", "LTN": "lotion", "SER": "serum",
+                  "PWR": "power", "CLLCTN": "collection", "MOIST": "moisture", "EXF": "exfoliating",
+                  "BRT": "bright", "SOL": "solar", "MU": "makeup", "BRIL": "brilliance", "AQUA": "aqua",
+                  "VIT": "vitamin", "CH": "chubby", "BAL": "balm", "S25": "", "PREFILL": "",
+                  "EDP": "eau de parfum", "EDT": "eau de toilette", "NEUT": "neutral", "ES": "eyeshadow",
+                  "TINT": "tint", "MAC": "", "USLIGHT": "light", "USMED": "medium", "USDEEP": "deep",
+                  "MED": "medium", "DP": "deep"},
+    "game": {"XBSX": "Xbox Series X", "XB1": "Xbox One", "PS5": "PS5", "PS4": "PS4",
+             "NSW2": "Nintendo Switch 2", "NSW": "Nintendo Switch", "NS": "Nintendo Switch",
+             "GAME": "", "GD": "", "ZM": "", "PEGI": "", "PEGI-EN": "", "NMA": "", "CIB": "",
+             "CATRIDGE": "", "CARTRIDGE": "", "SWITCH": "Nintendo Switch"},
+    "pen": {"FP": "fountain pen", "RB": "rollerball", "BP": "ballpoint pen", "LE": "limited edition",
+            "SE": "special edition", "MST": "meisterstuck", "MOA": "masters of art", "GCH": "great characters",
+            "WE": "writers edition", "MOP": "mother of pearl"},
+    "jewellery": {"NL": "necklace", "NE": "necklace", "NLC": "necklace", "PE": "pendant", "PD": "pendant",
+                  "PNDT": "pendant", "PEDT": "pendant", "BR": "bracelet", "BRC": "bracelet", "BG": "bangle",
+                  "BNG": "bangle", "BNGL": "bangle", "RI": "ring", "RNG": "ring", "ER": "earrings",
+                  "H": "happy", "HDIA": "happy diamonds", "HHEART": "happy hearts", "DMD": "diamond",
+                  "DIA": "diamond", "SAPH": "sapphire", "MAL": "malachite", "RND": "round",
+                  "BRILL": "brilliant", "SZM": "", "MOP": "mother of pearl"},
+    "electronics": {"TWS": "true wireless", "WLS": "wireless", "ANC": "noise cancelling", "W11": "",
+                    "WI11": "", "DS": "dual sim", "AE/A": "", "ZM/A": ""},
+    "accessory": {"BP": "", "W/SS": "with stainless steel", "TRIMS": "trims", "TXTRD": "textured",
+                  "MONOGRM": "monogram", "UB": "", "LB": "", "MR": ""},
+    "battery": {"PACK": "pack"},
+    "health": {},
+    "food": {"CHOCO": "chocolate", "CHOC": "chocolate", "PIST": "pistachio"},
+}
+# Glued cosmetics shorthand split into words ('SIPMATTEPOWDERFOUN' -> stay-in-place matte powder foundation)
+COSMETIC_FRAGMENTS = {"SIP": "stay-in-place", "MATTE": "matte", "POWDER": "powder", "FOUN": "foundation",
+                      "FUT": "futurist", "SOFT": "soft", "TOUCH": "touch", "SKIN": "skin",
+                      "CEAL": "concealer", "SKINCEAL": "skincealer", "LIP": "lip", "LINER": "liner",
+                      "BALM": "balm", "GLOW": "glow", "BRIGHT": "bright", "PRIMER": "primer"}
+# Region / market suffixes after a model code ('GBD-200SM-1A5DR' is sold as 'GBD-200SM-1A5'):
+# file names often carry the code without them
+CODE_REGION_SUFFIXES = ["VDF", "VDR", "DR", "DF", "ER", "JF", "PR", "CR", "CF", "EF"]
+# Brands whose colour code may follow the style code as a separate token ('PH4012 001')
+STYLE_COLOUR_BRANDS = ["LACOSTE"]
+
+
+# =====================================================================================================
+# 11. DDF TEMPLATE OF A PRODUCT
+# TEMPORARY (hard-coded): input Template labels -> DDF category, template file aliases, and the
+# description rules that give a template when the input has none. Used by search_queries/ddf_classify.py.
+# TEMPLATE_DESC_RULES: (template file, regex on the upper-case description, rule categories it may
+# apply to or None = any); first match wins; no rule = NO_TEMPLATE (see config.TEMPLATE_FROM_DESCRIPTION).
+# =====================================================================================================
+TEMPLATE_FILE_ALIASES = {        # input label -> template file name (without .xlsx)
+    "Perfume": "Perfume & Cologne", "Fragrance": "Perfume & Cologne", "After Shave": "Aftershave",
+    "Watch": "Watches", "Case": "Mobile Phone Cases", "Charm": "Charms & Pendants",
+    "Tab": "Tablet Computers", "Headphone": "Headphones & Headsets", "Mobile": "Mobile Phones",
+    "Screen Pro": "Screen Protectors", "Foundation": "Foundations & Concealers",
+    "Concealer": "Foundations & Concealers", "Blusher & Bronzer": "Blushes & Bronzers",
+    "Candy": "Candy & Chocolate", "Chocolate": "Candy & Chocolate", "Necklace": "Necklaces",
+    "Pen": "Pens", "Hairdry": "Hair Dryers",
+}
+TEMPLATE_DESC_RULES = [
+    # watches family: bands and smart watches before plain watches
+    ("Smartwatch", r"\bSMART ?WATCH|\bAPPLE WATCH\b|\bGALAXY WATCH\b|\bWATCH ?(?:ULTRA|SE|SERIES)\b|"
+                   r"\bTAG HEUER\b.*\bCONNECTED\b|\bGARMIN\b.*\b(?:FENIX|FORERUNNER|VENU|EPIX)\b", None),
+    ("Watch Bands", r"\bWATCH ?(?:BAND|STRAP)S?\b|\b\d{2}MM\b.*\b(?:SPORT|SOLO|MILANESE|BRAIDED|TRAIL|ALPINE|OCEAN) ?LOOP|"
+                    r"\b\d{2}MM\b.*\b(?:SPORT|LINK|LEATHER|NIKE SPORT|OCEAN) ?BAND\b", ("electronics", "watch", "accessory")),
+    ("Watches", r".", ("watch",)),
+    # a watch written the shop's way (gender code / dial + case size) under a jeweller's brand
+    ("Watches", r"\b(?:MQ|LQ|MA|LA|GQ|UQ)\b.*\b\d{2}(?:\.\d+)?MM\b|[A-Z]{2,}DL\b.*\b\d{2}(?:\.\d+)?MM\b", ("jewellery", "accessory")),
+    # fragrance
+    ("Aftershave", r"\bAFTER ?SHAVE\b|\bA/S\b", None),
+    ("Perfume & Cologne", r"\bEDP\b|\bEDT\b|\bEDC\b|\bPARFUM\b|\bPERFUME\b|\bEAU DE\b|\bCOLOGNE\b", None),
+    # colour cosmetics (lip liner / brow pencil fit no template: left out)
+    ("Lipstick", r"\bLIP ?STICK\b|\bLIPSTICK\b|\bLUSTREGLASS\b|\bMATTE LIP\b(?!.*LINER)", ("cosmetics",)),
+    ("Mascara", r"\bMASCARA\b", ("cosmetics",)),
+    ("Eyeliner", r"\bEYE ?LINER\b|\bKOHL\b|\bKAJAL\b|\bEYE PENCIL\b", ("cosmetics",)),
+    ("Foundations & Concealers", r"\bFOUND(?:ATION)?\b|POWDERFOUN|\bCONCEALER\b|\bCONCLR\b|SKINCEAL|\bSTUDIO FIX FLUID\b|"
+                                 r"\bSKIN TINT\b|\bDOUBLE WEAR STAY-IN-PLACE (?:SPF|MAKEUP)", ("cosmetics",)),
+    ("Blushes & Bronzers", r"\bBLUSH(?:ER)?\b|\bBRONZER\b", ("cosmetics",)),
+    ("Highlighters & Luminizers", r"\bHIGHLIGHTER\b|\bLUMINI[SZ]ER\b|\bSTROBE\b", ("cosmetics",)),
+    ("Nail Polishes", r"\bNAIL (?:POLISH|LACQUER|COLOU?R)\b|\bNAIL ENAMEL\b", None),
+    # skincare / body / hair
+    ("Deodorant & Anti-Perspirant", r"\bDEO(?:DORANT)?\b|\bANTI-?PERSPIRANT\b", None),
+    ("Shampoo & Conditioner", r"\bSHAMPOO\b|\bCONDITIONER\b", None),
+    ("Body Wash", r"\bBODY WASH\b|\bSHOWER GEL\b", None),
+    ("Body Oil", r"\bBODY OIL\b", None),
+    ("Bar Soap", r"\bBAR SOAP\b|\bSOAP BAR\b", None),
+    # jewellery (retail shorthand: NL/NE necklace, ER earrings, PNDT pendant, BRC/BRCLT bracelet)
+    ("Earrings", r"\bEARRINGS?\b|\bER\b|\bEAR ?STUDS?\b", ("jewellery",)),
+    ("Necklaces", r"\bNECKLACE\b|\bNLC?\b|\bNKLC\b|\bNE\b|\bCHOKER\b", ("jewellery",)),
+    ("Charms & Pendants", r"\bPENDANT\b|\bPNDT\b|\bPEND\b|\bPEDT\b|\bPE\b|\bCHARM\b", ("jewellery",)),
+    ("Bracelets", r"\bBRACELET\b|\bBRCLT\b|\bBANGLE\b|\bBNGL\b|\bBG\b|\bBRC\b|\bBR\b", ("jewellery",)),
+    ("Anklets", r"\bANKLET\b", ("jewellery",)),
+    # phones, tablets, audio, power (accessories before the device itself)
+    ("Screen Protectors", r"\bSCREEN ?PROTECTOR\b|\bTEMPERED GLASS\b", None),
+    ("Mobile Phone Cases", r"\b(?:PHONE|IPHONE|GALAXY|SMARTPHONE)\b.*\bCASE\b|\bCASE\b.*\b(?:IPHONE|GALAXY)\b", ("electronics", "accessory")),
+    ("Mobile Phone Stands", r"\bPHONE (?:STAND|HOLDER)\b", None),
+    ("Stylus Pens", r"\bSTYLUS\b|\bAPPLE PENCIL\b|\bS ?PEN\b|\bDIGITAL PENCIL\b|\bCRAYON\b", ("electronics",)),
+    ("Power Adapters & Chargers", r"\bCHARGER\b|\bPOWER ?(?:ADAPTER|BANK)\b|\bTRAVEL ADAPTER\b", ("electronics",)),
+    ("Headphones & Headsets", r"\bHEADPHONES?\b|\bHEADSETS?\b|\bEARBUDS?\b|\bEARPHONES?\b|\bAIRPODS\b|\bBUDS\d?\b", None),
+    ("Speakers", r"\bSPEAKERS?\b|\bSOUNDBAR\b", ("electronics",)),
+    # a keyboard / folio / case FOR an iPad is not a tablet (keyboards fall through to Keyboards below)
+    ("Tablet Computers", r"^(?!.*\b(?:KEYBOARD|FOLIO|CASE|COVER|PENCIL|STAND|SLEEVE)\b).*(?:\bIPAD\b|\bGALAXY TAB\b|\bTABLET\b)",
+     ("electronics",)),
+    ("Mobile Phones", r"\bIPHONE \d+\b(?!.*\bCASE\b)|\bGALAXY (?:S|A|Z ?(?:FOLD|FLIP))\d+\b.*\d+GB|\bSMARTPHONE\b|\bMOBILE PHONE\b", ("electronics",)),
+    ("Laptops", r"\bMACBOOK\b|\bLAPTOP\b(?!.*\bSTAND\b)|\bNOTEBOOK PC\b", ("electronics",)),
+    ("Keyboards", r"\bKEYBOARD\b", ("electronics",)),
+    ("USB Flash Drives", r"\bUSB FLASH\b|\bFLASH DRIVE\b|\bPEN ?DRIVE\b", None),
+    ("Flash Memory Cards", r"\bMICRO ?SD\b|\bSD ?CARD\b|\bMEMORY CARD\b", None),
+    ("Hard Drives", r"\bHARD DRIVE\b|\bPORTABLE SSD\b|\bEXTERNAL SSD\b|\bHDD\b", ("electronics",)),
+    ("Massagers", r"\bMASSAGER\b|\bTHERAGUN\b|\bMASSAGE GUN\b", None),
+    ("Hair Dryers", r"\bHAIR ?DRYER\b|\bSUPERSONIC\b", None),
+    ("Hair Clippers & Trimmers", r"\bCLIPPER\b|\bTRIMMER\b", None),
+    ("Toothbrushes", r"\bTOOTHBRUSH\b", None),
+    # games
+    ("Video Game Consoles", r"\bCONSOLE\b(?!.*\b(?:CASE|DOCK|CONTROLLER)\b)", ("game", "electronics")),
+    ("Portable Game Console Accessories", r"\bCONTROLLER\b|\bDUALSENSE\b|\bJOY-?CON\b", ("game", "electronics")),
+    ("Video Game Software", r"\bGAME\b", ("game",)),
+    # pens: FP fountain pen, BP ballpoint, RB rollerball (ink bottles / refills are not pens)
+    ("Pens", r"\b(?:FP|BP|RB|FINELINER)\b(?!.*\bINK\b)|\bPEN\b(?!.*\b(?:DRIVE|STAND)\b)|\bFOUNTAIN PEN\b|\bBALL ?POINT\b|\bROLLER ?BALL\b", ("pen",)),
+    # food
+    ("Candy & Chocolate", r"\bCHOC(?:O|OLATE)?S?\b|\bKUNAFA\b|\bBON ?BON\b|\bPRALINES?\b|\bCANDY\b|\bTRUFFLES?\b", ("food",)),
+    ("Cookies", r"\bCOOKIES?\b|\bBISCUITS?\b", ("food",)),
+    ("Dried Fruits", r"\bDATES\b|\bDRIED FRUITS?\b", ("food",)),
+    ("Honey", r"\bHONEY\b", ("food",)),
+    # bags and small leather goods
+    ("Backpacks", r"\bBACKPACK\b|\bBACK PACK\b", None),
+    ("Suitcases", r"\bSUITCASE\b|\bTROLLEY\b|\bCABIN LUGGAGE\b|\bCHECK-?IN LUGGAGE\b", None),
+    ("Wallets & Money Clips", r"\bWALLET\b|\bMONEY CLIP\b|\bBILLFOLD\b", None),
+    ("Business Card Cases", r"\b(?:BUSINESS )?CARD (?:CASE|HOLDER)\b|\bCC HOLDER\b", None),
+    ("Keychains", r"\bKEY ?(?:CHAIN|RING|FOB)\b", None),
+    ("Sunglasses", r"\bSUNGLASS(?:ES)?\b", None),
+    ("Scarves & Shawls", r"\bSCARF\b|\bSCARVES\b|\bSHAWL\b|\bSTOLE\b", None),
+    ("Wine", r"\bWINE\b|\bCHATEAU\b|\bGRAND CRU\b|\bAOC\b|\bDOCG?\b", None),
+]
+# Template labels as written in the input -> DDF category. Keys are compared after
+# normalisation (case, '&' -> 'and', plurals, suffixes like 'Watches-31' / 'Watches_4' removed).
+TEMPLATE_ALIASES = {
+    # fragrance
+    "Perfume": "Fragrance products", "After Shave": "Fragrance products",
+    "Fragrance": "Fragrance products", "Cologne": "Fragrance products",
+    # colour cosmetics
+    "Lip Gloss": "Colour cosmetics", "Lip Liner": "Colour cosmetics", "Lip Primer": "Colour cosmetics",
+    "Lip & Cheek Stains": "Colour cosmetics", "Eyebrow Enhancers": "Colour cosmetics",
+    "Eye Shadow": "Colour cosmetics", "Blusher & Bronzer": "Colour cosmetics",
+    "Face Powder": "Colour cosmetics", "Face Primer": "Colour cosmetics",
+    "Foundation": "Colour cosmetics", "Concealer": "Colour cosmetics",
+    "Makeup Finishing Sprays": "Colour cosmetics", "Makeup Brushes": "Colour cosmetics",
+    "False Eyelash Applicators": "Colour cosmetics",
+    # skincare, body and hair
+    "Lotion": "Skincare, body and hair products", "Lotion & Moisturizer": "Skincare, body and hair products",
+    "Lip Balms & Treatments": "Skincare, body and hair products", "Sunscreen": "Skincare, body and hair products",
+    "Facial Cleansers": "Skincare, body and hair products", "Skin Care Masks & Peels": "Skincare, body and hair products",
+    "Makeup Removers": "Skincare, body and hair products", "Makeup Pads": "Skincare, body and hair products",
+    "Liquid Hand Soap": "Skincare, body and hair products", "Soap": "Skincare, body and hair products",
+    "Petroleum Jelly": "Skincare, body and hair products", "Bath Additives": "Skincare, body and hair products",
+    "Bath Sponges & Loofahs": "Skincare, body and hair products",
+    "Acne Treatments & Kits": "Skincare, body and hair products",
+    "Toners & Astringents": "Skincare, body and hair products",
+    "Facial Pore Strips": "Skincare, body and hair products", "Skin Care Rollers": "Skincare, body and hair products",
+    "Hair Loss Treatments": "Skincare, body and hair products", "Hair Care Kits": "Skincare, body and hair products",
+    "Hair Styling Products": "Skincare, body and hair products", "Hair Color": "Skincare, body and hair products",
+    "Hand Sanitizers & Wipes": "Skincare, body and hair products", "Baby Wipes": "Skincare, body and hair products",
+    "Foot Odor Removers": "Skincare, body and hair products",
+    # devices
+    "Hair Styling Tools": "Personal-care electrical devices", "Hairdry": "Personal-care electrical devices",
+    "Hair Curlers": "Personal-care electrical devices",
+    "Shaving Cream": "Shaving products and accessories", "Electric Razors": "Shaving products and accessories",
+    # jewellery, watches
+    "Charm": "Jewellery", "Jewelry Sets": "Jewellery", "Jewellery": "Jewellery",
+    "Watch": "Traditional watches",
+    # electronics
+    "Headphone": "Audio and wireless devices",
+    "Mobile": "Mobile phones and tablets", "Tab": "Mobile phones and tablets",
+    "Case": "Mobile phone protection, stands and stylus", "Screen Pro": "Mobile phone protection, stands and stylus",
+    # other
+    "Notebook": "Writing instruments", "Pen": "Writing instruments", "Pen Ink & Refills": "Writing instruments",
+    "Candy": "Packaged food and confectionery", "Sweet Box": "Packaged food and confectionery",
+    "Marshmallows": "Packaged food and confectionery", "Chocolate": "Packaged food and confectionery",
+    "Hair Combs": "Fashion and personal accessories", "Hair Pins, Claws & Clips": "Fashion and personal accessories",
+    "Headbands": "Fashion and personal accessories",
+    # labels whose words would fool the description rules ('STONE/BLUSH' fan, 'reading pen')
+    "Powered Hand Fans & Misters": "Other Product Categories", "Reading Pen": "Other Product Categories",
+}
