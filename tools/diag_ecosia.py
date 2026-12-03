@@ -14,8 +14,8 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "src"))
 
 import config  # noqa: E402
-from browser_session import BrowserSession  # noqa: E402
-from ecosia_search import EcosiaSearch  # noqa: E402
+from search_engines.browser_session import BrowserSession  # noqa: E402
+from search_engines.ecosia_search import EcosiaSearch  # noqa: E402
 from selenium.webdriver.common.by import By  # noqa: E402
 
 OUT = config.LOG_DIR / "diag"

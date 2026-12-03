@@ -91,21 +91,21 @@ Product_Image_Project/
 │   ├── search_queries/        # ITEM_DESC -> brand, codes, size, variant; rule category + shorthand; barcode forms;
 │   │                          #   official sites; DDF category/template; category queries + exclusions; query list
 │   ├── ddf_product_category_mapper.py  # stand-alone: input -> output/ddf_input_categorized.xlsx
-│   ├── page_reader.py         # text-LLM page reader (picks the product's photos)
+│   ├── image_search/page_reader.py         # text-LLM page reader (picks the product's photos)
 │   ├── excel_reader.py        # read input Excel as text, build _KEY / _VALID / _DUP
 │   ├── excel_writer.py        # build output Excel (Results + Links sheets) from the cache
-│   ├── brand_sites.py         # brand-website lookup through product sitemaps (no search engine)
+│   ├── image_search/brand_sites.py         # brand-website lookup through product sitemaps (no search engine)
 │   ├── http_health.py         # counts 401/403/429 per host -> "rest this site"
-│   ├── browser_session.py     # one shared visible Chrome (persistent profile, consent click)
-│   ├── search_base.py         # BaseSearch: human-like search flow, CAPTCHA detection, cooldown
-│   ├── ecosia_search.py       # Ecosia: clear cookies + human typing (URL fallback) + saved HTML + parser
-│   ├── google_search.py       # Google: settings only (uses the BaseSearch flow)
-│   ├── result_extractor.py    # score, rank, dedupe search results; "is it enough?"
-│   ├── url_validator.py       # Ollama text check of the top result URLs before opening them
-│   ├── image_extractor.py     # fetch product page, page evidence, image candidates, gallery
-│   ├── image_downloader.py    # download + validate images, CDN upsizing, save final files
-│   ├── image_verifier.py      # rules + vision model -> VERIFIED / LIKELY / REVIEW
-│   ├── local_llm.py           # thin Ollama client (vision + text), image downscale for model
+│   ├── search_engines/browser_session.py     # one shared visible Chrome (persistent profile, consent click)
+│   ├── search_engines/search_base.py         # BaseSearch: human-like search flow, CAPTCHA detection, cooldown
+│   ├── search_engines/ecosia_search.py       # Ecosia: clear cookies + human typing (URL fallback) + saved HTML + parser
+│   ├── search_engines/google_search.py       # Google: settings only (uses the BaseSearch flow)
+│   ├── image_search/rank_links.py    # score, rank, dedupe search results; "is it enough?"
+│   ├── image_search/url_validator.py       # Ollama text check of the top result URLs before opening them
+│   ├── image_search/page_images.py     # fetch product page, page evidence, image candidates, gallery
+│   ├── image_search/download_image.py    # download + validate images, CDN upsizing, save final files
+│   ├── image_search/verify_image.py      # rules + vision model -> VERIFIED / LIKELY / REVIEW
+│   ├── image_search/ollama.py           # thin Ollama client (vision + text), image downscale for model
 │   └── cache_manager.py       # SQLite cache + resume state + page HTML cache
 │
 ├── tools/                     # diag_ecosia, clear_product_cache, pilot_report, audit_galleries, learn_examples
@@ -205,7 +205,7 @@ flowchart TD
     SV --> REC[record: DONE + status + LINKS]
 ```
 
-### 4.4 Verification decision (`image_verifier`)
+### 4.4 Verification decision (`verify_image`)
 
 ```mermaid
 flowchart TD
@@ -257,7 +257,7 @@ The single place for every setting: paths, Chrome and driver paths, delays, retr
   - `process_product(p, brand_only)`: brand website first, then search engines (diagram 4.2).
   - `scan_pages(...)`: opens pages, extracts and downloads candidates, verifies them, keeps the best, collects the gallery and saves (diagram 4.3). It also builds the **Links** list (every URL with its outcome).
   - `collect_gallery(...)`: other product photos from the winning page, deduped by hash and by `image_base`. Optionally it keeps only one colour (`same_prefix`).
-  - `product_page_of_listing(...)`: when the winner is a listing page (`is_listing`, `GALLERY_FOLLOW_LISTING`), opens the product's own page on that site (`image_extractor.product_link_on_listing`: same host, our barcode / model code in the link path, no other family code, exactly one such page) and takes the gallery from it, only if that page shows our barcode / model code and no other variant, size, vintage or barcode. `SOURCE_PAGE` becomes that page when the main photo is on it. The Links sheet shows it as `opened: product page of the listing winner`.
+  - `product_page_of_listing(...)`: when the winner is a listing page (`is_listing`, `GALLERY_FOLLOW_LISTING`), opens the product's own page on that site (`page_images.product_link_on_listing`: same host, our barcode / model code in the link path, no other family code, exactly one such page) and takes the gallery from it, only if that page shows our barcode / model code and no other variant, size, vintage or barcode. `SOURCE_PAGE` becomes that page when the main photo is on it. The Links sheet shows it as `opened: product page of the listing winner`.
   - `regex_image_urls` also finds scheme-less script URLs (`//host/files/x_2.jpg`, `\/\/host\/...`), which JS galleries / sliders use for their later photos. They pass the same gallery filters.
 - `select_rows()` filters valid, non-duplicate rows (plus `--brand-sites-only` and `--item`).
 - `main()`: argument parsing, the pass loop (`1 + RETRY_PASSES`), per-product `try/except`, periodic report writing, and the final report in `finally`.
@@ -326,7 +326,7 @@ A second category layer, kept apart from `search_queries/item_shorthand.py` (who
 | `trusted_domains(desc)` | Brand domains + `GLOBAL_TRUSTED`. |
 | `build_queries(barcode, desc)` | Ordered, deduplicated queries (max `MAX_QUERIES_PER_PRODUCT`): **barcode** (if `BARCODE_QUERY="first"`) → `brand + code` → `clean description + code` → `code site:<trusted domain>`. |
 
-### `src/brand_sites.py`: brand website without a search engine
+### `src/image_search/brand_sites.py`: brand website without a search engine
 - Downloads each brand's public **product sitemap** (`config.BRAND_SITEMAPS`), caches it in `cache\sitemaps\` for `SITEMAP_MAX_AGE_DAYS`, and builds an index `model key → product URL`.
 - Key extractors: Lacoste `/L1212-00-F9F.html` → `L121200F9F`; Apple `/shop/product/mk804zm/a/...` → `MK804`.
 - Lookup order (Lacoste): **exact** style-colour, then **colour-guess** (builds the colour URL from the style URL), then **style** page. Apple: exact 5-character part stem.
@@ -337,14 +337,14 @@ A second category layer, kept apart from `search_queries/item_shorthand.py` (who
 ### `src/http_health.py`
 A small in-memory counter of consecutive 401/403/429 responses per host (`note`, `refusals`, `reset`). `fetch_page` and `download_candidate` report into it, and `BrandSites` reads it.
 
-### `src/browser_session.py`
+### `src/search_engines/browser_session.py`
 `BrowserSession` is the single shared, **visible** Chrome:
 - Started through **undetected-chromedriver** when `USE_UNDETECTED_CHROME = True` (`_start_uc`). It hides Selenium's automation markers (`navigator.webdriver`, `cdc_` strings in the driver), so fewer robot checks appear. It patches a *copy* of the driver (`cache\uc_chromedriver.exe`); the original in `CHROMEDRIVER_PATH` is untouched. If it fails to start, plain Selenium is used (`_start_selenium`).
 - Persistent profile (`cache\chrome_profile`), so cookies and consent survive between runs.
 - `ensure()` restarts Chrome if it died. `pause()` sleeps for a random time.
 - `accept_consent()` clicks an ordinary cookie button by its text (`CONSENT_BUTTON_TEXTS`). It is **never** used on challenge pages.
 
-### `src/search_base.py`
+### `src/search_engines/search_base.py`
 - `SearchBlocked` / `SearchFailed` exceptions.
 - `EXTRACT_JS`: in-page JavaScript that returns every link containing a heading as `{title, url, snippet}`. It is a generic result extractor that survives markup changes.
 - `BaseSearch`:
@@ -353,7 +353,7 @@ A small in-memory counter of consecutive 401/403/429 responses per host (`note`,
   - Human-like flow `_attempt()`: open home, find the search box, type in random 2–4 character chunks with small pauses, press Enter, wait for the URL change, then extract.
   - `search()`: retries (`SEARCH_RETRIES`). It saves 0-result pages to `output\logs\empty_*.html` for diagnosis.
 
-### `src/ecosia_search.py`
+### `src/search_engines/ecosia_search.py`
 - `EcosiaSearch._attempt()`:
   1. **Clears Ecosia's cookies** before every search (`ECOSIA_CLEAR_COOKIES`, as in the DNB script). Google's cookies are kept.
   2. **Types the query like a human** (`ECOSIA_HUMAN_TYPING = True`): it opens ecosia.org if needed, types into the search box (`textarea[name="q"]`) in small chunks with pauses, and presses Enter, the same as Google. If the box can't be found, it opens `ECOSIA_SEARCH_URL + query` directly.
@@ -365,7 +365,7 @@ A small in-memory counter of consecutive 401/403/429 responses per host (`note`,
   3. `EXTRACT_JS` in the live page.
 - A "Just a moment…" page is **waited through passively** for `ECOSIA_CHALLENGE_GRACE_SECONDS`. If it is still there, the result is `SearchBlocked`. Nothing is clicked.
 
-### `src/google_search.py`
+### `src/search_engines/google_search.py`
 Uses the `BaseSearch` flow: human-like typing, CAPTCHA detection and cooldown.
 - **Link resolving:** since November 2026, Google's result links look like `google.com/goto?url=<code>` and don't contain the shop's address. `resolve_google_link()` asks Google for each one with a small web request (no Chrome) and reads the real shop address from Google's redirect. At most 10 per results page; Google's own links (images, AI Mode) are skipped.
 - **Variants:** the exact product is required, not just the product family.
@@ -382,7 +382,7 @@ Uses the `BaseSearch` flow: human-like typing, CAPTCHA detection and cooldown.
   - The vision model and the URL check are told the required size.
 - **Brand websites** (section 4.2, step 0) are currently turned off: `BRAND_SITES_ENABLED = False`.
 
-### `src/result_extractor.py`
+### `src/image_search/rank_links.py`
 - `normalize_url()`: lowercase host, no `www.`, no trailing `/`, tracking parameters removed (`utm_*`, `gclid`...). `merge_dedupe()` uses it.
 - `_score()` gives each result a relevance from 0 to 1:
 
@@ -398,10 +398,10 @@ Uses the `BaseSearch` flow: human-like typing, CAPTCHA detection and cooldown.
 - `rank_results()` sorts by (relevance, trusted, official).
 - `is_sufficient()` stops searching when there are `MIN_RELEVANT_RESULTS` results ≥ `RELEVANCE_THRESHOLD`, **or** `STRONG_HITS_ENOUGH` results ≥ `STRONG_RESULT_SCORE`. Fewer searches mean fewer robot checks.
 
-### `src/url_validator.py`
+### `src/image_search/url_validator.py`
 Before any page is opened, the top `URL_CHECK_TOP_N` results (URL, title, snippet) go to Ollama in **one text-only call**. The model answers JSON per result: `is_product_page`, `same_product`, `confidence`, `reason`. Confident rejections (≥ `URL_CHECK_MIN_CONF`) are dropped and approved results get +0.1. Verdicts are cached in SQLite (`url_checks`). If Ollama is down, the check is skipped.
 
-### `src/image_extractor.py`
+### `src/image_search/page_images.py`
 - `fetch_page(url, cache)`: plain `requests` with browser-like headers and a random `PAGE_FETCH_DELAY`. It uses a disk cache. 401/403/429 and CAPTCHA pages are logged and **skipped**; 404 returns `None`.
 - `page_evidence(html, barcode, desc)`: rule-based facts. Is the barcode on the page (digit-boundary regex over the HTML digits)? Is the model code there (compact match)? Is the brand there? What is the name-token overlap in the title/h1/meta?
 - `extract_candidates(html, url)`: image URLs in priority order: **JSON-LD Product.image** → `og:image` / `twitter:image` / `image_src` → zoom attributes (`data-zoom-image`, `data-large`...) → `<img>` (largest `srcset` entry, lazy `data-src`). It skips SVG/GIF/ICO, logos, icons and banners (`BAD_HINTS`) and tiny images. The limit is `MAX_IMAGES_PER_PAGE`.
@@ -411,7 +411,7 @@ Before any page is opened, the top `URL_CHECK_TOP_N` results (URL, title, snippe
   - JSON-LD images of the other product cards on a page with several.
 
   "Same folder" no longer counts when the page shows ≥ `GALLERY_SHARED_FOLDER_MIN` products' photos in that folder (Shopify `cdn/shop/files`). `require_match=True` (main image not VERIFIED) keeps only JSON-LD/zoom images, file names with our code, or alt text naming this product. Pilot case 2026-11-30: a Shopify wine page saved 10 related products plus another vintage; now it saves only the product's photo.
-- `extract_candidates` applies the same block rule, and the "names another product" rule from the alt text or file name, before anything is downloaded or sent to a model. A different vintage removes any image type, including JSON-LD and og:image. Variants and sizes stay with `image_verifier.context_verify`, which keeps another size for review and saves wrong variants as learning examples.
+- `extract_candidates` applies the same block rule, and the "names another product" rule from the alt text or file name, before anything is downloaded or sent to a model. A different vintage removes any image type, including JSON-LD and og:image. Variants and sizes stay with `verify_image.context_verify`, which keeps another size for review and saves wrong variants as learning examples.
 - `image_context` also gives a photo named by a product card's SKU (`99609.jpg` ↔ card `sku 99609 "… – 2015"`) that card's name.
 - `page_evidence["year_conflict"]`: the page (title, h1, meta, product cards) names only other vintages, so `scan_pages` limits it to REVIEW (no AI).
 - `page_evidence["name_overlap"]` also counts fuzzy word matches (`fuzzy.word_share`).
@@ -422,20 +422,20 @@ Before any page is opened, the top `URL_CHECK_TOP_N` results (URL, title, snippe
 - `fold` ignores accents (`Tâche` = `TACHE`).
 - `key_tokens(desc)`: brand, product line, codes and years, without generic words.
 - `coverage(text, desc)`: a word counts when it is equal, has a `difflib` ratio ≥ `FUZZY_TOKEN_RATIO` (`BECHAM` ~ `BECKHAM`), or is glued into the text (`…LaTache…`).
-- `conflict(text, desc, checks)`: another year, or another hard variant (only the categories in `image_verifier.PROVEN_VARIANT_CATS`). Sizes and colours are never judged here.
+- `conflict(text, desc, checks)`: another year, or another hard variant (only the categories in `verify_image.PROVEN_VARIANT_CATS`). Sizes and colours are never judged here.
 - A code of our code's family that isn't ours (`M0A10480` next to `M0A10878`, `AJ6209X1` next to `AJ6207X1`) makes a text `other` (`foreign_codes` + `_siblings`); codes, years and sizes only ever match exactly.
 - `judge(text, desc)` → `match` / `other` / `unknown`, and `judge_image(alt, url, desc)` uses the file-name words (`file_words`) when there is no alt text.
 - `image_base(url)`: removes size parameters and suffixes so the same picture in different sizes is deduplicated.
 - `_natural_order()`: orders shop-numbered files (`_1`, `_2`, `_10`) so the front view comes first.
 
-### `src/image_downloader.py`
+### `src/image_search/download_image.py`
 - `download_candidate()`: streamed download with a Referer header, a size cap (`MAX_IMAGE_BYTES`) and retries, then `validate_image()`.
 - `validate_image()`: Pillow `verify()`, allowed formats JPEG/PNG/WEBP/AVIF, minimum side `MIN_IMAGE_SIDE`, aspect ratio ≤ 4, SHA-256 hash.
 - `upsize_variants(url)` / `download_best()`: if the image is below `HQ_MIN_SIDE`, it tries **CDN full-size tricks**: removing size query parameters (`w`, `h`, `wid`...), removing Shopify/WordPress suffixes (`_800x800`, `-300x300`, `_large`), and asking Scene7 servers for `wid=2000&hei=2000`. The largest image wins.
 - `save_final(key, img, review, gallery)`: writes every photo through `saved_form()` to `output\images\<NAME>\<NAME>_01.png`... (or `output\images\review\<NAME>\` for REVIEW_REQUIRED), then replaces the old folder. It returns the main image path.
 - `saved_form(img)`: `IMAGE_SAVE_FORMAT = png` (default) = lossless PNG of the decoded picture (EXIF rotation applied, ICC profile and transparency kept, CMYK to RGB; a PNG download is kept byte for byte; on a conversion error the original is kept). `original` = downloaded bytes untouched. `sha256` / `dhash` are always of the downloaded bytes, so dedupe and `ALSO_USED_BY` do not depend on the format. `main.gallery_files` uses it too, so the report names the files as written.
 
-### `src/image_verifier.py`
+### `src/image_search/verify_image.py`
 - `VerificationResult(status, score, reason, details)`, `STATUS_RANK`.
 - `BaseVerifier` is the swap point for another verifier.
 - `OllamaVerifier`:
@@ -443,7 +443,7 @@ Before any page is opened, the top `URL_CHECK_TOP_N` results (URL, title, snippe
   - `rule_verify()`: VERIFIED **without** the vision model when page evidence and the image file name both contain the product identity (diagram 4.4).
   - `verify()`: asks the vision model a strict JSON prompt and combines 50% text score with 50% vision score. Logos and promos are capped. `variant: "no"` is capped at 40.
 
-### `src/local_llm.py`
+### `src/image_search/ollama.py`
 - `OllamaVision`: a thin client for `POST /api/chat` with `format: "json"` and `temperature: 0`.
   - `available()`: checks `/api/tags` for the model.
   - `inspect(image_bytes, prompt)`: vision call. `ask(prompt)`: text-only call.
@@ -537,7 +537,7 @@ Lists first words that are almost always followed by the same second word (`PRET
   - `official_domains(desc)` matches the longest start of the description (up to 6 words) against the brand names, with accents folded (`Château Ausone` = `CHATEAU AUSONE`), then the search name and the brand.
   - Regional sub-domains under a domain already listed are dropped.
   - `trusted_domains(desc)` = these official sites first, then `TRUSTED_DOMAINS[brand]`, then `GLOBAL_TRUSTED`. So ranking (`is_trusted`), the official-domain check and the category "official site" query (`CODE site:<first domain>`) all use them.
-- `brand_of` uses `config.MULTIWORD_BRANDS` and the `TRUSTED_DOMAINS` keys. `brand_forms(desc)` returns every spelling (`E ARDEN`, `ELIZABETH ARDEN` from `BRAND_SEARCH_NAMES`); the brand-on-page check (`page_evidence`), the official-domain check (`result_extractor`) and the image-name checks accept any of them.
+- `brand_of` uses `config.MULTIWORD_BRANDS` and the `TRUSTED_DOMAINS` keys. `brand_forms(desc)` returns every spelling (`E ARDEN`, `ELIZABETH ARDEN` from `BRAND_SEARCH_NAMES`); the brand-on-page check (`page_evidence`), the official-domain check (`rank_links`) and the image-name checks accept any of them.
 
 ### `tools/diag_ecosia.py`
 A standalone diagnosis tool. It opens Ecosia, lists every input field (including inside shadow DOM) and saves screenshots, HTML and a JSON report to `output\logs\diag\`. Use it when Ecosia changes its page.
@@ -566,7 +566,7 @@ An offline end-to-end test. See [section 10](#10-testing).
 | 12b | **undetected-chromedriver** (automation markers hidden, Selenium fallback) | `browser_session._start_uc` | Fewer robot checks; challenges are still never solved. |
 | 13 | **Exponential back-off cooldown** on robot checks | `BaseSearch.start_cooldown` | Waits 30 min, then 60, 120, up to 4 h. Never bypasses. |
 | 14 | **Per-host refusal counter** ("circuit breaker") | `http_health`, `BrandSiteResting` | Stops hammering a site that refuses requests. |
-| 15 | **Heuristic relevance scoring** + trusted/official domain boosts | `result_extractor._score` | Cheap ranking before any page is opened. |
+| 15 | **Heuristic relevance scoring** + trusted/official domain boosts | `rank_links._score` | Cheap ranking before any page is opened. |
 | 16 | **URL normalisation + dedupe** (tracking parameters removed) | `normalize_url` | The same page from two engines is opened only once. |
 | 17 | **LLM pre-filter of URLs** (one batched text call) | `url_validator` | Skips category pages, blogs and wrong models before downloading. |
 | 18 | **Structured-data first image extraction** (JSON-LD, Open Graph, zoom, srcset) | `extract_candidates` | The shop's own "main product image" is usually the best. |
@@ -575,7 +575,7 @@ An offline end-to-end test. See [section 10](#10-testing).
 | 21 | **Image validation** (Pillow verify, format, minimum side, aspect ratio, SHA-256) | `validate_image` | Rejects broken, tiny, banner-shaped or unsupported files. |
 | 22 | **Rule-based verification** (identity in file name + code on page) | `rule_verify` | Conclusive cases skip the slow CPU vision call. |
 | 23 | **Hybrid scoring** (50% text evidence + 50% local vision model) | `OllamaVerifier.verify` | Neither signal alone is trusted for VERIFIED. |
-| 24 | **Local vision LLM** (Ollama, `qwen2.5vl:3b`, JSON mode, temperature 0, downscaled copy) | `local_llm` | Free, private, deterministic, CPU-friendly. |
+| 24 | **Local vision LLM** (Ollama, `qwen2.5vl:3b`, JSON mode, temperature 0, downscaled copy) | `ollama` | Free, private, deterministic, CPU-friendly. |
 | 25 | **Gallery filtering** (JSON-LD/zoom, identity in name, same CDN folder) + size-variant dedupe + natural ordering | `extract_gallery`, `image_base`, `_natural_order` | All photos of *this* product, front first, without "related products". |
 | 26 | **Content hashing** (SHA-256) for shared images | `image_hashes`, `ALSO_USED_BY` | Size variants may share an image; the report shows it. |
 | 27 | **Resumable state machine** (SQLite per-product records, COMPLETE set, retry passes) | `cache_manager`, `main` | Ctrl+C at any time; rerun continues where it stopped. |
@@ -730,6 +730,6 @@ barcode keys, duplicate-barcode flagging, the Ecosia HTML parser, URL-check reje
 ## 13. Extending the project
 
 - **New search engine:** subclass `BaseSearch` (set `name`, `home_url`, `own_hosts`, `input_selectors`, block markers) and call it through `App.get_ranked(p, "<name>", ...)` in `App.process_product`.
-- **New brand website:** add it to `BRAND_SITEMAPS` with a key extractor in `KEY_FUNCS` and a lookup function in `LOOKUP_FUNCS` (`brand_sites.py`). First test that the site answers plain requests.
+- **New brand website:** add it to `BRAND_SITEMAPS` with a key extractor in `KEY_FUNCS` and a lookup function in `LOOKUP_FUNCS` (`image_search/brand_sites.py`). First test that the site answers plain requests.
 - **Different verifier or model runtime:** implement `BaseVerifier.verify`, or replace `OllamaVision` (`inspect`, `ask`, `available`).
 - **Tuning:** change thresholds and delays in `config.py` only.

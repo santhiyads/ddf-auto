@@ -36,7 +36,7 @@ def log_prompt(product, template, provider, answered_by, prompt, answer, checks,
     if not config.TEMPLATE_PROMPT_LOG:
         return
     try:
-        from image_downloader import product_name           # same '<ITEM>_<BARCODE>' as the photo folder
+        from image_search.download_image import product_name           # same '<ITEM>_<BARCODE>' as the photo folder
         folder = prompt_log_folder()
         item = str(product.get("ITEM") or "").strip()
         barcode = str(product.get("BARCODE") or "").strip()

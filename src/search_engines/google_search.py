@@ -7,7 +7,7 @@ import requests
 from selenium.common.exceptions import WebDriverException
 
 import config
-from search_base import EXTRACT_JS, BaseSearch, SearchFailed
+from search_engines.search_base import EXTRACT_JS, BaseSearch, SearchFailed
 
 log = logging.getLogger(__name__)
 MAX_RESOLVE = 10        # resolve at most this many Google redirect links per results page

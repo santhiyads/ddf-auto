@@ -14,7 +14,7 @@ from urllib.parse import unquote, urlparse
 
 from search_queries import item_shorthand
 import config
-from local_llm import OllamaVision
+from image_search.ollama import OllamaVision
 from search_queries.item_description import (
     brand_forms, desc_tokens, image_ids, model_codes, product_desc, size_check, size_info,
     size_label, url_has_id, variant_check, variant_info)
@@ -197,7 +197,7 @@ class OllamaVerifier(BaseVerifier):
         2. file name: page shows barcode/model code AND the image file name contains it."""
         if not config.SKIP_VISION_ON_STRONG_EVIDENCE:
             return None
-        from image_extractor import image_base
+        from image_search.page_images import image_base
         bases = set(evidence.get("card_images") or [])
         if bases and any(image_base(u) in bases for u in (image_url, *other_urls) if u):
             text, _ = self._text_score(evidence)

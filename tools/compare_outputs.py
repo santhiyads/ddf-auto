@@ -145,8 +145,8 @@ def snapshot_search(input_path, cache) -> dict:
     """Queries of every valid product; ranked links of every product with saved searches."""
     from search_queries import ddf_classify
     from excel_reader import read_products
-    from main import App
-    from result_extractor import merge_dedupe
+    from image_search.product_search import App
+    from image_search.rank_links import merge_dedupe
 
     products = read_products(str(input_path))
     ddf_classify.annotate(products, None, cache)

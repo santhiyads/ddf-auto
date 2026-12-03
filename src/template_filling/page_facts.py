@@ -36,7 +36,7 @@ SHOP_BUTTON_OR_PRICE = re.compile(r"add to (cart|bag|basket)|buy now|price|[$â
 def read_page_facts(html, url="") -> dict:
     """{'facts': [(label, value)], 'description': str, 'title': str, 'url': str} from one product page:
     JSON-LD Product fields + additionalProperty, spec tables (th/td, dt/dd), 'Key: Value' lines."""
-    from image_extractor import _product_cards, parse_html
+    from image_search.page_images import _product_cards, parse_html
     soup = parse_html(html)                  # shared with the page checks (read-only)
     facts, descriptions = [], []
     for card in _product_cards(soup):
@@ -204,8 +204,8 @@ def sibling_model_code(product, title, url) -> str:
 
 def why_page_is_not_this_product(product, html, url) -> str:
     """'' when the page is THIS product (its facts may be used), else why not."""
-    from image_extractor import page_evidence
-    from result_extractor import is_listing_url
+    from image_search.page_images import page_evidence
+    from image_search.rank_links import is_listing_url
     if url and is_listing_url(url):
         return "a listing / category page"
     evidence = page_evidence(html, product.get("BARCODE", ""), product.get("ITEM_DESC", ""), url)
@@ -235,7 +235,7 @@ def why_record_is_not_this_product(product, record) -> str:
     """'' when a saved fact record (no HTML) may be used, else why not: the checks that need only
     its title and URL - another vintage, size, second wine or bottle. Records were checked when they
     were collected; this repeats the checks added since."""
-    from image_extractor import _year_conflict
+    from image_search.page_images import _year_conflict
     description = product.get("ITEM_DESC", "")
     head = f"{record.get('title', '')} {str(record.get('url', '')).replace('-', ' ').replace('_', ' ')}"
     if _year_conflict(description, head):

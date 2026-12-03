@@ -15,7 +15,7 @@ from bs4 import BeautifulSoup
 from selenium.webdriver.common.by import By
 
 import config
-from search_base import BaseSearch, SearchFailed
+from search_engines.search_base import BaseSearch, SearchFailed
 
 log = logging.getLogger(__name__)
 

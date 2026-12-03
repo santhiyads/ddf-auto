@@ -105,7 +105,7 @@ def coverage(text, desc) -> float:
 
 def conflict(text, desc, checks=("year", "variant")) -> str:
     """Why `text` names another year (wine vintage) or - only where that is proof, as in
-    image_verifier.context_verify - another hard variant (chocolate type, shade, platform), or ''.
+    verify_image.context_verify - another hard variant (chocolate type, shade, platform), or ''.
     Sizes and colours are NOT judged here: another size of the right product is kept for review,
     and colour words in an alt text often describe the strap / case (context_verify handles both)."""
     from search_queries import item_shorthand
@@ -117,7 +117,7 @@ def conflict(text, desc, checks=("year", "variant")) -> str:
         if want and got and not (want & got):
             return f"other year {'/'.join(sorted(got))}"
     if "variant" in checks:
-        from image_verifier import PROVEN_VARIANT_CATS
+        from image_search.verify_image import PROVEN_VARIANT_CATS
         vi = item_description.variant_info(desc)
         if (vi and item_shorthand.category_of(desc) in PROVEN_VARIANT_CATS
                 and item_description.variant_check(str(text).upper(), vi).get("conflict")):
