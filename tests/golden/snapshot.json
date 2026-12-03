@@ -90,6 +90,11 @@
    "provider": "gemini"
   },
   {
+   "columns": [],
+   "prompt_start": "Translate each line into English. Keep numbers, units, codes, brand, product and place names exactly as written. Translate only - never add, explain or drop anything. A line already in English stays u",
+   "provider": "groq"
+  },
+  {
    "columns": [
     "country of origin",
     "Author",
@@ -114,6 +119,11 @@
    ],
    "prompt_start": "Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value \"\".\nline = the number [n] of the source line that states the value. 'one of' -> that exact value.\nNumber",
    "provider": "gemini"
+  },
+  {
+   "columns": [],
+   "prompt_start": "Translate each line into English. Keep numbers, units, codes, brand, product and place names exactly as written. Translate only - never add, explain or drop anything. A line already in English stays u",
+   "provider": "groq"
   },
   {
    "columns": [
@@ -166,6 +176,11 @@
    "provider": "gemini"
   },
   {
+   "columns": [],
+   "prompt_start": "Translate each line into English. Keep numbers, units, codes, brand, product and place names exactly as written. Translate only - never add, explain or drop anything. A line already in English stays u",
+   "provider": "groq"
+  },
+  {
    "columns": [
     "country of origin",
     "Processor family",
@@ -212,6 +227,11 @@
    ],
    "prompt_start": "Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value \"\".\nline = the number [n] of the source line that states the value. 'one of' -> that exact value.\nNumber",
    "provider": "gemini"
+  },
+  {
+   "columns": [],
+   "prompt_start": "Translate each line into English. Keep numbers, units, codes, brand, product and place names exactly as written. Translate only - never add, explain or drop anything. A line already in English stays u",
+   "provider": "groq"
   },
   {
    "columns": [
@@ -278,6 +298,11 @@
    "provider": "gemini"
   },
   {
+   "columns": [],
+   "prompt_start": "Translate each line into English. Keep numbers, units, codes, brand, product and place names exactly as written. Translate only - never add, explain or drop anything. A line already in English stays u",
+   "provider": "groq"
+  },
+  {
    "columns": [
     "country of origin",
     "Gender",
@@ -302,6 +327,11 @@
    ],
    "prompt_start": "Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value \"\".\nline = the number [n] of the source line that states the value. 'one of' -> that exact value.\nNumber",
    "provider": "gemini"
+  },
+  {
+   "columns": [],
+   "prompt_start": "Translate each line into English. Keep numbers, units, codes, brand, product and place names exactly as written. Translate only - never add, explain or drop anything. A line already in English stays u",
+   "provider": "groq"
   },
   {
    "columns": [
@@ -350,6 +380,16 @@
    "provider": "gemini"
   },
   {
+   "columns": [],
+   "prompt_start": "Translate each line into English. Keep numbers, units, codes, brand, product and place names exactly as written. Translate only - never add, explain or drop anything. A line already in English stays u",
+   "provider": "groq"
+  },
+  {
+   "columns": [],
+   "prompt_start": "Translate each line into English. Keep numbers, units, codes, brand, product and place names exactly as written. Translate only - never add, explain or drop anything. A line already in English stays u",
+   "provider": "groq"
+  },
+  {
    "columns": [
     "country of origin",
     "Author",
@@ -372,6 +412,11 @@
    ],
    "prompt_start": "Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value \"\".\nline = the number [n] of the source line that states the value. 'one of' -> that exact value.\nNumber",
    "provider": "gemini"
+  },
+  {
+   "columns": [],
+   "prompt_start": "Translate each line into English. Keep numbers, units, codes, brand, product and place names exactly as written. Translate only - never add, explain or drop anything. A line already in English stays u",
+   "provider": "groq"
   },
   {
    "columns": [
@@ -406,6 +451,11 @@
    ],
    "prompt_start": "Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value \"\".\nline = the number [n] of the source line that states the value. 'one of' -> that exact value.\nNumber",
    "provider": "gemini"
+  },
+  {
+   "columns": [],
+   "prompt_start": "Translate each line into English. Keep numbers, units, codes, brand, product and place names exactly as written. Translate only - never add, explain or drop anything. A line already in English stays u",
+   "provider": "groq"
   },
   {
    "columns": [
@@ -452,6 +502,11 @@
    "provider": "gemini"
   },
   {
+   "columns": [],
+   "prompt_start": "Translate each line into English. Keep numbers, units, codes, brand, product and place names exactly as written. Translate only - never add, explain or drop anything. A line already in English stays u",
+   "provider": "groq"
+  },
+  {
    "columns": [
     "country of origin",
     "Product Marketing",
@@ -480,6 +535,11 @@
    "provider": "gemini"
   },
   {
+   "columns": [],
+   "prompt_start": "Translate each line into English. Keep numbers, units, codes, brand, product and place names exactly as written. Translate only - never add, explain or drop anything. A line already in English stays u",
+   "provider": "groq"
+  },
+  {
    "columns": [
     "Alcohol by Volume Value",
     "Style",
@@ -506,6 +566,11 @@
    ],
    "prompt_start": "Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value \"\".\nline = the number [n] of the source line that states the value. 'one of' -> that exact value.\nNumber",
    "provider": "gemini"
+  },
+  {
+   "columns": [],
+   "prompt_start": "Translate each line into English. Keep numbers, units, codes, brand, product and place names exactly as written. Translate only - never add, explain or drop anything. A line already in English stays u",
+   "provider": "groq"
   },
   {
    "columns": [
@@ -570,6 +635,16 @@
    "provider": "gemini"
   },
   {
+   "columns": [],
+   "prompt_start": "Translate each line into English. Keep numbers, units, codes, brand, product and place names exactly as written. Translate only - never add, explain or drop anything. A line already in English stays u",
+   "provider": "groq"
+  },
+  {
+   "columns": [],
+   "prompt_start": "Translate each line into English. Keep numbers, units, codes, brand, product and place names exactly as written. Translate only - never add, explain or drop anything. A line already in English stays u",
+   "provider": "groq"
+  },
+  {
    "columns": [
     "country of origin",
     "Product Marketing",
@@ -590,6 +665,11 @@
    ],
    "prompt_start": "Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value \"\".\nline = the number [n] of the source line that states the value. 'one of' -> that exact value.\nNumber",
    "provider": "gemini"
+  },
+  {
+   "columns": [],
+   "prompt_start": "Translate each line into English. Keep numbers, units, codes, brand, product and place names exactly as written. Translate only - never add, explain or drop anything. A line already in English stays u",
+   "provider": "groq"
   },
   {
    "columns": [
@@ -698,6 +778,11 @@
    "provider": "gemini"
   },
   {
+   "columns": [],
+   "prompt_start": "Translate each line into English. Keep numbers, units, codes, brand, product and place names exactly as written. Translate only - never add, explain or drop anything. A line already in English stays u",
+   "provider": "groq"
+  },
+  {
    "columns": [
     "Skin Type",
     "Gender",
@@ -730,6 +815,11 @@
    "provider": "gemini"
   },
   {
+   "columns": [],
+   "prompt_start": "Translate each line into English. Keep numbers, units, codes, brand, product and place names exactly as written. Translate only - never add, explain or drop anything. A line already in English stays u",
+   "provider": "groq"
+  },
+  {
    "columns": [
     "country of origin",
     "Skin Type",
@@ -756,6 +846,16 @@
    ],
    "prompt_start": "Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value \"\".\nline = the number [n] of the source line that states the value. 'one of' -> that exact value.\nNumber",
    "provider": "gemini"
+  },
+  {
+   "columns": [],
+   "prompt_start": "Translate each line into English. Keep numbers, units, codes, brand, product and place names exactly as written. Translate only - never add, explain or drop anything. A line already in English stays u",
+   "provider": "groq"
+  },
+  {
+   "columns": [],
+   "prompt_start": "Translate each line into English. Keep numbers, units, codes, brand, product and place names exactly as written. Translate only - never add, explain or drop anything. A line already in English stays u",
+   "provider": "groq"
   },
   {
    "columns": [
@@ -870,6 +970,11 @@
    "provider": "gemini"
   },
   {
+   "columns": [],
+   "prompt_start": "Translate each line into English. Keep numbers, units, codes, brand, product and place names exactly as written. Translate only - never add, explain or drop anything. A line already in English stays u",
+   "provider": "groq"
+  },
+  {
    "columns": [
     "country of origin",
     "Gender",
@@ -900,6 +1005,11 @@
    ],
    "prompt_start": "Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value \"\".\nline = the number [n] of the source line that states the value. 'one of' -> that exact value.\nNumber",
    "provider": "gemini"
+  },
+  {
+   "columns": [],
+   "prompt_start": "Translate each line into English. Keep numbers, units, codes, brand, product and place names exactly as written. Translate only - never add, explain or drop anything. A line already in English stays u",
+   "provider": "groq"
   },
   {
    "columns": [
@@ -954,6 +1064,11 @@
    "provider": "gemini"
   },
   {
+   "columns": [],
+   "prompt_start": "Translate each line into English. Keep numbers, units, codes, brand, product and place names exactly as written. Translate only - never add, explain or drop anything. A line already in English stays u",
+   "provider": "groq"
+  },
+  {
    "columns": [
     "Product Marketing",
     "Tasting Notes",
@@ -970,6 +1085,11 @@
    ],
    "prompt_start": "Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value \"\".\nline = the number [n] of the source line that states the value. 'one of' -> that exact value.\nNumber",
    "provider": "gemini"
+  },
+  {
+   "columns": [],
+   "prompt_start": "Translate each line into English. Keep numbers, units, codes, brand, product and place names exactly as written. Translate only - never add, explain or drop anything. A line already in English stays u",
+   "provider": "groq"
   },
   {
    "columns": [
@@ -994,6 +1114,11 @@
    ],
    "prompt_start": "Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value \"\".\nline = the number [n] of the source line that states the value. 'one of' -> that exact value.\nNumber",
    "provider": "gemini"
+  },
+  {
+   "columns": [],
+   "prompt_start": "Translate each line into English. Keep numbers, units, codes, brand, product and place names exactly as written. Translate only - never add, explain or drop anything. A line already in English stays u",
+   "provider": "groq"
   },
   {
    "columns": [
@@ -1030,6 +1155,16 @@
    ],
    "prompt_start": "Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value \"\".\nline = the number [n] of the source line that states the value. 'one of' -> that exact value.\nNumber",
    "provider": "gemini"
+  },
+  {
+   "columns": [],
+   "prompt_start": "Translate each line into English. Keep numbers, units, codes, brand, product and place names exactly as written. Translate only - never add, explain or drop anything. A line already in English stays u",
+   "provider": "groq"
+  },
+  {
+   "columns": [],
+   "prompt_start": "Translate each line into English. Keep numbers, units, codes, brand, product and place names exactly as written. Translate only - never add, explain or drop anything. A line already in English stays u",
+   "provider": "groq"
   },
   {
    "columns": [
@@ -1176,6 +1311,11 @@
    "provider": "gemini"
   },
   {
+   "columns": [],
+   "prompt_start": "Translate each line into English. Keep numbers, units, codes, brand, product and place names exactly as written. Translate only - never add, explain or drop anything. A line already in English stays u",
+   "provider": "groq"
+  },
+  {
    "columns": [
     "country of origin",
     "Fragrance Family",
@@ -1234,6 +1374,11 @@
    ],
    "prompt_start": "Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value \"\".\nline = the number [n] of the source line that states the value. 'one of' -> that exact value.\nNumber",
    "provider": "gemini"
+  },
+  {
+   "columns": [],
+   "prompt_start": "Translate each line into English. Keep numbers, units, codes, brand, product and place names exactly as written. Translate only - never add, explain or drop anything. A line already in English stays u",
+   "provider": "groq"
   },
   {
    "columns": [
@@ -1320,6 +1465,11 @@
    "provider": "gemini"
   },
   {
+   "columns": [],
+   "prompt_start": "Translate each line into English. Keep numbers, units, codes, brand, product and place names exactly as written. Translate only - never add, explain or drop anything. A line already in English stays u",
+   "provider": "groq"
+  },
+  {
    "columns": [
     "country of origin",
     "Color",
@@ -1344,6 +1494,11 @@
    ],
    "prompt_start": "Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value \"\".\nline = the number [n] of the source line that states the value. 'one of' -> that exact value.\nNumber",
    "provider": "gemini"
+  },
+  {
+   "columns": [],
+   "prompt_start": "Translate each line into English. Keep numbers, units, codes, brand, product and place names exactly as written. Translate only - never add, explain or drop anything. A line already in English stays u",
+   "provider": "groq"
   },
   {
    "columns": [
@@ -1374,6 +1529,11 @@
    ],
    "prompt_start": "Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value \"\".\nline = the number [n] of the source line that states the value. 'one of' -> that exact value.\nNumber",
    "provider": "gemini"
+  },
+  {
+   "columns": [],
+   "prompt_start": "Translate each line into English. Keep numbers, units, codes, brand, product and place names exactly as written. Translate only - never add, explain or drop anything. A line already in English stays u",
+   "provider": "groq"
   },
   {
    "columns": [
@@ -1408,6 +1568,11 @@
    "provider": "gemini"
   },
   {
+   "columns": [],
+   "prompt_start": "Translate each line into English. Keep numbers, units, codes, brand, product and place names exactly as written. Translate only - never add, explain or drop anything. A line already in English stays u",
+   "provider": "groq"
+  },
+  {
    "columns": [
     "Manufacturer Name",
     "Product Marketing",
@@ -1430,6 +1595,11 @@
    ],
    "prompt_start": "Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value \"\".\nline = the number [n] of the source line that states the value. 'one of' -> that exact value.\nNumber",
    "provider": "gemini"
+  },
+  {
+   "columns": [],
+   "prompt_start": "Translate each line into English. Keep numbers, units, codes, brand, product and place names exactly as written. Translate only - never add, explain or drop anything. A line already in English stays u",
+   "provider": "groq"
   },
   {
    "columns": [
@@ -1547,32 +1717,6 @@
     "Fragrance Top Note",
     "Fragrance Middle Note",
     "Fragrance Base Note"
-   ],
-   "prompt_start": "Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value \"\".\nline = the number [n] of the source line that states the value. 'one of' -> that exact value.\nNumber",
-   "provider": "gemini"
-  },
-  {
-   "columns": [
-    "Alcohol by Volume Value",
-    "Style",
-    "Grape Variety",
-    "Sub region",
-    "Ingredients",
-    "Wine Type",
-    "Vintage Year"
-   ],
-   "prompt_start": "Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value \"\".\nline = the number [n] of the source line that states the value. 'one of' -> that exact value.\nNumber",
-   "provider": "groq"
-  },
-  {
-   "columns": [
-    "Alcohol by Volume Value",
-    "Style",
-    "Grape Variety",
-    "Sub region",
-    "Ingredients",
-    "Wine Type",
-    "Vintage Year"
    ],
    "prompt_start": "Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value \"\".\nline = the number [n] of the source line that states the value. 'one of' -> that exact value.\nNumber",
    "provider": "gemini"
@@ -9109,6 +9253,50 @@
    "by": "groq (saved answer)",
    "checks": [
     [
+     "Alcohol by Volume Value",
+     "{\"line\": 23, \"value\": \"14.5\"}",
+     "NOT USED: '14.5' has no number with an allowed unit"
+    ],
+    [
+     "Style",
+     "{\"line\": 0, \"value\": \"\"}",
+     "empty (not stated)"
+    ],
+    [
+     "Grape Variety",
+     "{\"line\": 5, \"value\": \"Grenache, Rolle, Grenache Noir, Vermentino\"}",
+     "NOT USED: 'Grenache, Rolle, Grenache Noir, Vermentino' is not an allowed value"
+    ],
+    [
+     "Sub region",
+     "{\"line\": 13, \"value\": \"Côtes de Provence\"}",
+     "USED"
+    ],
+    [
+     "Ingredients",
+     "{\"line\": 0, \"value\": \"\"}",
+     "empty (not stated)"
+    ],
+    [
+     "Wine Type",
+     "{\"line\": 18, \"value\": \"Rose Wine\"}",
+     "USED"
+    ],
+    [
+     "Vintage Year",
+     "{\"line\": 3, \"value\": \"2019\"}",
+     "NOT USED: '2019' is not an allowed value"
+    ]
+   ],
+   "key": "3666140031808",
+   "prompt": "Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value \"\".\nline = the number [n] of the source line that states the value. 'one of' -> that exact value.\nNumbers with their unit as written (42 mm, 100 ml).\nPRODUCT: CHATEAU D ESCLANS GARRUS 1.5L MAGNUM\nFIELDS:\n- Alcohol by Volume Value\n- Style one of: Dry|Medium|Sweet (the wine's sweetness: Dry, Medium (off-dry / medium-sweet) or Sweet; 'medium-bodied' is the body, not the style)\n- Grape Variety (every grape the source names, comma-separated)\n- Sub region\n- Ingredients (copy the ingredient list exactly)\n- Wine Type one of: Dessert Wine|Fortified Wine|Light-Bodied Red Wine|Light-Bodied White|Medium-Bodied Red Wine|Red Wine|Rose Wine|Sparkling Wine|White Wine (the colour/kind the source states (red, white, rose, sparkling, fortified, dessert))\n- Vintage Year\nEXAMPLES (other products):\n- line \"Alcohol Percentage: 12.5 Percent\" -> Alcohol by Volume Value: 12.5\n- line \"heinemann-shop.com | Buy Baron Philippe de Rothschild, Mouton Cadet, Héritage, Bordeaux, A\" -> Style: Dry\n- line \"This iconic wine blends Sauvignon Blanc, Sémillon and Muscadelle and is aged in stainless \" -> Grape Variety: Sauvignon Blanc, Sémillon, Muscadelle\n- line \"Wine region: Bordeaux\" -> Sub region: Bordeaux\nSOURCES:\n[1] canawineco.com | 2019 Chateau d'Esclans Garrus Rose 1.5L - Cana Wine Company\n[2] ABV: ABV varies\n[3] Vintage: 2019\n[4] Winery: Chateau d'Esclans\n[5] Grape/Blend: Old-vine Grenache with Rolle\n[6] 2019 Chateau d'Esclans Garrus Rose magnum, 1.5 liters.\n[7] The pinnacle old-vine Grenache and Rolle rosé, fully fermented in new French demi-muids.\n[8] Opulent.\n[9] bovino.de | Château d’Esclans Garrus 0,75 Liter Flasche | Bovino\n[10] category: Château d’Esclans\n[11] Wine type: Still\n[12] Region: Provence\n[13] Wine region: Côtes de Provence\n[14] Content: 750\n[15] Alcohol percentage: 14\n[16] Grape: Grenache Noir, Vermentino\n[17] Vintage: 2023\n[18] Wine colour: Rosé\n[19] More information about Château d’Esclans Garrus 0,75 Liter Flasche This wine is made from grapes of the oldest and highest vineyards of Château d’Esclans.\n[20] It is a powerful and concentrated rosé that can compete with the best white wines and prestige cuvée champagnes.\n[21] Klima & Terroir Stammt von über 9\n[22] amazon.de | Château d'Esclans Garrus Rose 2019 Magnum Bottle 1.5 L 14.5% Vol : Amazon.de: Grocery\n[23] Alcohol content: 14.5 Percent by Volume\n[24] Region of origin: Provence\n[25] Liquid Volume: 1.5 Litres\n[26] Contains: Sulphites\n[27] Château d'Esclans Garrus Rose 2019 Magnum Bottle 1.5 L 14.5% Vol : Amazon.de: Grocery\n[28] millesima.com | Château d'Esclans : Garrus 2021\n[29] Buy Château d'Esclans : Garrus 2021 Wines at Millesima ✅ Careful and fast delivery ✓ Guaranteed provenance\n[30] leclos.net | Buy CHATEAU D'ESCLANS 'GARRUS' in Dubai, UAE\n[31] Le Clos is the retailer for worlds finest wines and spirits offer you to buy CHATEAU D'ESCLANS 'GARRUS' in Dubai, UAE at unbeatable price.\nJSON: {\"fields\":{\"<field>\":{\"value\":\"\",\"line\":0}}}",
+   "provider": "groq",
+   "template": "Wine"
+  },
+  {
+   "by": "groq (saved answer)",
+   "checks": [
+    [
      "country of origin",
      "{\"line\": 0, \"value\": \"\"}",
      "empty (not stated)"
@@ -9213,6 +9401,11 @@
      "empty (not stated)"
     ],
     [
+     "Chain Type",
+     "{\"line\": 0, \"value\": \"\"}",
+     "empty (not stated)"
+    ],
+    [
      "Target Audience",
      "{\"line\": 0, \"value\": \"\"}",
      "empty (not stated)"
@@ -9234,7 +9427,7 @@
     ]
    ],
    "key": "5030202226569",
-   "prompt": "Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value \"\".\nline = the number [n] of the source line that states the value. 'one of' -> that exact value.\nNumbers with their unit as written (42 mm, 100 ml).\nPRODUCT: BUCKLEY RHODIUM PAVE BARREL NECKLACE GN1306\nFIELDS:\n- country of origin (only if a source states where it is made ('Made in ...', 'Swiss Made'))\n- Gender one of: Men|Unisex|Women (who it is for, as stated (men / women / unisex / children))\n- Product Marketing (copy 2-4 sentences of the source's own product description; never write new text)\n- Occasions one of: Anniversary|Baptism|Bar Mitzvah|Birthday|Christening|Christmas|Engagement|Fathers Day|Graduation|Hanukkah|Holiday|Kwanzaa|Mothers Day|Promise Ring|Valentines Day|Wedding\n- Color (the product's colour as stated)\n- Target Audience one of: Baby Boys|Baby Girls|Boys|Bridegrooms|Brides|Bridesmaids|Fathers Of The Bride|Flower Girls|Girls|Groomsmen|Men|Mothers Of The Bride|Ring Bearers|Unisex Adult|Unisex Baby|Unisex Children|Wedding Party Members|Women (the audience the page names)\n- Carat\n- Stone Creation Method\n- Inscription one of: No|Setting|Stone|Stone and Setting\nEXAMPLES (other products):\n- line \"Jewellery color: Golden, White\" -> Color: Golden, White\n- line \"xdmg.it | Collana Pendente Magic, Fiocco di Neve, Finitura Oro 18K Donna Swarovski\" -> Carat: 18K\nSOURCES:\n[1] hnak.com | Buckley London Pavel Barrel Short Necklace GN1306 | Necklace, Buckley London | HNAK\n[2] Shop Buckley London Pavel Barrel Short Necklace GN1306 online from HNAK.\n[3] Wide range of Necklace, Buckley London available at great offers.\n[4] Get an additional discount on your first order\n[5] hnak.com | باكلي لندن قلادة قصيرة بتصميم برميل بافي - GN1306 | السلاسل, باكلي لندن | هنك\n[6] تسوق من باكلي لندن قلادة قصيرة بتصميم برميل بافي - GN1306 عبر الإنترنت من HNAK.\n[7] تتوفر مجموعة كبيرة من السلاسل, باكلي لندن في عروض رائعة.\n[8] احصل على خصم إضافي على طلبك الأول\nJSON: {\"fields\":{\"<field>\":{\"value\":\"\",\"line\":0}}}",
+   "prompt": "Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value \"\".\nline = the number [n] of the source line that states the value. 'one of' -> that exact value.\nNumbers with their unit as written (42 mm, 100 ml).\nPRODUCT: BUCKLEY RHODIUM PAVE BARREL NECKLACE GN1306\nFIELDS:\n- country of origin (only if a source states where it is made ('Made in ...', 'Swiss Made'))\n- Gender one of: Men|Unisex|Women (who it is for, as stated (men / women / unisex / children))\n- Product Marketing (copy 2-4 sentences of the source's own product description; never write new text)\n- Occasions one of: Anniversary|Baptism|Bar Mitzvah|Birthday|Christening|Christmas|Engagement|Fathers Day|Graduation|Hanukkah|Holiday|Kwanzaa|Mothers Day|Promise Ring|Valentines Day|Wedding\n- Color (the product's colour as stated)\n- Chain Type\n- Target Audience one of: Baby Boys|Baby Girls|Boys|Bridegrooms|Brides|Bridesmaids|Fathers Of The Bride|Flower Girls|Girls|Groomsmen|Men|Mothers Of The Bride|Ring Bearers|Unisex Adult|Unisex Baby|Unisex Children|Wedding Party Members|Women (the audience the page names)\n- Carat\n- Stone Creation Method\n- Inscription one of: No|Setting|Stone|Stone and Setting\nEXAMPLES (other products):\n- line \"Jewellery color: Golden, White\" -> Color: Golden, White\n- line \"xdmg.it | Collana Pendente Magic, Fiocco di Neve, Finitura Oro 18K Donna Swarovski\" -> Carat: 18K\nSOURCES:\n[1] hnak.com | Buckley London Pavel Barrel Short Necklace GN1306 | Necklace, Buckley London | HNAK\n[2] Shop Buckley London Pavel Barrel Short Necklace GN1306 online from HNAK.\n[3] Wide range of Necklace, Buckley London available at great offers.\n[4] Get an additional discount on your first order\n[5] hnak.com | Backley London short necklace with barrel Bafi design - GN1306 | Chains, Backley London | Hnak\n[6] Shop Backley London short necklace with barrel Bafi design - GN1306 online from HNAK.\n[7] A large selection of chains, Backley London, is available in great offers.\n[8] Get an extra discount on your first order.\nJSON: {\"fields\":{\"<field>\":{\"value\":\"\",\"line\":0}}}",
    "provider": "groq",
    "template": "Necklaces"
   },
@@ -71561,6 +71754,7 @@
    "BD6": "Red",
    "BD7": "Red",
    "BD9": "Red",
+   "BE10": "23813",
    "BE2": "[Wines and Champagne] Wine Type (324 2008)",
    "BE3": "ID of selected value.\nList of available choices can be found in \"Wine Type\" sheet.",
    "BE5": "23811",
@@ -71589,6 +71783,7 @@
    "BI7": "Bordeaux",
    "BI8": "California",
    "BI9": "Tuscany",
+   "BJ10": "Côtes de Provence",
    "BJ11": "Montrachet",
    "BJ2": "[Wines and Champagne] Sub region (324 2013)",
    "BJ4": "Napa Valley",
@@ -73748,14 +73943,14 @@
     "Alcohol by Volume unit",
     "Alcohol by Volume Value",
     "Style",
-    "Grape Variety",
-    "Sub region"
+    "Grape Variety"
    ],
    "notes": [
     "page not used (no barcode / model code / name on the page): https://premiumcellars.ae/products/ch-d-escln-garrus-1-5ltr?srsltid=AY6E9619C1IP_NAok2sf0T",
     "page not used (a listing / category page): https://prikeshop.lt/brand/chateau-desclans/",
-    "groq: groq: no saved answer (snapshot never calls a model)",
-    "gemini: gemini: no saved answer (snapshot never calls a model)"
+    "groq Alcohol by Volume Value: not used ('14.5' has no number with an allowed unit)",
+    "groq Grape Variety: not used ('Grenache, Rolle, Grenache Noir, Vermentino' is not an allowed value)",
+    "groq Vintage Year: not used ('2019' is not an allowed value)"
    ],
    "pages": 7,
    "rules_filled": 13,
@@ -73824,6 +74019,14 @@
      "source": "https://www.bovino.de/chateau-d-esclans/garrus/a74933",
      "value": "Rose"
     },
+    "57": {
+     "by": "groq (saved answer)",
+     "code": "23813",
+     "method": "llm-groq",
+     "note": "Wine colour: Rosé",
+     "source": "https://www.bovino.de/chateau-d-esclans/garrus/a74933",
+     "value": "Rose Wine"
+    },
     "6": {
      "code": "Chateau d Esclans Garrus Magnum 1.5l",
      "method": "title",
@@ -73837,6 +74040,14 @@
      "note": "Origin: Cotes de Provence, France",
      "source": "https://canawineco.com/products/chateau-desclans-cotes-de-provence-garrus-rose-2019-magnum?srsltid=AY6E962kzAdgHNomcmX15QFY0-LmPCyWqMg8yQG6eJ__w8KuZYM85yfx",
      "value": "Cotes de Provence"
+    },
+    "62": {
+     "by": "groq (saved answer)",
+     "code": "Côtes de Provence",
+     "method": "llm-groq",
+     "note": "Wine region: Côtes de Provence",
+     "source": "https://www.bovino.de/chateau-d-esclans/garrus/a74933",
+     "value": "Côtes de Provence"
     },
     "64": {
      "code": "White peach, wild strawberry, blood orange, hazelnut, crushed stone",
