@@ -1,0 +1,58 @@
+{
+ "key": "3608074195256",
+ "barcode": "3608074195256",
+ "item": "113419952",
+ "desc": "LACOSTE M BILLFOLD COIN NH1112FG 000 0 SS22 BLACK NOS",
+ "template": "Wallets & Money Clips",
+ "collected_at": "2026-12-01 12:23",
+ "pages_tried": 5,
+ "pages": [
+  {
+   "url": "https://www.modalite.net/gb/men/lacoste/wallets/mens-fitzgerald-billfold-in-leather/2135461/",
+   "site": "modalite.net",
+   "identity": "barcode",
+   "info_score": 4,
+   "title": "Lacoste Men's Fitzgerald billfold in leather - 3608074195256",
+   "facts": [
+    [
+     "brand",
+     "Lacoste"
+    ],
+    [
+     "sku",
+     "2135461"
+    ],
+    [
+     "mpn",
+     "3608074195256"
+    ],
+    [
+     "Size",
+     "See the brand website for up-to-date size options."
+    ]
+   ],
+   "description": "Check out the price, stock availability, and discounts of Lacoste Men's Fitzgerald billfold in leather (3608074195256) product! Click to browse now!",
+   "gtins": []
+  },
+  {
+   "url": "https://www.hnak.com/en-sa/lacoste-medium-fg-leather-billfold-wallet-black",
+   "site": "hnak.com",
+   "identity": "barcode",
+   "info_score": 1,
+   "title": "Lacoste Medium FG Leather Billfold Wallet (Black) | Wallets | HNAK",
+   "facts": [
+    [
+     "Note",
+     "Please note that delivery days can be changed according to the seasons."
+    ]
+   ],
+   "description": "Shop Lacoste Medium FG Leather Billfold Wallet (Black) online from HNAK. Wide range of Wallets available at great offers. Get an additional discount on your first order",
+   "gtins": []
+  }
+ ],
+ "notes": [
+  "not fetched: https://www.lacoste.com/dk/3608074195256.html",
+  "not fetched: https://www.laboutiquemaroquinerie.fr/portefeuille/14425-portefeuille-italien-fitzgerald-e",
+  "not this product (the page title names another product): https://trustmate.io/en/p/prm-com-us/product/9B8W-PFM047_99X/lacoste-leather-wallet"
+ ]
+}

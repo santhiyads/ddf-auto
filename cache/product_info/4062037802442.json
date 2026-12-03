@@ -1,0 +1,54 @@
+{
+ "key": "4062037802442",
+ "barcode": "4062037802442",
+ "item": "114483957",
+ "desc": "MB MST WALLET 6CC 2VIEWPOCKETS BK 198314",
+ "template": "Wallets & Money Clips",
+ "collected_at": "2026-12-01 14:13",
+ "pages_tried": 6,
+ "pages": [
+  {
+   "url": "https://gioielleriacola.it/en/products/montblanc-portafogli-meisterstuck-6-scomparti-nero-198314?srsltid=AY6E960h44tL2mWX2HsoMXwjnsw21Wxserx2Gbg_kWq3Vn0_gN_ssNG5",
+   "site": "gioielleriacola.it",
+   "identity": "barcode",
+   "info_score": 3,
+   "title": "Montblanc Meisterstück Wallet 6cc Black - 198314\n– Gioielleria Cola",
+   "facts": [
+    [
+     "brand",
+     "Montblanc"
+    ],
+    [
+     "sku",
+     "4062037802442"
+    ],
+    [
+     "Venditore",
+     "Montblanc - SKU: 4062037802442"
+    ],
+    [
+     "In stock",
+     "1"
+    ]
+   ],
+   "description": "The Meisterstück wallet is crafted from black leather with a high Montblanc shine. It holds up to six credit cards in the dedicated slots, and banknotes and personal documents in the two view pockets. Details MATERIAL Cowhide leather LEATHER European cowhide leather with unique Montblanc shine COLOR Black LINING Jacquard interior with Montblanc branding DIMENSIONS 110 x 10 x 90 mm FINISHES/EMBLEM Our craftsmen center our emblems by hand, one by one. The emblem is perfectly centered, but applying manual pressure with the machine may shift. This does not affect the aesthetics of the product and cannot be accepted as a complaint under our policy.",
+   "gtins": []
+  },
+  {
+   "url": "https://www.jomashop.com/montblanc-meisterstuck-6cc-leather-wallet-198314.html?srsltid=AY6E962yxQD18joMIDqCnY8k0Fo34lgZCdOtRe4jRO8jeX32tBRkNXrM",
+   "site": "jomashop.com",
+   "identity": "model",
+   "info_score": 0,
+   "title": "Montblanc Meisterstuck 6cc Leather Wallet",
+   "facts": [],
+   "description": "Shop for Meisterstuck 6cc Leather Wallet by Montblanc at JOMASHOP.",
+   "gtins": []
+  }
+ ],
+ "notes": [
+  "not fetched: https://www.kennametal.com/in/en/products/p.3753822.html",
+  "not this product (the page title names another product): https://www.jiomart.com/p/groceries/adore-pro-neomaxx-2-in-1-characterhood-stainless-steel",
+  "not this product (the page title names another product): https://hindware.com/p/bath/flora-prime-angular-stop-cock-2-in-1-advance",
+  "not fetched: https://www.nykaa.com/matra-reusable-shower-caps-colour-may-vary/p/15702114"
+ ]
+}

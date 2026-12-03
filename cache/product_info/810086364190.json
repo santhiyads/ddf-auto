@@ -1,0 +1,459 @@
+{
+ "key": "810086364190",
+ "barcode": "810086364190",
+ "item": "122138197",
+ "desc": "SATECHI USB-C SNAP HUB BLUSH ST-HUSNP",
+ "template": "Blushes & Bronzers",
+ "collected_at": "2026-12-01 13:58",
+ "pages_tried": 5,
+ "pages": [
+  {
+   "url": "https://www.abt.com/Satechi-6-in-1-USB-C-Snap-Hub-in-Blush-STHUSNP/p/246959.html",
+   "site": "abt.com",
+   "identity": "barcode",
+   "info_score": 5,
+   "title": "Satechi 6-in-1 USB-C Snap Hub ST-HUSNP | Abt Electronics",
+   "facts": [
+    [
+     "brand",
+     "Satechi"
+    ],
+    [
+     "color",
+     "Pink"
+    ],
+    [
+     "weight",
+     "0.07"
+    ],
+    [
+     "gtin13",
+     "0810086364190"
+    ],
+    [
+     "sku",
+     "ST-HUSNP"
+    ],
+    [
+     "mpn",
+     "ST-HUSNP"
+    ],
+    [
+     "model",
+     "ST-HUSNP"
+    ],
+    [
+     "category",
+     "Electronics > Electronics Accessories > Cables"
+    ],
+    [
+     "Type",
+     "Adapter"
+    ],
+    [
+     "Adapter Type",
+     "USB-C to Multiport"
+    ],
+    [
+     "Connector Type (End 1)",
+     "USB-C"
+    ],
+    [
+     "Gender (End 1)",
+     "Male"
+    ],
+    [
+     "Gender (End 2)",
+     "Female"
+    ],
+    [
+     "In the Box",
+     "USB-C Snap Hub, User Manual"
+    ],
+    [
+     "Braided",
+     ""
+    ],
+    [
+     "Power Delivery",
+     "45"
+    ],
+    [
+     "Port(s)",
+     "2 x USB 3.2 Gen 1, Up to 5Gbps, 1 x USB-C PD Port, 1 x USB-C Data Port, 1 x USB-A Data Port, 1 x SD Card Reader, 1 x Micro SD Card Reader, 1 x HDMI Port:"
+    ],
+    [
+     "Parts Warranty",
+     "1 Year Limited"
+    ],
+    [
+     "Labor Warranty",
+     "1 Year Limited"
+    ],
+    [
+     "Unit Weight",
+     "0.07"
+    ],
+    [
+     "Package Weight",
+     "1"
+    ],
+    [
+     "Height",
+     "0.39"
+    ],
+    [
+     "Width",
+     "1.43"
+    ],
+    [
+     "Depth",
+     "3.95"
+    ],
+    [
+     "Package Size HxWxL",
+     "[{'@type': 'QuantitativeValue', 'name': 'Height', 'value': 1, 'unitCode': 'INH', 'unitText': 'in'}, {'@type': 'QuantitativeValue', 'name': 'Width', 'value': 4, 'unitCode': 'INH', 'unitText': 'in'}, {'@type': 'QuantitativeValue', 'name': 'Length', 'value': 6, 'unitCode': 'INH', 'unitText': 'in'}]"
+    ],
+    [
+     "color",
+     "Blue"
+    ],
+    [
+     "gtin13",
+     "0810086364176"
+    ],
+    [
+     "sku",
+     "ST-HUSNB"
+    ],
+    [
+     "color",
+     "Green"
+    ],
+    [
+     "gtin13",
+     "0810086364183"
+    ],
+    [
+     "sku",
+     "ST-HUSNY"
+    ],
+    [
+     "color",
+     "Silver"
+    ],
+    [
+     "gtin13",
+     "0810086364169"
+    ],
+    [
+     "sku",
+     "ST-HUSNS"
+    ],
+    [
+     "Your Price",
+     "$44.99"
+    ],
+    [
+     "California customers",
+     "Proposition 65 WARNING"
+    ],
+    [
+     "WARNING",
+     "Cancer and Reproductive Harm www.P65Warnings.ca.gov"
+    ],
+    [
+     "Model",
+     "ST-HXRAJM"
+    ],
+    [
+     "Model",
+     "ST-HUSNY"
+    ],
+    [
+     "Model",
+     "ST-HUSNB"
+    ],
+    [
+     "Model",
+     "ST-HUSNS"
+    ],
+    [
+     "Model",
+     "ST-TC2N1USB31AM"
+    ],
+    [
+     "Your Price",
+     "$39.99"
+    ],
+    [
+     "https",
+     "//www.abt.com/Satechi-6-in-1-USB-C-Snap-Hub-in-Blush-STHUSNP/p/246959.html"
+    ],
+    [
+     "Subtotal",
+     "$0.00"
+    ],
+    [
+     "Shipping",
+     "$0.00"
+    ]
+   ],
+   "description": "Expand your MacBook’s connectivity with the Satechi USB-C Snap Hub, a slim, flush-fitting adapter that turns two USB-C ports into six essential connections. Designed for a clean, travel-friendly setup, this compact hub adds 4K/60Hz HDMI, USB-A and USB-C data ports, SD and microSD card readers, and USB-C Power Delivery passthrough charging. Perfect for creators, students and professionals, the Satechi USB-C Snap Hub makes it easy to connect an external display, transfer files, access memory cards and keep your device charged—all from one sleek accessory built to complement your MacBook.",
+   "gtins": [
+    "810086364169",
+    "810086364176",
+    "810086364183",
+    "810086364190"
+   ]
+  },
+  {
+   "url": "https://www.amazon.in/Satechi-MacBook-pass-through-charging-compatible/dp/B0H5NRWTPW",
+   "site": "amazon.in",
+   "identity": "barcode",
+   "info_score": 4,
+   "title": "Satechi 6-in-2 USB-C Snap Hub, 4K/60Hz HDMI, for MacBook Neo, Blush | USB hub, 45W PD pass-through charging, SD & microSD card readers, 5 Gbps Type-A/Type-C data, Not compatible with Windows - Buy Sat",
+   "facts": [
+    [
+     "Brand",
+     "SATECHI"
+    ],
+    [
+     "Colour",
+     "Blush"
+    ],
+    [
+     "Hardware Interface",
+     "HDMI, MicroSD, USB 3.0, USB Type C"
+    ],
+    [
+     "Compatible Devices",
+     "MacBook Neo 13-inch (2026), MacBook Pro 14/16-inch (2026 M5/M4/M3/M2/M1), MacBook Air 13/15-inch (2026 M5/M4/M3/M2/M1). Not compatible with Windows devices. See more"
+    ],
+    [
+     "Total USB Ports",
+     "3"
+    ],
+    [
+     "Compatible Devices",
+     "MacBook Neo 13-inch (2026), MacBook Pro 14/16-inch (2026 M5/M4/M3/M2/M1), MacBook Air 13/15-inch (2026 M5/M4/M3/M2/M1). Not compatible with Windows devices."
+    ],
+    [
+     "Data Transfer Rate",
+     "5 Gigabits Per Second"
+    ],
+    [
+     "Number of Ports",
+     "6"
+    ],
+    [
+     "Operating System",
+     "macOS"
+    ],
+    [
+     "Item Dimensions L x W x H",
+     "10L x 2.9W x 1H Centimeters"
+    ],
+    [
+     "Item Weight Unit of Measure",
+     "32 Grams"
+    ],
+    [
+     "Brand Name",
+     "SATECHI"
+    ],
+    [
+     "Number of Packs",
+     "1"
+    ],
+    [
+     "Item Highlight",
+     "USB hub, 45W PD pass-through charging, SD & microSD card readers, 5 Gbps Type-A/Type-C data, Not compatible with Windows"
+    ],
+    [
+     "Manufacturer",
+     "Satechi"
+    ],
+    [
+     "UPC",
+     "810086364190"
+    ],
+    [
+     "Number of Items",
+     "1"
+    ],
+    [
+     "Unit Count",
+     "1.0 Count"
+    ],
+    [
+     "Country of Origin",
+     "USA"
+    ],
+    [
+     "Importer Contact Information",
+     "Satechi"
+    ],
+    [
+     "Model Number",
+     "MN26STD01"
+    ],
+    [
+     "Packer Contact Information",
+     "Satechi"
+    ],
+    [
+     "Manufacturer Part Number",
+     "ST-HUSNP"
+    ],
+    [
+     "Best Sellers Rank",
+     "#8,908 in Computers & Accessories ( See Top 100 in Computers & Accessories ) #143 in USB Hubs"
+    ],
+    [
+     "ASIN",
+     "B0H5NRWTPW"
+    ],
+    [
+     "Customer Reviews",
+     "4.3 4.3 out of 5 stars (206) 4.3 out of 5 stars"
+    ],
+    [
+     "EMAIL DELIVERY ONLY",
+     "Download your extended warranty certificate by sharing your device details. The link is available under buyer/seller messages at www.amazon.in/msg and is also sent to your Amazon registered email ID"
+    ],
+    [
+     "REPAIR OR REPLACEMENT GUARANTEE",
+     "We will either repair your device or give a replacement. The replacement device will be provided at the discretion of Onsitego on the basis of the depreciated value of your device"
+    ],
+    [
+     "HASSLE-FREE SERVICE",
+     "‘No Questions Asked’ Repair Policy | Zero-Paperwork Claims Process | Free Pick & Drop or At-Home Service"
+    ],
+    [
+     "LIMIT OF LIABILITY",
+     "Onsitego liability is limited to the depreciated value of the device as detailed in our T&C document"
+    ],
+    [
+     "HIGH-QUALITY REPAIRS",
+     "Service by Onsitego authorised service engineers with high-quality spare parts every single time."
+    ],
+    [
+     "EASY TO REQUEST SERVICE",
+     "Download the Onsitego app to raise a repair request within 10 seconds or visit our website. You can also call us or chat with us on 99205 99206"
+    ],
+    [
+     "Quantity",
+     "1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 Quantity: 1"
+    ],
+    [
+     "Quantity",
+     "1"
+    ],
+    [
+     "This item",
+     "Satechi 6-in-2 USB-C Snap Hub, 4K/60Hz HDMI, for MacBook Neo, Blush | USB hub, 45W PD pass-through charging, SD & microSD card readers, 5 Gbps Type-A/Type-C data, Not compatible with Windows"
+    ],
+    [
+     "Total price",
+     "$00 $ 0 0"
+    ],
+    [
+     "State",
+     "Please select province Please select province"
+    ],
+    [
+     "Colour",
+     "Citrus"
+    ],
+    [
+     "Colour",
+     "Indigo"
+    ],
+    [
+     "One-time purchase",
+     "₹3,935.18 44% Savings"
+    ],
+    [
+     "One-time purchase",
+     "₹3,935.18"
+    ],
+    [
+     "List Price",
+     "₹6,999.00"
+    ]
+   ],
+   "description": "Amazon.in: Buy Satechi 6-in-2 USB-C Snap Hub, 4K/60Hz HDMI, for MacBook Neo, Blush | USB hub, 45W PD pass-through charging, SD & microSD card readers, 5 Gbps Type-A/Type-C data, Not compatible with Windows online at low price in India on Amazon.in. Check out Satechi 6-in-2 USB-C Snap Hub, 4K/60Hz HDMI, for MacBook Neo, Blush | USB hub, 45W PD pass-through charging, SD & microSD card readers, 5 Gbps Type-A/Type-C data, Not compatible with Windows reviews, ratings, features, specifications and more at Amazon.in",
+   "gtins": []
+  },
+  {
+   "url": "https://www.jbhifi.com.au/products/satechi-usb-c-snap-hub-blush",
+   "site": "jbhifi.com.au",
+   "identity": "barcode",
+   "info_score": 3,
+   "title": "Satechi USB-C Snap Hub (Blush) - JB Hi-Fi",
+   "facts": [
+    [
+     "brand",
+     "SATECHI"
+    ],
+    [
+     "gtin",
+     "810086364190"
+    ],
+    [
+     "sku",
+     "909069"
+    ],
+    [
+     "category",
+     "Hubs & docks"
+    ],
+    [
+     "Product Width (mm)",
+     "290"
+    ],
+    [
+     "Product Depth (mm)",
+     "10"
+    ],
+    [
+     "Product Height (mm)",
+     "100"
+    ],
+    [
+     "Mac compatible",
+     "False"
+    ],
+    [
+     "Rechargeable",
+     "False"
+    ],
+    [
+     "Model",
+     "ST-HUSNP SKU: 909069"
+    ],
+    [
+     "Connections",
+     "Supports 4K/60Hz HDMI display with 45W pass-through charging"
+    ],
+    [
+     "Compatibility",
+     "Built for MacBook Neo with a flush dual-connector design"
+    ],
+    [
+     "Design feature",
+     "Color-matched aluminum finish blends seamlessly with MacBook Neo"
+    ]
+   ],
+   "description": "Key FeaturesBuilt for MacBook Neo with a flush dual-connector designExpands two USB-C ports into six essential connectionsSupports 4K/60Hz HDMI display with 45W pass-through chargingIncludes USB-A and USB-C ports with 5Gbps data transferFeatures UHS-I SD and microSD card readers up to 104MB/sColor-matched aluminum finish blends seamlessly with MacBook Neo",
+   "gtins": [
+    "810086364190"
+   ]
+  }
+ ],
+ "notes": [
+  "not fetched: https://www.bhphotovideo.com/c/product/1980173-REG/satechi_st_husnp_usb_c_snap_hub_blush.h",
+  "not fetched: https://www.microcenter.com/product/713486/satechi-usb-c-snap-hub-blush"
+ ]
+}

@@ -1,0 +1,64 @@
+{
+ "key": "6959144069265",
+ "barcode": "6959144069265",
+ "item": "118295493",
+ "desc": "PROMATE COMPACT MULTI-LEVEL FOLDING LAPTOP STAND FOR UP TO 17.3\" LAPTOPS FOLDIX.GREY",
+ "template": "Laptops",
+ "collected_at": "2026-12-01 12:49",
+ "pages_tried": 3,
+ "pages": [
+  {
+   "url": "https://jomla.ae/ar/product/promate-foldix-adjustable-folding-laptop-stand-for-17-3-6-angle-ergonomic-elevation-20kg-load-capacity-ultra-compact-aluminum-build-non-slip-silicone-for-laptop-tablet-phone-grey/?srsltid=AY6E961VezU56iOx6vZAf615U-JI5jzf0Zl_OhILU8WWrBU867rAdnpy",
+   "site": "jomla.ae",
+   "identity": "barcode",
+   "info_score": 2,
+   "title": "اطلب حامل لابتوب قابل للطي قابل للتعديل حتى 17.3 بوصة من بروميت Promate Foldix Adjustable Folding Laptop Stand | Jomla.ae",
+   "facts": [
+    [
+     "brand",
+     "promate"
+    ],
+    [
+     "gtin",
+     "06959144"
+    ],
+    [
+     "sku",
+     "FoldiX.Grey"
+    ],
+    [
+     "mpn",
+     "FoldiX.Grey"
+    ],
+    [
+     "الفئة :",
+     "طاولة لاب توب"
+    ],
+    [
+     "العلامة التجارية :",
+     "بروميت"
+    ],
+    [
+     "رقم الموديل :",
+     "FoldiX.Grey"
+    ],
+    [
+     "باركود :",
+     "6959144069265"
+    ],
+    [
+     "رقم المنتج :",
+     "4603802"
+    ]
+   ],
+   "description": "استمتع بتنظيم مساحة عملك بكفاءة مع حامل لابتوب بتصميم فائق النحافة من الألومنيوم من بروميت Promate Foldix Adjustable Folding Laptop Stand، يوفّر رفعاً مريحاً...",
+   "gtins": [
+    "6959144"
+   ]
+  }
+ ],
+ "notes": [
+  "not fetched: https://goldentech.com.sa/en/promate-foldix-ultra-portable-multi-angle-laptop-stand.html?s",
+  "not fetched: https://aldahmani.sa/ar/promate-foldix-portable-adjustable-aluminum-laptop-stand/p10920271"
+ ]
+}

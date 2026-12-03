@@ -1,0 +1,121 @@
+{
+ "key": "309975316711",
+ "barcode": "309975316711",
+ "item": "",
+ "desc": "REVLON COLORSTAY OVERTIME LIPCOLOR LIPSTICK UNENDING RED 480",
+ "template": "Lipstick",
+ "collected_at": "2026-12-01 13:21",
+ "pages_tried": 3,
+ "pages": [
+  {
+   "url": "https://www.revlon.co.za/products/colorstay-overtime-lipcolor-liquid-lipstick?srsltid=AY6E961P_Gd-ozzzdNEumxn_0ROvxXUeYFep5OahXDpjxBM1mT1vqV7Z",
+   "site": "revlon.co.za",
+   "identity": "barcode",
+   "info_score": 3,
+   "title": "ColorStay Overtime™ LipColor, Moisturizing Lip Makeup\n– Revlon South Africa",
+   "facts": [
+    [
+     "brand",
+     "ColorStay"
+    ],
+    [
+     "category",
+     "Liquid Lipstick"
+    ],
+    [
+     "sku",
+     "309979380381"
+    ],
+    [
+     "mpn",
+     "4DD8DB9DC70C414A88E0D4A3BBB5F243"
+    ],
+    [
+     "sku",
+     "309979380022"
+    ],
+    [
+     "sku",
+     "309979380329"
+    ],
+    [
+     "sku",
+     "309974244589"
+    ],
+    [
+     "sku",
+     "309979380046"
+    ],
+    [
+     "sku",
+     "309979380527"
+    ],
+    [
+     "sku",
+     "309979380282"
+    ],
+    [
+     "sku",
+     "309979380145"
+    ],
+    [
+     "sku",
+     "309975316711"
+    ],
+    [
+     "Forget touch-ups",
+     "This transfer-proof, kiss-proof lip color won't let you down. The color is vibrant, and the formula stays put for up to 16 hours (so, basically, your entire day) without smudging"
+    ],
+    [
+     "Our promise",
+     "You get color that never feels dry, bleeds, or feathers"
+    ]
+   ],
+   "description": "Create a stunning look with our ColorStay Overtime™ LipColor. Available in 24 shades this all day, comfortable color comes with a conditioning topcoat for ultimate moisture and shine.",
+   "gtins": []
+  },
+  {
+   "url": "https://www.revlon.it/products/revlon-colorstay-overtime-lipcolor",
+   "site": "revlon.it",
+   "identity": "barcode",
+   "info_score": 3,
+   "title": "ColorStay Overtime™ LipColor, Moisturizing Lip Makeup\n– Revlon Italy",
+   "facts": [
+    [
+     "brand",
+     "Revlon Italy"
+    ],
+    [
+     "sku",
+     "309979380381"
+    ]
+   ],
+   "description": "Create a stunning look with our ColorStay Overtime™ LipColor. Available in 24 shades this all day, comfortable color comes with a conditioning topcoat for ultimate moisture and shine.",
+   "gtins": []
+  },
+  {
+   "url": "https://eshop.lrdist.com/products/revlon-colorstay-overtime-lipcolor-black-cherry-0-07-fl-oz",
+   "site": "eshop.lrdist.com",
+   "identity": "barcode",
+   "info_score": 3,
+   "title": "REVLON ColorStay Overtime Lipcolor - 500 Black Cherry – L&R eShop",
+   "facts": [
+    [
+     "brand",
+     "REVLON"
+    ],
+    [
+     "sku",
+     "LR-319411"
+    ],
+    [
+     "Subtotal",
+     "$0 00 USD"
+    ]
+   ],
+   "description": "Experience flawless color that lasts all day with REVLON ColorStay Overtime Lipcolor. This dual-ended formula delivers rich, vibrant pigment that resists smudging, transfer, and fading for up to 16 hours—no touch-ups needed. The creamy liquid color glides on effortlessly while the glossy topcoat infuses your lips with moisture from vitamin E, chamomile, and soy extract. Say goodbye to dry, bleeding lips and hello to a polished finish that stays true from morning through night.",
+   "gtins": []
+  }
+ ],
+ "notes": []
+}

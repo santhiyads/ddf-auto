@@ -1,0 +1,10 @@
+pandas>=2.0
+openpyxl>=3.1
+selenium>=4.20
+requests>=2.31
+beautifulsoup4>=4.12
+Pillow>=10.0
+python-dotenv>=1.0
+undetected-chromedriver>=3.5.5
+streamlit>=1.57
+XlsxWriter>=3.0

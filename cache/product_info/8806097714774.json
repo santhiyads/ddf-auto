@@ -1,0 +1,37 @@
+{
+ "key": "8806097714774",
+ "barcode": "8806097714774",
+ "item": "118263713",
+ "desc": "SAMSUNG GALAXY TAB S11 ULTRA 12/256GB WIFI GRAY SM-X930NZAAMEA",
+ "template": "Tablet Computers",
+ "collected_at": "2026-12-01 15:14",
+ "pages_tried": 2,
+ "pages": [
+  {
+   "url": "https://www.hnak.com/en-sa/samsung-galaxy-tab-s11-ultra-14-6-inch-wi-fi-gray-12gb-256gb",
+   "site": "hnak.com",
+   "identity": "barcode",
+   "info_score": 1,
+   "title": "Samsung Galaxy Tab S11 Ultra 14-6-inch Wi-Fi Gray (12GB, 256GB) | Samsung Tablets, Tablets Offers | HNAK",
+   "facts": [
+    [
+     "Note",
+     "Please note that delivery days can be changed according to the seasons."
+    ]
+   ],
+   "description": "Shop Samsung Galaxy Tab S11 Ultra 14-6-inch Wi-Fi Gray (12GB, 256GB) online from HNAK. Wide range of Samsung Tablets, Tablets Offers available at great offers. Get an additional discount on your first order",
+   "gtins": []
+  },
+  {
+   "url": "https://www.hnak.com/ar-sa/samsung-galaxy-tab-s11-ultra-14-6-inch-wi-fi-gray-12gb-256gb",
+   "site": "hnak.com",
+   "identity": "barcode",
+   "info_score": 1,
+   "title": "سامسونج تابلت جالكسي تاب إس 11 الترا اتصال واي فاي (12 جيجا بايت، 256 جيجا بايت) - رمادي - 14.6 بوصة - رمادي  | تابلت سامسونج, عروض التابلت | هنك",
+   "facts": [],
+   "description": "تسوق من سامسونج تابلت جالكسي تاب إس 11 الترا اتصال واي فاي (12 جيجا بايت، 256 جيجا بايت) - رمادي - 14.6 بوصة - رمادي عبر الإنترنت من HNAK. تتوفر مجموعة كبيرة من تابلت سامسونج, عروض التابلت في عروض رائعة. احصل على خصم إضافي على طلبك الأول",
+   "gtins": []
+  }
+ ],
+ "notes": []
+}

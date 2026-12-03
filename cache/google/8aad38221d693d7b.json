@@ -1,0 +1,40 @@
+{
+  "query": "SASSICAIA TENUTA SAN GUIDO 2019 site:tenutasanguido.com",
+  "results": [
+    {
+      "snippet": "Tenuta San Guido https://www.tenutasanguido.com › sassicaia-2019-en",
+      "title": "Bolgheri Sassicaia DOC 2019",
+      "url": "https://www.tenutasanguido.com/en/sassicaia-2019-en",
+      "engine": "google",
+      "rank": 1
+    },
+    {
+      "snippet": "Tenuta San Guido https://www.tenutasanguido.com › sassicaia-en",
+      "title": "Bolgheri Sassicaia",
+      "url": "https://www.tenutasanguido.com/en/sassicaia-en",
+      "engine": "google",
+      "rank": 2
+    },
+    {
+      "snippet": "Tenuta San Guido https://www.tenutasanguido.com › guidalberto-2019-en",
+      "title": "Guidalberto 2019",
+      "url": "https://www.tenutasanguido.com/en/guidalberto-2019-en",
+      "engine": "google",
+      "rank": 3
+    },
+    {
+      "snippet": "Tenuta San Guido https://www.tenutasanguido.com › le-difese-en",
+      "title": "Le Difese",
+      "url": "https://www.tenutasanguido.com/en/le-difese-en",
+      "engine": "google",
+      "rank": 4
+    },
+    {
+      "snippet": "Tenuta San Guido https://www.tenutasanguido.com › razza-dormello-olgia...",
+      "title": "The stable",
+      "url": "https://www.tenutasanguido.com/en/razza-dormello-olgiata-en",
+      "engine": "google",
+      "rank": 5
+    }
+  ]
+}

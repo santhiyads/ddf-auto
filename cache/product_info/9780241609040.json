@@ -1,0 +1,31 @@
+{
+ "key": "9780241609040",
+ "barcode": "9780241609040",
+ "item": "",
+ "desc": "DANIEL GOLEMAN OPTIMAL 63",
+ "template": "Books",
+ "collected_at": "2026-12-01 12:20",
+ "pages_tried": 4,
+ "pages": [
+  {
+   "url": "https://www.goodreads.com/en/book/show/127823707-optimal",
+   "site": "goodreads.com",
+   "identity": "name",
+   "info_score": 1,
+   "title": "Optimal: How to Sustain Personal and Organizational Excellence Every Day ― A Look at Performance and Mindset by Daniel Goleman | Goodreads",
+   "facts": [
+    [
+     "Optimal",
+     "How to Sustain Personal and Organizational Excellence Every Day ― A Look at Performance and Mindset"
+    ]
+   ],
+   "description": "Read 74 reviews from the world’s largest community for readers. In his groundbreaking #1 bestseller Emotional Intelligence, Daniel Goleman revolutionized h…",
+   "gtins": []
+  }
+ ],
+ "notes": [
+  "not fetched: https://www.dsm.ma/shop/9780241609040-optimal-how-to-sustain-excellence-every-day-136339?s",
+  "not fetched: https://www.amazon.com/Optimal-Sustain-Personal-Organizational-Excellence/dp/0063279762",
+  "not fetched: https://onlinelibrary.wiley.com/doi/full/10.1002/ltl.20813"
+ ]
+}

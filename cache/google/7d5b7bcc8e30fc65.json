@@ -1,0 +1,40 @@
+{
+  "query": "9780743449694",
+  "results": [
+    {
+      "snippet": "118.185.210 http://118.185.210.241 › cgi-bin › koha › opac-detail",
+      "title": "Six Days Bowen, Jeremy - Anna Centenary Library catalog",
+      "url": "http://118.185.210.241:8001/cgi-bin/koha/opac-detail.pl?biblionumber=579015&query_desc=pl%3A%22U.K%22%20and%20((%20(allrecords%2CAlwaysMatches%3D'')%20and%20(not-onloan-count%2Cst-numeric%20%3E%3D%201)%20and%20(lost%2Cst-numeric%3D0)%20))%20and%20location%3A7B%20and%20itype%3AENGLISH",
+      "engine": "google",
+      "rank": 1
+    },
+    {
+      "snippet": "AbeBooks https://www.abebooks.com › 9780743449694 › plp The Six-Day War was an extraordinary human drama. It swept up a generation of Israelis and Arabs whose children still cannot live peacefully in the world ... 4.1(642) · Free 30-day returns",
+      "title": "Six Days: How the 1967 War Shaped the Middle East",
+      "url": "https://www.abebooks.com/9780743449694/Days-1967-Shaped-Middle-East-074344969X/plp",
+      "engine": "google",
+      "rank": 2
+    },
+    {
+      "snippet": "Booktopia https://www.booktopia.com.au › ... › History How the 1967 War Shaped the Middle East by Jeremy Bowen. Book $30.99 eBook $16.99. ISBN: 9780743449694. Published: 2nd August 2004 Format: Paperback Language: ... A$30.99",
+      "title": "Six Days by Jeremy Bowen | How the 1967 War Shaped ...",
+      "url": "https://www.booktopia.com.au/six-days-jeremy-bowen/book/9780743449694.html?srsltid=AY6E962KWH2ii4UqmCu5Uep_o8yL-qght8uQ0BAakVVpQ-cPW0XQn-oR",
+      "engine": "google",
+      "rank": 3
+    },
+    {
+      "snippet": "Biblio UK https://biblio.co.uk › Greener Books Ltd 2 Aug 2004 — Six Days: How the 1967 War Shaped the Middle East by Jeremy Bowen (ISBN: 9780743449694) 08/02/2004. Paperback. Used; Good. ISBN 9780743449694 £3.99 · In stock · 30-day returns",
+      "title": "Six Days: How the 1967 War Shaped the Middle East by ...",
+      "url": "https://biblio.co.uk/book/six-days-how-1967-war-shaped/d/899826358",
+      "engine": "google",
+      "rank": 4
+    },
+    {
+      "snippet": "World of Books https://www.worldofbooks.com › ... › History Books",
+      "title": "Six Days By Jeremy Bowen",
+      "url": "https://www.worldofbooks.com/en-gb/products/six-days-book-jeremy-bowen-9780743449694",
+      "engine": "google",
+      "rank": 5
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+ "key": "9009657543404",
+ "barcode": "9009657543404",
+ "item": "121883340",
+ "desc": "SWAROVSKI UNA:PEND CUSHION CRY/RHS 5754340",
+ "template": "Necklaces",
+ "collected_at": "2026-12-01 15:29",
+ "pages_tried": 5,
+ "pages": [
+  {
+   "url": "https://www.jomashop.com/swarovski-una-angelic-pendant-cushion-cut-white-rhodium-plated-5754340.html?srsltid=AY6E960K0GdVnDMDCglf958rAV7QsgHna6P_AoBCgD-l-ZMOJjhHmisX",
+   "site": "jomashop.com",
+   "identity": "model",
+   "info_score": 0,
+   "title": "Swarovski Una Angelic Pendant, Cushion Cut, White, Rhodium Plated",
+   "facts": [],
+   "description": "Shop for Una Angelic Pendant, Cushion Cut, White, Rhodium Plated by Swarovski at JOMASHOP.",
+   "gtins": []
+  }
+ ],
+ "notes": [
+  "not fetched: https://www.argos.co.uk/product/9519255",
+  "not fetched: https://www.very.co.uk/swarovski-una-angelic-pendant-silver/1601336938.prd",
+  "not fetched: https://www.ditur.com/swarovski-una-angelic-5754340",
+  "not fetched: https://www.littlewoods.com/swarovski-una-angelic-pendant-silver/1601336938.prd"
+ ]
+}

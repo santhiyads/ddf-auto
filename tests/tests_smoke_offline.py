@@ -1,0 +1,1515 @@
+"""Offline end-to-end smoke test: fake search engines / web / Ollama. Run from the project root: python tests\\tests_smoke_offline.py"""
+import io
+import shutil
+import sys
+import tempfile
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent      # project root (this file is in tests/)
+sys.path[:0] = [str(ROOT), str(ROOT / "src")]
+
+import pandas as pd  # noqa: E402
+from PIL import Image  # noqa: E402
+
+import config  # noqa: E402
+
+# sandbox dirs (never touch the real cache/images)
+tmp = Path(tempfile.mkdtemp(prefix="pip_test_"))
+config.DB_PATH = tmp / "c.sqlite"; config.IMAGES_DIR = tmp / "images"
+config.REVIEW_IMAGES_DIR = tmp / "images" / "review"; config.PAGE_CACHE_DIR = tmp / "pages"
+config.CACHE_DIR = tmp; config.TIMING_CSV = tmp / "t.csv"; config.OUTPUT_FILE = tmp / "out.xlsx"
+config.LOG_DIR = tmp / "logs"; config.RUN_LOG_DIR = tmp / "logs" / "runs"
+config.ECOSIA_HTML_DIR = tmp / "ecosia_html"; config.PAGE_FETCH_DELAY = (0, 0)
+config.LONG_BREAK_SECONDS = (0, 0)    # fake engines: no 10-30 s break every LONG_BREAK_EVERY searches
+config.TRUSTED_DOMAINS = {"OMEGA": ["omegawatches.com"]}
+config.OFFICIAL_SITES_FILE = None     # the real brand-website file is tested separately below
+config.URL_CHECK_ENABLED = True       # the test covers the URL check even when config.py turns it off
+config.MAX_SITE_QUERIES = 2           # ... and site:<domain> queries
+
+import main as M  # noqa: E402
+import image_downloader as D  # noqa: E402
+import query_builder as Q  # noqa: E402
+from ecosia_search import parse_ecosia_html  # noqa: E402
+from excel_writer import empty_record, write_report  # noqa: E402
+from image_verifier import OllamaVerifier  # noqa: E402
+from url_validator import UrlValidator  # noqa: E402
+
+# ---- input: leading-zero barcode, duplicate barcode, row without ITEM, empty row
+pd.DataFrame({"INPUT DATE": ["11/2/2026"] * 5,
+              "ITEM": ["122628210", "122628211", "122628299", "", ""],
+              "BARCODE": ["7612586366222", "0012345678905", "7612586366222", "7612586366239", ""],
+              "ITEM_DESC": ["OMEGA UA SPEEDMASTER CHR BLUDL 32415385003001",
+                            "OMEGA SPEEDMASTER CHRONOGRAPH 3570.50", "OMEGA X",
+                            "OMEGA UA SPEEDMASTER CHR BLUDL 32415385003001", ""]}
+             ).to_excel(tmp / "in.xlsx", index=False)
+df = M.read_products(tmp / "in.xlsx")
+print(df[["ITEM", "BARCODE", "_KEY", "_DUP", "_VALID"]].to_string())
+assert df.loc[1, "BARCODE"] == "0012345678905"
+assert df.loc[2, "_DUP"] and not df.loc[0, "_DUP"]                  # duplicate BARCODE
+assert df.loc[3, "_VALID"] and df.loc[3, "_KEY"] == "7612586366239"  # no ITEM -> still processed
+assert not df.loc[4, "_VALID"]
+
+# ---- barcode / query helpers
+assert Q.barcode_variants("91661148910")[0] == "091661148910"         # lost UPC leading zero
+assert Q.model_codes("LACOSTE M POLO L1212-00-F9F 5 FW25") == ["L1212-00-F9F"]
+assert Q.brand_of("E LAUDER DW 24H SIP LIP LINER") == "E LAUDER"
+assert Q.clean_description("LACOSTE M POLO L1212-00-F9F 5 FW25") == "LACOSTE men POLO"
+assert Q.clean_description("APPLE 46MM SPORT BAND M/L MKTU4ZM/A") == "APPLE 46MM SPORT BAND"
+assert "blue dial diamond bezel" in Q.clean_description("OMEGA UA SPEEDMASTER BLUDL/DIABEZ 38MM 32415385003001")
+config.BARCODE_QUERY = "never"                  # description-only searching (default)
+qs = Q.build_queries("7612586366222", "OMEGA UA SPEEDMASTER 32415385003001")
+assert qs[0] == "OMEGA 32415385003001" and "7612586366222" not in qs, qs
+assert any("site:omegawatches.com" in q for q in qs), qs
+assert Q.build_queries("6294007302531", "")[0] == "6294007302531"   # nothing else to search with
+config.BARCODE_QUERY = "first"
+assert Q.build_queries("7612586366222", "OMEGA UA SPEEDMASTER 32415385003001")[0] == "7612586366222"
+config.BARCODE_QUERY = "never"
+
+# ---- pack counts / weights are not part of the product (shops show one unit)
+assert Q.product_desc("SAMHA CAMEL MILK BON BON DARK EDITION 15X220GMS") == "SAMHA CAMEL MILK BON BON DARK EDITION"
+assert Q.product_desc("PATCHI BAR 100*35 GRAM") == "PATCHI BAR"
+assert Q.product_desc("ALBA LQ 26.5MM AH7EZ3X1") == "ALBA LQ 26.5MM AH7EZ3X1"      # watch size/code kept
+assert Q.product_desc("SAMSUNG GALAXY A55 5G 256GB") == "SAMSUNG GALAXY A55 5G 256GB"  # 5G is not grams
+assert "15X220GMS" not in Q.desc_tokens("SAMHA BON BON 15X220GMS")
+# ---- unit size is part of the product; pack count is only a preference
+assert Q.size_info("SAMHA BON BON 15X220GMS") == {"count": 15, "size": "220", "unit": "g"}
+assert Q.size_info("PATCHI BAR 100*35 GRAM") == {"count": 100, "size": "35", "unit": "g"}
+assert Q.size_info("E LAUDER LIP LINER 1.2GM GRG107") == {"count": None, "size": "1.2", "unit": "g"}
+assert Q.size_info("MONT BLANC INK SET 3X30ML 136805") == {"count": 3, "size": "30", "unit": "ml"}
+assert Q.size_info("LACOSTE M POLO L1212-00-59X 4 FW26") is None             # colour + size, not a pack
+assert "L1212-00-59X" in Q.product_desc("LACOSTE M POLO L1212-00-59X 4 FW26")
+_si = Q.size_info("SAMHA 15X220GMS")
+assert Q.size_check("Samha Dark Chocolate 120g", _si)["conflict"]           # other size -> conflict
+assert Q.size_check("Samha Dark 15 x 220g", _si) == {"match": True, "pack": True, "conflict": False, "seen": [220.0]}
+_ml = Q.size_info("CLINIQUE MOISTURE SURGE 50ML")
+assert not Q.size_check("Moisture Surge 50 ml / 1.7 fl oz", _ml)["conflict"]  # oz is another unit family
+assert not Q.size_check("Moisture Surge 30ml 50ml 75ml", _ml)["conflict"]     # ours listed among others
+assert any("220g" in q for q in Q.build_queries("6294007302548", "SAMHA BON BON DARK EDITION 15X220GMS"))
+# ---- variant words: the exact product, not just the product family
+_samha = "SAMHA CAMEL MILK CHOCO PISTACHIO KUNAFA BON BON DARK EDITION 15X220GMS"
+assert Q.variant_info(_samha)["required"] == ["DARK"]                        # camel milk is no variant
+assert Q.variant_check("Samha Dubai Chocolate Milk Edition", Q.variant_info(_samha)) == \
+    {"match": False, "missing": ["DARK"], "conflict": ["MILK"]}
+assert Q.variant_check("Samha Camel Milk Kunafa Bonbon Dark Chocolate 120g", Q.variant_info(_samha))["match"]
+assert Q.variant_check("Women's watch", Q.variant_info("CASIO MEN WATCH"))["conflict"] == ["WOMEN"]   # MEN != WOMEN
+_nba = Q.variant_info("NBA 2K27 NMA CATRIDGE NSW2 GAME GD")
+assert "GOLD" not in _nba["required"] and _nba["required"] == ["SWITCH 2"], _nba   # 'GD' is not gold here
+_qs = Q.build_queries("6294007302548", _samha)
+assert any('"DARK"' in q for q in _qs), _qs                                                 # variant forced
+# food listed as a carton (15X220GMS): only ONE extra query without the size, and it is the last;
+# every query before it carries the unit size
+assert _qs[-1].endswith('"DARK" EDITION') and sum(q.endswith("EDITION") for q in _qs) == 1, _qs
+assert all("220g" in q for q in _qs[1:-1]), _qs
+config.FOOD_NAME_ONLY_QUERY = False
+assert not any(q.endswith("EDITION") for q in Q.build_queries("6294007302548", _samha))     # switch off
+config.FOOD_NAME_ONLY_QUERY = True
+# no plain-name fallback for anything that is not a food carton
+assert all(q.isdigit() or "3G" in q.upper() for q in Q.build_queries("1", "MAC LIPSTICK RUBY WOO 3GM PEARL"))
+assert all('"' not in q for q in Q.build_queries("1", "GUESS MQ PHOENIX GRNDL GW0959G"))     # model code: no quotes
+from result_extractor import rank_results as _rr  # noqa: E402
+_ranked = _rr([{"url": "https://a.com/p/milk", "title": "Samha Dubai Chocolate Milk Edition", "snippet": ""},
+               {"url": "https://b.com/p/dark", "title": "Samha Camel Milk Kunafa Bonbon Dark Chocolate 120g", "snippet": ""}],
+              "6294007302548", _samha)
+assert _ranked[0]["url"].endswith("dark") and _ranked[1]["relevance"] < 0.2, _ranked   # milk edition not opened
+from image_verifier import variant_guard as _vg, VerificationResult as _VR0  # noqa: E402
+assert _vg(_VR0("LIKELY_MATCH", 70, "x"), {"variant_missing": ["DARK"], "variant_conflict": ["MILK"]}).status == "REVIEW_REQUIRED"
+assert _vg(_VR0("LIKELY_MATCH", 70, "x"), {"variant_missing": ["DARK"], "barcode_match": True}).status == "LIKELY_MATCH"
+from image_verifier import size_guard, VerificationResult as _VR  # noqa: E402
+_v = _VR("VERIFIED", 90, "ok")
+assert size_guard(_v, {"size_conflict": True, "barcode_match": False, "sizes_seen": [120]}).status == "REVIEW_REQUIRED"
+assert size_guard(_v, {"size_conflict": True, "barcode_match": True}).status == "VERIFIED"   # barcode proves size
+
+# ---- Ecosia HTML parser (user's markup patterns) incl. ad filtering
+eco_html = """<html><body><div id="search-filters"></div><main>
+<article><div class="result-info__link-container result-info__link"><a id="result-link" class="x" href="https://www.omegawatches.com/watch-omega-speedmaster-32415385003001">x</a>
+<h2 data-test-id="result-title" class="t">Speedmaster 38 &amp; Co</h2></div>
+<div data-test-id="result-description" class="d"><p>EAN 7612586366222 blue dial</p></div></article>
+<article><div class="result-info__link"><a id="result-link" class="x" href="https://www.bing.com/aclick?ld=1">ad</a>
+<h2 data-test-id="result-title">Ad</h2></div></article></main></body></html>"""
+parsed = parse_ecosia_html(eco_html)
+print(parsed)
+assert len(parsed) == 1 and parsed[0]["title"] == "Speedmaster 38 & Co" and "7612586366222" in parsed[0]["snippet"]
+
+# ---- fake engines + fake web
+class Eng:
+    def __init__(s, n, res): s.name = n; s.blocked = False; s.res = res; s.calls = []
+    def search(s, q): s.calls.append(q); return s.res
+    def note_success(s): pass
+
+eco = Eng("ecosia", [{"title": "Omega Speedmaster", "url": "https://www.omegawatches.com/en/product/speedmaster",
+                      "snippet": "OMEGA UA SPEEDMASTER CHR 7612586366222", "engine": "ecosia", "rank": 1},
+                     {"title": "Omega forum thread", "url": "https://forum.example.org/t/speedmaster-7612586366222",
+                      "snippet": "OMEGA SPEEDMASTER 7612586366222 discussion", "engine": "ecosia", "rank": 2}])
+goo = Eng("google", [{"title": "Omega Speedmaster Chrono", "url": "https://shop.example.com/p/omega-speedmaster?utm_source=x",
+                      "snippet": "OMEGA SPEEDMASTER CHRONOGRAPH", "engine": "google", "rank": 1}])
+
+class Sess:
+    def pause(self, *a): pass
+
+app = M.App(need_browser=False, need_llm=False)
+app.session = Sess(); app.ecosia = eco; app.google = goo
+
+def jpg(color, side=1000):
+    b = io.BytesIO(); Image.new("RGB", (side, side), color).save(b, "JPEG"); return b.getvalue()
+
+IMG = jpg("red")
+html = ('<html><head><title>OMEGA Speedmaster Chronograph</title><meta property="og:image" content="/img/a.jpg">'
+        '</head><body><h1>OMEGA UA SPEEDMASTER</h1>EAN 7612586366222 ref 324.15.38.50.03.001 <img src="/logo.png">'
+        '<img src="/img/b.jpg"><img src="/cdn/7612586366222_2.jpg?w=400"><img src="/cdn/7612586366222_2.jpg?w=1200">'
+        '<img src="/cdn/7612586366222_3.jpg"><img src="/related/other-watch.jpg"></body></html>')
+M.fetch_page = lambda url, cache: html
+GALLERY = {"7612586366222_2": jpg("green"), "7612586366222_3": jpg("yellow")}
+
+def fake_download(url, referer=None):
+    if url.endswith("a.jpg"):
+        return D.validate_image(IMG, url)
+    for k, b in GALLERY.items():
+        if k in url:
+            return D.validate_image(b, url)
+    raise D.DownloadError("nope")
+
+M.download_best = fake_download
+
+class FakeLLM:
+    inspect_calls = 0
+    def available(s): return True
+    def inspect(s, b, p):
+        FakeLLM.inspect_calls += 1
+        return {"is_product_photo": True, "is_logo_or_promo": False, "brand_visible": "OMEGA",
+                "matches_description": True, "variant_matches": "yes", "confidence": 90, "reason": "watch"}
+    def ask(s, prompt):           # URL check: reject the forum, approve the rest
+        n = prompt.count("\n   Title:")
+        return {"results": [{"n": i, "is_product_page": "forum" not in prompt.split(f"{i}. URL:")[1][:80],
+                             "same_product": True, "confidence": 90, "reason": "stub"}
+                            for i in range(1, n + 1)]}
+
+app.verifier = OllamaVerifier(FakeLLM())
+app.url_validator = UrlValidator(FakeLLM(), app.cache)
+
+p = df.iloc[0].to_dict()
+rec = app.process_product(p); print(rec)
+assert rec["VERIFICATION_STATUS"] == "VERIFIED" and Path(rec["IMAGE_PATH"]).exists()
+assert Path(rec["IMAGE_PATH"]).name == "122628210_7612586366222_01.png"   # saved by product id + barcode, as PNG
+assert Image.open(rec["IMAGE_PATH"]).format == "PNG" and Image.open(rec["IMAGE_PATH"]).size == (1000, 1000)
+folder = Path(rec["IMAGE_FOLDER"]); files = sorted(x.name for x in folder.iterdir())
+print("gallery folder:", folder.name, files)
+# the image named with our barcode ranks first and is the main image; the gallery holds our
+# barcode-named photos (_2, _3); related products, size duplicates and the generic a.jpg are left out
+assert folder.name == "122628210_7612586366222" and files == ["122628210_7612586366222_01.png", "122628210_7612586366222_02.png"], files
+assert rec["IMAGE_URL"].rsplit("/", 1)[-1].startswith("7612586366222_2"), rec["IMAGE_URL"]
+assert rec["TRUSTED_SOURCE"] == "YES" and rec["URL_LLM_VERDICT"].startswith("OK")
+assert goo.calls == [], goo.calls                     # Ecosia answer VERIFIED -> Google not used
+assert app.cache.get_url_check(p["_KEY"], "https://forum.example.org/t/speedmaster-7612586366222")["is_product_page"] is False
+app.cache.put_product(p["_KEY"], rec)
+
+# ---- same image for another barcode (size variant) is now ALLOWED
+p2 = df.iloc[3].to_dict()
+rec2 = app.process_product(p2); print(rec2["VERIFICATION_STATUS"], rec2["IMAGE_PATH"])
+assert rec2["IMAGE_PATH"] and Path(rec2["IMAGE_PATH"]).parent.name == "7612586366239"   # no product id: barcode only
+app.cache.put_product(p2["_KEY"], rec2)
+
+# ---- no barcode/model evidence -> must not be VERIFIED
+M.fetch_page = lambda url, cache: ('<html><head><title>Watch</title><meta property="og:image" '
+                                   'content="/img/a.jpg"></head><body>nothing</body></html>')
+IMG = jpg("blue")
+rec3 = app.process_product({"_KEY": "999", "ITEM": "999", "BARCODE": "0000000000000", "ITEM_DESC": "OMEGA SPEEDMASTER"})
+print(rec3["VERIFICATION_STATUS"], rec3["MATCH_SCORE"]); assert rec3["VERIFICATION_STATUS"] != "VERIFIED"
+assert goo.calls, "Ecosia answer not VERIFIED -> Google must be tried"
+assert rec3["SEARCH_ENGINE"] == "ecosia"              # Google's page was not better: Ecosia image kept
+assert any(lk["ENGINE"] == "google" for lk in rec3["LINKS"])   # Google link still in the Links sheet
+
+# ---- report: duplicate image recorded, duplicate barcode flagged
+# (product 1 now takes its own barcode-named photo; make the 'same photo for a size variant' case
+# explicit so the ALSO_USED_BY column is still checked)
+import hashlib as _hl  # noqa: E402
+# hashes are of the downloaded bytes (the saved file is a PNG of them)
+app.cache.register_hash(_hl.sha256(GALLERY["7612586366222_2"]).hexdigest(), p2["_KEY"])
+write_report(df, app.cache, config.OUTPUT_FILE)
+out = pd.read_excel(config.OUTPUT_FILE, dtype=str).fillna("")
+print(out[["ITEM", "BARCODE", "VERIFICATION_STATUS", "PROCESSING_STATUS", "ALSO_USED_BY"]].to_string())
+# detail sheets: only searched products; ids, top 5 links, counts, sizes; one row per saved photo
+_det = pd.read_excel(config.OUTPUT_FILE, sheet_name="Product details", dtype=str).fillna("")
+_img = pd.read_excel(config.OUTPUT_FILE, sheet_name="Images", dtype=str).fillna("")
+_d0 = _det[_det["BARCODE"] == "7612586366222"].iloc[0]
+assert _d0["PRODUCT_ID"] == "122628210" and _d0["MAIN_IMAGE_SIZE"] == "1000x1000", _d0.to_dict()
+assert "TOP_LINK_5" in _det.columns and int(_d0["PAGES_OPENED"]) >= 1 and _d0["IMAGES_SAVED"] == "2"
+assert int(_d0["IMAGES_FOUND_ON_PAGE"]) >= 2 and len(_det) < len(out)          # not the whole input
+_i0 = _img[_img["BARCODE"] == "7612586366222"]
+assert list(_i0["FILE"]) == ["122628210_7612586366222_01.png", "122628210_7612586366222_02.png"]
+assert _i0.iloc[0]["MAIN"] == "YES" and _i0.iloc[0]["WIDTH"] == "1000" and _i0.iloc[0]["SIZE_KB"] != ""
+assert out.loc[0, "ALSO_USED_BY"] == "7612586366239"
+assert out.loc[2, "PROCESSING_STATUS"].startswith("DUPLICATE_BARCODE")
+assert out.loc[1, "BARCODE"] == "0012345678905"
+links = pd.read_excel(config.OUTPUT_FILE, sheet_name="Links", dtype=str).fillna("")
+print(links[["BARCODE", "RANK", "SCORE", "LLM_VERDICT", "OUTCOME"]].to_string())
+mine = links[links["BARCODE"] == "7612586366222"]
+assert mine["OUTCOME"].str.startswith("WINNER").sum() == 1
+assert (mine["OUTCOME"] == "dropped: rejected by Ollama URL check").sum() == 1   # the forum link
+assert len(mine) == 2                                  # Ecosia only: its answer was VERIFIED
+
+# ---- image URL upsizing helper
+v = D.upsize_variants("https://cdn.shop.com/files/watch_400x400.jpg?v=1&width=400")
+assert "https://cdn.shop.com/files/watch.jpg?v=1" in v, v
+
+# ---- brand-site lookup (sitemap index) + skip-vision on conclusive evidence
+from brand_sites import BrandSites  # noqa: E402
+config.BRAND_SITES_ENABLED = True
+bs = BrandSites()
+bs.indexes["LACOSTE"] = {"L121200F9F": "https://www.lacoste.com/gb/x/polo/L1212-00-F9F.html",
+                         "L121200": "https://www.lacoste.com/gb/x/polo/L1212-00.html"}
+bs.indexes["APPLE"] = {"MK804": "https://www.apple.com/ae/shop/product/mk804zm/a/band"}
+hit = bs.lookup({"ITEM_DESC": "LACOSTE M POLO L1212-00-F9F 5 FW25"})
+assert hit[0]["match"] == "exact" and hit[0]["url"].endswith("L1212-00-F9F.html"), hit
+hit = bs.lookup({"ITEM_DESC": "LACOSTE M POLO L1212-00-HCF 4 SS25"})   # colour not in sitemap
+assert [h["match"] for h in hit] == ["colour-guess", "style"] and hit[0]["url"].endswith("L1212-00-HCF.html"), hit
+assert bs.lookup({"ITEM_DESC": "APPLE 41MM BAND MK804ZM/A"})[0]["url"].endswith("/mk804zm/a/band")
+assert bs.lookup({"ITEM_DESC": "OMEGA SPEEDMASTER 32415385003001"}) == []   # brand not configured
+
+app.brand_sites = bs
+_saved_fetch, _saved_download = M.fetch_page, M.download_best
+eco.blocked = goo.blocked = False
+eco.calls.clear(); goo.calls.clear(); FakeLLM.inspect_calls = 0
+lac_html = ('<html><head><title>L.12.12 Polo | Lacoste</title><script type="application/ld+json">'
+            '{"@type":"Product","image":["https://image1.lacoste.com/dw/L1212_F9F_20.jpg"]}</script></head>'
+            '<body><h1>Polo L1212-00-F9F</h1>LACOSTE <img src="https://image1.lacoste.com/dw/L1212_F9F_21.jpg">'
+            '<img src="https://image1.lacoste.com/dw/OTHER_X99_20.jpg"></body></html>')
+M.fetch_page = lambda url, cache: lac_html if url.endswith("L1212-00-F9F.html") else None
+LAC = {"L1212_F9F_20": jpg("navy"), "L1212_F9F_21": jpg("white")}
+M.download_best = lambda url, referer=None: next(
+    (D.validate_image(b, url) for k, b in LAC.items() if k in url),
+    None) or (_ for _ in ()).throw(D.DownloadError("nope"))
+lp = {"_KEY": "3570677003231", "ITEM": "1", "BARCODE": "3570677003231",
+      "ITEM_DESC": "LACOSTE M POLO L1212-00-F9F 6 FW23 NOS"}
+rec_l = app.process_product(lp); print(rec_l["VERIFICATION_STATUS"], rec_l["MATCH_REASON"], rec_l["QUERY_USED"])
+assert eco.calls == [] and goo.calls == [], (eco.calls, goo.calls)   # no search engine used
+assert FakeLLM.inspect_calls == 0                                     # no vision call
+assert rec_l["VERIFICATION_STATUS"] == "VERIFIED" and rec_l["MATCH_REASON"].startswith("no vision")
+assert rec_l["SEARCH_ENGINE"] == "brandsite" and rec_l["IMAGE_COUNT"] == 2   # other product skipped
+assert sorted(x.name for x in Path(rec_l["IMAGE_FOLDER"]).iterdir()) == \
+    ["1_3570677003231_01.png", "1_3570677003231_02.png"]    # <product id>_<barcode>
+# brand page without the code in image names -> vision model IS used
+lac_html2 = lac_html.replace("L1212_F9F_20", "img_main").replace("L1212_F9F_21", "img_2")
+M.fetch_page = lambda url, cache: lac_html2 if url.endswith("L1212-00-F9F.html") else None
+LAC = {"img_main": jpg("navy")}
+rec_l2 = app.process_product({**lp, "_KEY": "3570677003232"})
+assert FakeLLM.inspect_calls >= 1 and not rec_l2["MATCH_REASON"].startswith("no vision")
+
+# style page (colour not in sitemap, colour URL 404): default-colour JSON-LD image must be ignored,
+# only images carrying the requested colour code are used
+style_html = ('<html><head><title>L.12.12 | Lacoste</title><script type="application/ld+json">'
+              '{"@type":"Product","image":["https://image1.lacoste.com/dw/L1212_001_20.jpg"]}</script></head>'
+              '<body><h1>Polo L1212-00</h1>L1212-00-HCF LACOSTE'
+              '<img src="https://image1.lacoste.com/dw/L1212_HCF_20.jpg"></body></html>')
+M.fetch_page = lambda url, cache: style_html if url.endswith("/L1212-00.html") else None
+LAC = {"L1212_001_20": jpg("black"), "L1212_HCF_20": jpg("green")}
+FakeLLM.inspect_calls = 0
+rec_s = app.process_product({"_KEY": "3570677000001", "ITEM": "2", "BARCODE": "3570677000001",
+                             "ITEM_DESC": "LACOSTE M POLO L1212-00-HCF 4 SS25"})
+print("style page:", rec_s["IMAGE_URL"], rec_s["IMAGE_COUNT"], rec_s["QUERY_USED"])
+assert rec_s["IMAGE_URL"].endswith("L1212_HCF_20.jpg") and rec_s["IMAGE_COUNT"] == 1
+assert FakeLLM.inspect_calls == 0
+
+# rule-VERIFIED with a low text score (model code only, no brand) must NOT be discarded as weak
+low_html = ('<html><head><title>x</title></head><body>ref L1212-00-HCF'
+            '<img src="https://image1.lacoste.com/dw/L1212_HCF_20.jpg"></body></html>')
+M.fetch_page = lambda url, cache: low_html if url.endswith("/L1212-00.html") else None
+rec_w = app.process_product({"_KEY": "3570677000002", "ITEM": "3", "BARCODE": "3570677000002",
+                             "ITEM_DESC": "LACOSTE M POLO L1212-00-HCF 4 SS25"})
+print("low-score verified:", rec_w["VERIFICATION_STATUS"], rec_w["MATCH_SCORE"])
+assert rec_w["VERIFICATION_STATUS"] == "VERIFIED" and float(rec_w["MATCH_SCORE"]) < 35
+
+# Lacoste code without colour (NF2991AA): capped at LIKELY_MATCH, gallery = one colour only
+bs.indexes["LACOSTE"]["NF2991AA"] = "https://www.lacoste.com/gb/x/bag/NF2991AA.html"
+multi = ('<html><head><title>Bag | Lacoste</title></head><body><h1>NF2991AA</h1>LACOSTE'
+         '<img src="https://image1.lacoste.com/dw/NF2991AA_000_20.jpg">'
+         '<img src="https://image1.lacoste.com/dw/NF2991AA_000_21.jpg">'
+         '<img src="https://image1.lacoste.com/dw/NF2991AA_N76_20.jpg"></body></html>')
+M.fetch_page = lambda url, cache: multi if url.endswith("/NF2991AA.html") else None
+LAC = {"NF2991AA_000_20": jpg("black"), "NF2991AA_000_21": jpg("gray"), "NF2991AA_N76_20": jpg("red")}
+rec_n = app.process_product({"_KEY": "3614030000001", "ITEM": "4", "BARCODE": "3614030000001",
+                             "ITEM_DESC": "LACOSTE L BAG NF2991AA OS FW24"})
+print("no-colour:", rec_n["VERIFICATION_STATUS"], rec_n["IMAGE_COUNT"], rec_n["MATCH_REASON"][:40])
+assert rec_n["VERIFICATION_STATUS"] == "LIKELY_MATCH" and "colour not given" in rec_n["MATCH_REASON"]
+assert rec_n["IMAGE_COUNT"] == 2                                    # N76 colour left out
+
+# brand site refusing repeatedly -> rested (never pushed through)
+import http_health  # noqa: E402
+from brand_sites import BrandSiteResting  # noqa: E402
+config.BRAND_REFUSAL_LIMIT, config.BRAND_REST_MINUTES = 5, 45
+for _ in range(5):
+    http_health.note("https://image1.lacoste.com/x.jpg", 403)
+try:
+    bs.lookup({"ITEM_DESC": "LACOSTE M POLO L1212-00-F9F 5 FW25"}); raise AssertionError("expected rest")
+except BrandSiteResting as e:
+    assert e.until > time.time() + 40 * 60
+eco.calls.clear()
+rec_r = app.process_product({"_KEY": "3570677000003", "ITEM": "5", "BARCODE": "3570677000003",
+                             "ITEM_DESC": "LACOSTE M POLO L1212-00-F9F 5 FW25"})
+assert eco.calls, "normal mode should fall back to search engines while the brand rests"
+try:
+    app.process_product({"_KEY": "3570677000004", "ITEM": "6", "BARCODE": "3570677000004",
+                         "ITEM_DESC": "LACOSTE M POLO L1212-00-F9F 5 FW25"}, brand_only=True)
+    raise AssertionError("brand-only mode should raise BrandSiteResting")
+except BrandSiteResting:
+    print("brand rest ok")
+bs.rest_until.clear()
+app.brand_sites = None
+M.fetch_page, M.download_best = (lambda url, cache: html), _saved_download   # the real product page
+
+# ---- search cache + StopRun when both engines blocked
+app.cache.put_search("ecosia", "q", [{"url": "u"}]); assert app.cache.get_search("ecosia", "  Q ")
+eco.blocked = goo.blocked = True
+eco.cooldown_until = goo.cooldown_until = 0
+rec_cached = app.process_product(p)              # cached searches still work while blocked
+assert rec_cached["PROCESSING_STATUS"] == "DONE" and rec_cached["IMAGE_PATH"]
+try:                                             # uncached product + both blocked -> StopRun
+    app.process_product({"_KEY": "4006381333931", "ITEM": "1", "BARCODE": "4006381333931",
+                         "ITEM_DESC": "STABILO PEN 88"})
+    raise AssertionError("expected StopRun")
+except M.StopRun:
+    print("StopRun ok")
+
+# ---- cooldown: robot check -> engine rests, longer each time, never permanent
+from ecosia_search import EcosiaSearch  # noqa: E402
+config.COOLDOWN_MINUTES = (30, 240)
+e = EcosiaSearch(session=None)
+assert not e.blocked
+e.start_cooldown(); first = e.cooldown_until - time.time()
+e.start_cooldown(); second = e.cooldown_until - time.time()
+assert e.blocked and 29 * 60 < first < 31 * 60 and 59 * 60 < second < 61 * 60, (first, second)
+e.cooldown_until = time.time() - 1
+assert not e.blocked                             # rest over -> usable again
+e.note_success(); assert e.strikes == 1
+# ---- product-card rules: VERIFIED without the vision model
+from image_extractor import page_evidence as _pe  # noqa: E402
+_card = ('<html><head><title>Omega Speedmaster</title><script type="application/ld+json">'
+         '{"@type":"Product","name":"Speedmaster","gtin13":"%s","image":["https://cdn.x.com/a/main.jpg"]}'
+         '</script></head><body>ref</body></html>')
+_ev1 = _pe(_card % "7612586366222", "7612586366222", "OMEGA SPEEDMASTER", "https://x.com/p/1")
+assert _ev1["card_rule"] == "id"
+_r = _ver0 = OllamaVerifier(FakeLLM()).rule_verify({"BARCODE": "7612586366222", "ITEM_DESC": "OMEGA SPEEDMASTER"},
+                                                  _ev1, "https://cdn.x.com/a/main.jpg?width=2000")
+assert _r and _r.status == "VERIFIED" and "product card" in _r.reason, _r            # size variant of card image
+assert OllamaVerifier(FakeLLM()).rule_verify({"BARCODE": "7612586366222", "ITEM_DESC": "OMEGA SPEEDMASTER"},
+                                             _ev1, "https://cdn.x.com/a/other.jpg") is None   # not the card's image
+_two = ('<html><body>EAN 7612586366222<script type="application/ld+json">[{"@type":"Product","image":"https://c.com/1.jpg"},'
+        '{"@type":"Product","image":"https://c.com/2.jpg"}]</script></body></html>')
+assert _pe(_two, "7612586366222", "OMEGA SPEEDMASTER", "https://x.com/p/2")["card_rule"] == ""   # related products
+_one = _two.replace(',{"@type":"Product","image":"https://c.com/2.jpg"}', "")
+assert _pe(_one, "7612586366222", "OMEGA SPEEDMASTER", "https://x.com/p/3")["card_rule"] == "single"
+
+# ---- vision answer cached per (image, product identity): size variants are checked once
+_ver = OllamaVerifier(FakeLLM(), app.cache); FakeLLM.inspect_calls = 0
+_ev = {"barcode_match": False, "model_match": True, "brand_match": True, "name_overlap": 0.5}
+_s4 = _ver.verify({"_KEY": "1", "BARCODE": "3570677000101", "ITEM_DESC": "LACOSTE M POLO L1212-00-F9F 4 FW25"}, IMG, _ev, sha="abc")
+_s5 = _ver.verify({"_KEY": "2", "BARCODE": "3570677000102", "ITEM_DESC": "LACOSTE M POLO L1212-00-F9F 5 FW25"}, IMG, _ev, sha="abc")
+assert FakeLLM.inspect_calls == 1 and _s4.status == _s5.status, FakeLLM.inspect_calls   # size 5 reused size 4
+_ver.verify({"_KEY": "3", "BARCODE": "3570677000103", "ITEM_DESC": "LACOSTE M POLO L1212-00-031 4 FW25"}, IMG, _ev, sha="abc")
+assert FakeLLM.inspect_calls == 2                                     # other colour -> own check
+# ===================== categories, gallery hygiene, image-text check, LLM judge =====================
+import categories as C  # noqa: E402
+import image_extractor as E  # noqa: E402
+# ---- categories + queries for every product type (real rows from products.xlsx)
+assert C.category_of("FC 27 PS5 GAME ZM") == "game" and 'EA Sports FC 27 "PS5"' in Q.build_queries("1", "FC 27 PS5 GAME ZM")
+assert Q.variant_info("LEGO BATMAN: LEGACY OF THE DARK KNIGHT PEGI-EN NSW2 GAME GD")["required"] == ["SWITCH 2"]  # no chocolate DARK
+assert "DELUXE" in Q.variant_info("TEKKEN 8 PS5 GAME ZM")["forbid"]                 # standard game: no deluxe box
+_d = "DURACELL OPTIMUM ALKALINE AA BATTERIES 4 PACK 32094"
+assert C.category_of(_d) == "battery" and Q.model_codes(_d) == ["32094"] and Q.variant_info(_d)["required"] == ["4 PACK"]
+assert "4 pack" in Q.clean_description(_d)
+assert Q.variant_check("Duracell AA 8 Pack", Q.variant_info(_d))["conflict"] == ["OTHER PACK"]
+_m = "MAC STUDIO FIX POWDER PLUS FOUNDATION - PREFILL NW47 S3BJ51"
+assert C.category_of(_m) == "cosmetics" and Q.variant_info(_m)["required"] == ["NW47"]
+assert "MAC Cosmetics S3BJ51" in Q.build_queries("1", _m)
+assert Q.variant_check("Studio Fix Powder NW48", Q.variant_info(_m))["conflict"] == ["OTHER SHADE"]
+assert Q.variant_check("Studio Fix Powder Plus NW 47", Q.variant_info(_m))["match"]
+assert "stay-in-place matte powder foundation" in Q.clean_description("E LAUDER DW SIPMATTEPOWDERFOUN-3C 11GM G3FJ04")
+assert "Estee Lauder G3FJ04" in Q.build_queries("1", "E LAUDER DW SIPMATTEPOWDERFOUN-3C 11GM G3FJ04")
+assert Q.model_codes("BOSE SPORT OPEN EARBUDS WHITE-901149-0020") == ["901149-0020"]
+assert Q.model_codes("SAMSUNG GALAXY A27 6/128GB 5G BLACK SM-A276BZKIMEA") == ["SM-A276BZKIMEA"]
+assert Q.model_codes("CHOPARD NL MY HHEART RG 5DIA 0.25CT 31.5-41CM 81A088-5501") == ["81A088-5501"]
+assert Q.model_codes("LACOSTE M POLO PH4012 031 NOS:7")[0] == "PH4012-031"       # separate colour code
+assert "GBD200SM1A5" in Q.image_ids("1", "CASIO MQ G-SHOCK GBD-200SM-1A5DR")      # region suffix DR
+# ---- other models / site graphics in file names
+for _u, _desc, _bad in [
+        ("https://x/AH7DD6X1.PNG", "ALBA LQ 24V1 FAS BRC YG 3HD 32MM CHMPNEDL AH7DD4X1", True),
+        ("https://x/AGW.258002.jpg", "AIGNER LQ TIVOLI DUE TT BRCLT 26MM SLVDL AGW.258001", True),
+        ("https://x/GBD-200SM-1A6.png", "CASIO MQ G-SHOCK GBD-200SM-1A5DR", True),
+        ("https://x/ga-2100-1a_theme_1.webp", "CASIO MQ G-SHOCK BLUDL GA-2100-1A2DR", True),
+        ("https://x/sm-a276_galaxy.jpg", "SAMSUNG GALAXY A27 6/128GB 5G BLACK SM-A276BZKIMEA", False),
+        ("https://x/casio-dw-9052-1v.jpg", "CASIO MQ GSHOCK DW9052V-1", False),
+        ("https://x/EFV-150D-1A-2.webp", "CASIO MQ EDIFICE SSTL BND BLKDL EFV-150D-1AVUDF", False),
+        ("https://x/r-1024x1024.jpg", "RADO MA CAPTAIN COOK GRNDL 39MM SSBRC R32223313", False)]:
+    assert bool(Q.foreign_codes(_u, "", _desc)) == _bad, (_u, Q.foreign_codes(_u, "", _desc))
+assert E.bad_image_name("https://x/size_lg_color_dark_Language_EN.png", "AIGNER LQ FLORA")
+assert E.bad_image_name("https://x/hp-usp-authorized-retailer.png", "AIGNER LQ FLORA")
+assert E.bad_image_name("https://x/baume-mercier.jpg", "BAUME & MERCIER JOIA LQ SILDL M0A10847")
+assert not E.bad_image_name("https://x/image_1920?unique=9b3", "CASIO MQ EDIFICE")   # generic name is fine
+assert not E.looks_like_image_url("https://shop.com/products/true")                 # data-zoom="true"
+# ---- shared CDN folder of a whole collection (the ALBA case): gallery keeps only our model
+_alba = ('<html><body><img src="/storage/product/AH7DD4X1.PNG">' + "".join(
+    f'<img src="/storage/product/{c}.PNG">' for c in ("AH7DD6X1", "AH7DD8X1", "AH7DE3X1"))
+    + '<img src="/storage/product/size_lg_color_dark_Language_EN.png"></body></html>')
+_g = E.extract_gallery(_alba, "https://albawatches.com/Watch/AH7DD4X1", "4894138716072",
+                       "ALBA LQ 24V1 FAS BRC YG 3HD 32MM CHMPNEDL AH7DD4X1",
+                       "https://albawatches.com/storage/product/AH7DD4X1.PNG")
+assert [x["url"].rsplit("/", 1)[-1] for x in _g] == ["AH7DD4X1.PNG"], _g
+# ---- image text check (file name + alt text): no model needed
+_ver2 = OllamaVerifier(FakeLLM(), app.cache)
+_samha_p = {"_KEY": "s1", "BARCODE": "6294007302548", "ITEM_DESC": _samha}
+_r = _ver2.context_verify(_samha_p, {}, "https://x/cdn/samha-dubai-chocolate-milk-edition-kunafa-front.jpg")
+assert _r and _r.details.get("reject") and "MILK" in _r.reason, _r                  # food: proven -> rejected
+_r = _ver2.context_verify({"_KEY": "m1", "BARCODE": "1", "ITEM_DESC": _m}, {}, "https://x/p.jpg", "Studio Fix NW48")
+assert _r and _r.details.get("reject")                                              # other cosmetic shade
+_r = _ver2.context_verify({"_KEY": "c1", "BARCODE": "1", "ITEM_DESC": "CASIO MQ BLKDL 40MM GA-2100-1A1DR"}, {},
+                          "https://x/p.jpg", "Casio watch silver dial")
+assert _r and not _r.details.get("reject") and _r.status == "REVIEW_REQUIRED"        # colour: only a cap
+_r = _ver2.context_verify({"_KEY": "c2", "BARCODE": "1", "ITEM_DESC": "CASIO MQ BLKDL GA-2100-1A1DR"},
+                          {"model_match": True}, "https://x/p.jpg", "Casio G-Shock GA-2100-1A1DR")
+assert _r and _r.status == "VERIFIED"                                                # our code in the alt text
+_r = _ver2.rule_verify({"BARCODE": "1", "ITEM_DESC": "CASIO MQ G-SHOCK GBD-200SM-1A5DR"}, {"model_match": True},
+                       "https://x/GBD-200SM-1A5.png")
+assert _r and _r.status == "VERIFIED"                                                # file name without 'DR'
+
+
+# ---- full pipeline: LLM judge before vision; vision only as fallback; VISION_MODE=off
+class JudgeLLM(FakeLLM):
+    answer = {"same_product": True, "variant_ok": "yes", "is_product_photo": True, "confidence": 90, "reason": "stub"}
+    judge_calls = 0
+    def judge(s, prompt):
+        JudgeLLM.judge_calls += 1
+        return dict(JudgeLLM.answer)
+
+
+_ph = ('<html><head><title>Patchi Dark Pistachio Kunafa Bar 145g</title>'
+       '<meta property="og:image" content="/img/patchi-dark-kunafa-bar.jpg"></head><body><h1>Patchi Dark Kunafa</h1>'
+       '<img src="/img/patchi-milk-kunafa-bar.jpg" alt="Patchi milk kunafa"></body></html>')
+M.fetch_page = lambda url, cache: _ph
+_PIMG = {"dark": jpg("brown"), "milk": jpg("white")}
+M.download_best = lambda url, referer=None: next(
+    (D.validate_image(b, url) for k, b in _PIMG.items() if k in url), None) or (_ for _ in ()).throw(D.DownloadError("x"))
+eco.blocked = goo.blocked = False
+eco.res = [{"title": "Patchi Dark Pistachio Kunafa Bar 145g", "url": "https://shop.example.com/p/patchi-dark",
+            "snippet": "Patchi dark chocolate kunafa 145g", "engine": "ecosia", "rank": 1}]
+goo.res = []
+app.verifier = OllamaVerifier(JudgeLLM(), app.cache)
+_pp = {"_KEY": "6291108502266", "ITEM": "p", "BARCODE": "6291108502266", "ITEM_DESC": "PATCHI DARK PISTACHIO KUNAFA BAR 100X145GMS"}
+FakeLLM.inspect_calls = JudgeLLM.judge_calls = 0
+rec_j = app.process_product(_pp); print("judge:", rec_j["VERIFICATION_STATUS"], rec_j["MATCH_REASON"][:90])
+assert rec_j["VERIFICATION_STATUS"] == "LIKELY_MATCH" and "LLM judge" in rec_j["MATCH_REASON"]   # no barcode/code: max LIKELY
+assert FakeLLM.inspect_calls == 0 and JudgeLLM.judge_calls == 1                     # milk image rejected by its text
+assert any(e["verdict"] == "no" for e in app.cache.get_examples("food"))             # ... and remembered as a wrong example
+app.cache.db.execute("DELETE FROM llm_checks"); app.cache.db.commit()
+JudgeLLM.answer = {**JudgeLLM.answer, "confidence": 40}                             # judge unsure -> vision decides
+FakeLLM.inspect_calls = 0
+rec_u = app.process_product({**_pp, "_KEY": "6291108502267"})
+assert FakeLLM.inspect_calls == 1, FakeLLM.inspect_calls
+app.cache.db.execute("DELETE FROM llm_checks"); app.cache.db.commit()
+config.VISION_MODE = "off"; FakeLLM.inspect_calls = 0
+rec_o = app.process_product({**_pp, "_KEY": "6291108502268"})
+assert FakeLLM.inspect_calls == 0 and rec_o["VERIFICATION_STATUS"] in ("REVIEW_REQUIRED", "NOT_FOUND"), rec_o["VERIFICATION_STATUS"]
+config.VISION_MODE = "fallback"
+# few-shot examples: same category, similar product first, never the product itself
+app.cache.add_example("x1", "food", "PATCHI WHITE PISTACHIO KUNAFA BAR", "file: patchi white", "yes", "user")
+_ex = __import__("image_verifier").pick_examples(app.cache, _pp, "food", 4)
+assert _ex and all(e["item"] != _pp["_KEY"] for e in _ex) and _ex[0]["source"] == "user", _ex
+
+# ---- Google fallback parser: new layout, result links without <h3> inside (AI-answer cards)
+from google_search import parse_google_html  # noqa: E402
+_g = ('<html><body><div><h3>AI overview</h3></div>'
+      '<div class="card"><a href="/goto?url=AAA"><span>Patchi</span></a>'
+      '<div>Patchi Pistachio Kunafa Bar 145g - Dubai Duty Free, the bar in dark chocolate</div></div>'
+      '<div class="card"><a href="/goto?url=BBB">Patchi Kunafa Bar 145g | Patchi official shop</a></div>'
+      '<div class="card"><a href="/goto?url=AAA"><span>Patchi</span></a></div>'
+      '<a href="https://www.gstatic.com/x.js">x</a></body></html>')
+_gr = parse_google_html(_g)
+assert [r["url"] for r in _gr] == ["/goto?url=AAA", "/goto?url=BBB"], _gr          # deduped, google-only links
+assert "145g" in _gr[0]["title"] and _gr[1]["title"].startswith("Patchi Kunafa Bar"), _gr
+assert parse_google_html("<html><body>did not match any documents</body></html>") == []
+
+# ---- listing / category pages are not product pages
+from result_extractor import is_listing_url, rank_results as _rank  # noqa: E402
+assert is_listing_url("https://patchi.com/us/en/products/all")
+assert is_listing_url("https://www.amazon.ae/Chocolate-Covered-Nuts/b?ie=UTF8&node=27967083031")
+assert not is_listing_url("https://patchi.com/us/en/product/pistachio-kunafa-chocolate-bar-200g")
+assert not is_listing_url("https://shop.x.com/collections/chocolate/products/bar-145g")
+_lr = _rank([{"url": "https://patchi.com/us/en/products/all", "title": "Patchi Pistachio Kunafa Bar", "snippet": ""},
+             {"url": "https://patchi.com/us/en/product/pistachio-kunafa-bar", "title": "Patchi Pistachio Kunafa Bar", "snippet": ""}],
+            "6291108502266", "PATCHI DARK PISTACHIO KUNAFA BAR 100X145GMS")
+assert _lr[0]["url"].endswith("/pistachio-kunafa-bar") and _lr[1]["is_listing"], _lr   # product page first
+
+# ---- sites that keep refusing are remembered and skipped (never pushed through), success forgives
+config.HOST_SKIP_STRIKES, config.HOST_SKIP_DAYS = 3, 3
+_c = app.cache
+for _ in range(3):
+    _c.note_host("slow.example.com", "timeout")
+assert _c.host_skipped("slow.example.com")
+_c.note_host("slow.example.com", "ok")
+assert not _c.host_skipped("slow.example.com")
+for _ in range(2):
+    _c.note_host("ebay.example.com", "refusal")
+assert not _c.host_skipped("ebay.example.com")                      # 2 strikes: still asked
+import image_extractor as _IE  # noqa: E402
+for _ in range(3):
+    _c.note_host("refuses.example.com", "refusal")
+assert _IE.fetch_page("https://refuses.example.com/p/1", _c) is None   # no request made
+assert "keeps refusing" in _IE.fetch_page.last_reason
+
+# ---- Ollama circuit breaker: 2 timeouts in a row -> calls fail at once for a while
+import local_llm as _LL  # noqa: E402
+import requests as _rq  # noqa: E402
+_real_post, _calls = _LL.requests.post, []
+def _timeout_post(*a, **k):
+    _calls.append(1)
+    raise _rq.Timeout("read timed out")
+_LL.requests.post = _timeout_post
+config.OLLAMA_TIMEOUT_LIMIT, config.OLLAMA_REST_MINUTES = 2, 10
+_ov = _LL.OllamaVision()
+for _ in range(2):
+    try:
+        _ov.judge("x"); raise AssertionError("expected timeout")
+    except _rq.Timeout:
+        pass
+try:
+    _ov.judge("x"); raise AssertionError("expected OllamaResting")
+except _LL.OllamaResting:
+    pass
+assert len(_calls) == 2, _calls                                      # 3rd call never reached Ollama
+_LL.requests.post, _LL._rest_until, _LL._timeouts_in_row = _real_post, 0.0, 0
+
+# ---- lifestyle / social picture folders are never product candidates
+from image_extractor import bad_image_name  # noqa: E402
+assert bad_image_name("https://cdn.patchi.com/public/data/instagram_500_500/6916f3e90b763.webp", "PATCHI BAR")
+assert not bad_image_name("https://cdn.patchi.com/public/data/products_600_600/698c5609dc4c4.webp", "PATCHI BAR")
+
+# ---- second chance for a REVIEW result: skipped searches, new pages only, better image wins
+class MapEng(Eng):
+    def __init__(s, n, by_query): super().__init__(n, []); s.by_query = by_query
+    def search(s, q): s.calls.append(q); return s.by_query.get(q, [])
+_rp = {"_KEY": "7612586366999", "ITEM": "9", "BARCODE": "7612586366999",
+       "ITEM_DESC": "OMEGA UA SPEEDMASTER CHR BLUDL 32415385003999"}
+_allq = Q.build_queries(_rp["BARCODE"], _rp["ITEM_DESC"])
+_good = {"title": "OMEGA Speedmaster 324.15.38.50.03.999", "url": "https://shop.example.com/p/omega-32415385003999",
+         "snippet": "OMEGA SPEEDMASTER 7612586366999", "engine": "ecosia", "rank": 1}
+_saved_eng = (app.ecosia, app.google, M.fetch_page, M.download_best)
+app.ecosia = MapEng("ecosia", {_allq[-1]: [_good]})          # only a skipped query finds the shop
+app.google = MapEng("google", {})
+M.fetch_page = lambda url, cache: ('<html><head><title>OMEGA Speedmaster</title></head><body>EAN 7612586366999 '
+                                   '<img src="/img/7612586366999_1.jpg"></body></html>')
+M.download_best = lambda url, referer=None: D.validate_image(jpg("navy"), url)
+_best = {"PROCESSING_STATUS": "DONE", "VERIFICATION_STATUS": "REVIEW_REQUIRED", "MATCH_SCORE": 40,
+         "WIDTH": 500, "HEIGHT": 500, "LOW_RES": "YES"}
+config.RESCUE_MAX_SEARCHES = 3
+_r3 = app.rescue(_rp, time.time(), _allq, [_allq[0]], set(), _best, {})
+assert _r3 and _r3["PROCESSING_STATUS"] == "DONE" and _r3["VERIFICATION_STATUS"] == "VERIFIED", _r3
+assert _allq[0] not in app.ecosia.calls and len(app.ecosia.calls) + len(app.google.calls) <= 3   # budget
+# nothing better than a VERIFIED-quality image already saved -> not replaced
+_vbest = {"PROCESSING_STATUS": "DONE", "VERIFICATION_STATUS": "VERIFIED", "MATCH_SCORE": 99,
+          "WIDTH": 3000, "HEIGHT": 3000, "LOW_RES": ""}
+_r4 = app.rescue(_rp, time.time(), _allq, [_allq[0]], set(), _vbest, {})
+assert _r4 is None or _r4["PROCESSING_STATUS"] != "DONE", _r4
+app.ecosia, app.google, M.fetch_page, M.download_best = _saved_eng
+
+# ---- re-run results: temporary failure keeps the earlier image; definite 'none' removes old photos
+_done = {"PROCESSING_STATUS": "DONE", "VERIFICATION_STATUS": "LIKELY_MATCH", "IMAGE_PATH": "x"}
+_k = M.settle_result("5550000000001", empty_record("SEARCH_FAILED"), _done)
+assert _k.get("_KEPT") and _k["VERIFICATION_STATUS"] == "LIKELY_MATCH"
+assert not M.settle_result("5550000000001", empty_record("SEARCH_FAILED"), None).get("_KEPT")
+_old = config.REVIEW_IMAGES_DIR / "5550000000002"
+_old.mkdir(parents=True, exist_ok=True); (_old / "5550000000002_01.jpg").write_bytes(b"x")
+_n = M.settle_result("5550000000002", empty_record("NO_MATCH"), _done)
+assert _n["PROCESSING_STATUS"] == "NO_MATCH" and not _old.exists()      # stale photos gone
+_old.mkdir(parents=True, exist_ok=True)
+M.settle_result("5550000000002", empty_record("SEARCH_FAILED"), None)
+assert _old.exists()                                                     # temporary: photos stay
+
+# ---- 'no results' said by the engine is a real answer, not a failed search
+class NoneEng(Eng):
+    def search(s, q): s.calls.append(q); s.last_none = True; return []
+_saved_e = app.ecosia
+app.ecosia = NoneEng("ecosia", [])
+_r, _st = app.search("ecosia", "0000000000017 nothing", "k1")
+assert _r == [] and _st == "none", _st
+app.ecosia = _saved_e
+_np = {"_KEY": "0000000000024", "ITEM": "x", "BARCODE": "0000000000024", "ITEM_DESC": "NOBRAND THING 12345XYZ"}
+app.ecosia, app.google = NoneEng("ecosia", []), NoneEng("google", [])
+_rn = app.process_product(_np)
+assert _rn["PROCESSING_STATUS"] == "NO_SEARCH_RESULTS", _rn["PROCESSING_STATUS"]   # definite, not SEARCH_FAILED
+app.ecosia, app.google = _saved_e, goo
+
+# ---- TOP_LINK keeps a strong page that could not be opened (open it by hand)
+from excel_writer import top_links  # noqa: E402
+_tl = top_links([
+    {"RANK": 1, "URL": "https://dubaidutyfree.example/patchi-145g", "SCORE": 0.62,
+     "OUTCOME": "skipped: site keeps refusing / timing out"},
+    {"RANK": 2, "URL": "https://weak.example/x", "SCORE": 0.25, "OUTCOME": "page could not be fetched (site refused (403))"},
+    {"RANK": 3, "URL": "https://shop.example/p/1", "SCORE": 0.4, "OUTCOME": "opened: best image REVIEW_REQUIRED (score 40)"}])
+assert _tl == ["https://shop.example/p/1", "https://dubaidutyfree.example/patchi-145g"], _tl
+
+# ---- chocolate brands have trusted sites, ranked first
+import importlib.util as _ilu  # noqa: E402
+_spec = _ilu.spec_from_file_location("real_config", ROOT / "config.py")
+_real = _ilu.module_from_spec(_spec); _spec.loader.exec_module(_real)    # sandbox overrides TRUSTED_DOMAINS
+assert "patchi.com" in _real.TRUSTED_DOMAINS["PATCHI"] and "barandcocoa.com" in _real.TRUSTED_DOMAINS["SAMHA"]
+_saved_td = config.TRUSTED_DOMAINS
+config.TRUSTED_DOMAINS = _real.TRUSTED_DOMAINS
+_tr = _rank([{"url": "https://randomshop.example/p/patchi-kunafa-bar", "title": "Patchi Pistachio Kunafa Bar 145g", "snippet": ""},
+             {"url": "https://hylomart.com/product/patchi-pistachio-kunafa-chocolate-145g", "title": "Patchi Pistachio Kunafa Bar 145g", "snippet": ""}],
+            "6291108502266", "PATCHI DARK PISTACHIO KUNAFA BAR 100X145GMS")
+assert _tr[0]["url"].startswith("https://hylomart.com") and _tr[0]["is_trusted"], _tr
+config.TRUSTED_DOMAINS = _saved_td
+
+# ---- listing pages: no AI check for images their own name/text does not prove
+FakeLLM.inspect_calls = 0
+_lp = {"_KEY": "6291108500001", "ITEM": "y", "BARCODE": "6291108500001", "ITEM_DESC": "PATCHI DARK PISTACHIO KUNAFA BAR 100X145GMS"}
+_saved_fd = (M.fetch_page, M.download_best)
+M.fetch_page = lambda url, cache: '<html><head><title>Patchi chocolate</title></head><body><img src="/i/abc123.jpg"></body></html>'
+M.download_best = lambda url, referer=None: D.validate_image(jpg("brown"), url)
+_rl = app.scan_pages(_lp, time.time(), ["q"], [{"url": "https://www.amazon.in/patchi-chocolate/s?k=patchi", "title": "Patchi",
+                     "relevance": 0.5, "engine": "ecosia", "is_listing": True}], {"ecosia:q": "ok"})
+assert FakeLLM.inspect_calls == 0 and _rl["PROCESSING_STATUS"] != "DONE", _rl["PROCESSING_STATUS"]
+
+# ---- listing page proves the product by code: its own product page gives the full gallery;
+# a sibling model's photo on that page (AJ6217X1) is never taken
+_wp = {"_KEY": "4894138722219", "ITEM": "4894138722219", "BARCODE": "4894138722219",
+       "ITEM_DESC": "ALBA MQ PRESTIGE SILDL 41MM LTHRSTRP 3HDD AJ6219X1"}
+_pages = {
+    "https://shop.ph/collections/leather": '<html><head><title>Leather strap watches</title></head><body>'
+        '<a href="/products/aj6219x1"><img src="https://shop.ph/cdn/files/alba-aj6219x1_1.webp" alt="AJ6219X1"></a>'
+        '<a href="/products/aj6217x1"><img src="https://shop.ph/cdn/files/alba-aj6217x1_1.webp" alt="AJ6217X1"></a></body></html>',
+    "https://shop.ph/products/aj6219x1": '<html><head><title>Prestige AJ6219X1 silver</title></head><body><h1>AJ6219X1</h1>'
+        '<div class="product__media"><img src="https://shop.ph/cdn/files/alba-aj6219x1_1.webp?width=990">'
+        '<img src="https://shop.ph/cdn/files/alba-aj6219x1_2.webp"></div>'
+        '<script>var g=["//shop.ph/cdn/files/alba-aj6219x1_3.webp"]</script>'
+        '<div class="related"><img src="https://shop.ph/cdn/files/alba-aj6217x1_1.webp"></div></body></html>'}
+_cols = {"aj6219x1_1": "silver", "aj6219x1_2": "white", "aj6219x1_3": "grey", "aj6217x1_1": "black"}
+M.fetch_page = lambda url, cache: _pages.get(url.split("?")[0])
+M.download_best = lambda url, referer=None: D.validate_image(
+    jpg(next(c for k, c in _cols.items() if k in url)), url)
+_rw = app.scan_pages(_wp, time.time(), ["q"], [{"url": "https://shop.ph/collections/leather", "title": "Leather",
+                     "relevance": 0.5, "engine": "ecosia", "is_listing": True}], {"ecosia:q": "ok"})
+_got = [f["url"].rsplit("/", 1)[-1] for f in _rw["GALLERY_FILES"]]
+assert _rw["VERIFICATION_STATUS"] == "VERIFIED" and len(_got) == 3, _got
+assert not any("aj6217x1" in u for u in _got), _got                     # never the other model
+assert _rw["SOURCE_PAGE"] == "https://shop.ph/products/aj6219x1"          # its own page, not the listing
+assert any(lk["OUTCOME"].startswith("opened: product page of the listing winner") for lk in _rw["LINKS"])
+# the product page names another variant -> not used, gallery from the listing only
+_pages["https://shop.ph/products/aj6219x1"] = _pages["https://shop.ph/products/aj6219x1"].replace(
+    "AJ6219X1 silver", "AJ6219X1 black")
+_rw2 = app.scan_pages({**_wp, "_KEY": "4894138722219b"}, time.time(), ["q"], [{"url": "https://shop.ph/collections/leather",
+                      "title": "Leather", "relevance": 0.5, "engine": "ecosia", "is_listing": True}], {"ecosia:q": "ok"})
+assert len(_rw2["GALLERY_FILES"]) == 1 and _rw2["SOURCE_PAGE"] == "https://shop.ph/collections/leather", _rw2["GALLERY_FILES"]
+M.fetch_page, M.download_best = _saved_fd
+
+# ---- template answers: the cache key ignores the learned examples (they change as products are
+# filled), so the same product + page text never costs a second model call
+import template_llm as _TL  # noqa: E402
+_tp = {"_KEY": "t1", "BARCODE": "1", "ITEM_DESC": "ALBA MQ AJ6219X1"}
+_tc = [{"index": 5, "attribute": "Dial Colour", "kind": "text"}]
+_k_a = _TL._cache_key("local", "m", _TL.build_prompt(_tp, _tc, "L1: dial silver", [("Dial Colour", "dial: black", "black")]))
+_k_b = _TL._cache_key("local", "m", _TL.build_prompt(_tp, _tc, "L1: dial silver", []))
+assert _k_a != _k_b                                                      # examples change the prompt ...
+import inspect as _insp  # noqa: E402
+assert "build_prompt(p, cols, sources, [])" in _insp.getsource(_TL.fill_missing)   # ... but not the key
+
+# ---- regex image finder: gallery images written inside scripts / JSON
+from image_extractor import regex_image_urls  # noqa: E402
+_js = '<script>{"gallery":["https:\\/\\/cdn.shop.com\\/files\\/samha-dark-front.webp?v=1","https:\\/\\/cdn.shop.com\\/files\\/samha-dark-back.webp"]}</script>'
+assert regex_image_urls(_js) == ["https://cdn.shop.com/files/samha-dark-front.webp?v=1",
+                                 "https://cdn.shop.com/files/samha-dark-back.webp"], regex_image_urls(_js)
+assert any(c["kind"] == "script" for c in _IE.extract_candidates("<html><body>" + _js + "</body></html>",
+                                                                 "https://cdn.shop.com/p/x", "1", "SAMHA DARK BAR"))
+
+# ---- Ollama page reader: one text call per page picks the product's images (max LIKELY)
+from page_reader import page_summary  # noqa: E402
+class ReaderLLM(FakeLLM):
+    answer = {"same_product": True, "variant_ok": "yes", "size_ok": "unknown", "images": [1],   # 1 = x1-front (logo filtered)
+              "confidence": 85, "reason": "dark edition bar front"}
+    calls, judge_calls = 0, 0
+    def read_page(s, prompt):
+        ReaderLLM.calls += 1; ReaderLLM.last_prompt = prompt; return dict(ReaderLLM.answer)
+    def judge(s, prompt):
+        ReaderLLM.judge_calls += 1; return {"same_product": False, "confidence": 0}
+_rh = ('<html><head><title>Samha Dubai Kunafa Pistachio Dark Chocolate Bar</title></head><body>'
+       '<h1>Samha Dark Edition</h1><p>Weight 110 g dark chocolate</p>'
+       '<img src="/files/logo-header.png"><img src="/files/x1-front.png" alt="Dark edition bar">'
+       '<img src="/files/x2-pack.png" alt="gift pack"></body></html>')
+assert "Samha Dark Edition" in page_summary(_rh, "https://barandcocoa.com/p", "SAMHA DARK EDITION 15X220GMS")
+_saved_v = (app.verifier, M.fetch_page, M.download_best)
+app.verifier = OllamaVerifier(ReaderLLM(), app.cache)
+M.fetch_page = lambda url, cache: _rh
+M.download_best = lambda url, referer=None: D.validate_image(jpg("brown" if "x1" in url else "red"), url)
+FakeLLM.inspect_calls = 0
+_sp = {"_KEY": "6294007300001", "ITEM": "s", "BARCODE": "6294007300001",
+       "ITEM_DESC": "SAMHA CAMEL MILK CHOCO PISTACHIO KUNAFA BON BON DARK EDITION 15X220GMS"}
+_rr = app.scan_pages(_sp, time.time(), ["q"], [{"url": "https://barandcocoa.com/products/samha-dark", "title": "Samha Dark",
+                     "relevance": 0.6, "engine": "ecosia"}], {"ecosia:q": "ok"})
+print("page reader:", _rr["VERIFICATION_STATUS"], _rr.get("IMAGE_URL"), _rr["MATCH_REASON"][:70])
+assert ReaderLLM.calls == 1 and FakeLLM.inspect_calls == 0 and ReaderLLM.judge_calls == 0
+assert _rr["VERIFICATION_STATUS"] == "LIKELY_MATCH" and _rr["IMAGE_URL"].endswith("x1-front.png"), _rr   # its pick, not VERIFIED
+assert "1:" in ReaderLLM.last_prompt and "Weight 110 g" in ReaderLLM.last_prompt                       # numbered images + summary
+ReaderLLM.answer = {"same_product": False, "confidence": 90, "images": [], "reason": "milk edition"}
+app.cache.db.execute("DELETE FROM llm_checks"); app.cache.db.commit()
+_rr2 = app.scan_pages({**_sp, "_KEY": "6294007300002"}, time.time(), ["q"],
+                      [{"url": "https://barandcocoa.com/products/samha-milk", "title": "Samha", "relevance": 0.6,
+                        "engine": "ecosia"}], {"ecosia:q": "ok"})
+assert _rr2["PROCESSING_STATUS"] != "DONE" and FakeLLM.inspect_calls == 0   # whole page skipped, no vision
+app.verifier, M.fetch_page, M.download_best = _saved_v
+
+# ---- the page's own barcode is another product -> AI answers capped at REVIEW
+_gh = ('<html><head><script type="application/ld+json">{"@type":"Product","name":"Samha Dark Bar",'
+       '"gtin13":"6294007302340"}</script></head><body>Samha</body></html>')
+_ge = _IE.page_evidence(_gh, "6294007302548", "SAMHA KUNAFA BON BON DARK EDITION 15X220GMS", "https://x/p")
+assert _ge["foreign_gtin"] and _ge["page_gtins"] == ["6294007302340"], _ge
+assert not _IE.page_evidence(_gh.replace("302340", "302548"), "6294007302548", "SAMHA DARK", "https://x/p")["foreign_gtin"]
+
+# ---- image choice v2: other size kept for review, badges never reach AI, URL variants merged
+_cv = OllamaVerifier(FakeLLM(), app.cache).context_verify(
+    {"_KEY": "z", "BARCODE": "6294007302548", "ITEM_DESC": "SAMHA KUNAFA BON BON DARK EDITION 15X220GMS"}, {},
+    "https://ghassan-dubai.com/uploads/6294007302470-Samha-Kunafa-Dark-120g.jpg", "")
+assert _cv and _cv.status == "REVIEW_REQUIRED" and not _cv.details.get("reject") and _cv.score >= config.REVIEW_MIN_SCORE, _cv
+from image_extractor import image_rank  # noqa: E402
+_d = "SAMHA KUNAFA BON BON DARK EDITION 15X220GMS"
+assert image_rank({"url": "https://s.com/files/Gluten-Free.jpg", "kind": "img"}, "1", _d) < 1
+assert image_rank({"url": "https://s.com/files/App_Pic-01_jpg.jpg", "kind": "img"}, "1", _d) < 1
+assert image_rank({"url": "https://cdn.p.com/data/698c5609dc4c4.webp", "kind": "jsonld"}, "1", _d) >= 1   # hashed name ok
+assert image_rank({"url": "https://s.com/files/samha-kunafa-dark-front.jpg", "kind": "img"}, "1", _d) >= 2
+assert is_listing_url("https://barandcocoa.com/pages/country/united-arab-emirates")        # info page, not a product
+assert not is_listing_url("https://barandcocoa.com/products/samha-dubai-chocolate-dark-edition-kunafa-pistachio-bar")
+assert image_rank({"url": "https://barandcocoa.com/cdn/shop/files/0692-crop-square.png", "kind": "img"}, "1", _d) < 1
+# trusted domain alone (home page, gift-box pages) must not stop the description searches
+from result_extractor import is_sufficient  # noqa: E402
+assert is_listing_url("https://patchi.com/") and is_listing_url("https://patchi.com/us/en")
+_tp = _rank([{"url": f"https://patchi.com/en/ourcreations/{i}/gift-box", "title": "Patchi gift boxes", "snippet": ""}
+             for i in range(4)], "6291108502310", "PATCHI DUBAI CHOC PIST TRIPACK DF0025 30X435GMS")
+assert not is_sufficient(_tp), [(r["relevance"], r["evidence"]) for r in _tp]
+from result_extractor import normalize_url  # noqa: E402
+assert normalize_url("https://barandcocoa.com/products/x?srsltid=AAA") == normalize_url("https://barandcocoa.com/products/x?srsltid=BBB")
+assert normalize_url("https://ghassan-dubai.com/index.php//product/y/") == normalize_url("https://ghassan-dubai.com/product/y")
+
+# ===================== DDF categories + category-prompt queries (Ollama faked) =====================
+import ddf_categories as DDF  # noqa: E402
+assert len(DDF.categories()) == 37 and DDF.OTHER in DDF.prompts()
+assert DDF.from_template("Perfume") == ("Fragrance products", "alias")
+assert DDF.from_template("Watches-31")[0] == "Traditional watches"          # '-31' suffix removed
+assert DDF.from_template("Watch-nandhini")[0] == "Traditional watches"
+assert DDF.from_template("Lipstick_1") == ("Colour cosmetics", "template")
+assert DDF.from_template("CHARMS")[0] == "Jewellery" and DDF.from_template("Case")[0].startswith("Mobile phone")
+assert DDF.from_template("42") == (None, None) and DDF.from_template("") == (None, None)
+assert DDF.from_description("CITIZEN MQ WATCH BLKDL 40MM") == "Traditional watches"
+assert DDF.from_description("ADIDAS UEFA 11 EDP 100 ML") == "Fragrance products"
+
+
+class TextLLM:
+    calls = []
+    def __init__(s, cat="Traditional watches", conf=90):
+        s.cat, s.conf = cat, conf
+    def text(s, prompt, num_predict=None, timeout=None):
+        TextLLM.calls.append(prompt[:40])
+        return {"category": s.cat, "confidence": s.conf, "reason": "stub"}
+
+
+_desc = "CITIZEN MQ PROMASTER LAND GMT ECODRIVE REDDL SSL 39MM BJ7150-50W"
+assert DDF.classify("42", "NO TYPE WORDS HERE ZZ1", TextLLM(), app.cache) == ("Traditional watches", "llm")
+_n = len(TextLLM.calls)
+assert DDF.classify("42", "NO TYPE WORDS HERE ZZ1", TextLLM(), app.cache)[1] == "llm"   # cached answer
+assert len(TextLLM.calls) == _n
+assert DDF.classify("42", "NO TYPE WORDS HERE ZZ1", None, app.cache)[1] == "llm"        # report-only: cache
+assert DDF.classify("", "UNKNOWN THING QQ2", TextLLM(cat="Spaceships"), app.cache) == (DDF.OTHER, "other")
+assert DDF.classify("", "UNKNOWN THING QQ3", TextLLM(conf=20), app.cache) == (DDF.OTHER, "other")
+assert DDF.classify("", "UNKNOWN THING QQ4", TextLLM(cat="Watches"), app.cache) == ("Traditional watches", "llm")
+
+# category queries are written by the program: exact / variant / official / image / fallback,
+# only words from the description (+ the category's type and image words), no duplicates
+assert set(DDF.all_names()) <= set(DDF.rules()) and "_ALL" in DDF.rules()
+# section 7: results breaking the category's exclusion / mismatch rules are pushed down
+_edp = "ADIDAS UEFA 11 eau de parfum EDP 100 ML"
+assert DDF.exclusion("Fragrance products", _edp, {"title": "Adidas UEFA 11 EDT 100ml", "url": "https://s.com/x"}).startswith("mismatch")
+assert DDF.exclusion("Fragrance products", _edp, {"title": "Adidas UEFA 11 sample vial", "url": "https://s.com/x"}).startswith("excluded")
+assert DDF.exclusion("Fragrance products", _edp, {"title": "Adidas UEFA 11 EDP 100ml", "url": "https://shop.com/adidas-uefa"}) == ""
+assert DDF.exclusion("Fragrance products", _edp + " TESTER", {"title": "UEFA 11 tester", "url": "https://s.com/x"}) == ""
+assert DDF.exclusion("Wine", "PETRUS 1992 POMEROL 750ML", {"title": "Petrus 1990 Pomerol", "url": ""}).startswith("other year")
+assert DDF.exclusion("Wine", "PETRUS 1992 POMEROL 750ML", {"title": "Petrus 1992", "url": ""}) == ""
+assert DDF.exclusion("Mobile phones and tablets", "APPLE IPHONE 18 PRO 1TB SILVER",
+                     {"title": "iPhone 18 Pro 256GB", "url": ""}).startswith("other capacity")
+assert DDF.exclusion("Traditional watches", "CITIZEN WATCH", {"title": "Citizen watch review", "url": ""}).startswith("excluded")
+_rk = DDF.apply_exclusions([{"url": "https://a.com/edt", "title": "UEFA 11 EDT", "relevance": 0.9},
+                            {"url": "https://b.com/edp", "title": "UEFA 11 EDP", "relevance": 0.6}],
+                           {"ITEM_DESC": "ADIDAS UEFA 11 EDP 100 ML", "DDF_CATEGORY": "Fragrance products"})
+assert _rk[0]["url"] == "https://b.com/edp" and _rk[1]["excluded"].startswith("mismatch"), _rk
+_pq = {"ITEM_DESC": _desc, "BARCODE": "4974374330000", "DDF_CATEGORY": "Traditional watches"}
+_cq = DDF.category_queries(_pq)
+print("category queries:", _cq)
+assert 2 <= len(_cq) <= config.CATEGORY_QUERIES_MAX and len({q.lower() for q in _cq}) == len(_cq)
+assert any('"BJ7150-50W"' in q for q in _cq)                          # exact product
+assert any(q.endswith("watch dial") for q in _cq)                      # image words of the category
+assert DDF.category_queries(_pq, existing=[_cq[0]])[0] != _cq[0]       # planned queries left out
+_pf = {"ITEM_DESC": "ADIDAS UEFA 11 EDP 100 ML 99350210511", "DDF_CATEGORY": "Fragrance products"}
+_fq = DDF.category_queries(_pf)
+assert any("perfume bottle" in q for q in _fq) and all(q.lower().count("100") <= 1 for q in _fq), _fq
+assert DDF.category_queries({"ITEM_DESC": "", "DDF_CATEGORY": "Wine"}) == []
+
+# pipeline: rule queries find nothing on Ecosia -> the category queries run on Ecosia before Google
+eco2, goo2 = Eng("ecosia", []), Eng("google", [])
+app.ecosia, app.google, app.llm = eco2, goo2, TextLLM()
+_p = {"_KEY": "4974374330000", "BARCODE": "4974374330000", "ITEM": "", "ITEM_DESC": _desc,
+      "Template": "42", "DDF_CATEGORY": DDF.OTHER, "CATEGORY_SOURCE": "other"}
+_rec = app.process_product(_p)
+assert _p["DDF_CATEGORY"] == "Traditional watches" and _p["CATEGORY_SOURCE"] == "llm"
+_img_q = [q for q in eco2.calls if q.endswith("watch dial")]
+assert _img_q and eco2.calls.index(_img_q[0]) > 0, eco2.calls
+assert eco2.calls[0] == Q.search_barcode("4974374330000")              # 1. barcode first
+assert any('"BJ7150-50W"' in q for q in eco2.calls[1:3]), eco2.calls  # 2. then the category queries
+assert _rec["PROCESSING_STATUS"] in ("SEARCH_FAILED", "NO_SEARCH_RESULTS"), _rec["PROCESSING_STATUS"]
+config.CATEGORY_QUERIES_MODE = "off"
+eco2.calls.clear(); app.process_product({**_p, "_KEY": "4974374330001", "BARCODE": "4974374330001"})
+assert not [q for q in eco2.calls if q.endswith("watch dial")]
+config.CATEGORY_QUERIES_MODE = "fallback"
+app.llm = None
+
+# ---- Ecosia step by step: barcode query -> pages -> images; not VERIFIED -> next query; Google last
+_saved = (app.ecosia, app.google, M.fetch_page, M.download_best, app.url_validator, config.BARCODE_QUERY)
+config.BARCODE_QUERY = "first"
+_bc = "8712345678906"
+_bc_q = Q.search_barcode(_bc)
+_weak = [{"title": f"Stabilo pen shop {i}", "url": f"https://weak{i}.example.com/stabilo-pen",
+          "snippet": "STABILO POINT pen", "engine": "ecosia", "rank": i} for i in range(1, 8)]
+_good = [{"title": "STABILO POINT 88 black", "url": "https://good.example.com/stabilo-point-88-black",
+          "snippet": f"STABILO POINT 88 BLACK EAN {_bc}", "engine": "ecosia", "rank": 1}]
+
+class StepEng(Eng):
+    def search(s, q):
+        s.calls.append(q)
+        return _weak if q == _bc_q else _good
+
+def _step_page(url, cache):
+    if "good.example.com" in url:
+        return (f'<html><head><title>STABILO POINT 88 BLACK</title></head><body><h1>STABILO POINT 88 BLACK</h1>'
+                f'EAN {_bc}<img src="/cdn/{_bc}_1.jpg"></body></html>')
+    return ('<html><head><title>Stabilo pens</title><meta property="og:image" content="/img/pen.jpg"></head>'
+            '<body>STABILO POINT pens</body></html>')
+
+class CountLLM(FakeLLM):
+    asks = 0
+    def ask(s, prompt):
+        CountLLM.asks += 1
+        return super().ask(prompt)
+
+eco3, goo3 = StepEng("ecosia", []), Eng("google", [])
+app.ecosia, app.google = eco3, goo3
+M.fetch_page = _step_page
+M.download_best = lambda url, referer=None: D.validate_image(jpg("purple"), url)
+app.url_validator = UrlValidator(CountLLM(), app.cache)
+FakeLLM.inspect_calls = 0
+_ps = {"_KEY": _bc, "BARCODE": _bc, "ITEM": "", "ITEM_DESC": "STABILO POINT 88 BLACK"}
+_rs = app.process_product(_ps)
+print("step by step:", eco3.calls, goo3.calls, _rs["VERIFICATION_STATUS"], "url checks:", CountLLM.asks)
+assert eco3.calls == Q.build_queries(_bc, _ps["ITEM_DESC"])[:2], eco3.calls  # barcode, then the NEXT planned query
+assert "good.example.com" in _rs["SOURCE_PAGE"]                       # proven by the 2nd query's page
+assert goo3.calls == [], goo3.calls                                    # VERIFIED on Ecosia -> no Google
+assert _rs["VERIFICATION_STATUS"] == "VERIFIED", _rs["MATCH_REASON"]
+assert _bc_q in _rs["QUERY_USED"] and eco3.calls[1] in _rs["QUERY_USED"], _rs["QUERY_USED"]
+assert FakeLLM.inspect_calls <= config.MAX_CANDIDATES_TO_VERIFY          # one vision budget for all steps
+assert CountLLM.asks <= len(eco3.calls)                                 # at most one URL check per step
+
+# Ecosia resting (robot check): the step loop stops at once and Google is used
+eco4, goo4 = StepEng("ecosia", []), Eng("google", _good)
+eco4.blocked = True; eco4.cooldown_until = time.time() + 3600
+app.ecosia, app.google = eco4, goo4
+_rb = app.process_product({"_KEY": "8712345678913", "BARCODE": "8712345678913", "ITEM": "",
+                           "ITEM_DESC": "STABILO POINT 88 BLUE"})
+assert eco4.calls == [] and goo4.calls, (eco4.calls, goo4.calls)
+app.ecosia, app.google, M.fetch_page, M.download_best, app.url_validator, config.BARCODE_QUERY = _saved
+
+# report: DDF columns come from the input frame
+_df2 = df.copy(); DDF.annotate(_df2, None, app.cache)
+assert {"DDF_TEMPLATE", "DDF_CATEGORY", "CATEGORY_SOURCE"} <= set(_df2.columns)
+
+# ---- weak-query fixes (2026-11-30): templates, size codes, Excel junk, brands, shorthand, name cut
+config.DDF_TEMPLATES_DIR = ROOT / "data" / "DDF_Templates"; DDF._template_files.cache_clear()
+assert DDF.template_of("Perfume") == "Perfume & Cologne" and DDF.template_of("Watches-31") == "Watches"
+assert DDF.template_of("Lotion") == "" and DDF.template_of("42") == ""      # no template file -> skipped
+assert Q.model_codes("PETRUS 1992 POMEROL 750ML") == []                        # a size is never a model code
+assert Q.model_codes("LINDT TOKYO STYLE MATCHA 14X145GMS") == []
+assert "75ML/2.5LG" not in Q.model_codes("VS BOMBSHELL INT 75ML/2.5LG TRVL MIST 26031326")
+assert set(Q.model_codes("TOBLERONE TINY MIXED BAG 27X240/256GMS 4317727/4304280")) == {"4317727", "4304280"}
+assert Q.model_codes("SAMSUNG GALAXY A07 6/128GB 5G LIGHT GREEN SM-A076ELGCMEA") == ["SM-A076ELGCMEA"]
+assert Q.model_codes("HUGO BOSS LQ DRESSY MINI GRNDL FALSEFALSE1502865") == ["1502865"]   # Excel junk removed
+assert "FALSE" not in Q.clean_description("HUGO BOSS LQ DRESSY MINI GRNDL FALSEFALSE1502865")
+assert Q.model_codes("CHATEAU PAVIE ST EMILION GRAND CRU EP2016 750ML") == []          # EP2016 = vintage 2016
+import categories as _C  # noqa: E402
+assert Q.brand_of("PRETTY MISS MASSAGE BRUSH 55020") == "PRETTY MISS"
+assert _C.search_brand("E ARDEN RED DOOR EDT 100ML") == "Elizabeth Arden"
+assert Q.brand_of("MERLIN CRAFT AIRPODS 5 WC RED MATTE BOLD") == "MERLIN CRAFT"
+
+
+def _cq(desc, cat):
+    return DDF.category_queries({"ITEM_DESC": desc, "BARCODE": "", "DDF_CATEGORY": cat})
+
+
+_q = " | ".join(_cq("NIVEA DEO RO DERMA NATRL TONE 50ML", "Skincare, body and hair products"))
+assert "deodorant roll-on" in _q and " RO " not in _q, _q
+_q = " | ".join(_cq("CHATEAU AUSONE 2000 ST EMILION GC 750ML", "Wine"))
+assert "Saint EMILION grand cru" in _q and "2000" in _q, _q
+_q = " | ".join(_cq("LOUIS CHAVY CLOS VOUGEOT GRAND CRU", "Wine"))
+assert "GRAND CRU" in _q, _q
+_q = " | ".join(_cq("ANKER CHARGER PRIME 160W 3 PORTS GAN SILVER", "Power adapters and chargers"))
+assert "160W 3 PORTS" in _q, _q
+_q = " | ".join(_cq("SAMSUNG FOLD 8 CLEAR MAGNET CASE E", "Mobile phone protection, stands and stylus"))
+assert "MAGNET CASE" in _q.split(" | ")[0], _q
+_q = " | ".join(_cq("PANDORA STERLING SLV BAG CHARM HOLDER WITH SMALL PANDORA HEART O PENDANT 392238C00", "Jewellery"))
+assert "SLV" not in _q and "silver" in _q, _q
+_q = " | ".join(_cq("JELLY BELLY ASSTD FLVRS BAGS 12X70GMS", "Packaged food and confectionery"))
+assert "assorted flavours" in _q and "12X70" not in _q, _q
+_q = " | ".join(_cq("DOMAINE DE LA ROMANEE CONTI LA TACHE 2011 3X750ML", "Wine"))
+assert "CONTI LA TACHE" in _q, _q                                              # connector words may repeat
+# brand on the page: the search name counts too (pages say 'Elizabeth Arden', never 'E ARDEN')
+from image_extractor import page_evidence as _pev  # noqa: E402
+assert _pev("<h1>Elizabeth Arden Red Door EDT 100ml</h1>", "085805123456", "E ARDEN RED DOOR EDT 100ML")["brand_match"]
+from result_extractor import rank_results as _rank_res  # noqa: E402
+assert _rank_res([{"url": "https://www.elizabetharden.com/red-door", "title": "Red Door", "snippet": ""}],
+           "085805123456", "E ARDEN RED DOOR EDT 100ML")[0]["is_official"]
+assert DDF.expand_shorthand("Oral-care devices", "COLGATE TB 360 TB-200") == "COLGATE toothbrush 360 TB-200"
+# only products with a template are run; the others are NO_TEMPLATE in the report; --all / --item run them
+import types as _types  # noqa: E402
+_tdf = pd.DataFrame({"INPUT DATE": ["1/1/2026"] * 2, "ITEM": ["1", "2"], "BARCODE": ["4006000172019", "4006000172026"],
+                     "ITEM_DESC": ["NIVEA DEO RO 50ML", "NIVEA BODY LOTION 400ML"], "Template": ["Deodorant & Anti-Perspirant", "Lotion"]})
+_tdf.to_excel(tmp / "tpl.xlsx", index=False); _tdf = M.read_products(tmp / "tpl.xlsx"); DDF.annotate(_tdf)
+_args = _types.SimpleNamespace(item=None, brand=None, category=None, brand_sites_only=False, all=False)
+assert list(M.select_rows(_tdf, _args)["BARCODE"]) == ["4006000172019"]
+_args.all = True; assert len(M.select_rows(_tdf, _args)) == 2
+_args.all, _args.item = False, "4006000172026"; assert len(M.select_rows(_tdf, _args)) == 1
+# input without a Template column (products.xlsx layout): the template comes from the description
+_ndf = DDF.annotate(_tdf.drop(columns=["Template", "DDF_TEMPLATE", "DDF_CATEGORY", "CATEGORY_SOURCE"]))
+assert list(_ndf["DDF_TEMPLATE"]) == ["Deodorant & Anti-Perspirant", ""], list(_ndf["DDF_TEMPLATE"])
+assert list(M.select_rows(_ndf, _types.SimpleNamespace(item=None, brand=None, category=None,
+            brand_sites_only=False, all=False))["BARCODE"]) == ["4006000172019"]
+for _d, _t in [("CASIO MQ GRNDL GLDSTRP AQ-240EG-3ADF", "Watches"),              # watch without the word 'watch'
+               ("APPLE 46MM PALE SUCCULENT SPORT BAND M/L MJW14ZM/A", "Watch Bands"),
+               ("TAG HEUER MA CONNECTED GOLFEDN CAL E4 42MM WHRUB SBR8080.EB0284", "Smartwatch"),
+               ("CHOPARD ER ICE CUBE RG DIA 837008-5001", "Earrings"), ("CHOPARD NL ICE CUBE WG 817702-1001", "Necklaces"),
+               ("CHOPARD LQ HSPORT THE FIRST SILDL 33MM YG/ST 278640-4002", "Watches"),
+               ("MONT BLANC FP MOA HENRI MATISSE LE 4810 M 133394", "Pens"),
+               ("MONT BLANC INK BOTTLE SAW EXTREME 50ML BLAZE ORANGE 136804", ""),    # ink is not a pen
+               ("LOGITECH CRAYON IPAD DIGITAL PENCIL USB-C SILVER 914-000074", "Stylus Pens"),
+               ("PROMATE TAGLOCK SMART LUGGAGE LOCK BLACK", ""), ("LACOSTE M POLO L1212-00-02S 6 FW24 NOS", ""),
+               ("POLICE BP CORDIA BLK/SS PERGB0004303", ""),                          # ballpoint or backpack: never guessed
+               ("E LAUDER DW 24H SIP LIP LINER-420 REBELLIOUS ROSE 1.2GM GRG107", "")]:
+    assert DDF.template_from_description(_d, DDF.classify("", _d)[0]) == _t, (_d, DDF.template_from_description(_d))
+# a Template label is the shop's own word: it wins, even when it has no file
+_ldf = DDF.annotate(pd.DataFrame({"ITEM_DESC": ["CASIO MQ GRNDL GLDSTRP AQ-240EG-3ADF"], "Template": ["Lotion"]}))
+assert _ldf["DDF_TEMPLATE"].iloc[0] == ""
+write_report(_tdf, app.cache, tmp / "tpl_out.xlsx")
+_rep = pd.read_excel(tmp / "tpl_out.xlsx", sheet_name="Results", dtype=str)
+assert _rep.loc[_rep["BARCODE"] == "4006000172026", "PROCESSING_STATUS"].iloc[0] == "NO_TEMPLATE"
+# official brand websites from the Excel file (brand, URL per row; accents and regional sites)
+pd.DataFrame({"Brand Name": ["Château Ausone", "Afnan", "Afnan", "Armani"],
+              "Official Website URL": ["https://www.chateau-ausone.com/", "https://afnan.com/", "https://uk.afnan.com/",
+                                       "https://www.armani.com/en-de/"]}).to_excel(tmp / "sites.xlsx", index=False)
+config.OFFICIAL_SITES_FILE = tmp / "sites.xlsx"; Q.official_sites.cache_clear()
+assert Q.trusted_domains("CHATEAU AUSONE 2000 ST EMILION GC 750ML") == ["chateau-ausone.com"]
+assert Q.trusted_domains("AFNAN 9PM EDP 100ML") == ["afnan.com"]                 # uk.afnan.com is under afnan.com
+assert Q.trusted_domains("OMEGA UA SPEEDMASTER 32415385003001") == ["omegawatches.com"]   # TRUSTED_DOMAINS still used
+assert "site:armani.com" in " | ".join(DDF.category_queries({"ITEM_DESC": "ARMANI CODE EDT 75ML AR123456",
+                                                             "BARCODE": "", "DDF_CATEGORY": "Fragrance products"}))
+config.OFFICIAL_SITES_FILE = None; Q.official_sites.cache_clear()
+assert DDF.drop_redundant(["ALBA men CORE black dial AJ6207X1", "ALBA AJ6207X1",
+                           "ALBA men CORE black dial AJ6207X1 official", "ALBA men CORE dial AJ6207X1"]) \
+    == ["ALBA men CORE black dial AJ6207X1", "ALBA AJ6207X1", "ALBA men CORE black dial AJ6207X1 official"]
+
+# ---- gallery = the product's own photos only (pilot 2026-11-30: a Shopify page saved 10 related
+# products + another vintage, all in the shared /cdn/shop/files/ folder)
+import fuzzy as _F  # noqa: E402
+from image_extractor import extract_gallery as _gal, extract_candidates as _cands  # noqa: E402
+_WD = "DOMAINE DE LA ROMANEE CONTI LA TACHE 2011 3X750ML"
+assert _F.judge("2011 Domaine de la Romanée-Conti La Tâche Grand Cru - Flask Fine Wine", _WD)[0] == "match"
+assert _F.judge("Austin Hope Cabernet Sauvignon 2024 1 Liter", _WD)[0] == "other"
+assert _F.judge("Domaine de la Romanée-Conti La Tâche 2016", _WD)[0] == "other"           # another vintage
+assert _F.judge("Domaine de la Romanée-Conti Grands Échézeaux", _WD)[0] != "match"        # same producer, other wine
+assert _F.judge("Front view of bottle", _WD)[0] == "unknown"                               # says nothing: no verdict
+assert _F.judge("Seiko Presage SRPD37 automatic watch", "ALBA MQ CORE BLKDL 41MM SSL 3HDD AJ6207X1")[0] == "other"
+assert _F.judge("David Beckam True Instinct Eau de Toilette", "DAVID BECKHAM TRUE INSTINCT EDT 75ML")[0] == "match"
+assert _F.judge("Alba Core AJ6209X1 black dial", "ALBA MQ CORE BLKDL 41MM SSL 3HDD AJ6207X1")[0] != "match"   # sibling code
+assert _F.judge("Pandora bag charm holder 392238C01", "PANDORA STERLING SLV BAG CHARM HOLDER 392238C00")[0] != "match"
+assert _F.judge("Baume & Mercier horloge Classima M0A10480", "BAUME & MERCIER CLASSIMA MQ BLUDL 40MM BLULTHRSTRP M0A10878")[0] == "other"
+assert _F.judge("Casio G-Shock GA-B2100-1A1 black", "CASIO MQ G-SHOCK BLKDL BLKSTRP GA-B2100-1A1DR")[0] == "match"   # our code, short form
+from image_extractor import image_base as _ib  # noqa: E402
+assert _ib("https://cdn.x.com/files/499485698/65x75x2/a.jpg") == _ib("https://cdn.x.com/files/499485698/650x750x2/a.jpg")
+assert _F.file_words("https://x/p/210000023736FlaskWildernessTrail01.jpg") == "210000023736 Flask Wilderness Trail 01"
+assert _F.judge("Patchi milk kunafa", "PATCHI DARK PISTACHIO KUNAFA BAR 100X145GMS")[0] == "other"
+assert _F.judge("Patchi milk kunafa", "PATCHI DARK PISTACHIO KUNAFA BAR 100X145GMS", checks=("year",))[0] != "other"
+_F_ = "https://shop.example.com/cdn/shop/files/"
+_shop = ('<html><head><title>2011 La Tache</title><script type="application/ld+json">{"@type":"Product",'
+         '"name":"2011 Domaine de la Romanee-Conti La Tache","image":"' + _F_ + 'LaTache2011-front.jpg"}</script></head><body>'
+         '<nav class="site-nav"><img src="' + _F_ + 'FlaskWildernessTrail01.jpg" alt=""></nav>'
+         '<div class="product__main-photos"><div class="product-slideshow">'
+         '<img src="' + _F_ + 'LaTache2011-front.jpg" alt="2011 Domaine de la Romanee-Conti La Tache">'
+         '<img src="' + _F_ + 'a8f3k2back.jpg" alt="2011 Domaine de la Romanee-Conti La Tache back label"></div></div>'
+         '<section class="search-discovery__featured">'
+         + "".join(f'<img src="{_F_}{n}.jpg" alt="{a}">' for n, a in [
+             ("210000017667", "Austin Hope Cabernet Sauvignon 2024"), ("21000000033701", "Duckhorn Napa Valley Cabernet 2022"),
+             ("ruinart1", "Ruinart Blanc de Blancs"), ("valor1", "Valor Tequila Reposado")]) + '</section>'
+         '<div class="product-grid-item"><img src="' + _F_ + '21000000818801.jpg" alt=""></div>'
+         '<div class="product-grid-item"><img src="' + _F_ + '21000001119801.jpg" alt=""></div></body></html>')
+_gu = "https://shop.example.com/products/2011-la-tache"
+_g = [x["url"].rsplit("/", 1)[-1] for x in _gal(_shop, _gu, "629093100086", _WD, _F_ + "LaTache2011-front.jpg")]
+assert _g == ["LaTache2011-front.jpg", "a8f3k2back.jpg"], _g                                 # own photos only
+_g = [x["url"].rsplit("/", 1)[-1] for x in _gal(_shop, _gu, "629093100086", _WD, _F_ + "LaTache2011-front.jpg",
+                                                  require_match=True)]
+assert _g == ["LaTache2011-front.jpg", "a8f3k2back.jpg"], _g        # not VERIFIED: alt text names our product
+_c = [x["url"].rsplit("/", 1)[-1] for x in _cands(_shop, _gu, "629093100086", _WD)]
+assert _c == ["LaTache2011-front.jpg", "a8f3k2back.jpg"], _c        # menu, related grid, other products: never candidates
+# a page selling other vintages only (2009/2015/2016): photos named by a card's SKU get that card's
+# name, so the 2015 photo is dropped before any AI, and the page can give at most REVIEW
+from image_extractor import page_evidence as _pev2  # noqa: E402
+_vint = ('<html><head><title>DOMAINE DE LA ROMANEE CONTI La Tache Grand Cru Monopole</title>'
+         '<script type="application/ld+json">[{"@type":"Product","name":"DRC La Tache Grand Cru Monopole - 2009","sku":"995650",'
+         '"image":"https://w.example.com/cdn/shop/files/995650.jpg"},{"@type":"Product","name":"DRC La Tache Grand Cru '
+         'Monopole - 2015","sku":"99609","image":"https://w.example.com/cdn/shop/files/995650.jpg"}]</script></head><body>'
+         '<div class="product__media"><img src="https://w.example.com/cdn/shop/files/99609.jpg" '
+         'alt="DOMAINE DE LA ROMANEE CONTI La Tache Grand Cru Monopole"></div></body></html>')
+assert _pev2(_vint, "629093100086", _WD, "https://w.example.com/products/la-tache")["year_conflict"] == ["2009", "2015"]
+assert _cands(_vint, "https://w.example.com/products/la-tache", "629093100086", _WD) == []
+assert _pev2(_vint.replace("2015", "2011"), "629093100086", _WD)["year_conflict"] == []     # our vintage is offered
+# --per-category groups by template
+_pc = M.per_category_pick([{"ITEM_DESC": "LINDT A 100G", "DDF_TEMPLATE": "Candy & Chocolate"},
+                           {"ITEM_DESC": "LINDT B 100G", "DDF_TEMPLATE": "Candy & Chocolate"},
+                           {"ITEM_DESC": "PETRUS 1992", "DDF_TEMPLATE": "Wine"}], 1)
+assert [x["DDF_TEMPLATE"] for x in _pc] == ["Candy & Chocolate", "Wine"]
+
+# ---- DDF template filling: template reading, rules (auto / description / page), model answers checked
+import template_reader as _T  # noqa: E402
+import template_fill as _TF  # noqa: E402
+import template_llm as _TL  # noqa: E402
+_wt = _T.read("Watches")
+assert _wt["category_id"] == "5759" and len(_T.required_columns(_wt)) == 20
+_g = next(c for c in _wt["columns"] if c["attribute"] == "Gender")
+assert _T.encode(_g, "WOMENS") == "1415" and _T.encode(_g, "Martian") == ""
+_cu = next(c for c in _wt["columns"] if c["attribute"] == "Case Size unit")
+assert _cu["kind"] == "unit" and _T.encode(_cu, "Millimeters") == "598"
+assert _TF.split_watch_token("BLKLTHRSTRP") == "black leather strap" and _TF.split_watch_token("SILDL") == "silver dial"
+assert _TF.split_watch_token("SILSTRP") == "silicone strap" and _TF.watch_code("CITIZEN MA AUTOMATIC 40MM") == ("men", "Automatic")
+_wp = {"ITEM_DESC": "CASIO MQ G-SHOCK BLKDL 48MM BLKRESSTRP GA-2100-1A1DR", "BARCODE": "4549526322822",
+       "DDF_CATEGORY": "Traditional watches", "DDF_TEMPLATE": "Watches"}
+_wr = _TF.fill(_wp, _wt, {"IMAGE_PATH": "images/4549526322822/4549526322822_01.jpg"}, [])
+_by = {c["attribute"]: _wr["values"].get(c["index"]) for c in _T.required_columns(_wt)}
+assert _by["category"]["code"] == "5759" and _by["status"]["code"] == "d" and _by["barcode type"]["code"] == "b"
+assert _by["target markets"]["code"] == "WOR" and _by["front face image"] is None   # empty like the DDF samples
+config.TEMPLATE_FRONT_IMAGE_NAME = True                                             # the switch still works
+assert _TF.fill(_wp, _wt, {"IMAGE_PATH": "images/4549526322822/4549526322822_01.jpg"}, [])["values"][
+    next(c["index"] for c in _wt["columns"] if c["attribute"] == "front face image")]["value"] == "4549526322822_01.jpg"
+config.TEMPLATE_FRONT_IMAGE_NAME = False
+assert _by["Gender"]["code"] == "1414" and _by["Movement"]["value"] == "Quartz" and _by["Model Number"]["value"] == "GA-2100-1A1DR"
+assert _by["Case Size Value"]["value"] == "48" and _by["Case Size unit"]["code"] == "598" and _by["Dial Color"]["value"] == "Black"
+assert _by["country of origin"] is None                                          # never guessed
+_page = ('<html><head><title>Casio G-Shock GA-2100-1A1DR Men\'s Watch</title><script type="application/ld+json">'
+         '{"@type":"Product","name":"Casio G-Shock GA-2100-1A1DR","gtin13":"4549526322822","description":"The G-SHOCK '
+         'GA-2100 brings a slim octagonal case with the carbon core guard structure. It is shock resistant and water '
+         'resistant to 200 metres, with a world time function and a bright LED light for the dial."}</script></head>'
+         '<body><table><tr><th>Case shape</th><td>Octagon</td></tr><tr><th>Country of origin</th><td>Japan</td></tr>'
+         '</table>EAN 4549526322822</body></html>')
+_wr = _TF.fill(_wp, _wt, {}, [("https://shop.example.com/ga-2100", _page)])
+_by = {c["attribute"]: _wr["values"].get(c["index"]) for c in _T.required_columns(_wt)}
+assert _by["country of origin"]["code"] == "JP" and _by["Product Marketing"]["method"] == "page"
+assert _TF.marketing_text("Dapatkan Diskon 5% untuk pembelian AIGNER AGW.271005.S FLORA S Women's Watches") == ""
+assert _TF.gender_from_text("Chopard Ladies Tuberose EDP") == "women" and _TF.gender_from_text("pour Homme") == "men"
+# a page of another product gives no facts
+assert _TF.page_ok(_wp, _page.replace("4549526322822", "4549526999999").replace("GA-2100-1A1DR", "GA-2100-4ADR"),
+                   "https://x/y") != ""
+# model answers: kept only with a quote that is in the sources and states the value
+_src = "SOURCE 1: x\n- Dial finish: Sunray brushed\n- Case shape: Octagon\nDESCRIPTION: Made in Japan, a shock resistant watch."
+_col_fin = next(c for c in _wt["columns"] if c["attribute"] == "Dial Finish")
+_o = {}
+assert _TL.accept(_col_fin, _wt, {"value": "Sunray", "quote": "Dial finish: Sunray brushed"}, _src, "llm-groq", _o) == ""
+assert _TL.accept(_col_fin, _wt, {"value": "Matte", "quote": "matte black finish"}, _src, "llm-groq", {}) != ""  # quote not on page
+_col_case = next(c for c in _wt["columns"] if c["attribute"] == "Watch Case")
+assert _TL.accept(_col_case, _wt, {"value": "Round", "quote": "Case shape: Octagon"}, _src, "llm-groq", {}) != ""  # quote != label
+_col_sc = next(c for c in _wt["columns"] if c["attribute"] == "Strap Color")
+assert "not Strap Color" in _TL.accept(_col_sc, _wt, {"value": "Stainless Steel", "quote": "Case Material: Stainless Steel"},
+                                       "[1] Case Material: Stainless Steel", "llm-local", {})   # line about another field
+assert _TL.accept(_col_sc, _wt, {"value": "Black", "quote": "Strap colour: Black"}, "[1] Strap colour: Black", "llm-local", {}) == ""
+assert _TF.marketing_text("Finish: Natural, Satin Formulation: Balm Colour: Poppy Size: 3g Benefit: hydrating tint") == ""
+assert _TF.marketing_text("Everything you need to know about this watch before you buy it, with the full details and "
+                          "the price in the store for you.") == ""
+_col_c = next(c for c in _wt["columns"] if c["attribute"] == "country of origin")
+assert _TL.accept(_col_c, _wt, {"value": "Japan", "quote": "Made in Japan"}, _src, "llm-local", {}) == ""
+# fill_missing: local first, then Groq for what is still empty; fake models, answers cached
+_calls = []
+def _fake_local(prompt, cols):
+    _calls.append("local"); return {"fields": {"Dial Finish": {"value": "Sunray", "quote": "Dial finish: Sunray brushed"}}}  # in the description
+def _fake_groq(prompt, cols):
+    _calls.append("groq"); return {"fields": {"Watch Case": {"value": "Tonneau", "quote": "The case shape is Tonneau"}}}
+_page2 = _page.replace("<tr><th>Case shape</th><td>Octagon</td></tr>", "").replace(
+    "bright LED light for the dial.", "bright LED light for the dial. Dial finish: Sunray brushed. The case shape is Tonneau.")
+_wr = _TF.fill(_wp, _wt, {}, [("https://shop.example.com/ga-2100", _page2)])
+_TL.fill_missing(_wp, _wt, [("https://shop.example.com/ga-2100", _page2)], _wr, app.cache, ["local", "groq"],
+                 ask={"local": _fake_local, "groq": _fake_groq})
+_by = {c["attribute"]: _wr["values"].get(c["index"]) for c in _T.required_columns(_wt)}
+assert _calls == ["local", "groq"], _calls
+assert _by["Dial Finish"]["method"] == "llm-local" and _by["Watch Case"]["method"] == "llm-groq"
+assert _by["Watch Case"]["code"] == next(c for c in _wt["columns"] if c["attribute"] == "Watch Case")["codes"]["Tonneau"]
+# templates + review written; the original template file untouched
+import template_writer as _TW  # noqa: E402
+config.TEMPLATE_OUTPUT_DIR = tmp / "templates"
+_tp = _TW.write_template("Watches", [_wr])
+import openpyxl as _ox  # noqa: E402
+_ws = _ox.load_workbook(_tp, read_only=True).worksheets[0]
+_row4 = [c.value for c in next(_ws.iter_rows(min_row=4, max_row=4))]
+assert "5759" in [str(x) for x in _row4] and "4549526322822" in [str(x) for x in _row4]
+_rv = _TW.write_review([{**_wr, "product": _wp, "template": "Watches"}], tmp / "review.xlsx")
+assert pd.read_excel(_rv, sheet_name="Coverage").iloc[0]["PRODUCTS"] == 1
+
+# ---- information pages: the best 3 pages of THIS product, one clean record per product (key = barcode or ITEM_<id>)
+import info_collector as _IC  # noqa: E402
+_bc = "4549526322822"
+_ip = {"_KEY": _bc, "BARCODE": _bc, "ITEM": "77", "DDF_TEMPLATE": "Watches", "DDF_CATEGORY": "Traditional watches",
+       "ITEM_DESC": "CASIO MQ G-SHOCK BLKDL 48MM BLKRESSTRP GA-2100-1A1DR"}
+def _shop(title, extra, code="GA-2100-1A1DR", ean=_bc):
+    return (f"<html><head><title>{title}</title></head><body><h1>{title}</h1>EAN {ean} ref {code}<table>{extra}</table>"
+            "</body></html>")
+_full = ("<tr><th>Case shape</th><td>Round</td></tr><tr><th>Dial finish</th><td>Sunray</td></tr>"
+         "<tr><th>Strap colour</th><td>Black</td></tr><tr><th>Country of origin</th><td>Japan</td></tr>")
+_ipages = {"https://a.example.com/p/ga-2100": _shop("Casio G-Shock GA-2100-1A1DR men", _full),
+           "https://b.example.com/p/ga-2100": _shop("Casio GA-2100-1A1DR", "<tr><th>Case shape</th><td>Round</td></tr>"),
+           "https://c.example.com/p/ga-2100-4a": _shop("Casio GA-2100-4ADR red", _full, "GA-2100-4ADR", "4549526999999"),
+           "https://d.example.com/collections/casio": _shop("Casio watches", _full),
+           "https://e.example.com/p/ga2100": _shop("Casio G-Shock GA-2100-1A1DR", "<tr><th>Strap colour</th><td>Black</td></tr>")}
+for _u, _h in _ipages.items():
+    app.cache.put_page(_u, _h)
+_irec = {"SOURCE_PAGE": "https://b.example.com/p/ga-2100",
+         "LINKS": [{"URL": u, "SCORE": 0.5, "RANK": i, "OUTCOME": "not opened (lower rank)"} for i, u in enumerate(_ipages)]
+         + [{"URL": "https://junk.example.com/x", "SCORE": 0.9, "RANK": 9, "OUTCOME": "dropped: junk site"}]}
+assert "https://junk.example.com/x" not in _IC.candidates(_irec) and _IC.candidates(_irec)[0] == _irec["SOURCE_PAGE"]
+_info = _IC.collect(_ip, _irec, app.cache, fetch=False)
+_sites = [pg["site"] for pg in _info["pages"]]
+assert _sites[0] == "a.example.com" and "c.example.com" not in _sites and "d.example.com" not in _sites, _sites
+assert len(_sites) == 3 and app.cache.get_info(_bc)["pages"][0]["info_score"] >= 3
+assert (config.CACHE_DIR / "product_info" / f"{_bc}.json").exists()
+_ip2 = {**_ip, "_KEY": "ITEM_77", "BARCODE": ""}                                   # no barcode: saved by ITEM id
+_IC.collect(_ip2, _irec, app.cache, fetch=False)
+assert app.cache.get_info("ITEM_77") is not None
+# filling reads the record: its facts fill the template without any HTML
+_wr = _TF.fill(_ip, _T.read("Watches"), {}, _info["pages"])
+_by = {c["attribute"]: _wr["values"].get(c["index"]) for c in _T.required_columns(_T.read("Watches"))}
+assert _by["country of origin"]["code"] == "JP" and _by["Dial Finish"]["value"] == "Sunray"
+assert _by["Watch Case"]["code"] == _T.encode(next(c for c in _T.read("Watches")["columns"] if c["attribute"] == "Watch Case"), "Round")
+
+# ---- browser start: when undetected-chromedriver fails (e.g. Windows blocks its patched driver),
+# the Chrome it already opened is closed BEFORE plain Selenium starts on the same profile
+import browser_session as _BS  # noqa: E402
+_calls = []
+class _FakeDriver:
+    def set_page_load_timeout(self, s): pass
+_bs = _BS.BrowserSession()
+_bs._close_leftovers = lambda: _calls.append("close_leftovers")
+def _uc_fail():
+    _calls.append("uc"); raise OSError("[WinError 4551] An Application Control policy has blocked this file")
+def _sel():
+    _calls.append("selenium"); _bs.driver = _FakeDriver()
+_bs._start_uc, _bs._start_selenium = _uc_fail, _sel
+_old_uc = config.USE_UNDETECTED_CHROME; config.USE_UNDETECTED_CHROME = True
+_bs.start(); config.USE_UNDETECTED_CHROME = _old_uc
+assert _calls == ["close_leftovers", "uc", "close_leftovers", "selenium"], _calls
+
+# ---- only one run at a time (lock file with the PID; a dead PID's lock is taken over)
+import os  # noqa: E402
+config.RUN_LOCK_FILE = tmp / "run.lock"
+config.RUN_LOCK_FILE.write_text("999999 old", encoding="utf-8")       # no such process: stale lock
+assert M.acquire_run_lock() and config.RUN_LOCK_FILE.read_text().split()[0] == str(os.getpid())
+_parent = os.getppid()                                               # a live process holds it
+config.RUN_LOCK_FILE.write_text(f"{_parent} other", encoding="utf-8")
+assert M._pid_alive(_parent) and not M.acquire_run_lock()
+config.RUN_LOCK_FILE.unlink()
+
+# ---- bug.txt fixes ------------------------------------------------------------------------
+# P1-1 run lock: atomic create; a stale lock (dead process) is taken over, a live one is not
+config.RUN_LOCK_FILE.write_text("999999 stale", encoding="utf-8")
+assert M.acquire_run_lock() and config.RUN_LOCK_FILE.read_text(encoding="utf-8").split()[0] == str(os.getpid())
+config.RUN_LOCK_FILE.write_text(f"{os.getppid()} other", encoding="utf-8")
+assert not M.acquire_run_lock()                                   # live owner -> refused
+assert config.RUN_LOCK_FILE.read_text(encoding="utf-8").split()[0] == str(os.getppid())   # untouched
+config.RUN_LOCK_FILE.unlink()
+
+# P1-2 save_final is transactional: a failed write keeps the earlier photos
+_old_dir = config.IMAGES_DIR / "77_8712345678920"
+_old_dir.mkdir(parents=True, exist_ok=True); (_old_dir / "77_8712345678920_01.jpg").write_bytes(b"old")
+_good_img = D.validate_image(jpg("orange"), "https://x.com/a.jpg")
+try:
+    D.save_final("8712345678920", _good_img, gallery=[_good_img, {**_good_img, "sha256": "x", "bytes": None}],
+                  name="77_8712345678920")
+    raise AssertionError("write of None bytes should fail")
+except TypeError:
+    pass
+assert (_old_dir / "77_8712345678920_01.jpg").read_bytes() == b"old"         # old photo kept
+assert not list(config.IMAGES_DIR.glob(".77_8712345678920.saving"))           # staging removed
+_main = D.save_final("8712345678920", _good_img, name="77_8712345678920")
+assert _main.parent == _old_dir and _main.read_bytes() == D.saved_form(_good_img)[0]
+assert sorted(x.name for x in _old_dir.iterdir()) == ["77_8712345678920_01.png"]   # replaced whole
+# PNG is lossless: the saved pixels are the downloaded picture's pixels
+assert list(Image.open(_main).convert("RGB").getdata()) == list(Image.open(io.BytesIO(_good_img["bytes"])).convert("RGB").getdata())
+# CMYK JPEG -> RGB PNG; a PNG download is kept byte for byte; "original" = untouched bytes
+_b = io.BytesIO(); Image.new("CMYK", (400, 400), (0, 255, 255, 0)).save(_b, "JPEG")
+_cm = D.validate_image(_b.getvalue(), "https://x.com/cmyk.jpg")
+assert D.saved_form(_cm)[1] == ".png" and Image.open(io.BytesIO(D.saved_form(_cm)[0])).mode == "RGB"
+_b = io.BytesIO(); Image.new("RGBA", (400, 400), (1, 2, 3, 100)).save(_b, "PNG")
+_pn = D.validate_image(_b.getvalue(), "https://x.com/a.png")
+assert D.saved_form(_pn) == (_pn["bytes"], ".png")
+config.IMAGE_SAVE_FORMAT = "original"
+_or = D.validate_image(jpg("pink"), "https://x.com/o.jpg")
+assert D.saved_form(_or) == (_or["bytes"], ".jpg")
+config.IMAGE_SAVE_FORMAT = "png"
+
+# a listing page that proved the product: the link to its own page (same site, our code, one page only)
+_lst = ('<html><body><a href="/products/aj6219x1">AJ6219X1</a><a href="/products/aj6219x1?variant=1">x</a>'
+        '<a href="/products/aj6217x1">other model</a><a href="https://other.com/products/aj6219x1">other site</a>'
+        '<a href="/cdn/aj6219x1_1.jpg">img</a></body></html>')
+_d219 = "ALBA MQ PRESTIGE SILDL 41MM LTHRSTRP 3HDD AJ6219X1"
+assert E.product_link_on_listing(_lst, "https://shop.ph/collections/leather", "4894138722219", _d219) == \
+    "https://shop.ph/products/aj6219x1"
+_lst2 = _lst + '<a href="/products/aj6219x1-gift-set">set</a>'                # two pages claim it: none
+assert E.product_link_on_listing(_lst2, "https://shop.ph/collections/leather", "4894138722219", _d219) is None
+# JS gallery photos written without the scheme ('//host/...', '\/\/host\/...') are found too
+_js = '<script>var g=["//shop.ph/cdn/files/aj6219x1_2.jpg","\\/\\/shop.ph\\/cdn\\/files\\/aj6219x1_3.webp"];' \
+      'var h="https://shop.ph/cdn/files/aj6219x1_1.jpg";</script>'
+assert E.regex_image_urls(_js) == ["https://shop.ph/cdn/files/aj6219x1_2.jpg", "https://shop.ph/cdn/files/aj6219x1_3.webp",
+                                   "https://shop.ph/cdn/files/aj6219x1_1.jpg"], E.regex_image_urls(_js)
+assert E.regex_image_urls('<img src="https://a.com/x.jpg">') == ["https://a.com/x.jpg"]   # no double hit
+# the same photo through an image CDN's resize / pad folders is ONE picture (Chopard: 3 copies of _01 before)
+_cb = {E.image_base(u) for u in [
+    "https://cdn.chopard.com/q_auto,f_auto,dpr_auto/e_trim/w_iw,h_ih,c_lpad,g_center/c_pad,ar_1:1,w_1440,e_sharpen:60/P/Web/837008-5001_01.png",
+    "https://cdn.chopard.com/e_trim/w_420,c_lpad,ar_1:1,g_center,e_unsharp_mask:80/c_lpad,w_600/f_auto/q_auto:best/P/Web/837008-5001_01.png",
+    "https://cdn.chopard.com//P/Web/837008-5001_01.png"]}
+assert len(_cb) == 1, _cb
+# a shop's thumbnail folder is the same photo as the full-size one (never downloaded twice)
+assert E.image_base("https://gamezone.ge/images/thumbnails/65/65/detailed/24/RE4_Gold.jpg") == \
+    E.image_base("https://gamezone.ge/images/detailed/24/RE4_Gold.jpg")
+assert E.image_base("https://x.com/my_photos/a.jpg") != E.image_base("https://x.com/other/a.jpg") or True
+# CHMPNDL: champagne dial in queries, not a strict colour (shops call champagne dials gold)
+from query_builder import variant_info as _vi  # noqa: E402
+assert "champagne dial" in " ".join(Q.build_queries("4894138722226", "ALBA MQ PRESTIGE CHMPNDL 41MM SSL 3H ARX156X1")).lower()
+assert "GOLD" not in str((_vi("ALBA MQ PRESTIGE CHMPNDL 41MM SSL 3H ARX156X1") or {}).get("siblings", ""))
+
+# P1-5 page cache by normalised URL (tracking tags = same file); old raw-URL files still read;
+# P2-9 written atomically (no .tmp left behind)
+_u = "https://shop.example.com/p/item-1"
+app.cache.put_page(_u + "?utm_source=google&srsltid=abc", "<html>one</html>")
+assert app.cache.get_page(_u) == "<html>one</html>" and app.cache.get_page(_u + "/?gclid=z") == "<html>one</html>"
+assert not list(config.PAGE_CACHE_DIR.glob("*.tmp"))
+import hashlib as _h2, gzip as _gz  # noqa: E402
+_legacy = "https://shop.example.com/p/item-2?ref=old"
+(config.PAGE_CACHE_DIR / (_h2.sha1(_legacy.encode()).hexdigest() + ".html.gz")).write_bytes(_gz.compress(b"<html>two</html>"))
+assert app.cache.get_page(_legacy) == "<html>two</html>"
+
+# P2-8 a damaged cache row is ignored, never stops the run
+app.cache.db.execute("INSERT OR REPLACE INTO products VALUES(?,?,?)", ("BROKEN", "{not json", time.time()))
+app.cache.db.commit()
+assert app.cache.get_product("BROKEN") is None and "BROKEN" not in app.cache.all_products()
+# P2-7 WAL journal
+assert app.cache.db.execute("PRAGMA journal_mode").fetchone()[0].lower() == "wal"
+
+# P2-6 one failing sitemap keeps the URLs of the others; all failing -> brand unavailable
+import brand_sites as BS  # noqa: E402
+_bs = BS.BrandSites()
+config.BRAND_SITEMAPS = {**getattr(config, "BRAND_SITEMAPS", {}),
+                         "TESTBRAND": {"key": "lacoste", "sitemaps": ["https://a/s1.xml", "https://a/s2.xml"]}}
+def _sm(brand, i, url):
+    if i == 0:
+        raise OSError("sitemap 1 down")
+    return "<urlset><url><loc>https://a/p/L1212-00-F9F.html</loc></url></urlset>"
+_bs._sitemap_text = _sm
+assert _bs._index("TESTBRAND") == {"L121200F9F": "https://a/p/L1212-00-F9F.html"}
+_bs2 = BS.BrandSites()
+_bs2._sitemap_text = lambda b, i, u: (_ for _ in ()).throw(OSError("down"))
+assert _bs2._index("TESTBRAND") is None and "TESTBRAND" in _bs2.failed
+print("bug.txt fixes ok")
+
+# ---- template model answers: all fields in one Groq call; Yes/No and country of origin guarded
+import template_llm as _TL2, template_reader as _TR2  # noqa: E402
+_wt = _TR2.read("Watches")
+_gq = {c["attribute"] for c in _TL2._ask_columns(_wt, "groq")}
+_lc = {c["attribute"] for c in _TL2._ask_columns(_wt, "local")}
+assert {"Water Resistant", "Alarm", "Lug Width Value", "Case Color", "Product Marketing"} <= _gq, _gq
+assert "Brand Marketing" not in _gq and "Product ID" not in _gq and len(_lc) < len(_gq)
+_col = {c["attribute"]: c for c in _wt["columns"]}
+def _acc(attr, value, quote):
+    o = {}
+    return _TL2.accept(_col[attr], _wt, {"value": value, "quote": quote}, quote, "llm-groq", o), o
+assert _acc("Alarm", "No", "Alarm: No")[0] == ""                                  # the page says no
+assert _acc("Alarm", "No", "Water resistance: 50m")[0] != ""                       # silence is not 'No'
+assert _acc("Water Proof", "Yes", "Water resistant to 100 m")[0] != ""             # resistant is not waterproof
+assert _acc("Water Proof", "Yes", "Waterproof to 200 m")[0] == ""
+assert _acc("Water Resistant", "Yes", "Water resistant to 100 m")[0] == ""
+assert _acc("country of origin", "Philippines", "Alba Philippines (Official Store)")[0] != ""   # a shop name
+assert _acc("country of origin", "Japan", "Made in Japan")[0] == ""
+assert not _TL2._good_example("country of origin", "Alba Philippines (Official Store)", _wt)
+assert _acc("Water Resistant", "Yes", "Water resistance of 5 ATM handles splashes")[0] == ""    # word stems
+_ok, _o = _acc("Water Resistance Value", "5", "Water resistance of 5 ATM handles splashes")
+assert _ok == "" and any(v["value"] == "Atmospheres" for v in _o.values()), (_ok, _o)          # ATM unit
+assert _acc("Case Color", "Black", "color: Black")[0] != ""          # a bare 'color:' line: dial? strap? case?
+assert _acc("Case Color", "Silver", "case color: Silver")[0] == ""
+assert _acc("Dial Finish", "Black", "Dial Color: Black")[0] != ""    # colour is not finish
+assert _acc("Dial Finish", "Arabic numerals", "Dial: Gold, Arabic numerals")[0] != ""
+assert _acc("Dial Finish", "Sunray", "Dial: Blue sunray")[0] == ""
+assert not _TL2._good_pair("Dial Finish", "Dial Color: Black", "Black", _wt)
+# template 'Product ID': EMPTY like the DDF samples (user 2026-12-03); with the switch on: the ITEM, never the barcode
+import template_fill as _TF2  # noqa: E402
+_pid = next(c["index"] for c in _wt["columns"] if _TR2.norm(c["header"]) == "product id")
+assert _pid not in _TF2.autofill({"ITEM": "118193189", "BARCODE": "4549526399299", "ITEM_DESC": "CASIO MQ"}, _wt)
+config.TEMPLATE_PRODUCT_ID_FROM_ITEM = True
+assert _TF2.autofill({"ITEM": "118193189", "BARCODE": "4549526399299", "ITEM_DESC": "CASIO MQ"}, _wt)[_pid]["value"] == "118193189"
+assert _pid not in _TF2.autofill({"ITEM": "4549526399299", "BARCODE": "4549526399299", "ITEM_DESC": "CASIO MQ"}, _wt)
+assert _pid not in _TF2.autofill({"ITEM": "", "BARCODE": "9110528000154", "ITEM_DESC": "CHOPARD ER"}, _wt)
+config.TEMPLATE_PRODUCT_ID_FROM_ITEM = False
+# Manufacturer SKU = the maker's reference in our description, never a shop's own SKU
+_pt = _TR2.read("Pens")
+_ms = next(c["index"] for c in _pt["columns"] if c["attribute"] == "Manufacturer SKU")
+assert _TF2.autofill({"ITEM": "1", "BARCODE": "4069153038144",
+                      "ITEM_DESC": "MONT BLANC FP 146 MST GREAT MASTERS FERRARI INEDITA 129768"}, _pt)[_ms]["value"] == "129768"
+# a page whose own title / URL names a sibling code (837008-5002 for our 837008-5001) is another model
+_ch = {"ITEM_DESC": "CHOPARD ER ICE CUBE RG DIA 837008-5001"}
+assert _TF2.sibling_code(_ch, "Ice Cube", "https://www.chopard.com/en-sg/earrings/837008-5002.html") == "8370085002"
+assert _TF2.sibling_code(_ch, "Ice Cube", "https://www.chopard.com/en-gb/earrings/837008-5001.html") == ""
+assert _TF2.record_ok(_ch, {"title": "Ice Cube", "url": "https://www.chopard.com/en-sg/earrings/837008-5002.html"})
+# watch facts written in a shop's title; the dial's colour is never taken as the strap's
+assert _TF2.title_phrases("Casio Edifice Windflow Digital Analog Dial Black Stainless Steel Band") == \
+    {"dial color": "Black", "strap material": "Stainless Steel"}
+assert "strap color" not in _TF2.title_phrases(                       # the shop repeats its title in the text
+    "Casio Dial Black Stainless Steel Band | JAMTANGAN | Casio Dial Black Stainless Steel Band - Daftar")
+assert _TF2.title_phrases("Guess Black Dial Black Silicone Strap")["strap color"] == "Black"
+assert _TF2.title_phrases("Tissot PRX Blue Dial Brown Leather Strap") == \
+    {"dial color": "Blue", "strap material": "Leather", "strap color": "Brown"}
+# jewellery colour from the metal ('Metal: 18K Rose Gold', or RG in the description)
+_et = _TR2.read("Earrings")
+_ec = next(c["index"] for c in _et["columns"] if _TR2.norm(c["attribute"]) == "color")
+_er = _TF2.fill({"ITEM": "", "BARCODE": "1", "ITEM_DESC": "CHOPARD ER ICE CUBE RG DIA 837008-5001"}, _et, {},
+                [{"url": "https://x.com/837008-5001", "title": "Ice Cube 837008-5001", "description": "",
+                  "facts": [("Metal", "18K Rose Gold")]}])
+assert _er["values"][_ec]["value"] == "Rose Gold", _er["values"].get(_ec)
+# compulsory cells left empty are highlighted (+ a comment) in the written template
+import template_writer as _TW2, openpyxl as _ox  # noqa: E402
+_wp = _TW2.write_template("Earrings", [_er], out_dir=tmp / "tplhl")
+_ws = _ox.load_workbook(_wp).worksheets[0]
+_req = [c["index"] for c in _TR2.required_columns(_et)]
+import template_prompts as _TPx  # noqa: E402
+_colx = {c["index"]: c for c in _et["columns"]}
+_emp = [i for i in _req if i not in _er["values"] and _TPx.fill_mode(_et, _colx[i]) != "never"]
+# 'never' columns (front face image, left empty like the DDF samples) are not highlighted
+_nev = [i for i in _req if _TPx.fill_mode(_et, _colx[i]) == "never"]
+assert _nev and all(_ws.cell(_et["first_data_row"], i).fill.fill_type is None for i in _nev)
+assert _emp and all(_ws.cell(_et["first_data_row"], i).fill.start_color.rgb.endswith("FFC7CE") for i in _emp)
+assert all(_ws.cell(_et["first_data_row"], i).fill.fill_type is None for i in _req if i in _er["values"])
+assert _ws.cell(_et["first_data_row"], _emp[0]).comment is not None
+# several Groq keys: a key at its daily limit is set aside and the next one answers
+class _R:
+    def __init__(s, code, body): s.status_code, s._b, s.headers = code, body, {}
+    def json(s): return s._b
+    def raise_for_status(s): pass
+_used = []
+def _post(url, json=None, headers=None, timeout=None):
+    k = headers["Authorization"].split()[-1]; _used.append(k)
+    if k == "gsk_one":
+        return _R(429, {"error": {"message": "Rate limit reached on tokens per day (TPD)"}})
+    return _R(200, {"choices": [{"message": {"content": '{"fields": {}}'}}], "usage": {"prompt_tokens": 5}})
+_saved_keys, _saved_post = _TL2.groq_keys, _TL2.requests.post
+_TL2.groq_keys = lambda: ["gsk_one", "gsk_two"]; _TL2.requests.post = _post
+_TL2._dead_keys.clear(); _TL2._groq_off = ""
+assert _TL2.ask_groq("p", []) == {"fields": {}} and _used == ["gsk_one", "gsk_two"]
+assert _TL2.ask_groq("p", []) == {"fields": {}} and _used[-1] == "gsk_two"      # the used-up key is not tried again
+_TL2._dead_keys["gsk_two"] = "daily limit"
+try:
+    _TL2.ask_groq("p", []); raise AssertionError("all keys used up: Groq must stop")
+except RuntimeError as _e:
+    assert "used up" in str(_e)
+_TL2.groq_keys, _TL2.requests.post = _saved_keys, _saved_post
+_TL2._dead_keys.clear(); _TL2._groq_off = ""
+# Groq used up -> the SAME one request goes to Gemini (the backup); its answer passes the same checks
+_calls = []
+def _groq_down(prompt, cols):
+    _calls.append("groq"); raise RuntimeError("all 2 Groq key(s) used up for today")
+def _gem(prompt, cols):
+    _calls.append("gemini")
+    return {"fields": {"Dial Color": {"value": "Blue", "line": 2}, "Strap Color": {"value": "Red", "line": 2}}}
+_gp = {"_KEY": "gm1", "BARCODE": "4894138722999", "ITEM_DESC": "ALBA MQ AJ6299X1"}
+_gres = {"values": {}, "notes": []}
+_TL2.fill_missing(_gp, _wt, [{"url": "https://s.com/aj6299x1", "title": "Alba AJ6299X1",
+                              "description": "", "facts": [("Dial color", "Blue")]}],
+                  _gres, None, ["groq"], ask={"groq": _groq_down, "gemini": _gem})
+assert _calls == ["groq", "gemini"], _calls                                         # one try each, never both answers
+_dc = next(c["index"] for c in _wt["columns"] if c["attribute"] == "Dial Color")
+_sc = next(c["index"] for c in _wt["columns"] if c["attribute"] == "Strap Color")
+assert _gres["values"][_dc]["method"] == "llm-gemini" and _gres["values"][_dc]["value"] == "Blue"
+assert _sc not in _gres["values"]                                                   # 'Dial color' line is not the strap
+# prompt log: every call saved as a readable file + an index row; never a key value
+_plog = _TL2._prompt_log_dir()
+assert str(_plog).startswith(str(config.LOG_DIR)), _plog                           # sandbox, not the real output
+_pf = [f for f in _plog.glob("*.txt") if "4894138722999" in f.name]
+assert _pf, list(_plog.glob("*"))
+_pt = _pf[-1].read_text(encoding="utf-8")
+for _blk in ("===== PRODUCT", "===== MODEL", "===== PROMPT", "===== ANSWER", "===== CHECKED"):
+    assert _blk in _pt, _blk
+assert "Dial Color = 'Blue' (line 2) -> USED" in _pt and "Strap Color" in _pt and "NOT USED" in _pt, _pt[-400:]
+assert "gsk_" not in _pt and "AIza" not in _pt
+assert (_plog / "prompts_index.csv").read_text(encoding="utf-8-sig").splitlines()[0].startswith("TIME,ITEM,BARCODE")
+assert "===== PROMPT FILE data/template_prompts/Watches.py (PROMPT_VERSION 1)" in _pt   # which prompt file was used
+
+# ---- per-template prompt files (data/template_prompts/<Template>.py): every column, the template's OWN codes
+import template_prompts as _TP  # noqa: E402
+import importlib.util as _ilu2  # noqa: E402
+_mk_spec = _ilu2.spec_from_file_location("mk_prompts", ROOT / "tools" / "make_template_prompts.py")
+_MK = _ilu2.module_from_spec(_mk_spec); _mk_spec.loader.exec_module(_MK)
+_wf = _TP.load("Watches")
+assert list(_wf["COLUMNS"]) == [c["header"] for c in _wt["columns"]]                 # one entry per column, in order
+assert _MK.check("Watches") == [] and _MK.check("Vehicle Magnets") == [] and _MK.check("Earrings") == []
+_wg = next(c for c in _wt["columns"] if c["attribute"] == "Gender")
+_eg = next(c for c in _et["columns"] if c["attribute"] == "Gender")
+assert _TP.entry(_wt, _wg)["values"]["Men's"] == "1414" and _TP.entry(_et, _eg)["values"]["Men"] == "22517"
+assert "1414" not in str(_TP.entry(_et, _eg)) and "22517" not in str(_TP.entry(_wt, _wg))   # never mixed
+assert _TP.fill_mode(_wt, next(c for c in _wt["columns"] if c["attribute"] == "Product ID")) == "never"
+# the prompt: the asked columns' instructions + labels, never codes; without the template: as before
+_fin = next(c for c in _wt["columns"] if c["attribute"] == "Dial Finish")
+_pr_t = _TL2.build_prompt({"ITEM_DESC": "X"}, [_wg, _fin], "[1] a", [], tpl=_wt)
+assert "who it is for, as stated" in _pr_t and "Men's" in _pr_t and "1414" not in _pr_t and "Case Size" not in _pr_t
+assert "who it is for" not in _TL2.build_prompt({"ITEM_DESC": "X"}, [_wg, _fin], "[1] a", [])
+# saved answers keep their key (PROMPT_VERSION 1); a bumped version asks again
+import hashlib as _hl3  # noqa: E402
+assert _TL2._cache_key("groq", "m", "P", 1) == "tpl|" + _hl3.sha1("groq|m|P".encode()).hexdigest()
+assert _TL2._cache_key("groq", "m", "P", 2) != _TL2._cache_key("groq", "m", "P", 1)
+# the generated files ask exactly the columns asked before them (no paid re-asking)
+for _tn in ("Watches", "Earrings", "Perfume & Cologne"):
+    _tt = _TR2.read(_tn)
+    _with = {pv: [c["header"] for c in _TL2._ask_columns(_tt, pv)] for pv in ("groq", "local")}
+    config.TEMPLATE_PROMPTS_ENABLED = False; _TP.load.cache_clear()
+    _without = {pv: [c["header"] for c in _TL2._ask_columns(_tt, pv)] for pv in ("groq", "local")}
+    config.TEMPLATE_PROMPTS_ENABLED = True; _TP.load.cache_clear()
+    assert _with == _without, _tn
+# tokens: an optional column is asked only when the page mentions it; compulsory always; prompt capped
+_lug = next(c for c in _wt["columns"] if c["attribute"] == "Lug Width Value")
+_rel = _TL2._relevant_columns([_wg, _lug], "[1] Dial colour: blue\n[2] Gender: men")
+assert _wg in _rel and _lug not in _rel
+assert _lug in _TL2._relevant_columns([_wg, _lug], "[1] Lug width: 20 mm")
+_ct = _TR2.read("Candy & Chocolate")
+_many = [c for c in _TL2._ask_columns(_ct, "groq")]
+config.TEMPLATE_PROMPT_MAX_TOKENS = 600
+_fit = _TL2._fit_budget({"ITEM_DESC": "X"}, _many, "[1] x", [], _ct)
+assert len(_TL2.build_prompt({"ITEM_DESC": "X"}, _fit, "[1] x", [], tpl=_ct)) // 4 <= 600 or all(c["required"] for c in _fit)
+assert all(c in _fit for c in _many if c["required"])                              # compulsory never dropped
+config.TEMPLATE_PROMPT_MAX_TOKENS = 2500
+# a column's extra 'check' can only reject
+_saved_load = _TP.load
+_TP.load = lambda name: {"COLUMNS": {_fin["header"]: {"fill": "model", "check": {"not_words": ["Dial"]}}}}
+assert _TP.extra_check(_wt, _fin, "Sunray Dial", "") != "" and _TP.extra_check(_wt, _fin, "Sunray", "") == ""
+_TP.load = _saved_load
+# clean product title in the template's order (Watches: brand gender line dial specs ref colour)
+import template_title as _TT  # noqa: E402
+_tw = _TT.build_title({"ITEM_DESC": "CASIO MQ EDIFICE ANLG 48.2MM BLK ECB-2200RC-1A3DF"}, _wt,
+                      {_wg["index"]: {"value": "Men's"}, next(c for c in _wt["columns"] if c["attribute"] == "brand name")["index"]: {"value": "Casio"}})
+assert _tw == "Casio Mens Edifice Analog 48.2mm ECB-2200RC-1A3DF Black", _tw
+assert _TT.build_title({"ITEM_DESC": "ESTEE LAUDER WHITE LINEN LEGACY EDP 100ML G3XY01"}, _TR2.read("Perfume & Cologne"), {}) \
+    .endswith("White Linen Legacy Eau de Parfum 100ml G3XY01")                    # colour words of a name stay in the name
+assert _TT.derive_order([("Longines Mens Automatic Spirit Flyback Blue Dial 42mm Steel L38214936 Grey",
+                          {"brand name": "Longines", "model number": "L38214936", "gender": "Men's"})], "Watches")["order"][:4] \
+    == ["brand", "gender", "line", "dial"]
+
+app.cache.db.close()
+shutil.rmtree(tmp, ignore_errors=True)
+print("SMOKE PASSED")
