@@ -402,12 +402,12 @@ DDF_LLM_TIMEOUT = 90
 # Only products WITH a template are processed (ONLY_WITH_TEMPLATE); the rest get NO_TEMPLATE.
 DDF_TEMPLATES_DIR = BASE_DIR / "data" / "DDF_Templates"
 ONLY_WITH_TEMPLATE = True        # False (or --all) = process every product, template or not
-# ---- Filling the templates (src/template_fill.py, src/fill_templates.py)
+# ---- Filling the templates (src/template_filling/, started by src/fill_templates.py)
 TEMPLATE_HEADER_ROW = 2          # row 2 = headers, row 3 = guidance, products from row 4
 TEMPLATE_HIGHLIGHT_EMPTY = "FFC7CE"   # compulsory cells left empty get this fill + a comment ("" = no highlight)
 TEMPLATE_PRODUCT_ID_FROM_ITEM = False   # user 2026-12-03: Product ID stays EMPTY like the DDF samples
 TEMPLATE_FRONT_IMAGE_NAME = False       # user 2026-12-03: front face image stays EMPTY like the DDF samples
-TEMPLATE_DESCRIPTION_STYLE = "title"    # 'title' = clean product title in the template's order (src/template_title.py);
+TEMPLATE_DESCRIPTION_STYLE = "title"    # 'title' = clean product title in the template's order (src/template_filling/product_title.py);
                                         # 'raw' = our ITEM_DESC as it is
 TEMPLATE_PROMPTS_ENABLED = True         # per-template prompt files data/template_prompts/<Template>.py
 TEMPLATE_PROMPTS_DIR = None             # None = data/template_prompts   # template 'Product ID' = the input's ITEM (empty when ITEM is blank / = barcode)
@@ -417,41 +417,16 @@ TEMPLATE_OUTPUT_DIR = BASE_DIR / "output" / "templates"
 TEMPLATE_WRITE_EACH_PRODUCT = True   # write the product's template file right after each product
 TEMPLATE_FILL_AFTER_RUN = True  # main.py fills the templates of all searched products at the end of a
                                 # run (output\templates + output\template_review.xlsx); --search-only skips it
-# Watch descriptions glue colour + material + part into one word ('BLKLTHRSTRP' = black leather
-# strap, 'WHMOPDL' = white mother of pearl dial). Split for template filling only (search queries
-# keep their own shorthand). 'SIL' = silver before DL, silicone before STRP / BRC.
-WATCH_PARTS = {"DL": "dial", "STRP": "strap", "STP": "strap", "BRC": "bracelet", "BRCT": "bracelet",
-               "BNGL": "bangle"}
-WATCH_COLOURS = {"BLK": "black", "BLU": "blue", "BLUE": "blue", "WH": "white", "WHT": "white", "WHITE": "white",
-                 "SLV": "silver", "SIL": "silver", "GLD": "gold", "GLDN": "golden", "GL": "gold", "YG": "yellow gold",
-                 "RG": "rose gold", "ROS": "rose", "GRN": "green", "GRY": "grey", "BRN": "brown", "BRWN": "brown",
-                 "NVY": "navy", "NAVY": "navy", "CHAMP": "champagne", "CHMP": "champagne", "GUN": "gunmetal",
-                 "BEIG": "beige", "YLW": "yellow", "TURQ": "turquoise", "PNK": "pink", "RED": "red", "PRPL": "purple",
-                 "PRP": "purple", "MOP": "mother of pearl", "WHMOP": "white mother of pearl", "BLSH": "blush",
-                 "ORG": "orange", "CRM": "cream", "IVR": "ivory", "SILWH": "silver white", "GRNDL": "green"}
-WATCH_MATERIALS = {"LTHR": "leather", "SILC": "silicone", "SLCN": "silicone", "RUB": "rubber", "RBR": "rubber",
-                   "SS": "stainless steel", "MSH": "mesh", "MESH": "mesh", "CER": "ceramic", "NYL": "nylon",
-                   "TI": "titanium", "RES": "resin", "SIL": "silicone"}
-# Watch code after the brand: M men / L ladies / U unisex / K kids / G gents + Q quartz / A automatic
-WATCH_GENDER_CODES = {"M": "men", "L": "women", "U": "unisex", "K": "kids", "G": "men"}
-WATCH_MOVEMENT_CODES = {"Q": "Quartz", "A": "Automatic"}
-# Marketing text from a page is rejected when it reads like a promotion
-MARKETING_REJECT = (r"diskon|discount|% off|\bsale\b|buy now|free (?:shipping|delivery)|cashback|coupon|"
-                    r"shop now|best price|add to (?:cart|bag)|in stock|out of stock|\bEMI\b|installment|"
-                    r"^shop for |\bat jomashop\b|: amazon\.")
-# Words on a page (title / facts) that state the gender -> the word the template's Gender sheet uses
-GENDER_WORDS = {"ladies": "women", "lady": "women", "womens": "women", "woman": "women", "female": "women",
-                "for her": "women", "pour femme": "women", "femme": "women", "her": "women",
-                "gents": "men", "gentlemen": "men", "mens": "men", "man": "men", "male": "men", "for him": "men",
-                "pour homme": "men", "homme": "men", "him": "men", "uomo": "men", "donna": "women"}
+# The hard-coded word lists of template filling (watch shorthand, gender / origin / country words,
+# wine appellations, page-label synonyms, model guidance ...) are in src/temporary_rules.py.
 PAGE_CACHE_GZIP = True           # save product pages compressed (*.html.gz, ~5-8x smaller)
-# ---- Information pages per product (src/info_collector.py): the best pages of THIS product, from
+# ---- Information pages per product (src/template_filling/info_pages.py): the best pages of THIS product, from
 # the links the image search already found (no new search), saved as one clean record per product
 INFO_COLLECT = True              # main.py collects right after each product's image search
 INFO_PAGES = 3                   # pages kept per product
 INFO_MAX_FETCH = 6               # pages tried per product (saved ones first, then plain HTTP)
 INFO_MIN_SCORE = 2               # a page counts as 'good' with this many template facts (+ bonuses)
-# ---- Models for the columns rules can't fill (src/template_llm.py): local first, then Groq (paid)
+# ---- Models for the columns rules can't fill (src/template_filling/fill_by_model.py): local first, then Groq
 TEMPLATE_LLM = "local,groq"      # order of models to ask; "local" / "groq" / "" (rules only)
 TEMPLATE_LLM_LOCAL_MODEL = None  # None = OLLAMA_MODEL; a text model is faster, e.g. "qwen2.5:3b"
 TEMPLATE_LLM_LOCAL_CTX = 4096    # context for this call only (page facts + fields)
@@ -459,163 +434,23 @@ TEMPLATE_LLM_LOCAL_CHARS = 3000  # source text given to the local model (small m
 TEMPLATE_LLM_LOCAL_TIMEOUT = 240
 TEMPLATE_LLM_GROQ_CHARS = 9000
 TEMPLATE_LLM_MAX_CHOICES = 40    # code lists up to this size are given to the model as allowed values
-TEMPLATE_LLM_GROQ_ONLY = ["Product Marketing", "Tasting Notes", "Ingredients"]   # long text: not for the small local model
+TEMPLATE_LLM_MAX_FACTS = 15      # page facts per page given to the local model (Groq: TEMPLATE_LLM_GROQ_MAX_FACTS)
+TEMPLATE_LLM_DESC_CHARS = 350    # page description given to a model ...
+TEMPLATE_LLM_DESC_CHARS_MARKETING = 900   # ... longer when the Product Marketing column is asked
+TEMPLATE_MAX_PAGES = 6           # saved pages of a product read for its template (besides its info record)
 GROQ_MODEL = "openai/gpt-oss-120b"   # key in .env as GROQ_API_KEY (never in this file); cheaper: openai/gpt-oss-20b
 GROQ_REASONING = "low"          # gpt-oss models think first: low = fewer tokens, lower cost
 GROQ_TIMEOUT = 60
 GROQ_MAX_CALLS_PER_RUN = 300     # guard: Groq calls per run PER KEY (one call per product that still has gaps)
 # More keys: add GROQ_API_KEY_2=gsk_..., GROQ_API_KEY_3=... to .env ('key2=' works too). A key at its daily
 # limit is set aside and the next one used. Groq limits are per ACCOUNT: keys of one account share them.
-TEMPLATE_FIELD_GUIDANCE = {      # notes given to the model next to a field (from the senior's tool)
-    "watch case": "the case outline (Round, Rectangle, Square, Tonneau ...), only if a source names it",
-    "dial finish": "dial texture/treatment (Sunray, Brushed, Mother-Of-Pearl, Textured) only if a source names it; "
-                   "hour markers and hands are not a finish",
-    "case size value": "case diameter in millimetres; not thickness, not lug width",
-    "product marketing": "copy 2-4 sentences of the source's own product description; never write new text",
-    "country of origin": "only if a source states where it is made ('Made in ...', 'Swiss Made')",
-    "strap material": "the strap/bracelet material, e.g. Stainless Steel, Leather, Rubber, Silicone",
-    "style": "the wine's sweetness: Dry, Medium (off-dry / medium-sweet) or Sweet; 'medium-bodied' is the body, "
-             "not the style",
-    "wine type": "the colour/kind the source states (red, white, rose, sparkling, fortified, dessert)",
-    "tasting notes": "copy the source's sentences about aromas, palate and finish; never write new text",
-    "grape variety": "every grape the source names, comma-separated",
-}
-# 'Swiss Made' / 'Made in Japan' on a product page -> country of origin (only when the page says it)
-ORIGIN_WORDS = {"swiss": "Switzerland", "japanese": "Japan", "german": "Germany", "french": "France",
-                "italian": "Italy", "american": "United States", "danish": "Denmark", "chinese": "China",
-                "uk": "United Kingdom", "usa": "United States", "korean": "Korea, Republic of",
-                "spanish": "Spain", "portuguese": "Portugal", "australian": "Australia", "chilean": "Chile",
-                "argentinian": "Argentina", "argentine": "Argentina", "austrian": "Austria",
-                "frankreich": "France", "italien": "Italy", "spanien": "Spain", "deutschland": "Germany",
-                "osterreich": "Austria", "schweiz": "Switzerland", "portugal": "Portugal", "australien": "Australia",
-                "suisse": "Switzerland", "espagne": "Spain", "italie": "Italy", "allemagne": "Germany",
-                "francia": "France", "espana": "Spain", "alemania": "Germany"}
-# Country names as a page writes them -> the label of the templates' Country Codes sheet
-COUNTRY_ALIASES = {"united states": "United States of America", "usa": "United States of America",
-                   "us": "United States of America", "america": "United States of America",
-                   "united kingdom": "United Kingdom of Great Britain and Northern Ireland",
-                   "uk": "United Kingdom of Great Britain and Northern Ireland",
-                   "great britain": "United Kingdom of Great Britain and Northern Ireland",
-                   "england": "United Kingdom of Great Britain and Northern Ireland",
-                   "scotland": "United Kingdom of Great Britain and Northern Ireland",
-                   "korea": "Korea (the Republic of)", "south korea": "Korea (the Republic of)",
-                   "korea republic of": "Korea (the Republic of)", "uae": "United Arab Emirates",
-                   "russia": "Russian Federation", "vietnam": "Viet Nam", "turkey": "Türkiye"}
-# Page fact labels that state the country of origin ('Country: France' on a wine page, 'Land: Frankreich')
-ORIGIN_LABELS = ["country of origin", "made in", "origin", "countryoforigin", "manufactured in", "country",
-                 "land", "herkunftsland", "herkunft", "pays", "pays d origine", "pais", "paese"]
-# Wine appellations / regions -> their country. Used for country of origin of templates that have a
-# Region column (wine), from our description ('PAUILLAC', 'ST EMILION') or a page's Region fact.
-# Only names that belong to one country (an appellation is a legal place name, not a guess).
-WINE_REGION_COUNTRY = {
-    "France": ["bordeaux", "pauillac", "margaux", "saint julien", "st julien", "saint estephe", "st estephe",
-               "saint emilion", "st emilion", "pomerol", "lalande de pomerol", "haut medoc", "medoc",
-               "pessac leognan", "graves", "sauternes", "barsac", "fronsac", "bourgogne", "burgundy",
-               "montrachet", "chablis", "meursault", "puligny montrachet", "chassagne montrachet",
-               "gevrey chambertin", "chambertin", "vosne romanee", "nuits saint georges", "corton",
-               "champagne", "rhone", "cotes du rhone", "chateauneuf du pape", "hermitage", "cote rotie",
-               "rivesaltes", "roussillon", "languedoc", "alsace", "loire", "sancerre", "pouilly fume",
-               "beaujolais", "provence", "cahors", "madiran", "jurancon", "banyuls", "vouvray"],
-    "Italy": ["toscana", "tuscany", "bolgheri", "barolo", "barbaresco", "piemonte", "piedmont", "chianti",
-              "brunello", "montalcino", "veneto", "amarone", "valpolicella", "sicilia", "sicily",
-              "montepulciano", "friuli", "alto adige", "franciacorta", "prosecco"],
-    "Spain": ["rioja", "ribera del duero", "priorat", "rias baixas", "toro", "jerez", "penedes", "cava"],
-    "Portugal": ["douro", "porto", "dao", "alentejo", "vinho verde", "madeira"],
-    "Germany": ["mosel", "rheingau", "pfalz", "rheinhessen", "nahe", "franken"],
-    "Austria": ["wachau", "kamptal", "burgenland"],
-    "Hungary": ["tokaj", "tokaji"],
-    "United States of America": ["napa", "napa valley", "sonoma", "california", "oregon", "willamette",
-                                 "paso robles", "washington state", "oakville", "rutherford"],
-    "Australia": ["barossa", "barossa valley", "margaret river", "mclaren vale", "coonawarra", "eden valley",
-                  "hunter valley", "yarra valley", "clare valley"],
-    "New Zealand": ["marlborough", "central otago", "hawkes bay"],
-    "Chile": ["maipo", "colchagua", "aconcagua", "casablanca valley", "rapel", "puente alto"],
-    "Argentina": ["mendoza", "uco valley", "lujan de cuyo", "salta"],
-    "South Africa": ["stellenbosch", "franschhoek", "paarl", "swartland", "constantia"],
-    "Lebanon": ["bekaa"],
-}
-# Appellation in our description (folded) -> (Region, Sub region) for the Wine template, so
-# 'ST EMILION' gives Bordeaux / Saint-Émilion without any page. Longest name wins.
-WINE_APPELLATION_REGION = {
-    "pauillac": ("Bordeaux", "Pauillac"), "margaux": ("Bordeaux", "Margaux"),
-    "saint julien": ("Bordeaux", "Saint-Julien"), "saint estephe": ("Bordeaux", "Saint-Estèphe"),
-    "saint emilion": ("Bordeaux", "Saint-Émilion"), "pomerol": ("Bordeaux", "Pomerol"),
-    "lalande de pomerol": ("Bordeaux", "Lalande-de-Pomerol"), "haut medoc": ("Bordeaux", "Haut-Médoc"),
-    "medoc": ("Bordeaux", "Médoc"), "pessac leognan": ("Bordeaux", "Pessac-Léognan"),
-    "graves": ("Bordeaux", "Graves"), "sauternes": ("Bordeaux", "Sauternes"), "barsac": ("Bordeaux", "Barsac"),
-    "fronsac": ("Bordeaux", "Fronsac"), "montrachet": ("Burgundy", "Montrachet"),
-    "le montrachet": ("Burgundy", "Montrachet"), "chablis": ("Burgundy", "Chablis"),
-    "meursault": ("Burgundy", "Meursault"), "puligny montrachet": ("Burgundy", "Puligny-Montrachet"),
-    "chassagne montrachet": ("Burgundy", "Chassagne-Montrachet"),
-    "gevrey chambertin": ("Burgundy", "Gevrey-Chambertin"), "vosne romanee": ("Burgundy", "Vosne-Romanée"),
-    "nuits saint georges": ("Burgundy", "Nuits-Saint-Georges"), "corton": ("Burgundy", "Corton"),
-    "chateauneuf du pape": ("Rhône", "Châteauneuf-du-Pape"), "hermitage": ("Rhône", "Hermitage"),
-    "cote rotie": ("Rhône", "Côte-Rôtie"), "rivesaltes": ("Roussillon", "Rivesaltes"),
-    "banyuls": ("Roussillon", "Banyuls"), "bolgheri": ("Tuscany", "Bolgheri"),
-    "brunello di montalcino": ("Tuscany", "Montalcino"), "montalcino": ("Tuscany", "Montalcino"),
-    "chianti classico": ("Tuscany", "Chianti Classico"), "barolo": ("Piedmont", "Barolo"),
-    "barbaresco": ("Piedmont", "Barbaresco"), "napa valley": ("California", "Napa Valley"),
-    "napa": ("California", "Napa Valley"), "oakville": ("California", "Oakville"),
-    "rutherford": ("California", "Rutherford"), "sonoma": ("California", "Sonoma"),
-    "margaret river": ("Western Australia", "Margaret River"), "barossa valley": ("South Australia", "Barossa Valley"),
-    "barossa": ("South Australia", "Barossa Valley"), "mclaren vale": ("South Australia", "McLaren Vale"),
-    "coonawarra": ("South Australia", "Coonawarra"), "ribera del duero": ("Castilla y León", "Ribera del Duero"),
-    "rioja": ("Rioja", ""), "priorat": ("Catalonia", "Priorat"), "toscana": ("Tuscany", ""),
-    "maipo": ("Central Valley", "Maipo Valley"), "puente alto": ("Central Valley", "Puente Alto"),
-    "aconcagua": ("Aconcagua", ""), "mendoza": ("Mendoza", ""), "marlborough": ("Marlborough", ""),
-}
-# Wine names: words that end the estate name in our description (the brand is the words before them:
-# 'CHATEAU LAFITE ROTHSCHILD PAUILLAC 2022' -> Chateau Lafite Rothschild). Appellations above, grape
-# names of the template and any word with a digit also end it.
-WINE_NAME_STOP = ["grand", "cru", "classe", "gcc", "gc", "1er", "1gcc", "2gcc", "3gcc", "4gcc", "5gcc",
-                  "1ergcca", "1ergccb", "1ergcc", "pgcca", "pgccb", "gcca", "gccb", "vdn", "aoc", "doc", "docg",
-                  "red", "white", "rouge", "rose", "brut", "magnum", "bin", "lny", "ep", "ltd", "ed", "limited",
-                  "edition", "decanter", "release", "cabernet", "merlot", "shiraz", "syrah", "chardonnay", "pinot",
-                  "sauvignon", "moscato", "prosecco", "malbec", "riesling", "tempranillo", "cuvee", "igp", "vdp"]
-# Second wines: a page whose title / URL names one of these while our description doesn't - or the
-# other way round - is ANOTHER wine (Chapelle d'Ausone is not Chateau Ausone). Matched on folded text.
-WINE_IDENTITY_WORDS = [r"\bchapelle\b", r"\bcarruades\b", r"\bpavillon (?:rouge|blanc)\b", r"\ble petit\b",
-                       r"\bpetit (?:mouton|cheval|lion)\b", r"\bles forts\b", r"\bclarence\b", r"\balter ego\b",
-                       r"\bsecond (?:wine|vin)\b", r"\bconnetable\b", r"\bsirene\b", r"\bclos du marquis\b",
-                       r"\bblason\b", r"\bfleur de\b", r"\bdame de\b", r"\bblanc\b"]
-# Other bottle sizes: a page naming one that our description doesn't is another bottle
-WINE_OTHER_BOTTLE_WORDS = [r"\b(?:double|d) ?magnum\b", r"\bmagnum\b", r"\bjeroboam\b", r"\bimperial\b",
-                           r"\bhalf bottle\b", r"\bmathusalem\b", r"\bmethuselah\b", r"\bsalmanazar\b"]
-# Words of a page fact value in another language -> English, before it is matched to a column's
-# allowed values ('Farbe: rot' -> Red, 'Geschmacksrichtung: trocken' -> Dry)
-FACT_VALUE_WORDS = {"rot": "red", "rotwein": "red wine", "weiss": "white", "weisswein": "white wine",
-                    "rose": "rose", "rosewein": "rose wine", "schaumwein": "sparkling wine", "sekt": "sparkling wine",
-                    "trocken": "dry", "halbtrocken": "medium", "feinherb": "medium", "lieblich": "sweet",
-                    "suss": "sweet", "edelsuss": "sweet", "rouge": "red", "blanc": "white", "sec": "dry",
-                    "demi sec": "medium", "doux": "sweet", "moelleux": "sweet", "tinto": "red", "blanco": "white",
-                    "seco": "dry", "dulce": "sweet", "rosso": "red", "bianco": "white", "secco": "dry",
-                    "dolce": "sweet", "enthalt": "contains", "sulfite": "sulfites", "schwefel": "sulfites",
-                    "herren": "men", "damen": "women", "homme": "men", "femme": "women"}
-# Template text that is about the shop, not the product: never marketing / tasting text
-SHOP_TEXT = (r"^(?:we are|we're|we offer|we sell|our (?:shop|store|company|team))\b|\bwine merchant\b|"
-             r"^(?:explore|discover|shop|browse) (?:our|the|all)\b|\b(?:our|the) [a-z ]{0,20}collection featuring\b|"
-             r"\bwholesaler\b|\bbroking\b|\bcompare (?:the )?(?:best )?prices?\b|\bprice comparison\b|"
-             r"\bmerchants? in the world\b|\binvestment potential\b|\bsavvy investors?\b|\bfree delivery\b|"
-             r"\bsign up\b|\bnewsletter\b|\bcookies?\b|\bour customers\b")
 # ---- Optional (not coloured) template columns: filled too, from the same checked sources.
 TEMPLATE_FILL_OPTIONAL = True
-# Optional columns never filled from the web: our own business data, packaging, contacts
-TEMPLATE_OPTIONAL_SKIP = (r"^(?:product id|product variants?|primary packaging|secondary packaging|tertiary packaging|"
-                          r"price|cost price|retail price|customer price|vendor item|item division|item category|"
-                          r"product group|brand code|brand owner|subbrand|sub brand|quantity per case|"
-                          r"descriptive category|sub product type|custom category|item tracking|hs code|tariff|"
-                          r"package code|package type|supplementary unit|manufacturer sku|email|manufacturers address|"
-                          r"return to|telephone|web address|distributor|importer|link|mobile link|bottler|"
-                          r"item group id|certificate number|warranty)")
-# Optional columns the models may also be asked for (after the compulsory ones), at most this many per call
-TEMPLATE_LLM_OPTIONAL = ["wine type", "vintage year", "product color", "allergens", "awards", "gender",
-                         "fragrance family", "fragrance type", "skin type", "fragrance top note",
-                         "fragrance middle note", "fragrance base note", "case material", "clasp type",
-                         "strap type", "ingredients", "how to use", "how to apply", "material"]
 TEMPLATE_LLM_OPTIONAL_MAX = 6
 # Groq is asked for EVERY empty column the template may take (compulsory + optional), in ONE call
 # per product - the fewest requests. Free-tier limits count tokens, so the long extra marketing
-# texts are not asked (Product Marketing still is). The local model keeps the short list above.
+# texts are not asked (Product Marketing still is). The local model keeps the short list
+# TEMPLATE_LLM_OPTIONAL (src/temporary_rules.py), at most TEMPLATE_LLM_OPTIONAL_MAX of them.
 TEMPLATE_LLM_ASK_ALL = True
 # Prompt log: every prompt sent to local / Groq / Gemini and its answer, one .txt per call plus
 # prompts_index.csv, in output/logs/prompts/<run date_time>/ (key values are never written)
@@ -625,9 +460,6 @@ TEMPLATE_PROMPT_LOG = True
 TEMPLATE_ASK_ONLY_MENTIONED = True
 TEMPLATE_PROMPT_MAX_TOKENS = 2500
 TEMPLATE_PROMPT_LOG_DIR = None      # None = LOG_DIR \ prompts (output\logs\prompts)
-TEMPLATE_LLM_NEVER_ASK = (r"^(?:brand marketing|manufacturer marketing|enhanced marketing|enhanced product marketing|"
-                          r"pack type|languages on pack|packed in|prop ?65|parentage|relationship type|estate period|"
-                          r"other item attribute|manufacturer sku|product awards (?:jury|description|year))$")   # pages rarely state these: tokens saved
 TEMPLATE_LLM_GROQ_MAX_FACTS = 40   # page facts per page given to Groq (the local model: TEMPLATE_LLM_MAX_FACTS)
 GROQ_MAX_COMPLETION_TOKENS = 4000
 # Gemini = Groq's BACKUP: when every Groq key is used up for the day (or Groq fails), the same single
@@ -639,40 +471,6 @@ GEMINI_MODELS_BACKUP = ["gemini-3.5-flash", "gemini-3.5-flash-lite"]   # tried i
 GEMINI_MAX_CALLS_PER_RUN = 300       # per key
 GEMINI_MAX_OUTPUT_TOKENS = 4000
 GEMINI_TIMEOUT = 90
-# Page labels that mean a template column (lower case, accents ignored), beyond the column's own name
-TEMPLATE_FIELD_SYNONYMS = {
-    "case size": ["case diameter", "diameter", "case width", "case size mm", "dial size"],
-    "dial color": ["dial colour", "dial", "face colour", "face color"],
-    "strap color": ["strap colour", "band colour", "band color", "bracelet colour", "bracelet color"],
-    "strap material": ["band material", "bracelet material", "strap", "band"],
-    "movement": ["movement type", "mechanism", "calibre", "caliber", "movement mechanism"],
-    "watch case": ["case shape", "shape"],
-    "model number": ["reference", "reference number", "ref", "model", "mpn", "model no"],
-    "gender": ["for", "target group", "suitable for", "ideal for"],
-    "country of origin": ["made in", "origin", "manufactured in", "countryoforigin", "country", "land",
-                          "herkunftsland", "pays"],
-    "size": ["volume", "capacity", "content", "net content", "size ml"],
-    "color": ["colour", "shade", "color family"],
-    "fragrance type": ["concentration", "type", "fragrance concentration"],
-    "fragrance family": ["olfactory family", "scent family", "scent type", "fragrance notes family"],
-    "skin type": ["suitable for skin type", "for skin type"],
-    "region": ["appellation", "wine region", "origin", "country region", "anbaugebiet", "weinregion"],
-    "sub region": ["appellation", "sub-region", "village", "cru", "unterregion", "lage"],
-    "grape variety": ["grape", "grapes", "grape varieties", "varietal", "blend", "cepage", "cepages",
-                      "grape blend", "rebsorte", "rebsorten", "uvaggio", "uva", "grape variety"],
-    "tasting notes": ["aromas", "aroma", "nose", "palate", "tasting note", "tasting notes", "wine notes"],
-    "alcohol by volume": ["alcohol", "abv", "alc", "alcohol content", "alkoholgehalt", "alkohol", "alcool",
-                          "alcohol vol", "alc vol"],
-    # Style = sweetness (Dry / Medium / Sweet); 'body' (medium-bodied) is NOT this column
-    "style": ["wine style", "sweetness", "geschmacksrichtung", "geschmack", "dryness", "sweetness level"],
-    "wine type": ["type", "wine type", "type of wine", "category", "weinart", "weintyp", "typ"],
-    "product color": ["color", "colour", "wine color", "wine colour", "farbe", "couleur", "weinfarbe"],
-    "vintage year": ["vintage", "jahrgang", "millesime", "year", "annata"],
-    "allergens": ["allergen", "allergens", "allergenkennzeichnung", "allergy information",
-                  "allergen information", "contains", "allergene"],
-    "flavour": ["flavor", "taste", "variant"],
-    "ingredients": ["ingredient list", "contains", "composition"],
-}
 TEMPLATE_FILE_ALIASES = {        # input label -> template file name (without .xlsx)
     "Perfume": "Perfume & Cologne", "Fragrance": "Perfume & Cologne", "After Shave": "Aftershave",
     "Watch": "Watches", "Case": "Mobile Phone Cases", "Charm": "Charms & Pendants",

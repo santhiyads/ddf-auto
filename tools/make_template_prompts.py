@@ -27,9 +27,10 @@ sys.path[:0] = [str(ROOT), str(ROOT / "src")]
 logging.disable(logging.INFO)
 
 import config  # noqa: E402
-import template_reader as T  # noqa: E402
-import template_prompts as TP  # noqa: E402
-import template_title as TT  # noqa: E402
+import temporary_rules as rules  # noqa: E402
+from template_filling import product_title as TT  # noqa: E402
+from template_filling import prompt_files as TP  # noqa: E402
+from template_filling import template_file as T  # noqa: E402
 
 SAMPLES_DIR = ROOT / "data" / "DDF_Templates_Sample"
 AUTO_ATTRS = {"gtin", "status", "brand name", "description", "target markets", "barcode type", "category"}
@@ -83,27 +84,27 @@ def sample_rows(name: str, tpl: dict) -> list:
 def fill_modes(tpl: dict) -> dict:
     """header -> fill mode, from TODAY's logic, so switching to the files changes nothing that is asked
     (the saved model answers keep matching - no paid re-asking)."""
-    import template_fill as F
-    import template_llm as L
-    old = getattr(config, "TEMPLATE_PROMPTS_ENABLED", True)
+    from template_filling.fill_by_model import columns_to_ask
+    from template_filling.value_matching import columns_to_fill
+    old = config.TEMPLATE_PROMPTS_ENABLED
     config.TEMPLATE_PROMPTS_ENABLED = False                # the built-in logic, not an older file
-    TP.load.cache_clear()
+    TP.load_prompt_file.cache_clear()
     try:
-        asked = {c["header"] for c in L._ask_columns(tpl, "groq")} | {c["header"] for c in L._ask_columns(tpl, "local")}
-        rules = {c["header"] for c in F.fill_columns(tpl)}
+        asked = {c["header"] for c in columns_to_ask(tpl, "groq")} | {c["header"] for c in columns_to_ask(tpl, "local")}
+        by_rules = {c["header"] for c in columns_to_fill(tpl)}
     finally:
         config.TEMPLATE_PROMPTS_ENABLED = old
-        TP.load.cache_clear()
+        TP.load_prompt_file.cache_clear()
     modes = {}
     for c in tpl["columns"]:
-        a = T.norm(c["attribute"])
+        a = T.normalize_text(c["attribute"])
         if a in NEVER_ATTRS or c["kind"] == "image":
             m = "never"
         elif c["kind"] == "fixed" or a in AUTO_ATTRS:
             m = "auto"
         elif c["header"] in asked:                          # 'auto'-written columns such as Manufacturer SKU
             m = "model"                                     # stay 'model': the model may still be asked
-        elif c["kind"] == "unit" or c["header"] in rules:
+        elif c["kind"] == "unit" or c["header"] in by_rules:
             m = "rules"
         else:
             m = "never"
@@ -113,14 +114,14 @@ def fill_modes(tpl: dict) -> dict:
 
 def text_for(col: dict, common: dict) -> dict:
     """meaning / where / format / ask for a column: glossary, config guidance, name patterns, default."""
-    a = T.norm(col["attribute"])
+    a = T.normalize_text(col["attribute"])
     gl = common.get("GLOSSARY", {})
-    guide = getattr(config, "TEMPLATE_FIELD_GUIDANCE", {}).get(a, "")
+    guide = rules.TEMPLATE_FIELD_GUIDANCE.get(a, "")
     if a in gl:
         t = dict(gl[a])
     elif col["kind"] == "unit":
         t = dict(common.get("UNIT_TEXT", {}))
-    elif col["codes"] and {T.norm(k) for k in col["codes"]} == {"yes", "no"}:
+    elif col["codes"] and {T.normalize_text(k) for k in col["codes"]} == {"yes", "no"}:
         t = dict(common.get("YES_NO_TEXT", {}))
     else:
         t = None
@@ -142,7 +143,7 @@ def text_for(col: dict, common: dict) -> dict:
 
 
 def build(name: str, old: dict, common: dict) -> dict:
-    tpl = T.read(name)
+    tpl = T.read_template(name)
     rows = sample_rows(name, tpl)
     modes = fill_modes(tpl)
     old_cols = old.get("COLUMNS") or {}
@@ -161,7 +162,7 @@ def build(name: str, old: dict, common: dict) -> dict:
                 e["values"] = dict(c["codes"])
         if c["kind"] == "number":
             pair = next((x for x in tpl["columns"] if x["kind"] == "unit"
-                         and T.norm(x["attribute"]).replace(" unit", "") == T.norm(c["attribute"]).replace(" value", "")), None)
+                         and T.normalize_text(x["attribute"]).replace(" unit", "") == T.normalize_text(c["attribute"]).replace(" value", "")), None)
             if pair:
                 e["unit_col"] = pair["header"]
                 e["units"] = list(pair["codes"])
@@ -180,9 +181,9 @@ def build(name: str, old: dict, common: dict) -> dict:
         cols[h] = e
     title_pairs = []
     for r in rows:
-        desc = next((v for h, v in r.items() if T.norm(T.attribute(h)) == "description"), "")
+        desc = next((v for h, v in r.items() if T.normalize_text(T.column_name_from_header(h)) == "description"), "")
         if desc:
-            title_pairs.append((desc, {T.norm(T.attribute(h)): v for h, v in r.items()}))
+            title_pairs.append((desc, {T.normalize_text(T.column_name_from_header(h)): v for h, v in r.items()}))
     old_title = old.get("TITLE") or {}
     title = old_title if old_title.get("hand") else {**TT.derive_order(title_pairs, name), "hand": False}
     return {"TEMPLATE": name,
@@ -226,14 +227,14 @@ def render(data: dict) -> str:
 
 def check(name: str) -> list:
     """Problems of one template's file (empty list = fine)."""
-    path = TP.prompts_dir() / f"{name}.py"
+    path = TP.prompts_folder() / f"{name}.py"
     if not path.exists():
         return ["file missing"]
     try:
-        data = TP._literals(path)
+        data = TP._read_literals(path)
     except SyntaxError as e:
         return [f"not readable: {e}"]
-    tpl = T.read(name)
+    tpl = T.read_template(name)
     probs = []
     cols = data.get("COLUMNS") or {}
     heads = [c["header"] for c in tpl["columns"]]
@@ -251,8 +252,8 @@ def check(name: str) -> list:
             probs.append(f"{c['attribute']}: has codes but the template column has none")
         if e.get("fill") not in TP.FILL_MODES:
             probs.append(f"{c['attribute']}: fill '{e.get('fill')}' unknown")
-        if len(str(e.get("ask") or "")) > TP.ASK_MAX:
-            probs.append(f"{c['attribute']}: ask longer than {TP.ASK_MAX} characters")
+        if len(str(e.get("ask") or "")) > TP.INSTRUCTION_MAX_CHARS:
+            probs.append(f"{c['attribute']}: ask longer than {TP.INSTRUCTION_MAX_CHARS} characters")
         for lab in e.get("model_labels") or []:
             if lab not in c["codes"]:
                 probs.append(f"{c['attribute']}: model label '{lab}' is not in its list")
@@ -285,15 +286,15 @@ def main():
                 print(f"{n}: " + "; ".join(probs[:6]) + (" ..." if len(probs) > 6 else ""))
         print(f"\n{len(names) - bad} of {len(names)} file(s) OK")
         return 1 if bad else 0
-    folder = TP.prompts_dir()
+    folder = TP.prompts_folder()
     folder.mkdir(parents=True, exist_ok=True)
-    TP.common.cache_clear()
-    common = TP.common()
+    TP.common_settings.cache_clear()
+    common = TP.common_settings()
     backup = folder / "_backup" / datetime.now().strftime("%Y%m%d_%H%M%S")
     total_todo = 0
     for n in names:
         path = folder / f"{n}.py"
-        old = TP._literals(path) if path.exists() else {}
+        old = TP._read_literals(path) if path.exists() else {}
         data = build(n, old, common)
         text = render(data)
         todo = sum(1 for e in data["COLUMNS"].values() if e.get("todo") and e.get("fill") in ("model", "rules"))
@@ -308,13 +309,13 @@ def main():
             if path.exists():
                 backup.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(path, backup / path.name)
-            TP._literals  # noqa: B018 - keep the import used
+            TP._read_literals  # noqa: B018 - keep the import used
             path.write_text(text, encoding="utf-8")
             try:
-                TP._literals(path)                         # the written file must read back
+                TP._read_literals(path)                         # the written file must read back
             except SyntaxError as e:
                 print(f"   !! written file not readable: {e}")
-    TP.load.cache_clear()
+    TP.load_prompt_file.cache_clear()
     print(f"\n{len(names)} template(s); {total_todo} column(s) still with a generic text (todo)"
           + ("" if args.write else "\nNothing written - add --write"))
     return 0

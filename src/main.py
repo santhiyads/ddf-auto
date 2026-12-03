@@ -1291,8 +1291,8 @@ def main():
                 if (getattr(config, "INFO_COLLECT", False) and p.get("DDF_TEMPLATE") and rec.get("LINKS")
                         and not args.search_only):
                     try:                          # best information pages of this product (plain HTTP)
-                        import info_collector
-                        info_collector.collect(p, {**(prior or {}), **rec}, app.cache)
+                        from template_filling.info_pages import collect_information_pages
+                        collect_information_pages(p, {**(prior or {}), **rec}, app.cache)
                     except Exception as e:
                         log.warning("  info collection failed: %s", e)
                 if p.get("CATEGORY_SOURCE") == "llm":   # Ollama placed it: show it in the report
@@ -1303,13 +1303,13 @@ def main():
                 if (getattr(config, "TEMPLATE_FILL_AFTER_RUN", True) and not args.search_only
                         and rec.get("PROCESSING_STATUS") == "DONE" and p.get("DDF_TEMPLATE")):
                     try:                          # template values now (model answers cached), so the
-                        import fill_templates     # files written at the end of the run are quick
+                        from template_filling import fill_product   # files written at the end are quick
                         llm = getattr(config, "TEMPLATE_LLM", "local,groq")
-                        filled[p["_KEY"]] = fill_templates.fill_one(
+                        filled[p["_KEY"]] = fill_product.fill_product_template(
                             p, app.cache, [x.strip() for x in llm.split(",") if x.strip()], rec)
                         if getattr(config, "TEMPLATE_WRITE_EACH_PRODUCT", True):
                             # the template file grows product by product (a stopped run keeps them)
-                            fill_templates.write_partial(filled, p["DDF_TEMPLATE"])
+                            fill_product.write_templates_so_far(filled, p["DDF_TEMPLATE"])
                     except Exception as e:
                         log.warning("  template filling failed for this product: %s", e)
                 done += 1
@@ -1341,11 +1341,11 @@ def main():
     if getattr(config, "TEMPLATE_FILL_AFTER_RUN", True) and not args.search_only and not args.brand_sites_only:
         later = r"python src\fill_templates.py --searched-only"
         try:
-            import fill_templates
+            from template_filling.fill_product import fill_all_templates
             log.info("=== writing the DDF templates of the searched products%s ...",
                      " (Ctrl+C again to skip)" if interrupted else "")
             # products filled during this run are reused as they are (no second fill / model call)
-            fill_templates.run(args.input, searched_only=True, cache=cache, prefilled=filled)
+            fill_all_templates(args.input, searched_only=True, cache=cache, prefilled=filled)
             log.info("    templates: %s", config.TEMPLATE_OUTPUT_DIR)
         except KeyboardInterrupt:
             log.warning("Templates skipped - write them later with: %s", later)

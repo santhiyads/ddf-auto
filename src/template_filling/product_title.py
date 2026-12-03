@@ -14,7 +14,9 @@ import re
 from collections import Counter
 
 import config
-import template_reader as T
+import temporary_rules as rules
+from template_filling import prompt_files
+from template_filling.template_file import normalize_text
 
 SLOTS = ("brand", "gender", "line", "dial", "type", "specs", "ref", "colour")
 _GENDER_WORDS = {"mens": "gender", "men": "gender", "ladies": "gender", "womens": "gender", "women": "gender",
@@ -26,14 +28,13 @@ _NETWORK = {"2G", "3G", "4G", "5G"}
 
 
 def _common():
-    import template_prompts as TP
-    return TP.common().get("TITLE") or {}
+    return prompt_files.common_settings().get("TITLE") or {}
 
 
 def _colours() -> set:
-    words = {w.lower() for g in getattr(config, "VARIANT_GROUPS", [])[1:2] for w in g}
-    words |= {w.lower() for w in getattr(config, "EXTRA_COLOURS", [])}
-    words |= {str(v).lower() for v in getattr(config, "WATCH_COLOURS", {}).values()}
+    words = {w.lower() for g in config.VARIANT_GROUPS[1:2] for w in g}
+    words |= {w.lower() for w in config.EXTRA_COLOURS}
+    words |= {str(v).lower() for v in rules.WATCH_COLOURS.values()}
     return words | {"grey", "gray", "silver", "gold", "rose", "champagne", "multicolor", "multicolour", "transparent"}
 
 
@@ -48,14 +49,14 @@ def _is_ref(tok: str, refs: set) -> bool:
 def tag_title(title: str, row: dict, template: str) -> list:
     """Slot of every word of a sample title, using that row's own values. row: {folded attribute: label}."""
     words = str(title or "").replace(" ", " ").replace("�", "").split()
-    brand = T.norm(row.get("brand name", ""))
+    brand = normalize_text(row.get("brand name", ""))
     refs = {re.sub(r"[^A-Za-z0-9]", "", str(row.get(k, ""))).upper()
             for k in ("model number", "manufacturer sku") if row.get(k)} - {""}
     colours = _colours()
-    type_words = {w for w in T.norm(template).split() if len(w) > 2} | \
-                 {w.rstrip("s") for w in T.norm(template).split() if len(w) > 3}
+    type_words = {w for w in normalize_text(template).split() if len(w) > 2} | \
+                 {w.rstrip("s") for w in normalize_text(template).split() if len(w) > 3}
     out, i = [], 0
-    squash = lambda s: re.sub(r"[^a-z0-9]", "", T.norm(s).replace("and", ""))  # noqa: E731  'Dolce&Gabbana' = 'Dolce & Gabbana'
+    squash = lambda s: re.sub(r"[^a-z0-9]", "", normalize_text(s).replace("and", ""))  # noqa: E731  'Dolce&Gabbana' = 'Dolce & Gabbana'
     if brand:
         for k in range(1, min(5, len(words)) + 1):            # the brand may be written in 1-5 words
             if squash(" ".join(words[:k])) == squash(brand):
@@ -64,8 +65,8 @@ def tag_title(title: str, row: dict, template: str) -> list:
                 break
     while i < len(words):
         w = words[i]
-        f = T.norm(w)
-        nxt = T.norm(words[i + 1]) if i + 1 < len(words) else ""
+        f = normalize_text(w)
+        nxt = normalize_text(words[i + 1]) if i + 1 < len(words) else ""
         if f in colours and nxt == "dial":
             out += ["dial", "dial"]
             i += 2
@@ -137,17 +138,16 @@ def build_title(p: dict, tpl: dict, values: dict) -> str:
     ({column index: value dict}) - only brand, gender and colour-free facts of it are used."""
     import categories as C
     import query_builder as Q
-    import template_prompts as TP
     desc = " ".join(str(p.get("ITEM_DESC", "")).replace(" ", " ").split())
     if not desc:
         return ""
-    spec = TP.title_spec(tpl)
+    spec = prompt_files.title_spec(tpl)
     order = list(spec.get("order") or _common().get("generic_order", SLOTS))
     by_attr = {}
     for c in tpl["columns"]:
         v = values.get(c["index"]) or values.get(str(c["index"]))
         if v and v.get("value"):
-            by_attr.setdefault(T.norm(c["attribute"]), v["value"])
+            by_attr.setdefault(normalize_text(c["attribute"]), v["value"])
     brand = by_attr.get("brand name") or Q.brand_of(desc)
     bw = Q.brand_of(desc).split()
     words = desc.split()
@@ -156,7 +156,7 @@ def build_title(p: dict, tpl: dict, values: dict) -> str:
     refs = {re.sub(r"[^A-Za-z0-9]", "", c).upper() for c in Q.model_codes(desc)}
     ab = C.abbreviations(C.category_of(desc))
     colours = _colours()
-    food = T.norm(tpl.get("name", "")) in {"candy chocolate", "cookies", "chips", "cheese", "honey", "dried fruits",
+    food = normalize_text(tpl.get("name", "")) in {"candy chocolate", "cookies", "chips", "cheese", "honey", "dried fruits",
                                             "bakery assortments"}
     if order and order[0] != "brand":
         # the template's samples do not start with the brand (Books: title then author; games: title
@@ -224,7 +224,7 @@ def build_title(p: dict, tpl: dict, values: dict) -> str:
         slots["colour"].append(" ".join(colour_run))
     g = by_attr.get("gender", "")
     if g and "gender" in order:
-        gw = T.norm(g)
+        gw = normalize_text(g)
         slots["gender"] = [{"men": "Mens", "mens": "Mens", "women": "Ladies", "womens": "Ladies", "woman": "Ladies",
                             "unisex": "Unisex", "children": "Kids", "kids": "Kids"}.get(gw, g)]
     if "dial" not in order and slots["dial"]:
@@ -269,11 +269,11 @@ def _clean_in_order(words, desc, ab) -> str:
     return " ".join(w.lower() if i and w.lower() in small else w for i, w in enumerate(words2))
 
 
-def apply(p: dict, tpl: dict, res: dict) -> None:
+def apply_clean_title(p: dict, tpl: dict, res: dict) -> None:
     """Replace the raw ITEM_DESC in the 'description' column by the clean title (TEMPLATE_DESCRIPTION_STYLE)."""
-    if getattr(config, "TEMPLATE_DESCRIPTION_STYLE", "title") != "title":
+    if config.TEMPLATE_DESCRIPTION_STYLE != "title":
         return
-    col = next((c for c in tpl["columns"] if T.norm(c["attribute"]) == "description"), None)
+    col = next((c for c in tpl["columns"] if normalize_text(c["attribute"]) == "description"), None)
     if col is None:
         return
     title = build_title(p, tpl, res.get("values", {}))

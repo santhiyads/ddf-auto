@@ -18,7 +18,7 @@ sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).
 
 import config  # noqa: E402
 import ddf_categories as D  # noqa: E402
-import info_collector as I  # noqa: E402
+from template_filling.info_pages import collect_information_pages  # noqa: E402
 from cache_manager import Cache  # noqa: E402
 from excel_reader import read_products  # noqa: E402
 
@@ -57,7 +57,7 @@ def main():
             break
         log.info("%s %s", p["_KEY"], p["ITEM_DESC"][:60])
         try:
-            r = I.collect(p, rec, cache, fetch=not args.no_fetch)
+            r = collect_information_pages(p, rec, cache, fetch=not args.no_fetch)
             pages += len(r["pages"])
         except Exception as e:                        # one bad page never stops the run
             log.warning("  info collection failed: %s", e)

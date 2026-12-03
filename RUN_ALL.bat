@@ -91,7 +91,7 @@ if not exist ".env" (
     echo  [!] No .env file with API keys. Copy your .env into this folder
     echo      or copy .env.example to .env and fill in your keys. Template filling then uses rules + local AI only.
 ) else (
-    "%VPY%" -c "import sys; sys.path[:0]=['src','.']; import template_llm as L; print('  [OK] API keys: Groq', len(L.groq_keys()), '- Gemini', len(L.gemini_keys()))"
+    "%VPY%" -c "import sys; sys.path[:0]=['src','.']; from template_filling import model_providers as M; print('  [OK] API keys: Groq', len(M.groq_keys()), '- Gemini', len(M.gemini_keys()))"
 )
 
 rem ---- 6. Input file

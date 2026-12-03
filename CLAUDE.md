@@ -27,7 +27,7 @@ python tools\make_template_prompts.py        :: regenerate data/template_prompts
 ```
 
 - The smoke test is one script, not pytest. It sandboxes `config` paths in a temp dir and fakes the search engines, HTTP and Ollama, so it runs offline. To test something narrower, add an assertion block to that script, or write a short throwaway script that uses the same `sys.path[:0] = [ROOT, ROOT/"src"]` setup.
-- Modules import each other flat (`import config`, `import template_llm`). Every entry script puts the project root and `src/` on `sys.path` itself, so run scripts by path, not with `python -m`.
+- Modules import each other flat (`import config`, `from template_filling import fill_by_model`). Every entry script puts the project root and `src/` on `sys.path` itself, so run scripts by path, not with `python -m`.
 - The user launches the app and long runs in their own terminal: `START.bat` starts the Streamlit UI (`src/frontend_app.py`, port 8501), and `RUN_ALL.bat` is the bulk-run menu. Give the user the command to run. Do not leave a background Streamlit or `main.py` running. Only one run can be active at a time, because of a lock in `main.acquire_run_lock`, and two runs would also break each other's Chrome profile.
 
 ## Architecture
@@ -44,12 +44,13 @@ python tools\make_template_prompts.py        :: regenerate data/template_prompts
 - `image_downloader` saves the photos, and `excel_writer` writes the report.
 
 **Template filling.** The order is cheapest source first, and every value carries its source and evidence:
-- `template_reader` parses a template: headers in row 2, guidance in row 3, compulsory columns marked by header colour, and the code sheets. Its `encode()` is the only authority for codes, so invalid values become `''`.
-- `template_fill.fill` runs autofill, then description rules, then page rules. Page rules only use pages that pass `page_ok`, which rejects pages with another barcode, size, variant or sibling model code.
-- `template_llm.fill_missing` asks local Ollama first, then Groq (with several keys `GROQ_API_KEY`, `_2`, …), then Gemini as a fallback. Models answer `{"value","line"}` against numbered source lines, and `accept()` drops any answer whose quoted line doesn't state the value.
-- `template_prompts` reads the per-template data files in `data/template_prompts/` with `ast.literal_eval`; they are never executed. Each file holds per-column instructions, the fill mode and the TITLE order. If a template has no file, the older behaviour is used.
-- `template_writer` copies the template (the original is never modified) and highlights compulsory cells left empty.
-- `info_collector`/`collect_info` keep the 3 best information pages per product for filling.
+- Everything lives in `src/template_filling/` (its `__init__.py` shows the flow); hard-coded product rules (watch, wine, gender, origin, column synonyms) are in `src/temporary_rules.py` on purpose - temporary, kept together.
+- `template_file` parses a template: headers in row 2, guidance in row 3, compulsory columns marked by header colour, and the code sheets. Its `encode_value()` is the only authority for codes, so invalid values become `''`.
+- `fill_by_rules.fill_by_rules` runs the known columns, then description rules, then page rules. Page rules only use pages that pass `page_facts.why_page_is_not_this_product`, which rejects pages with another barcode, size, variant or sibling model code.
+- `fill_by_model.fill_empty_columns_with_models` asks local Ollama first, then Groq (with several keys `GROQ_API_KEY`, `_2`, …), then Gemini as a fallback. Models answer `{"value","line"}` against numbered source lines, and `answer_checks.accept_answer()` drops any answer whose quoted line doesn't state the value.
+- `prompt_files` reads the per-template data files in `data/template_prompts/` with `ast.literal_eval`; they are never executed. Each file holds per-column instructions, the fill mode and the TITLE order. If a template has no file, the older behaviour is used.
+- `write_files` copies the template (the original is never modified) and highlights compulsory cells left empty.
+- `info_pages`/`src/collect_info.py` keep the 3 best information pages per product for filling.
 - Every prompt and answer is logged under `output/logs/prompts/<run>/`.
 
 **State and cache.** `cache/cache.sqlite` holds the search cache, per-product resume records, image hashes, URL and LLM checks, and host health. Page HTML is in `cache/product_pages/` (gzip). The Chrome profile is in `cache/chrome_profile/`. Runs resume by skipping finished products. Use `tools/clear_product_cache.py <BARCODE> --yes` or `--redo` to reset one product. `tools/archive_run_data.py` moves old output to `_archive/` and deletes nothing.

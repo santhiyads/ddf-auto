@@ -1,0 +1,120 @@
+"""Fill the template of one product, or of every product of an input file, and write the files.
+
+    fill_product_template()   one product: rules -> models -> clean title (see template_filling/__init__.py)
+    fill_all_templates()      every product of the input with a template -> output/templates/<T>.xlsx
+                              + output/template_review.xlsx (also called by main.py at the end of a run)
+    write_templates_so_far()  main.py: the product's template file right after each product"""
+import logging
+import time
+from collections import defaultdict
+
+import config
+from template_filling import model_providers
+from template_filling.fill_by_model import columns_to_ask, fill_empty_columns_with_models
+from template_filling.fill_by_rules import fill_by_rules
+from template_filling.product_title import apply_clean_title
+from template_filling.template_file import read_template, required_columns
+from template_filling.write_files import write_review, write_template
+
+log = logging.getLogger("fill_templates")
+
+
+def saved_pages_of_product(saved_record, cache) -> list:
+    """[(url, html)] of the product's pages that were opened and saved (main page first)."""
+    pages, seen = [], set()
+    urls = [saved_record.get("SOURCE_PAGE")] + [link.get("URL") for link in saved_record.get("LINKS") or []]
+    for url in urls:
+        if url and url not in seen:
+            seen.add(url)
+            html = cache.get_page(url)
+            if html:
+                pages.append((url, html))
+    return pages[:config.TEMPLATE_MAX_PAGES]
+
+
+def fill_product_template(product, cache, providers=("local", "groq"), saved_record=None) -> dict:
+    """Fill one product's template row: rules, then the models for what is still empty.
+    Returns {'values', 'missing', 'notes', 'product', 'template', 'pages', 'rules_filled', 'seconds'}."""
+    saved_record = saved_record if saved_record is not None else (cache.get_product(product["_KEY"]) or {})
+    template = read_template(product["DDF_TEMPLATE"])
+    info = cache.get_info(product["_KEY"])
+    # the clean information record (best 3 pages, already checked) when collected ...
+    pages = list(info["pages"]) if info and info.get("pages") else []
+    have = {page["url"] for page in pages}
+    # ... + every other saved page of the product (checked again): maximum data
+    pages += [(url, html) for url, html in saved_pages_of_product(saved_record, cache) if url not in have]
+    started = time.time()
+    result = fill_by_rules(product, template, saved_record, pages)
+    compulsory = len(required_columns(template))
+    rules_filled = compulsory - len(result["missing"])
+    if providers and any(c["index"] not in result["values"] for c in columns_to_ask(template, providers[-1])):
+        fill_empty_columns_with_models(product, template, pages, result, cache, list(providers))
+    apply_clean_title(product, template, result)        # clean product title in the template's order
+    log.info("%s %-45s %-22s %d page(s) | rules %d/%d -> %d/%d in %.0f s", product["_KEY"],
+             product["ITEM_DESC"][:45], product["DDF_TEMPLATE"][:22], len(pages), rules_filled, compulsory,
+             compulsory - len(result["missing"]), compulsory, time.time() - started)
+    return {**result, "product": product, "template": product["DDF_TEMPLATE"], "pages": len(pages),
+            "rules_filled": rules_filled, "seconds": round(time.time() - started, 1)}
+
+
+def write_templates_so_far(results_by_key: dict, template: str = None):
+    """Write the templates of the products filled so far in this run, right after each product:
+    only `template`'s file (the product just finished) and the review sheet. The end of the run
+    writes the complete files again (with products of earlier runs too)."""
+    by_template = defaultdict(list)
+    for result in results_by_key.values():
+        by_template[result["template"]].append(result)
+    try:
+        for name in ([template] if template else list(by_template)):
+            if by_template.get(name):
+                path = write_template(name, by_template[name])
+                log.info("  template updated: %s (%d product(s) of this run)", path, len(by_template[name]))
+        write_review(list(results_by_key.values()))
+    except PermissionError as e:              # the file is open in Excel: the run goes on, written later
+        log.warning("  template file is open (close it in Excel) - written after the next product / at the end: %s",
+                    getattr(e, "filename2", None) or getattr(e, "filename", "") or e)
+
+
+def fill_all_templates(input_path=None, template=None, item=None, limit=None, llm=None, searched_only=False,
+                       cache=None, prefilled=None):
+    """Fill and write the templates (output/templates/<Template>.xlsx + output/template_review.xlsx).
+    Also called by main.py at the end of an image-search run (searched_only=True), so every run
+    leaves its templates next to its images. prefilled = {product key: fill_product_template result}
+    of products main.py already filled in this run: used as they are, not filled a second time.
+    Returns the number of products filled."""
+    import ddf_categories
+    from cache_manager import Cache
+    from excel_reader import read_products
+    prefilled = prefilled or {}
+    products = read_products(input_path or str(config.INPUT_FILE))
+    ddf_categories.annotate(products)
+    products = products[products["_VALID"] & ~products["_DUP"] & (products["DDF_TEMPLATE"] != "")]
+    if template:
+        products = products[products["DDF_TEMPLATE"].str.lower() == template.lower()]
+    if item:
+        products = products[(products["BARCODE"] == item) | (products["ITEM"] == item)]
+    cache = cache or Cache()
+    llm = config.TEMPLATE_LLM if llm is None else llm
+    providers = [x.strip() for x in str(llm or "").split(",") if x.strip()]
+    by_template, results, started = defaultdict(list), [], time.time()
+    count = 0
+    for _, row in products.iterrows():
+        product = row.to_dict()
+        saved_record = cache.get_product(product["_KEY"]) or {}
+        if searched_only and saved_record.get("PROCESSING_STATUS") != "DONE":
+            continue
+        count += 1
+        if limit and count > limit:
+            break
+        result = prefilled.get(product["_KEY"]) or fill_product_template(product, cache, providers, saved_record)
+        by_template[product["DDF_TEMPLATE"]].append(result)
+        results.append(result)
+    for name, rows in by_template.items():
+        log.info("template written: %s (%d product(s))", write_template(name, rows), len(rows))
+    if results:
+        log.info("review written: %s", write_review(results))
+    else:
+        log.info("no product to fill (none searched with a template yet)")
+    log.info("%d product(s) in %.0f s", len(results), time.time() - started)
+    model_providers.log_run_totals()
+    return len(results)
