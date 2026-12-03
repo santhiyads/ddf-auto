@@ -41,6 +41,8 @@ python tools\make_template_prompts.py        :: regenerate data/template_prompts
 - `src/search_engines/`: `ecosia_search` and `google_search` (both subclass `search_base.BaseSearch`, driven by `browser_session`) run one query at a time, barcode first. The search stops as soon as a page gives a VERIFIED result.
 - In `image_search/`: `rank_links` scores the links, `page_reader` and `page_images` read the pages, and `verify_image` decides on each image, cheapest check first: rules (barcode or model code on the page and in the image name), then image alt/name text (`fuzzy`), then the page ceiling, then the text LLM, then the vision LLM as the last resort (`VISION_MODE`).
 - `brand_sites` looks products up on brand sitemaps without any search engine.
+- Brand site first (`BRAND_SITE_FIRST`): query 2 is `<code> site:<brand site>`; `rank_links` puts the brand's own page of this product (`brand_websites.is_brand_host` + code in the link) first; `search_queries/brand_site_learning` adds brand sites found in results to the official-sites Excel (column C "Added").
+- After the winner, `page_scan._photos_from_more_pages` opens up to `EXTRA_PHOTO_PAGES` more proven pages until `PHOTO_TARGET` HD photos; files are HD only (`HD_ONLY`, `HQ_MIN_SIDE`), smaller photos go to `LOW_RES_LINKS`, no HD photo -> status `LINK_ONLY` (retried next run, template still filled).
 - `download_image` saves the photos, and `storage/report` writes the report (`storage/`: also the cache database `cache.py` and the input reader `read_input.py`).
 
 **Template filling.** The order is cheapest source first, and every value carries its source and evidence:
@@ -50,7 +52,8 @@ python tools\make_template_prompts.py        :: regenerate data/template_prompts
 - `fill_by_model.fill_empty_columns_with_models` asks local Ollama first, then Groq (with several keys `GROQ_API_KEY`, `_2`, …), then Gemini as a fallback. Models answer `{"value","line"}` against numbered source lines, and `answer_checks.accept_answer()` drops any answer whose quoted line doesn't state the value.
 - `prompt_files` reads the per-template data files in `data/template_prompts/` with `ast.literal_eval`; they are never executed. Each file holds per-column instructions, the fill mode and the TITLE order. If a template has no file, the older behaviour is used.
 - `write_files` copies the template (the original is never modified) and highlights compulsory cells left empty.
-- `info_pages`/`src/collect_info.py` keep the 3 best information pages per product for filling.
+- `info_pages`/`src/collect_info.py` keep the 3 best information pages per product for filling (`INFO_PAGES_BY_TEMPLATE`: 6 for watches, brand page bonus).
+- `gap_search` (templates in `GAP_SEARCH_TEMPLATES`): compulsory cells still empty -> at most 2 more searches (brand site, then code + empty column names), checked pages added, template filled again. `collect_info.py --search` does it for products searched earlier.
 - Every prompt and answer is logged under `output/logs/prompts/<run>/`.
 
 **State and cache.** `cache/cache.sqlite` holds the search cache, per-product resume records, image hashes, URL and LLM checks, and host health. Page HTML is in `cache/product_pages/` (gzip). The Chrome profile is in `cache/chrome_profile/`. Runs resume by skipping finished products. Use `tools/clear_product_cache.py <BARCODE> --yes` or `--redo` to reset one product. `tools/archive_run_data.py` moves old output to `_archive/` and deletes nothing.

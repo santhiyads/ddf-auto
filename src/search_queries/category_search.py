@@ -1,7 +1,8 @@
 """Category search rules (data/CATEGORY_SEARCH_RULES.py, read as data): the queries of a product's
 DDF category and the results its exclusions push down.
 
-    category_queries(p)       exact product -> variant -> official site -> product image -> fallback
+    category_queries(p)       brand site (BRAND_SITE_FIRST) -> exact product -> variant -> product image
+                              -> fallback
     expand_shorthand          the category's 'abbrev' words written out
     exclusion / apply_exclusions   results that break the category's exclude / conflicts / strict rules"""
 from __future__ import annotations
@@ -21,7 +22,9 @@ from search_queries import ddf_classify
 # product image -> fallback; each category adds the attributes its prompt names (concentration +
 # volume, shade, case size + dial, storage, platform + edition, vintage ...). Only words found in
 # the description are used, never invented ones. Section 7 (exclusion and mismatch) is applied
-# to the search results by apply_exclusions(). The barcode query always runs first.
+# to the search results by apply_exclusions(). The barcode query always runs first; with
+# BRAND_SITE_FIRST the brand-site query ('<code> site:<brand site>', or '<brand> <code> official site'
+# when the site is not known) comes right after it, before the exact-product query.
 _SIZE_CODE = re.compile(r"^\d+\s*X\s*\d|^\d+(?:[.,]\d+)?(?:ML|CL|L|G|GM|GMS|GR|KG|OZ|MG)$", re.I)
 
 

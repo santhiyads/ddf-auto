@@ -672,6 +672,7 @@ Every link collected per product: `RANK, URL, TITLE, ENGINE, SCORE, TRUSTED, LLM
 | `SKIPPED_MISSING_DATA` | No barcode and no description | no |
 | `SEARCH_FAILED` | Search was cut short (blocked/error/empty) and no good image | **yes** |
 | `ERROR` | Unexpected exception | **yes** |
+| `LINK_ONLY` | Proven photo, but none HD (`HD_ONLY`, `HQ_MIN_SIDE`): no file, links in `LOW_RES_LINKS`; template still filled | **yes** |
 | `DUPLICATE_BARCODE` | Same barcode as an earlier row (report only) | — |
 
 Use `--redo` to force a finished product again.

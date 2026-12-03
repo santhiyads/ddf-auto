@@ -76,7 +76,10 @@ Excel list
    │                           rules -> Ollama (cached) -> "Other Product Categories";
    │                           brand, model code, size (220 g), variant (DARK, colour, shade)
    ▼
-2. Search                      Ecosia ONE QUERY AT A TIME: barcode first -> its pages are opened and the
+2. Search                      Ecosia ONE QUERY AT A TIME: barcode first, then the BRAND SITE
+   │                           ('<code> site:<brand site>', or '<brand> <code> official site'; brand sites
+   │                           found in the results are added to data\Official_Brand_Worldwide_Websites.xlsx,
+   │                           column C 'Added') -> its pages are opened and the
    │                           images checked at once; VERIFIED -> stop (no more searches). Not good enough ->
    │                           next query (at most ECOSIA_MAX_QUERIES): the category's
    │                           rule-based queries (from data\CATEGORY_SEARCH_QUERY_PROMPTS.py):
@@ -85,7 +88,8 @@ Excel list
    │                           Google only if Ecosia's answer is still not VERIFIED
    │                           second chance: skipped searches + trusted brand shops
    ▼
-3. Score the links             junk sites dropped; barcode / model code / trusted shop ranked first;
+3. Score the links             junk sites dropped; the brand's own page of this product ranked first,
+   │                           then barcode / model code / trusted shop;
    │                           listing, category and info pages ranked last
    ▼
 4. Open the pages              plain web requests (no browser), saved in the cache
@@ -98,7 +102,10 @@ Excel list
    │   d. Text AI (cached)     Ollama reads the page summary once and picks the product's photos
    │   e. Vision AI (last)     Ollama looks at the picture, only if nothing else could decide
    ▼
-6. Save                        all photos of the product → output\images\<BARCODE>\ (uncertain → output\images\review\)
+6. Save                        up to 3 more pages that prove the product add photos (PHOTO_TARGET = 4);
+   │                           HD only (shorter side >= 800 px) → output\images\<BARCODE>\ (uncertain →
+   │                           output\images\review\); smaller photos → links in LOW_RES_LINKS;
+   │                           no HD photo at all → LINK_ONLY (retried next run)
    ▼
 7. Report                      output\product_image_results.xlsx
 ```
@@ -127,6 +134,7 @@ Excel list
 | **REVIEW_REQUIRED** | Possible match (for example another pack size, or no proof), in `output\images\review\` | Check by hand |
 | NO_MATCH / NO_IMAGE_CANDIDATES / NO_SEARCH_RESULTS | Nothing good enough was found online | Find manually; try `TOP_LINK_*` |
 | SEARCH_FAILED | A search was blocked or failed | Retried automatically next run |
+| LINK_ONLY (processing status) | Proven photo, but none is HD: no file, links in `LOW_RES_LINKS` | Retried automatically next run |
 
 A test with one product of every category gave **9 of 11 VERIFIED** (all proven by barcode / code,
 no vision AI needed), 1.2 minutes per product. Products that are not sold on any readable shop
@@ -217,6 +225,10 @@ Each compulsory (coloured) cell is filled from the cheapest source first:
 2. **Our description:** `MQ` = men's quartz, `BLKDL` = black dial, `41MM`, `BLKLTHRSTRP` = black leather strap, `EDP 100ML` = Eau de Parfum 100 ml.
 3. **The saved product pages**, only when the page is this exact product: product data, spec tables, gender in the title, "Swiss Made" / "Made in …".
 4. **A model** (local Ollama, then Groq) for what is still empty. It must quote the page text that states the value, or the value is not used.
+5. **Template search** (watches first, `GAP_SEARCH_TEMPLATES`): compulsory cells still empty -> at most 2 more searches written from the
+   template (the brand site first, then `"<code>" <brand> <empty column names>`); new pages that prove the product (brand page first, up to
+   6 information pages for watches) are added and the template is filled again with the same checks. For products searched before:
+   `python src\collect_info.py --search --template Watches` (visible Chrome).
 
 **Optional (not coloured) columns** are filled too from the same checked sources (`TEMPLATE_FILL_OPTIONAL`), except our own business data, packaging and contact columns (`TEMPLATE_OPTIONAL_SKIP`); the models may be asked for a few of them (`TEMPLATE_LLM_OPTIONAL`).
 **Wine:** the brand is the estate's name from the page or the description (`Chateau Lafite Rothschild`, never just `Chateau`); an appellation in the description gives Region / Sub region / country (`WINE_APPELLATION_REGION`, `WINE_REGION_COUNTRY`); pages of a second wine (Chapelle d'Ausone for Ausone) or another bottle (double magnum) are not used (`WINE_IDENTITY_WORDS`, `WINE_OTHER_BOTTLE_WORDS`); German / French page labels and values are understood (`Alkoholgehalt: 13,5% vol`, `Geschmacksrichtung: trocken` = Dry, `FACT_VALUE_WORDS`).
