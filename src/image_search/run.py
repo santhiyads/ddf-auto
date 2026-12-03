@@ -365,9 +365,11 @@ def main():
                         and rec.get("PROCESSING_STATUS") in ("DONE", "LINK_ONLY") and p.get("DDF_TEMPLATE")):
                     try:                          # template values now (model answers cached), so the
                         from template_filling import fill_product   # files written at the end are quick
-                        llm = config.TEMPLATE_LLM
-                        filled[p["_KEY"]] = fill_product.fill_product_template(
-                            p, app.cache, [x.strip() for x in llm.split(",") if x.strip()], rec)
+                        from template_filling import gap_search
+                        providers = [x.strip() for x in config.TEMPLATE_LLM.split(",") if x.strip()]
+                        filled[p["_KEY"]] = fill_product.fill_product_template(p, app.cache, providers, rec)
+                        # compulsory cells still empty: search again for them (brand site first)
+                        filled[p["_KEY"]] = gap_search.fill_gaps_by_search(p, app, rec, filled[p["_KEY"]], providers)
                         if config.TEMPLATE_WRITE_EACH_PRODUCT:
                             # the template file grows product by product (a stopped run keeps them)
                             fill_product.write_templates_so_far(filled, p["DDF_TEMPLATE"])

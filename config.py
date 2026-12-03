@@ -343,6 +343,17 @@ INFO_COLLECT = True              # main.py collects right after each product's i
 INFO_PAGES = 3                   # pages kept per product
 INFO_MAX_FETCH = 6               # pages tried per product (saved ones first, then plain HTTP)
 INFO_MIN_SCORE = 2               # a page counts as 'good' with this many template facts (+ bonuses)
+INFO_PAGES_BY_TEMPLATE = {"Watches": 6}          # more pages for these templates (2026-12-04: watches first)
+INFO_MAX_FETCH_BY_TEMPLATE = {"Watches": 10}
+INFO_BRAND_SITE_BONUS = 2        # score bonus of the brand's own page (brand site = first trusted source)
+# ---- Template search (2026-12-04, template_filling/gap_search.py): compulsory cells still empty after
+# rules + models -> at most GAP_SEARCH_MAX_QUERIES more searches written from the template (brand site
+# first, then "<code>" + the empty columns' names); new pages pass the identity gate, then the
+# template is filled again. Nothing is guessed: model answers still need a quoted page line.
+GAP_SEARCH = True
+GAP_SEARCH_TEMPLATES = ("Watches",)     # one template at a time (watches first)
+GAP_SEARCH_MAX_QUERIES = 2
+GAP_SEARCH_PAGES = 4                    # new pages opened (plain HTTP) per product
 # ---- Models for the columns rules can't fill (src/template_filling/fill_by_model.py): local first, then Groq
 TEMPLATE_LLM = "groq"            # order of models to ask; "local" / "groq" / "local,groq" / "" (rules only).
                                  # "groq" for now (2026-12-04): the local Ollama step comes back once it is improved

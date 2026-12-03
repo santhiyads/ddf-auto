@@ -1617,4 +1617,38 @@ assert "OUTCOME" not in _links["https://e.com/x"]          # no code in its link
 _PS.fetch_page, _PS.page_evidence = _saved_fp, _saved_pe
 print("more photos ok")
 
+# ---- template search for compulsory cells still empty (2026-12-04, watches)
+from template_filling import gap_search as _GS, fill_product as _FPR  # noqa: E402
+from image_search import page_images as _PIM  # noqa: E402
+from template_filling.template_file import read_template as _rt  # noqa: E402
+_gp = {"_KEY": "7611608333204", "BARCODE": "7611608333204", "ITEM": "1", "Template": "Watches",
+       "ITEM_DESC": "TISSOT MQ PR 100 SILVDL 40MM BRWN LTHRSTRP T1504103639100", "DDF_TEMPLATE": "Watches"}
+_gt = _rt("Watches")
+_gr0 = _FPR.fill_product_template(_gp, _tcache2 := _CacheT(tmp / "gap.sqlite"), [], {"LINKS": []})
+_gcols = _GS.empty_columns(_gt, _gr0)
+assert _gcols and not any(c["kind"] in ("image", "unit", "fixed") for c in _gcols)
+_gq = _GS.gap_queries(_gp, _gcols)
+assert _gq[0] == "Tissot T1504103639100 official site specifications" or _gq[0].startswith("TISSOT T1504103639100 official site"), _gq
+assert _gq[1].startswith('"T1504103639100"') and "country of origin" in _gq[1], _gq
+_ghtml = ('<html><head><title>Tissot PR 100 T1504103639100 - Tissot</title></head><body><h1>PR 100 T150.410.36.391.00</h1>'
+          '<p>Reference T1504103639100. Men watch, quartz.</p><ul class="specs">'
+          '<li><span>Dial finish</span><span>Sunray</span></li><li><span>Dial colour</span><span>Silver</span></li>'
+          '<li><span>Case material</span><span>Stainless steel</span></li><li><span>Strap colour</span><span>Brown</span></li>'
+          '<li><span>Strap material</span><span>Leather</span></li><li><span>Movement</span><span>Quartz</span></li>'
+          '<li><span>Country of origin</span><span>Switzerland</span></li></ul></body></html>')
+_gsaved = _PIM.fetch_page
+_PIM.fetch_page = lambda url, cache: _ghtml if "tissotwatches" in url else None
+_gapp = _types2.SimpleNamespace(ecosia=True, google=None, cache=_tcache2, get_ranked=lambda p, engine, qs: (qs, [
+    {"url": "https://www.tissotwatches.com/en-in/t1504103639100.html", "title": "PR 100 T1504103639100", "relevance": 0.8,
+     "shows_code": True, "is_brand_page": True, "engine": "ecosia"},
+    {"url": "https://shop.example/x", "title": "watch", "relevance": 0.3, "shows_code": False}], {q: "ok" for q in qs}))
+_grec = {"PROCESSING_STATUS": "DONE", "LINKS": []}
+_gr1 = _GS.fill_gaps_by_search(_gp, _gapp, _grec, _gr0, [])
+_PIM.fetch_page = _gsaved
+assert len(_gr1["missing"]) < len(_gr0["missing"]), (len(_gr0["missing"]), len(_gr1["missing"]))
+assert [lk["OUTCOME"] for lk in _grec["LINKS"]] == ["template search: information page"], _grec["LINKS"]
+assert _tcache2.get_info("7611608333204")["pages"][0]["url"].startswith("https://www.tissotwatches.com")
+_tcache2.db.close()
+print("template search ok", len(_gr0["missing"]), "->", len(_gr1["missing"]))
+
 print("SMOKE PASSED")
