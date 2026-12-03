@@ -54,7 +54,7 @@ Make sure **Ollama is running**, and close other Chrome windows that use `cache\
 | Redo everything that is not VERIFIED (once) | `python src\main.py --redo-unverified` |
 | Rebuild the Excel report only | `python src\main.py --report-only` |
 | Clear one product's saved searches, to search it fresh | `python tools\clear_product_cache.py <BARCODE> --yes` |
-| **Start a fresh report** (old output + results to `_archive\output_<date_time>\`; close Excel first) | `python toolsrchive_run_data.py --yes` |
+| **Start a fresh report** (old output + results to `_archive\output_<date_time>\`; close Excel first) | `python tools\archive_run_data.py --yes` |
 | Visual HTML report of the results | `python tools\pilot_report.py` → `output\pilot_report.html` |
 
 - **Stopping and resuming:** stop any time with **Ctrl+C**. Run the same command again and it continues where it
@@ -148,12 +148,17 @@ no vision AI needed), 1.2 minutes per product. Products that are not sold on any
 | `GALLERY_SKIP_BLOCKS` / `GALLERY_PRODUCT_BLOCKS` | page blocks whose images are never this product's photos (related / recommended / menu …) and the product's own photo area |
 | `FUZZY_MATCH_MIN` / `FUZZY_OTHER_MAX` | fuzzy name matching of an image's alt text or file name: ≥ 60 % of the product's key words = this product; a real product name with < 25 % = another product (accents ignored, small typos pass) |
 | `BARCODE_QUERY` | `"first"`: search the barcode first, then the description |
-| `TEMPLATE_ALIASES` | input Template labels (`Perfume`, `Lotion`, `Case` …) → DDF category |
 | `DDF_LLM_CLASSIFY` | Ollama places the products the rules can't (`DDF_LLM_MIN_CONF`, default 60) |
 | `CATEGORY_QUERIES_MODE` | `"primary"` (default): barcode first, then the category queries, then the older queries; `"fallback"`: category queries only when the others aren't enough; `"always"`; `"off"` |
 | `DDF_RULES_FILE` | `data\CATEGORY_SEARCH_RULES.py`: one rule block per prompt in `data\CATEGORY_SEARCH_QUERY_PROMPTS.py`, with the same names. Each block has the type word, image word (`"watch"`, `"dial"`), the attributes to put in the query (perfume concentration, lipstick shade, watch size + dial, phone storage, game platform, wine vintage …) and the prompt's section 7 as `exclude` / `conflicts` / `strict` regexes. Edit this file to tune a category. |
 | `DDF_EXCLUSIONS` | section 7: search results that break the rules (a tester, a review, EDT for an EDP, another vintage or GB size) are pushed to the bottom (`DDF_EXCLUDE_FACTOR`) |
 | `ONLY_WITH_TEMPLATE` | `True` (default): only products whose Template label has a file in `data\DDF_Templates` are run; the others show `NO_TEMPLATE` in the report. `--all` runs everything |
+
+**Hard-coded word lists** (kept together in `src\temporary_rules.py`, sections 10 and 11, to be improved later):
+
+| List | What it does |
+|---|---|
+| `TEMPLATE_ALIASES` | input Template labels (`Perfume`, `Lotion`, `Case` …) → DDF category |
 | `TEMPLATE_FILE_ALIASES` | input labels → template file (`Perfume` → Perfume & Cologne, `Case` → Mobile Phone Cases …) |
 | `MULTIWORD_BRANDS` | brands of more than one word (`PRETTY MISS`, `LE LABO`, `E ARDEN` …); `python tools\brand_candidates.py` suggests new ones |
 | `BRAND_SEARCH_NAMES` | how a brand is written in a search (`E ARDEN` → Elizabeth Arden, `VS` → Victoria's Secret, `D&G` → Dolce & Gabbana) |
@@ -183,7 +188,7 @@ You need Python 3.11 (python.org, tick "Add python.exe to PATH"), Google Chrome,
 ## 5b. Filling the DDF templates
 
 **Which template:** the input's `Template` column. A file without it (like `input\products.xlsx`) gets the template
-from the description (`TEMPLATE_DESC_RULES` in `config.py`); products no template fits (clothing, rings, batteries ...)
+from the description (`TEMPLATE_DESC_RULES` in `src\temporary_rules.py`); products no template fits (clothing, rings, batteries ...)
 show `NO_TEMPLATE` and are not searched.
 
 **Empty compulsory cells** are highlighted light red (with a comment) in `output\templates\*.xlsx`: nothing on a page
@@ -239,7 +244,12 @@ input\ddf_input.xlsx            your product list
 data\                           categories (search_quries.py), prompts, search rules, DDF templates
 src\main.py                     runs everything (start here)
 src\ddf_product_category_mapper.py   category check -> output\ddf_input_categorized.xlsx
-src\*.py                        categories, search, page reading, image checks, report
+src\search_queries\             description -> brand, codes, size, variant; DDF category; search queries
+src\search_engines\             Ecosia + Google in one visible Chrome
+src\image_search\               the run: pages, photo checks, downloads (main.py starts it)
+src\template_filling\           DDF template filling (rules -> Groq -> checked answers)
+src\storage\                    cache database, input reader, Excel report
+src\temporary_rules.py          hard-coded product rules and word lists (temporary, kept together)
 tools\                          helper tools (query quality, brand candidates, reports, cache clearing, gallery audit)
 tests\tests_smoke_offline.py    offline test
 output\                         everything a run makes: images\, templates\, logs\, the Excel reports

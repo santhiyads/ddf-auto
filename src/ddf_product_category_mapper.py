@@ -639,7 +639,7 @@ def main() -> None:
 
     if args.use_llm:
         global _LLM, _CACHE
-        from cache_manager import Cache
+        from storage.cache import Cache
         from image_search.ollama import OllamaVision
         _LLM, _CACHE = OllamaVision(), Cache()
 

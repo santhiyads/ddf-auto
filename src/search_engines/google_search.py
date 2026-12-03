@@ -83,7 +83,7 @@ class GoogleSearch(BaseSearch):
         Google's new home page ('What's on your mind?' / AI Mode box) often did not submit the
         search: the run then saw the home page and reported 'page did not navigate'.
         GOOGLE_DIRECT_URL = False goes back to typing. Robot checks are still detected and rested."""
-        if not getattr(config, "GOOGLE_DIRECT_URL", True):
+        if not config.GOOGLE_DIRECT_URL:
             return super()._attempt(query)
         d = self.driver
         d.get(config.GOOGLE_SEARCH_URL + quote(query))

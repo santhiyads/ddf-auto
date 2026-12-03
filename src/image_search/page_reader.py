@@ -115,7 +115,7 @@ def _image_list(cands):
 
 def read_page(llm, cache, product: dict, html: str, url: str, cands: list):
     """The model's verdict on this page, or None (off / no model / failed). Cached."""
-    if not getattr(config, "PAGE_READER_ENABLED", True) or not llm or not hasattr(llm, "read_page"):
+    if not config.PAGE_READER_ENABLED or not llm or not hasattr(llm, "read_page"):
         return None
     desc = product.get("ITEM_DESC", "")
     from image_search.verify_image import vision_identity

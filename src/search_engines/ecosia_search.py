@@ -120,7 +120,7 @@ class EcosiaSearch(BaseSearch):
         the search box and press Enter - same flow as Google. If the box cannot be found (and no
         challenge page is showing), open the search URL directly instead."""
         d = self.driver
-        if getattr(config, "ECOSIA_HUMAN_TYPING", True):
+        if config.ECOSIA_HUMAN_TYPING:
             try:
                 if not self._on_engine():
                     d.get(self.home_url)
@@ -172,7 +172,7 @@ class EcosiaSearch(BaseSearch):
         passively; nothing is clicked on a challenge page. Still challenged after the grace period
         -> SearchBlocked."""
         d = self.driver
-        if getattr(config, "ECOSIA_CLEAR_COOKIES", True):
+        if config.ECOSIA_CLEAR_COOKIES:
             self._clear_cookies()
         self._set_region()
         mode = self._open_results(query)

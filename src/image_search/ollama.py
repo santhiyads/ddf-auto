@@ -32,7 +32,7 @@ class OllamaVision:
     def __init__(self, url=config.OLLAMA_URL, model=config.OLLAMA_MODEL,
                  timeout=config.OLLAMA_TIMEOUT):
         self.url, self.model, self.timeout = url.rstrip("/"), model, timeout
-        self.judge_model = getattr(config, "LLM_JUDGE_MODEL", None) or model
+        self.judge_model = config.LLM_JUDGE_MODEL or model
 
     def available(self) -> bool:
         try:
@@ -70,23 +70,23 @@ class OllamaVision:
             out = self._chat_once(message, model, timeout, num_predict)
         except requests.Timeout:
             _timeouts_in_row += 1
-            if _timeouts_in_row >= getattr(config, "OLLAMA_TIMEOUT_LIMIT", 2):
-                _rest_until = time.time() + getattr(config, "OLLAMA_REST_MINUTES", 10) * 60
+            if _timeouts_in_row >= config.OLLAMA_TIMEOUT_LIMIT:
+                _rest_until = time.time() + config.OLLAMA_REST_MINUTES * 60
                 _timeouts_in_row = 0
                 log.warning("Ollama timed out %d times in a row - no model calls for %d min "
                             "(images stay REVIEW_REQUIRED meanwhile)",
-                            getattr(config, "OLLAMA_TIMEOUT_LIMIT", 2),
-                            getattr(config, "OLLAMA_REST_MINUTES", 10))
+                            config.OLLAMA_TIMEOUT_LIMIT,
+                            config.OLLAMA_REST_MINUTES)
             raise
         _timeouts_in_row = 0
         return out
 
     def _chat_once(self, message: dict, model=None, timeout=None, num_predict=None) -> dict:
         payload = {"model": model or self.model, "stream": False, "format": "json",
-                   "keep_alive": getattr(config, "OLLAMA_KEEP_ALIVE", "30m"),   # don't reload per product
+                   "keep_alive": config.OLLAMA_KEEP_ALIVE,   # don't reload per product
                    "options": {"temperature": 0,
-                               "num_ctx": getattr(config, "OLLAMA_NUM_CTX", 2048),  # less RAM
-                               "num_predict": num_predict or getattr(config, "OLLAMA_NUM_PREDICT", 200)},
+                               "num_ctx": config.OLLAMA_NUM_CTX,  # less RAM
+                               "num_predict": num_predict or config.OLLAMA_NUM_PREDICT},
                    "messages": [message]}
         r = requests.post(f"{self.url}/api/chat", json=payload, timeout=timeout or self.timeout)
         r.raise_for_status()
@@ -95,13 +95,13 @@ class OllamaVision:
     def judge(self, prompt: str) -> dict:
         """Text-only verdict about an image's context (LLM judge). Uses LLM_JUDGE_MODEL."""
         return self._chat({"role": "user", "content": prompt}, model=self.judge_model,
-                          timeout=getattr(config, "LLM_JUDGE_TIMEOUT", 90))
+                          timeout=config.LLM_JUDGE_TIMEOUT)
 
     def read_page(self, prompt: str) -> dict:
         """Text-only 'page reader': page summary + numbered image list -> verdict (page_reader.py).
         Same text model as the judge; a longer answer and prompt than the judge."""
         return self._chat({"role": "user", "content": prompt}, model=self.judge_model,
-                          timeout=getattr(config, "PAGE_READER_TIMEOUT", 120))
+                          timeout=config.PAGE_READER_TIMEOUT)
 
     def inspect(self, image_bytes: bytes, prompt: str) -> dict:
         """Vision call: the model sees a downscaled copy of the image."""

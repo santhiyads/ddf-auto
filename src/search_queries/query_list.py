@@ -55,7 +55,7 @@ def build_queries(barcode: str, desc: str) -> list:
                            count=1, flags=re.I)
             plain = re.sub(rf"(?<![A-Za-z\"]){re.escape(w)}(?![A-Za-z\"])", f'"{w}"', plain,
                            count=1, flags=re.I)
-    mode = getattr(config, "BARCODE_QUERY", "never")
+    mode = config.BARCODE_QUERY
     qs = []
     if codes:
         qs.append(f"{brand} {codes[0]}".strip())
@@ -64,7 +64,7 @@ def build_queries(barcode: str, desc: str) -> list:
         # no plain-name fallback (user): it returns many loosely related pages, and every image
         # from them costs a slow vision check
     key = codes[0] if codes else (plain or bc)
-    for dom in brand_websites.trusted_domains(desc)[:getattr(config, "MAX_SITE_QUERIES", 2)]:
+    for dom in brand_websites.trusted_domains(desc)[:config.MAX_SITE_QUERIES]:
         qs.append(f"{key} site:{dom}")
     if bc:
         if mode == "first":
@@ -72,7 +72,7 @@ def build_queries(barcode: str, desc: str) -> list:
         elif mode == "last" or not qs:
             qs.append(bc)
     if cat == "food" and si and si.get("count") and plain and plain != brand \
-            and getattr(config, "FOOD_NAME_ONLY_QUERY", True):
+            and config.FOOD_NAME_ONLY_QUERY:
         # carton listed ('100X145GMS'), shops often sell another unit size of the same bar:
         # a last query without the size. Other-size pages stay REVIEW_REQUIRED (size_guard).
         qs.append(plain)
@@ -82,4 +82,4 @@ def build_queries(barcode: str, desc: str) -> list:
         if k and k not in seen:
             seen.add(k)
             out.append(q)
-    return out[:getattr(config, "MAX_QUERIES_PER_PRODUCT", 5)]
+    return out[:config.MAX_QUERIES_PER_PRODUCT]

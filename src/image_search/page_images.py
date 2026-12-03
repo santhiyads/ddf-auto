@@ -10,7 +10,7 @@ import requests
 from bs4 import BeautifulSoup
 
 import config
-import http_health
+from storage import http_health
 from search_queries.barcode_numbers import barcode_variants
 from search_queries.item_description import brand_forms, brand_of, compact, desc_tokens, foreign_codes, image_ids, model_codes, size_check, size_info, url_has_id, variant_check, variant_info
 
@@ -110,7 +110,7 @@ def fetch_page(url, cache):
         log.info("    %s - %s", host, fetch_page.last_reason)
         return None
     headers = dict(config.PAGE_HEADERS, **{"User-Agent": config.USER_AGENT})
-    max_s = getattr(config, "PAGE_MAX_SECONDS", 30)
+    max_s = config.PAGE_MAX_SECONDS
     for attempt in range(2):                     # one retry, and only for a broken connection
         t0 = time.time()
         try:
@@ -377,7 +377,7 @@ def extract_candidates(html, page_url, barcode="", desc=""):
         if w.isdigit() and int(w) < 150:
             continue
         found.append((src, "img"))
-    if getattr(config, "REGEX_IMAGES_ENABLED", True):
+    if config.REGEX_IMAGES_ENABLED:
         # images only written inside scripts / JSON (JS galleries); same filters below apply
         found += [(u, "script") for u in regex_image_urls(html)]
     out, seen = [], set()
@@ -530,8 +530,8 @@ def other_product_blocks(soup, page_url) -> set:
     """image_base of every image inside a related / recommended block (config.GALLERY_SKIP_BLOCKS).
     The closest marked block decides: an image in the product's own photo area
     (GALLERY_PRODUCT_BLOCKS) is never counted, even if that area sits inside a bigger block."""
-    skip = re.compile(getattr(config, "GALLERY_SKIP_BLOCKS", r"$^"), re.I)
-    own = re.compile(getattr(config, "GALLERY_PRODUCT_BLOCKS", r"$^"), re.I)
+    skip = re.compile(config.GALLERY_SKIP_BLOCKS, re.I)
+    own = re.compile(config.GALLERY_PRODUCT_BLOCKS, re.I)
     out, mine = set(), set()          # an image shown in the product's own photo area is never 'other',
     for el in soup.find_all(["img", "source"]):   # even when the page repeats it in a related block
         verdict = None
@@ -614,7 +614,7 @@ def extract_gallery(html, page_url, barcode, desc, main_url=None, strict=False, 
     m = soup.find("meta", attrs={"property": "og:image"})
     if m and m.get("content"):
         raw.append((m["content"], "meta"))
-    if getattr(config, "REGEX_IMAGES_ENABLED", True):
+    if config.REGEX_IMAGES_ENABLED:
         # JS gallery images; kept only if tied to the product like 'img' ones (code in the name /
         # same folder as the main image)
         raw += [(u, "img") for u in regex_image_urls(html)]
@@ -629,7 +629,7 @@ def extract_gallery(html, page_url, barcode, desc, main_url=None, strict=False, 
     # a folder that holds the photos of many products on this page proves nothing
     in_main_dir = {image_base(urljoin(page_url, _fill_template(u.strip()))) for u, _ in raw
                    if main_dir and _folder(urljoin(page_url, _fill_template(u.strip()))) == main_dir}
-    shared_folder = len(in_main_dir) >= getattr(config, "GALLERY_SHARED_FOLDER_MIN", 6)
+    shared_folder = len(in_main_dir) >= config.GALLERY_SHARED_FOLDER_MIN
     out, seen = [], set()
     for u, kind in raw:
         full = urljoin(page_url, _fill_template(u.strip()))

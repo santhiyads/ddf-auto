@@ -299,7 +299,7 @@ class Cache:
         import gzip
         config.PAGE_CACHE_DIR.mkdir(parents=True, exist_ok=True)
         p = self._page_path(url)
-        if getattr(config, "PAGE_CACHE_GZIP", True):
+        if config.PAGE_CACHE_GZIP:
             final, data = p.with_name(p.name + ".gz"), gzip.compress(html.encode("utf-8", errors="ignore"), 6)
         else:
             final, data = p, html.encode("utf-8", errors="ignore")

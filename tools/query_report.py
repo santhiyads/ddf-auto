@@ -28,7 +28,7 @@ import config  # noqa: E402
 from search_queries import item_shorthand  # noqa: E402
 from search_queries import category_search, ddf_classify  # noqa: E402
 from search_queries import barcode_numbers, item_description, query_list  # noqa: E402
-from excel_reader import read_products  # noqa: E402
+from storage.read_input import read_products  # noqa: E402
 
 SIZE_CODE = re.compile(r"^\d+\s*X\s*\d|^\d+(?:[.,]\d+)?(?:ML|CL|L|G|GM|GMS|GR|KG|OZ|MG)$", re.I)
 JUNK = re.compile(r"(?:TRUE|FALSE)+\d", re.I)

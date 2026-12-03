@@ -21,7 +21,7 @@ sys.path[:0] = [str(ROOT), str(ROOT / "src")]
 import config  # noqa: E402
 
 import temporary_rules  # noqa: E402
-from excel_reader import read_products  # noqa: E402
+from storage.read_input import read_products  # noqa: E402
 from search_queries.item_description import brand_of  # noqa: E402
 
 

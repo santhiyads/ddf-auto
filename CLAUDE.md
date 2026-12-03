@@ -28,11 +28,11 @@ python tools\make_template_prompts.py        :: regenerate data/template_prompts
 
 - The smoke test is one script, not pytest. It sandboxes `config` paths in a temp dir and fakes the search engines, HTTP and Ollama, so it runs offline. To test something narrower, add an assertion block to that script, or write a short throwaway script that uses the same `sys.path[:0] = [ROOT, ROOT/"src"]` setup.
 - Modules import each other flat (`import config`, `from template_filling import fill_by_model`). Every entry script puts the project root and `src/` on `sys.path` itself, so run scripts by path, not with `python -m`.
-- The user launches the app and long runs in their own terminal: `START.bat` starts the Streamlit UI (`src/frontend_app.py`, port 8501), and `RUN_ALL.bat` is the bulk-run menu. Give the user the command to run. Do not leave a background Streamlit or `main.py` running. Only one run can be active at a time, because of a lock in `main.acquire_run_lock`, and two runs would also break each other's Chrome profile.
+- The user launches the app and long runs in their own terminal: `START.bat` starts the Streamlit UI (`src/frontend_app.py`, port 8501), and `RUN_ALL.bat` is the bulk-run menu. Give the user the command to run. Do not leave a background Streamlit or `main.py` running. Only one run can be active at a time, because of a lock in `image_search/run.acquire_run_lock`, and two runs would also break each other's Chrome profile.
 
 ## Architecture
 
-**Config.** All settings live in `config.py`. Tune behaviour there, not in the modules. Category-specific search behaviour is data:
+**Config.** All settings live in `config.py`, each declared once with its comment; modules read `config.X` (no hidden `getattr` defaults). Tune behaviour there, not in the modules. Hard-coded product rules and word lists are in `src/temporary_rules.py`. Category-specific search behaviour is data:
 - `data/CATEGORY_SEARCH_QUERY_PROMPTS.py` and `data/CATEGORY_SEARCH_RULES.py` share block names. The rules file holds the type and image words, the query attributes, the `abbrev` shorthand, and the `exclude`/`conflicts`/`strict` regexes.
 - Brand official sites come from `data/Official_Brand_Worldwide_Websites.xlsx`, which is read on every run.
 
@@ -41,7 +41,7 @@ python tools\make_template_prompts.py        :: regenerate data/template_prompts
 - `src/search_engines/`: `ecosia_search` and `google_search` (both subclass `search_base.BaseSearch`, driven by `browser_session`) run one query at a time, barcode first. The search stops as soon as a page gives a VERIFIED result.
 - In `image_search/`: `rank_links` scores the links, `page_reader` and `page_images` read the pages, and `verify_image` decides on each image, cheapest check first: rules (barcode or model code on the page and in the image name), then image alt/name text (`fuzzy`), then the page ceiling, then the text LLM, then the vision LLM as the last resort (`VISION_MODE`).
 - `brand_sites` looks products up on brand sitemaps without any search engine.
-- `download_image` saves the photos, and `excel_writer` writes the report.
+- `download_image` saves the photos, and `storage/report` writes the report (`storage/`: also the cache database `cache.py` and the input reader `read_input.py`).
 
 **Template filling.** The order is cheapest source first, and every value carries its source and evidence:
 - Everything lives in `src/template_filling/` (its `__init__.py` shows the flow); hard-coded product rules (watch, wine, gender, origin, column synonyms, brand and category word lists, template aliases) are in `src/temporary_rules.py` on purpose - temporary, kept together.

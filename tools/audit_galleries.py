@@ -20,8 +20,8 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT), str(ROOT / "src")]
 
 import config  # noqa: E402
-from cache_manager import Cache  # noqa: E402
-from excel_reader import read_products  # noqa: E402
+from storage.cache import Cache  # noqa: E402
+from storage.read_input import read_products  # noqa: E402
 from image_search.download_image import dhash, same_picture  # noqa: E402
 from image_search.page_images import bad_image_name, image_base, looks_like_image_url  # noqa: E402
 from PIL import Image  # noqa: E402
@@ -66,7 +66,7 @@ def why_bad(url, key, desc, main_url, path):
     try:
         with Image.open(path) as im:
             w, h = im.size
-        if max(w, h) > getattr(config, "GALLERY_MAX_ASPECT", 2.2) * min(w, h):
+        if max(w, h) > config.GALLERY_MAX_ASPECT * min(w, h):
             reasons.append(f"wide banner {w}x{h}")
     except Exception:
         pass

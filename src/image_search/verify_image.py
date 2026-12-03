@@ -263,7 +263,7 @@ class OllamaVerifier(BaseVerifier):
                 # '15X220GMS' is often sold online only as 120 g). The variant check above already
                 # rejected other variants; an exact-size photo still ranks higher (size_ok).
                 return VerificationResult(
-                    "REVIEW_REQUIRED", float(getattr(config, "OTHER_SIZE_REVIEW_SCORE", 40)),
+                    "REVIEW_REQUIRED", float(config.OTHER_SIZE_REVIEW_SCORE),
                     f"no vision: right product, other size {sc['seen']} (wanted {size_label(si)}) - check size",
                     {"rule": "context-size", "other_size": True})
         page_hit = evidence.get("barcode_match") or evidence.get("model_match")
@@ -281,7 +281,7 @@ class OllamaVerifier(BaseVerifier):
     def llm_judge(self, product, evidence, cand_url, ctx=""):
         """Text-only local LLM. Returns a VerificationResult, or None when it is unsure / off /
         unavailable (then the caller may use the vision model)."""
-        if not getattr(config, "LLM_JUDGE_ENABLED", True) or not self.llm or not hasattr(self.llm, "judge"):
+        if not config.LLM_JUDGE_ENABLED or not self.llm or not hasattr(self.llm, "judge"):
             return None
         desc = product.get("ITEM_DESC", "")
         cat = item_shorthand.category_of(desc)
@@ -295,7 +295,7 @@ class OllamaVerifier(BaseVerifier):
         if ans is not None:
             log.info("    LLM judge: same image text already judged - reusing answer (0 s)")
         else:
-            ex = pick_examples(self.cache, product, cat, getattr(config, "LLM_EXAMPLES", 4))
+            ex = pick_examples(self.cache, product, cat, config.LLM_EXAMPLES)
             prompt = JUDGE_PROMPT.format(
                 desc=product_desc(desc), cat=cat, brand=item_shorthand.search_brand(desc, cat),
                 codes=", ".join(model_codes(desc)[:3]) or "none", variant=variant,
@@ -323,7 +323,7 @@ class OllamaVerifier(BaseVerifier):
         text, _ = self._text_score(evidence)
         why = f"LLM judge (text, no vision): {ans.get('reason', '')} (conf {conf:.0f}, variant {variant_ok})"
         details = {"llm": ans, "text_score": text}
-        if conf < getattr(config, "LLM_JUDGE_MIN_CONF", 70):
+        if conf < config.LLM_JUDGE_MIN_CONF:
             return None                                        # unsure -> vision may decide
         if not same or not photo or variant_ok == "no":
             return VerificationResult("REVIEW_REQUIRED", round(min(0.5 * text + 0.5 * (100 - conf), 40), 1),

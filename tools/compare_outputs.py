@@ -132,7 +132,7 @@ def planned_queries(p) -> list:
     from search_queries.barcode_numbers import search_barcode
     from search_queries.query_list import build_queries
     older_queries = build_queries(p["BARCODE"], p["ITEM_DESC"])
-    if getattr(config, "CATEGORY_QUERIES_MODE", "primary") != "primary":
+    if config.CATEGORY_QUERIES_MODE != "primary":
         return older_queries
     barcode = search_barcode(p["BARCODE"])
     first = [barcode] if barcode else []
@@ -144,7 +144,7 @@ def planned_queries(p) -> list:
 def snapshot_search(input_path, cache) -> dict:
     """Queries of every valid product; ranked links of every product with saved searches."""
     from search_queries import ddf_classify
-    from excel_reader import read_products
+    from storage.read_input import read_products
     from image_search.product_search import App
     from image_search.rank_links import merge_dedupe
 
@@ -170,7 +170,7 @@ def snapshot_search(input_path, cache) -> dict:
 
 # ---------------------------------------------------------------- compare
 def take_snapshot(input_path) -> dict:
-    from cache_manager import Cache
+    from storage.cache import Cache
     sandbox = make_sandbox()
     cache = Cache(Path(config.DB_PATH))
     try:

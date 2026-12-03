@@ -31,7 +31,7 @@ from image_search import page_scan as _PS, product_search as _SEARCH, results as
 from image_search import download_image  # noqa: E402
 from search_queries import barcode_numbers, brand_websites, item_description, query_list  # noqa: E402
 from search_engines.ecosia_search import parse_ecosia_html  # noqa: E402
-from excel_writer import empty_record, write_report  # noqa: E402
+from storage.report import empty_record, write_report  # noqa: E402
 from image_search.verify_image import OllamaVerifier  # noqa: E402
 from image_search.url_validator import UrlValidator  # noqa: E402
 
@@ -334,7 +334,7 @@ assert rec_n["VERIFICATION_STATUS"] == "LIKELY_MATCH" and "colour not given" in 
 assert rec_n["IMAGE_COUNT"] == 2                                    # N76 colour left out
 
 # brand site refusing repeatedly -> rested (never pushed through)
-import http_health  # noqa: E402
+from storage import http_health  # noqa: E402
 from image_search.brand_sites import BrandSiteResting  # noqa: E402
 config.BRAND_REFUSAL_LIMIT, config.BRAND_REST_MINUTES = 5, 45
 for _ in range(5):
@@ -638,7 +638,7 @@ assert _rn["PROCESSING_STATUS"] == "NO_SEARCH_RESULTS", _rn["PROCESSING_STATUS"]
 app.ecosia, app.google = _saved_e, goo
 
 # ---- TOP_LINK keeps a strong page that could not be opened (open it by hand)
-from excel_writer import top_links  # noqa: E402
+from storage.report import top_links  # noqa: E402
 _tl = top_links([
     {"RANK": 1, "URL": "https://dubaidutyfree.example/patchi-145g", "SCORE": 0.62,
      "OUTCOME": "skipped: site keeps refusing / timing out"},
@@ -1310,7 +1310,7 @@ assert app.cache.db.execute("PRAGMA journal_mode").fetchone()[0].lower() == "wal
 # P2-6 one failing sitemap keeps the URLs of the others; all failing -> brand unavailable
 from image_search import brand_sites  # noqa: E402
 _bs = brand_sites.BrandSites()
-config.BRAND_SITEMAPS = {**getattr(config, "BRAND_SITEMAPS", {}),
+config.BRAND_SITEMAPS = {**config.BRAND_SITEMAPS,
                          "TESTBRAND": {"key": "lacoste", "sitemaps": ["https://a/s1.xml", "https://a/s2.xml"]}}
 def _sm(brand, i, url):
     if i == 0:
@@ -1533,7 +1533,7 @@ print("spec lists ok")
 
 # ---- non-English source lines are translated (fake Groq), numbers must survive, originals kept as evidence
 from template_filling import translate_sources as _TRS  # noqa: E402
-from cache_manager import Cache as _CacheT  # noqa: E402
+from storage.cache import Cache as _CacheT  # noqa: E402
 _tcache = _CacheT(tmp / "translate.sqlite")
 assert _TRS.needs_translation("Warna: Hitam") and _TRS.needs_translation("لندن")
 assert not _TRS.needs_translation("Case Diameter: 41 mm") and not _TRS.needs_translation("Sauvignon Blanc, Pinot Noir")

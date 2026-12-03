@@ -13,9 +13,9 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT), str(ROOT / "src")]
 
 import config  # noqa: E402
-from cache_manager import Cache  # noqa: E402
+from storage.cache import Cache  # noqa: E402
 from search_queries.item_shorthand import category_of  # noqa: E402
-from excel_reader import read_products  # noqa: E402
+from storage.read_input import read_products  # noqa: E402
 from image_search.page_images import extract_candidates, image_base, page_evidence  # noqa: E402
 from image_search.verify_image import example_context  # noqa: E402
 

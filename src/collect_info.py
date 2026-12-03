@@ -19,8 +19,8 @@ sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).
 import config  # noqa: E402
 from search_queries import ddf_classify  # noqa: E402
 from template_filling.info_pages import collect_information_pages  # noqa: E402
-from cache_manager import Cache  # noqa: E402
-from excel_reader import read_products  # noqa: E402
+from storage.cache import Cache  # noqa: E402
+from storage.read_input import read_products  # noqa: E402
 
 log = logging.getLogger("collect_info")
 

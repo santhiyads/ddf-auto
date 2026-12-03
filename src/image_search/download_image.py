@@ -14,7 +14,7 @@ import requests
 from PIL import Image, ImageOps
 
 import config
-import http_health
+from storage import http_health
 
 log = logging.getLogger(__name__)
 EXT = {"JPEG": ".jpg", "PNG": ".png", "WEBP": ".webp", "AVIF": ".avif"}
@@ -136,14 +136,14 @@ def same_picture(a, b) -> bool:
     0 bits / 0.1-2.4 diff; different views of one product 5+ bits / 10+ diff."""
     if not (isinstance(a, tuple) and isinstance(b, tuple)):
         return False
-    if bin(a[0] ^ b[0]).count("1") > getattr(config, "DUPLICATE_MAX_BITS", 2):
+    if bin(a[0] ^ b[0]).count("1") > config.DUPLICATE_MAX_BITS:
         return False
     d = [abs(x - y) for x, y in zip(a[1], b[1])]
-    if sum(d) / len(d) > getattr(config, "DUPLICATE_MAX_DIFF", 3.0):
+    if sum(d) / len(d) > config.DUPLICATE_MAX_DIFF:
         return False
     # a small area that changed strongly = another colour (blue vs green dial), not a copy
     changed = sum(1 for v in d if v > 40) / len(d) * 100
-    return changed <= getattr(config, "DUPLICATE_MAX_CHANGED", 0.5)
+    return changed <= config.DUPLICATE_MAX_CHANGED
 
 
 def download_best(url, referer=None) -> dict:
@@ -157,8 +157,8 @@ def download_best(url, referer=None) -> dict:
     except DownloadError as e:
         first_err = e
     for alt in upsize_variants(url):
-        if time.time() - t0 > getattr(config, "IMAGE_MAX_SECONDS", 30):
-            log.info("  image time limit reached (%ds) - no more larger versions tried", getattr(config, "IMAGE_MAX_SECONDS", 30))
+        if time.time() - t0 > config.IMAGE_MAX_SECONDS:
+            log.info("  image time limit reached (%ds) - no more larger versions tried", config.IMAGE_MAX_SECONDS)
             break
         try:
             big = download_candidate(alt, referer)
@@ -200,7 +200,7 @@ def saved_form(g: dict):
     got = g.get("_saved")
     if got and got[0] == g["sha256"]:
         return got[1], got[2]
-    fmt = str(getattr(config, "IMAGE_SAVE_FORMAT", "png") or "original").lower()
+    fmt = str(config.IMAGE_SAVE_FORMAT or "original").lower()
     data, ext = g["bytes"], g["ext"]
     if fmt == "png" and ext != ".png":
         try:

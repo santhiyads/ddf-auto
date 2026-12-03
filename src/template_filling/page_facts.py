@@ -30,7 +30,7 @@ SPEC_LIST_PARENTS = ("ul", "ol", "div", "section", "tbody")
 PAGE_CHROME_TAGS = ("nav", "header", "footer", "aside", "form")
 PAGE_CHROME_NAMES = re.compile(r"nav|menu|header|footer|related|recommend|carousel|slider|cart|breadcrumb|similar"
                                r"|upsell|review", re.I)
-SHOP_BUTTON_OR_PRICE = re.compile(r"add to (cart|bag|basket)|buy now|price|[$€£]\s?\d|(aed|usd|sar|kwd|qar|eur|gbp)", re.I)
+SHOP_BUTTON_OR_PRICE = re.compile(r"add to (cart|bag|basket)|buy now|\bprice\b|[$€£]\s?\d|\b(aed|usd|sar|kwd|qar|eur|gbp)\b", re.I)
 
 
 def read_page_facts(html, url="") -> dict:

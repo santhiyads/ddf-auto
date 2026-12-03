@@ -20,8 +20,8 @@ import config  # noqa: E402
 from search_queries import ddf_classify  # noqa: E402
 from template_filling.template_file import read_template, required_columns  # noqa: E402
 from template_filling import write_files  # noqa: E402
-from cache_manager import Cache  # noqa: E402
-from excel_reader import read_products  # noqa: E402
+from storage.cache import Cache  # noqa: E402
+from storage.read_input import read_products  # noqa: E402
 from template_filling.fill_product import fill_product_template  # noqa: E402
 
 st.set_page_config(page_title="DDF template filler", page_icon=":material/inventory_2:", layout="wide")
