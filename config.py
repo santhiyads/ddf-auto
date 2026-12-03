@@ -435,6 +435,9 @@ INFO_MIN_SCORE = 2               # a page counts as 'good' with this many templa
 # ---- Models for the columns rules can't fill (src/template_filling/fill_by_model.py): local first, then Groq
 TEMPLATE_LLM = "groq"            # order of models to ask; "local" / "groq" / "local,groq" / "" (rules only).
                                  # "groq" for now (2026-12-04): the local Ollama step comes back once it is improved
+TRANSLATE_SOURCES = True        # non-English source lines (Arabic, German, Indonesian ...) are translated into
+                                 # English by Groq before a model reads them (template_filling/translate_sources.py)
+TRANSLATE_MAX_CHARS = 3000      # characters of not-yet-translated lines sent per product (one Groq call)
 TEMPLATE_LLM_LOCAL_MODEL = None  # None = OLLAMA_MODEL; a text model is faster, e.g. "qwen2.5:3b"
 TEMPLATE_LLM_LOCAL_CTX = 4096    # context for this call only (page facts + fields)
 TEMPLATE_LLM_LOCAL_CHARS = 3000  # source text given to the local model (small model, small window)

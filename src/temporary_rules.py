@@ -149,6 +149,30 @@ SHOP_TEXT = (r"^(?:we are|we're|we offer|we sell|our (?:shop|store|company|team)
              r"\bmerchants? in the world\b|\binvestment potential\b|\bsavvy investors?\b|\bfree delivery\b|"
              r"\bsign up\b|\bnewsletter\b|\bcookies?\b|\bour customers\b")
 
+# Words that show a Latin-script line is NOT English: such a line is translated (Groq) before a model
+# reads it (template_filling/translate_sources.py). Lines with non-Latin letters are always translated.
+# Only words that are never English (not blanc / noir / rouge: Sauvignon Blanc, Pinot Noir, Mont Blanc). German, French, Spanish, Italian, Dutch, Portuguese, Indonesian/Malay.
+FOREIGN_WORDS = {
+    # German
+    "und", "mit", "für", "aus", "farbe", "größe", "grösse", "gehäuse", "zifferblatt", "armband", "uhrwerk",
+    "wasserdicht", "herren", "damen", "rebsorte", "alkoholgehalt", "weinregion", "weintyp", "inhalt",
+    "herkunft", "herkunftsland", "nettofüllmenge", "geschmack", "verschluss", "durchmesser", "schwarz",
+    "weiß", "weiss", "silber", "rot", "grün", "blau", "edelstahl", "leder", "jahrgang", "trocken",
+    # French
+    "avec", "sans", "couleur", "taille", "matière", "homme", "femme", "boîtier", "cadran",
+    "étanche", "étanchéité", "cépage", "cépages", "vert", "bleu", "acier", "cuir",
+    "contenance", "origine", "fabriqué",
+    # Spanish / Portuguese / Italian
+    "con", "sin", "hombre", "mujer", "tamaño", "esfera", "correa", "negro", "blanco", "rojo", "acero",
+    "cuero", "uva", "cor", "tamanho", "masculino", "feminino", "preto", "colore", "uomo", "donna",
+    "cassa", "quadrante", "cinturino", "nero", "bianco", "acciaio", "vitigno", "uvaggio",
+    # Dutch
+    "kleur", "maat", "heren", "dames", "voor", "zwart", "wit", "staal", "druif",
+    # Indonesian / Malay
+    "pria", "wanita", "warna", "hitam", "putih", "ukuran", "bahan", "jenis", "dan", "untuk", "dengan",
+    "yang", "tali", "kaca", "mesin", "garansi", "berat",
+}
+
 
 # =====================================================================================================
 # 4. GENDER

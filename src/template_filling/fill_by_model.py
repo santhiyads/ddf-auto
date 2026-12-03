@@ -23,7 +23,7 @@ from urllib.parse import urlparse
 import config
 import fuzzy
 import temporary_rules as rules
-from template_filling import model_providers, prompt_files, prompt_log
+from template_filling import model_providers, prompt_files, prompt_log, translate_sources
 from template_filling.answer_checks import accept_answer, is_not_a_finish, numbered_source_lines
 from template_filling.page_facts import (read_page_facts_cached, why_page_is_not_this_product,
                                          why_record_is_not_this_product)
@@ -36,6 +36,7 @@ log = logging.getLogger(__name__)
 GENERIC_WORDS = {"value", "unit", "type", "product", "other", "others", "with", "from", "details", "information",
                  "features", "feature"}
 _page_of_line = {}      # sha1(source text) -> {line number: page URL}, so every answer names its page
+_original_of_line = {}  # sha1(source text) -> {line number: the line before it was translated}
 
 
 # ---------------------------------------------------------------- 1. which columns
@@ -107,17 +108,17 @@ def _wanted_words(columns) -> set:
     return words
 
 
-def source_text(product, pages, limit, columns=(), cache=None, max_facts=None) -> str:
+def source_text(product, pages, limit, columns=(), cache=None, max_facts=None, translate=None) -> str:
     """The text the model reads - kept small for free API limits: per page that is THIS product only
     the facts whose label is about an empty column, a short description (long only when the
     marketing text is wanted), the title, and the site name (not the whole URL). Lines repeated on
     several pages are given once. Every line is numbered ('[7] Alcohol: 13.5%') so an answer can
-    point at the line that states it."""
+    point at the line that states it. translate = the model call that translates non-English lines."""
     wanted = _wanted_words(columns) if columns else set()
     marketing = any(normalize_text(c["attribute"]) == "product marketing" for c in columns)
     origin = any(normalize_text(c["attribute"]) == "country of origin" for c in columns)
     description_chars = config.TEMPLATE_LLM_DESC_CHARS_MARKETING if marketing else config.TEMPLATE_LLM_DESC_CHARS
-    blocks, seen, url_of_line = [], set(), {}
+    blocks, seen, url_of_line, title_lines = [], set(), {}, set()
     for page in _pages_of_this_product(product, pages, cache):
         url = page.get("url", "")
         lines = []
@@ -140,12 +141,14 @@ def source_text(product, pages, limit, columns=(), cache=None, max_facts=None) -
             continue
         site = urlparse(url).netloc.removeprefix("www.")
         start = len(blocks)
+        title_lines.add(len(blocks))
         blocks.append(f"{site} | {page['title'][:100]}")
         blocks += [line[2:] for line in lines]                        # '- Label: value' -> 'Label: value'
         # the description one sentence per line, so a line can be pointed at
         blocks += [x.strip() for x in re.split(r"(?<=[.!?])\s+", description) if len(x.strip()) > 3]
         for j in range(start, len(blocks)):
             url_of_line[j + 1] = url
+    blocks, original_of_line = _in_english(blocks, title_lines, cache, translate)
     out, total = [], 0
     for number, line in enumerate(blocks, 1):
         row = f"[{number}] {line}"
@@ -153,8 +156,42 @@ def source_text(product, pages, limit, columns=(), cache=None, max_facts=None) -
             break
         out.append(row)
         total += len(row) + 1
-    _page_of_line[hashlib.sha1("\n".join(out).encode("utf-8", "ignore")).hexdigest()] = url_of_line
+    text_key = hashlib.sha1("\n".join(out).encode("utf-8", "ignore")).hexdigest()
+    _page_of_line[text_key] = url_of_line
+    _original_of_line[text_key] = original_of_line
     return "\n".join(out)
+
+
+def _in_english(blocks, title_lines, cache, translate):
+    """The source lines with every non-English line translated (TRANSLATE_SOURCES, Groq), and
+    {line number: original line} of the lines that were translated. Of a 'site | title' line only
+    the title is translated."""
+    if not config.TRANSLATE_SOURCES:
+        return blocks, {}
+    texts = [line.split(" | ", 1)[1] if j in title_lines and " | " in line else line
+             for j, line in enumerate(blocks)]
+    english = translate_sources.translate_lines(texts, cache, translate)
+    out, original_of_line = [], {}
+    for j, (line, text) in enumerate(zip(blocks, texts)):
+        if text in english and english[text] != text:
+            original_of_line[j + 1] = line
+            line = line[: len(line) - len(text)] + english[text]
+        out.append(line)
+    return out, original_of_line
+
+
+def original_of_answer(sources, answer) -> str:
+    """The original (non-English) text of the source lines an answer points at; '' when not translated."""
+    originals = _original_of_line.get(hashlib.sha1((sources or "").encode("utf-8", "ignore")).hexdigest(), {})
+    line = answer.get("line") if isinstance(answer, dict) else None
+    found = []
+    for x in (line if isinstance(line, list) else [line]):
+        try:
+            if int(x or 0) in originals:
+                found.append(originals[int(x)])
+        except (TypeError, ValueError):
+            pass
+    return " | ".join(found)
 
 
 def _pages_of_this_product(product, pages, cache) -> list:
@@ -335,7 +372,8 @@ def _ask_one_provider(product, template, pages, values, notes, cache, provider, 
     """One model's question and answer. False = stop asking further models (nothing to read / ask)."""
     local = provider == "local"
     sources = source_text(product, pages, config.TEMPLATE_LLM_LOCAL_CHARS if local else config.TEMPLATE_LLM_GROQ_CHARS,
-                          columns, cache, max_facts=None if local else config.TEMPLATE_LLM_GROQ_MAX_FACTS)
+                          columns, cache, max_facts=None if local else config.TEMPLATE_LLM_GROQ_MAX_FACTS,
+                          translate=ask.get("groq"))
     if not sources:
         notes.append(f"{provider}: no page of this product to read - model not asked")
         return False
@@ -445,9 +483,12 @@ def _check_answers(product, template, values, notes, provider, columns, sources,
             notes.append(f"{provider} {column['attribute']}: not used ({why})")
         elif not why:
             url = page_of_answer(sources, column_answer)            # evidence: the page the quoted line is from
+            original = original_of_answer(sources, column_answer)  # a translated line: keep its original
             for index in set(values) - before:
                 values[index]["by"] = answered_by
                 if url:
                     values[index]["source"] = url
+                if original:
+                    values[index]["note"] = f"{values[index].get('note', '')} (translated from: {original})"[:300]
     prompt_log.log_prompt(product, template, provider, answered_by, prompt, answer, checks,
                           model_providers.last_usage if fresh else {})
