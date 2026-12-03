@@ -16,8 +16,8 @@ import config  # noqa: E402
 from cache_manager import Cache  # noqa: E402
 from search_queries.item_shorthand import category_of  # noqa: E402
 from excel_reader import read_products  # noqa: E402
-from image_extractor import extract_candidates, image_base, page_evidence  # noqa: E402
-from image_verifier import example_context  # noqa: E402
+from image_search.page_images import extract_candidates, image_base, page_evidence  # noqa: E402
+from image_search.verify_image import example_context  # noqa: E402
 
 
 def main():

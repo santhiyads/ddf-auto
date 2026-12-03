@@ -25,7 +25,7 @@ sys.path[:0] = [str(ROOT), str(ROOT / "src")]
 
 import config  # noqa: E402
 from search_queries import ddf_classify  # noqa: E402
-import main as M  # noqa: E402
+from image_search import run as image_search_run  # noqa: E402
 from template_filling.template_file import read_template, required_columns  # noqa: E402
 from template_filling import write_files  # noqa: E402
 from cache_manager import Cache  # noqa: E402
@@ -44,7 +44,7 @@ def pick(df, cache, total, new_first=True, searched_only=False):
     elif new_first:
         done = {r["_KEY"] for r in rows if (cache.get_product(r["_KEY"]) or {}).get("PROCESSING_STATUS")}
         rows = [r for r in rows if r["_KEY"] not in done] + [r for r in rows if r["_KEY"] in done]
-    return M.sample_pick(rows, total)
+    return image_search_run.sample_pick(rows, total)
 
 
 DONE_RX = re.compile(r"\[(\d+)/(\d+)\] BARCODE (\S+) -> ")

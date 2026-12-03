@@ -402,7 +402,7 @@ def extract_candidates(html, page_url, barcode="", desc=""):
             if base in blocked and fuzzy.judge_image(ctx.get(base, ""), full, desc, checks=("year",))[0] != "match":
                 continue             # image of a related / recommended product
             # alt text / file name names another product or vintage: dropped before any download.
-            # Variants and sizes are left to image_verifier.context_verify (it keeps another size
+            # Variants and sizes are left to verify_image.context_verify (it keeps another size
             # for review and saves wrong variants as learning examples).
             if fuzzy.judge_image(ctx.get(base, ""), full, desc, checks=("year",))[0] == "other":
                 continue

@@ -167,14 +167,14 @@ results_box = st.container()
 
 def pick_products(cache):
     """The exact products of this run, in order."""
-    import main as M
+    from image_search import run as image_search_run
     rows = [r.to_dict() for _, r in with_tpl[with_tpl["DDF_TEMPLATE"].isin(templates)].iterrows()]
     if new_first:
         done = {k for k in (r["_KEY"] for r in rows) if (cache.get_product(k) or {}).get("PROCESSING_STATUS")}
         rows = [r for r in rows if r["_KEY"] not in done] + [r for r in rows if r["_KEY"] in done]
     if mode == "Per template":
-        return M.per_category_pick(rows, int(per))
-    return M.sample_pick(rows, int(total))
+        return image_search_run.per_category_pick(rows, int(per))
+    return image_search_run.sample_pick(rows, int(total))
 
 
 if run and templates:

@@ -5,7 +5,7 @@ record per product - the input of template filling.
                     refused sites, in this order: the image winner page, pages that showed the product,
                     then links not opened yet by search score
   2 fetch           up to INFO_MAX_FETCH pages: from the page cache when saved, else a plain HTTP request
-                    (image_extractor.fetch_page: sites that refuse are rested, never forced). No browser,
+                    (image_search.page_images.fetch_page: sites that refuse are rested, never forced). No browser,
                     no new search.
   3 validate        page_facts.why_page_is_not_this_product - the same identity gate as the images: our
                     barcode, model code or name on the page; no other barcode, vintage, size, variant or
@@ -87,7 +87,7 @@ def information_score(product, template, page, evidence, url) -> int:
 
 def collect_information_pages(product, saved_record, cache, fetch=True) -> dict:
     """Find, check, score and save the best information pages of one product. Returns the record."""
-    from image_extractor import fetch_page, page_evidence
+    from image_search.page_images import fetch_page, page_evidence
     template = read_template(product["DDF_TEMPLATE"]) if product.get("DDF_TEMPLATE") else None
     tried, kept, notes = 0, [], []
     for url in candidate_urls(saved_record):

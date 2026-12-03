@@ -106,7 +106,7 @@ def page_summary(html: str, url: str, desc: str = "", max_chars: int = 5000) -> 
 
 
 def _image_list(cands):
-    from image_verifier import file_words
+    from image_search.verify_image import file_words
     rows = []
     for i, c in enumerate(cands, 1):
         rows.append(f"{i}: {file_words(c['url'])[:90] or '?'} | {(c.get('ctx') or '')[:110] or '-'}")
@@ -118,7 +118,7 @@ def read_page(llm, cache, product: dict, html: str, url: str, cands: list):
     if not getattr(config, "PAGE_READER_ENABLED", True) or not llm or not hasattr(llm, "read_page"):
         return None
     desc = product.get("ITEM_DESC", "")
-    from image_verifier import vision_identity
+    from image_search.verify_image import vision_identity
     # key on the exact ORDERED image list: the answer refers to image numbers, so a cached answer
     # must never be reused for a list in another order / with other images
     order = "|".join(c["url"] for c in cands)

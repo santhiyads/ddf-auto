@@ -22,8 +22,8 @@ sys.path[:0] = [str(ROOT), str(ROOT / "src")]
 import config  # noqa: E402
 from cache_manager import Cache  # noqa: E402
 from excel_reader import read_products  # noqa: E402
-from image_downloader import dhash, same_picture  # noqa: E402
-from image_extractor import bad_image_name, image_base, looks_like_image_url  # noqa: E402
+from image_search.download_image import dhash, same_picture  # noqa: E402
+from image_search.page_images import bad_image_name, image_base, looks_like_image_url  # noqa: E402
 from PIL import Image  # noqa: E402
 from search_queries.item_description import foreign_codes, image_ids, url_has_id  # noqa: E402
 

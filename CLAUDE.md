@@ -36,12 +36,12 @@ python tools\make_template_prompts.py        :: regenerate data/template_prompts
 - `data/CATEGORY_SEARCH_QUERY_PROMPTS.py` and `data/CATEGORY_SEARCH_RULES.py` share block names. The rules file holds the type and image words, the query attributes, the `abbrev` shorthand, and the `exclude`/`conflicts`/`strict` regexes.
 - Brand official sites come from `data/Official_Brand_Worldwide_Websites.xlsx`, which is read on every run.
 
-**Image search flow** (`main.App.process_product`, then `scan_pages`):
+**Image search flow** (`src/main.py` is a thin entry point; the run is in `src/image_search/`, whose `__init__.py` lists the modules in run order: `run.main` -> `product_search.App.process_product` -> `page_scan.PageScan.scan_pages`):
 - `src/search_queries/` (`item_description`, `item_shorthand`, `ddf_classify`, `category_search`, `query_list`; its `__init__.py` shows the flow) parse `ITEM_DESC` into brand, model code, size and variant, and assign a DDF category: Template label, then aliases, then description rules, then an Ollama fallback.
-- `ecosia_search` and `google_search` (both subclass `search_base.BaseSearch`, driven by `browser_session`) run one query at a time, barcode first. The search stops as soon as a page gives a VERIFIED result.
-- `result_extractor` scores the links, `page_reader` and `image_extractor` read the pages, and `image_verifier` decides on each image, cheapest check first: rules (barcode or model code on the page and in the image name), then image alt/name text (`fuzzy`), then the page ceiling, then the text LLM, then the vision LLM as the last resort (`VISION_MODE`).
+- `src/search_engines/`: `ecosia_search` and `google_search` (both subclass `search_base.BaseSearch`, driven by `browser_session`) run one query at a time, barcode first. The search stops as soon as a page gives a VERIFIED result.
+- In `image_search/`: `rank_links` scores the links, `page_reader` and `page_images` read the pages, and `verify_image` decides on each image, cheapest check first: rules (barcode or model code on the page and in the image name), then image alt/name text (`fuzzy`), then the page ceiling, then the text LLM, then the vision LLM as the last resort (`VISION_MODE`).
 - `brand_sites` looks products up on brand sitemaps without any search engine.
-- `image_downloader` saves the photos, and `excel_writer` writes the report.
+- `download_image` saves the photos, and `excel_writer` writes the report.
 
 **Template filling.** The order is cheapest source first, and every value carries its source and evidence:
 - Everything lives in `src/template_filling/` (its `__init__.py` shows the flow); hard-coded product rules (watch, wine, gender, origin, column synonyms, brand and category word lists, template aliases) are in `src/temporary_rules.py` on purpose - temporary, kept together.

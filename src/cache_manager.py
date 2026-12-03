@@ -271,7 +271,7 @@ class Cache:
         """File names (sha1, no extension) a page may be saved under: the NORMALISED URL first
         (tracking tags like ?utm_source= / srsltid= removed, so one page = one file and one fetch),
         then the raw URL used by older runs (still read, never written)."""
-        from result_extractor import normalize_url
+        from image_search.rank_links import normalize_url
         names = [hashlib.sha1(normalize_url(url).encode()).hexdigest(), hashlib.sha1(url.encode()).hexdigest()]
         return list(dict.fromkeys(names))
 
