@@ -427,7 +427,8 @@ INFO_PAGES = 3                   # pages kept per product
 INFO_MAX_FETCH = 6               # pages tried per product (saved ones first, then plain HTTP)
 INFO_MIN_SCORE = 2               # a page counts as 'good' with this many template facts (+ bonuses)
 # ---- Models for the columns rules can't fill (src/template_filling/fill_by_model.py): local first, then Groq
-TEMPLATE_LLM = "local,groq"      # order of models to ask; "local" / "groq" / "" (rules only)
+TEMPLATE_LLM = "groq"            # order of models to ask; "local" / "groq" / "local,groq" / "" (rules only).
+                                 # "groq" for now (2026-12-04): the local Ollama step comes back once it is improved
 TEMPLATE_LLM_LOCAL_MODEL = None  # None = OLLAMA_MODEL; a text model is faster, e.g. "qwen2.5:3b"
 TEMPLATE_LLM_LOCAL_CTX = 4096    # context for this call only (page facts + fields)
 TEMPLATE_LLM_LOCAL_CHARS = 3000  # source text given to the local model (small model, small window)

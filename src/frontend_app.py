@@ -150,7 +150,8 @@ with st.container(border=True):
             else:
                 per = st.number_input("Products from each template", min_value=1, max_value=10, value=2, key="per",
                                       help="2 = two products of every chosen template")
-            models = st.pills("Models for empty cells", ["local", "groq"], default=["local", "groq"],
+            models = st.pills("Models for empty cells", ["local", "groq"],
+                              default=[x.strip() for x in config.TEMPLATE_LLM.split(",") if x.strip()],
                               selection_mode="multi", key="models")
         with st.container(horizontal=True, vertical_alignment="bottom"):
             search = st.toggle("Run image search first", value=True,
