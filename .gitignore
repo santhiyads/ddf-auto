@@ -37,3 +37,6 @@ htmlcov/
 build/
 dist/
 *.egg-info/
+
+# Run data: cache, Chrome profile, saved pages (kept on disk, not in git)
+cache/
