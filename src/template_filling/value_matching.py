@@ -160,6 +160,8 @@ def _fill_text_column(column, text, source, method, out) -> bool:
     if ("color" in name or "colour" in name) and len(str(text).split()) > 4:
         return False                  # 'Dense and imposing. Dark... RED' is a tasting note, not a colour
     if name in ("region", "sub region", "subregion"):
+        if rules.is_wine_classification_only(text):
+            return False                          # 'Appellation: AOP (AOC)' names no region
         parts = [x.strip() for x in str(text).split(",")]
         countries = {normalize_text(k) for k in rules.WINE_REGION_COUNTRY} | {"usa", "us", "united states"}
         if len(parts) > 1 and normalize_text(parts[-1]) in countries:

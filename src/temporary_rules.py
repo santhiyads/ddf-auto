@@ -556,6 +556,17 @@ def wine_appellation(text):
     return None
 
 
+# A quality class is not a place: 'Appellation: AOP (AOC)' must not fill Region / Sub region.
+WINE_CLASSIFICATION_ONLY = re.compile(
+    r"^(?:(?:aop|aoc|doc|docg|igp|igt|ava|vdp|vqa|do|doca|pdo|pgi|ac|vin de france|vin de pays|"
+    r"appellation d.?origine (?:contr[oô]l[eé]e|prot[eé]g[eé]e)|indicazione geografica tipica|"
+    r"denominazione di origine controllata(?: e garantita)?)[\s,/()]*)+$", re.I)
+
+
+def is_wine_classification_only(text) -> bool:
+    """'AOP (AOC)', 'DOCG', 'Appellation d'Origine Contrôlée': a quality class, no region named."""
+    return bool(WINE_CLASSIFICATION_ONLY.match(str(text or "").strip()))
+
 def wine_name(description, template) -> str:
     """The wine's name: description words before the first appellation / year / size / grape /
     classification word, at most 5 words, in title case ('de', 'du', 'des' lower case)."""

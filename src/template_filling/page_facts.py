@@ -8,7 +8,9 @@
 
 Only facts of pages that are this exact product are ever used to fill a template."""
 import hashlib
+import html as html_text
 import re
+from functools import lru_cache
 from urllib.parse import unquote, urlparse
 
 from bs4 import BeautifulSoup
@@ -23,6 +25,12 @@ JSON_LD_FIELDS = ("brand", "color", "material", "size", "weight", "gtin13", "gti
                   "countryOfOrigin", "gender", "category", "pattern")
 KEY_VALUE_LINE = re.compile(r"^([A-Za-z][A-Za-z /&()\-]{1,40}?)\s*[:：]\s*(.{1,200})$")
 KEY_VALUE_PIECE = re.compile(r"^([A-Za-z][A-Za-z /&()\-]{1,40}?)\s*[:：]\s*(.{1,120})$")
+FACTS_KEY_PREFIX = "facts2|"    # saved fact records; raise the number when read_page_facts reads more
+SPEC_LIST_PARENTS = ("ul", "ol", "div", "section", "tbody")
+PAGE_CHROME_TAGS = ("nav", "header", "footer", "aside", "form")
+PAGE_CHROME_NAMES = re.compile(r"nav|menu|header|footer|related|recommend|carousel|slider|cart|breadcrumb|similar"
+                               r"|upsell|review", re.I)
+SHOP_BUTTON_OR_PRICE = re.compile(r"add to (cart|bag|basket)|buy now|price|[$€£]\s?\d|(aed|usd|sar|kwd|qar|eur|gbp)", re.I)
 
 
 def read_page_facts(html, url="") -> dict:
@@ -44,6 +52,7 @@ def read_page_facts(html, url="") -> dict:
         if isinstance(card.get("description"), str):
             descriptions.append(card["description"])
     facts += _table_facts(soup)
+    facts += _spec_list_facts(soup)
     for element in soup.find_all(["li", "p", "span", "div"]):
         if element.find(["li", "p", "div", "table"]):
             continue
@@ -57,12 +66,12 @@ def read_page_facts(html, url="") -> dict:
     title = soup.title.get_text(" ", strip=True) if soup.title else ""
     # descriptions that are really fact lists: 'Movement: Quartz • Swiss Made • Water Resistant: 30M'
     for description in descriptions:
-        text = BeautifulSoup(str(description), "html.parser").get_text(" ")
+        text = html_text.unescape(BeautifulSoup(str(description), "html.parser").get_text(" "))
         for piece in re.split(r"\s*[•·|;]\s*|\s+-\s+", text):
             m = KEY_VALUE_PIECE.match(piece.strip())
             if m:
                 facts.append((m.group(1).strip(), m.group(2).strip()))
-    best_description = max((clean_spaces(d, 2000) for d in descriptions), key=len, default="")
+    best_description = max((clean_spaces(html_text.unescape(str(d)), 2000) for d in descriptions), key=len, default="")
     return {"facts": _unique_facts(facts), "description": best_description, "title": title, "url": url}
 
 
@@ -85,6 +94,75 @@ def _table_facts(soup) -> list:
     return facts
 
 
+def _spec_list_facts(soup) -> list:
+    """Spec lists built from label / value elements instead of a table, e.g.
+    <li><div><span>Clasp</span></div><div>Fold Over With Double Push Button</div></li>.
+    Strict, because rules trust page facts: at least 3 such rows side by side, at least half of
+    their labels known column names, no shop buttons or prices, nothing in menus / headers /
+    footers / related-product carousels."""
+    facts = []
+    for parent in soup.find_all(SPEC_LIST_PARENTS):
+        rows = []
+        for row in parent.find_all(recursive=False):
+            pair = _label_and_value(row)
+            if pair:
+                rows.append(pair)
+        known = sum(_is_known_label(label) for label, _ in rows)
+        if len(rows) >= 3 and known >= max(2, len(rows) // 2) and not _is_page_chrome(parent):
+            facts += rows
+    return facts
+
+
+def _label_and_value(row):
+    """(label, value) of a row with exactly two parts, else None."""
+    parts = row.find_all(recursive=False)
+    if len(parts) != 2 or row.find(["table", "ul", "ol", "dl"]):
+        return None
+    filled_parts = [x for x in parts[1].find_all(recursive=False) if x.get_text(strip=True)]
+    if len(filled_parts) >= 2 and len(parts[1].get_text(" ", strip=True)) > 60:
+        return None                         # a group of several facts in one cell ('Case size 39 mm Case material ...')
+    label = parts[0].get_text(" ", strip=True).rstrip(":： ").strip()
+    value = parts[1].get_text(" ", strip=True)
+    if not (2 <= len(label) <= 40 and len(label.split()) <= 5 and label[0].isalpha()):
+        return None
+    if not value or len(value) > 200 or value == label or SHOP_BUTTON_OR_PRICE.search(f"{label} {value}"):
+        return None
+    return clean_spaces(label, 80), clean_spaces(value)
+
+
+@lru_cache(maxsize=1)
+def _known_labels() -> frozenset:
+    """Every column name and page-label synonym of every DDF template (folded)."""
+    from pathlib import Path
+
+    import config
+    from template_filling.template_file import read_template
+    from template_filling.value_matching import column_synonyms
+    labels = set()
+    for path in Path(config.DDF_TEMPLATES_DIR).glob("*.xlsx"):
+        if not path.name.startswith("~$"):
+            for column in read_template(path.stem)["columns"]:
+                labels |= {normalize_text(s) for s in column_synonyms(column)}
+    return frozenset(x for x in labels if len(x) > 2)
+
+
+def _is_known_label(label) -> bool:
+    folded = normalize_text(label)
+    known = _known_labels()
+    return folded in known or any(len(k) > 3 and (folded.endswith(" " + k) or folded.startswith(k + " ")) for k in known)
+
+
+def _is_page_chrome(element) -> bool:
+    """Inside a menu, header, footer, form or a related-products / review block."""
+    for node in [element] + list(element.parents):
+        if node.name in PAGE_CHROME_TAGS:
+            return True
+        names = " ".join([str(node.get("id") or "")] + list(node.get("class") or [])) if hasattr(node, "get") else ""
+        if names and PAGE_CHROME_NAMES.search(names):
+            return True
+    return False
+
+
 def _unique_facts(facts) -> list:
     seen, unique = set(), []
     for label, value in facts:
@@ -98,7 +176,7 @@ def _unique_facts(facts) -> list:
 def read_page_facts_cached(url, html, cache=None) -> dict:
     """read_page_facts of a page, kept as a small record in the cache (a few KB instead of the page's
     hundreds of KB), so the model step never parses the big HTML again."""
-    key = "facts|" + hashlib.sha1(url.encode("utf-8", "ignore")).hexdigest()
+    key = FACTS_KEY_PREFIX + hashlib.sha1(url.encode("utf-8", "ignore")).hexdigest()
     facts = cache.get_llm(key) if cache else None
     if facts is None:
         facts = read_page_facts(html, url)
