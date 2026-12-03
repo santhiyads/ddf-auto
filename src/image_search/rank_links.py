@@ -124,7 +124,8 @@ def rank_results(results, barcode, desc) -> list:
         brand_page = bool(config.BRAND_SITE_FIRST and sc > 0 and proof and not listing
                           and is_brand_host(r["url"], desc))
         out.append({**r, "relevance": round(sc, 3), "evidence": ev, "is_official": off,
-                    "is_trusted": tr, "is_listing": listing, "is_brand_page": brand_page})
+                    "is_trusted": tr, "is_listing": listing, "is_brand_page": brand_page,
+                    "shows_code": proof})
     return sorted(out, key=lambda x: (x["is_brand_page"], x["relevance"], x["is_trusted"], x["is_official"]),
                   reverse=True)
 

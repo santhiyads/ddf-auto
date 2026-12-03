@@ -10,7 +10,7 @@ log = logging.getLogger(__name__)
 RESULT_COLS = ["IMAGE_PATH", "SOURCE_PAGE", "IMAGE_URL", "SOURCE_NAME", "MATCH_SCORE",
                "VERIFICATION_STATUS", "MATCH_REASON", "SEARCH_ENGINE", "PROCESSING_STATUS",
                "WIDTH", "HEIGHT", "LOW_RES", "TRUSTED_SOURCE", "QUERY_USED", "URL_LLM_VERDICT",
-               "VISION_CONF", "IMAGE_FOLDER", "IMAGE_COUNT", "ALSO_USED_BY"]
+               "VISION_CONF", "IMAGE_FOLDER", "IMAGE_COUNT", "LOW_RES_LINKS", "ALSO_USED_BY"]
 
 
 def empty_record(processing_status="PENDING", status="NOT_FOUND", reason=""):
@@ -47,6 +47,8 @@ def write_report(df: pd.DataFrame, cache, path=config.OUTPUT_FILE):
                                if str(row.get("Template", "") or "").strip() else
                                "no DDF template fits the description (no Template label in the input)")
         rec["ALSO_USED_BY"] = shared.get(key, "")
+        if isinstance(rec.get("LOW_RES_LINKS"), list):   # small photos not saved (HD only): their links
+            rec["LOW_RES_LINKS"] = " | ".join(rec["LOW_RES_LINKS"])
         tops = [] if row["_DUP"] else top_links(rec.get("LINKS", []))
         for i in range(TOP_N):
             rec[f"TOP_LINK_{i + 1}"] = tops[i] if i < len(tops) else ""

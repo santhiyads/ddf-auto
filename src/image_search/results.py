@@ -45,7 +45,7 @@ def gallery_files(main_path, img, gallery):
     return out
 
 
-TEMPORARY = {"SEARCH_FAILED", "ERROR"}                   # may succeed on a later try
+TEMPORARY = {"SEARCH_FAILED", "ERROR", "LINK_ONLY"}      # may succeed on a later try (LINK_ONLY: no HD photo yet)
 
 
 DEFINITE_NONE = {"NO_MATCH", "NO_IMAGE_CANDIDATES", "NO_SEARCH_RESULTS"}

@@ -283,7 +283,7 @@ def main():
                 if pass_no == 0:
                     if not args.redo and skip_product(st, cache.product_time(row["_KEY"]), redo_since):
                         continue
-                elif row["_KEY"] not in this_run or (st and st["PROCESSING_STATUS"] in COMPLETE):
+                elif row["_KEY"] not in this_run or (st and st["PROCESSING_STATUS"] in COMPLETE | {"LINK_ONLY"}):
                     continue
                 todo.append(row.to_dict())
                 if args.limit and len(todo) >= args.limit and not args.per_category:
@@ -362,7 +362,7 @@ def main():
                 if not rec.get("_KEPT"):          # kept earlier result: unchanged, so it is retried later
                     app.cache.put_product(p["_KEY"], rec)
                 if (config.TEMPLATE_FILL_AFTER_RUN and not args.search_only
-                        and rec.get("PROCESSING_STATUS") == "DONE" and p.get("DDF_TEMPLATE")):
+                        and rec.get("PROCESSING_STATUS") in ("DONE", "LINK_ONLY") and p.get("DDF_TEMPLATE")):
                     try:                          # template values now (model answers cached), so the
                         from template_filling import fill_product   # files written at the end are quick
                         llm = config.TEMPLATE_LLM

@@ -101,7 +101,7 @@ def fill_all_templates(input_path=None, template=None, item=None, limit=None, ll
     for _, row in products.iterrows():
         product = row.to_dict()
         saved_record = cache.get_product(product["_KEY"]) or {}
-        if searched_only and saved_record.get("PROCESSING_STATUS") != "DONE":
+        if searched_only and saved_record.get("PROCESSING_STATUS") not in ("DONE", "LINK_ONLY"):
             continue
         count += 1
         if limit and count > limit:

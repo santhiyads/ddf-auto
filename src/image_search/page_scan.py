@@ -282,6 +282,13 @@ class PageScan:
         source_page = res["url"]
         if gal_url != res["url"] and any(g["sha256"] == img["sha256"] for g in gallery):
             source_page = gal_url                # the main photo is on the product's own page too
+        # more photos of this product from other pages that prove it (EXTRA_PHOTO_PAGES), then
+        # HD only: smaller photos are not saved, their links go into the report (LOW_RES_LINKS)
+        opened = {r["url"] for r in pages} | {gal_url}
+        gallery = self._photos_from_more_pages(p, ranked, links, img, gallery, opened)
+        img, gallery, low = self._hd_photos(img, gallery)
+        if img is None:
+            return finish(self._link_only_record(p, queries, best[2], res, low), winner_url=res["url"])
         path = save_final(key, img, review=(v.status == "REVIEW_REQUIRED"), gallery=gallery,
                           name=product_name(p))
         self.cache.register_hash(img["sha256"], key)
@@ -290,10 +297,91 @@ class PageScan:
                  img["width"], img["height"], urlparse(res["url"]).netloc)
 
         rec = self._saved_record(p, queries, links, best_rank, img, v, res, path, gallery, source_page)
+        rec["LOW_RES_LINKS"] = [g["url"] for g in low]
         log_timing(key, "total", time.time() - t0, v.status)
         return finish(rec, winner_url=res["url"])
 
     # ---------- the steps of scan_pages
+    def _photos_from_more_pages(self, p, ranked, links, img, gallery, opened) -> list:
+        """More photos after the winning page: up to EXTRA_PHOTO_PAGES other result pages that show our
+        model code / barcode in their link (brand site first - the ranking puts it there), each
+        proven again on the page itself (our barcode or model code; no other variant, size, vintage
+        or barcode; not a listing). Only photos the page ties to the product are taken (no AI call),
+        duplicates dropped, until PHOTO_TARGET different HD photos. Returns the photo list."""
+        photos = list(gallery or [])
+        if not any(g["sha256"] == img["sha256"] for g in photos):
+            photos.insert(0, img)
+
+        def hd_count():
+            return sum(min(g["width"], g["height"]) >= config.HQ_MIN_SIDE for g in photos)
+
+        if not config.GALLERY_ENABLED or config.EXTRA_PHOTO_PAGES <= 0 or hd_count() >= config.PHOTO_TARGET:
+            return photos
+        tried = 0
+        for r in ranked:
+            if tried >= config.EXTRA_PHOTO_PAGES or hd_count() >= config.PHOTO_TARGET:
+                break
+            if (r["url"] in opened or r["relevance"] <= 0 or r.get("is_listing") or not r.get("shows_code")
+                    or (self.cache.get_page(r["url"]) is None
+                        and self.cache.host_skipped(urlparse(r["url"]).netloc.lower().removeprefix("www.")))):
+                continue
+            tried += 1
+            opened.add(r["url"])
+            lk = links.get(r["url"], {})
+            html = fetch_page(r["url"], self.cache)
+            if not html:
+                lk["OUTCOME"] = "extra photos: page could not be fetched"
+                continue
+            ev = page_evidence(html, p["BARCODE"], p["ITEM_DESC"], r["url"])
+            if not (ev["barcode_match"] or ev["model_match"]) or ev.get("variant_conflict") \
+                    or ev.get("size_conflict") or ev.get("year_conflict") or ev.get("foreign_gtin"):
+                lk["OUTCOME"] = "extra photos: page does not prove this product"
+                log.info("  extra photos: %s does not prove this product - skipped", r["url"][:100])
+                continue
+            added = 0
+            for im in self.collect_gallery(p, r["url"], img, require_match=True, html=html):
+                if any(im["sha256"] == g["sha256"] or same_picture(im.get("dhash", -1), g.get("dhash", -1))
+                       for g in photos):
+                    continue
+                photos.append(im)
+                added += 1
+            lk["OUTCOME"] = f"extra photos: {added} new photo(s) taken"
+            log.info("  extra photos: %d new from %s (%d HD photo(s) now)", added, r["url"][:100], hd_count())
+        return photos
+
+    @staticmethod
+    def _hd_photos(img, photos):
+        """HD only (min side >= HQ_MIN_SIDE): (main photo, HD photos, smaller photos). The main photo is
+        the chosen one when it is HD, else the first HD photo of the gallery; None when none is HD."""
+        hd = [g for g in photos if min(g["width"], g["height"]) >= config.HQ_MIN_SIDE]
+        low = [g for g in photos if min(g["width"], g["height"]) < config.HQ_MIN_SIDE]
+        if not config.HD_ONLY:
+            return img, photos, []
+        if not hd:
+            log.info("  no HD photo (all below %dpx): %d link(s) kept, no file saved", config.HQ_MIN_SIDE, len(low))
+            return None, [], low
+        main = img if any(g["sha256"] == img["sha256"] for g in hd) else hd[0]
+        if main is not img:
+            log.info("  the chosen photo is small (%dx%d): the first HD photo of the product is the main one",
+                     img["width"], img["height"])
+        if low:
+            log.info("  %d small photo(s) not saved (links in the report): %s", len(low),
+                     ", ".join(g["url"][:60] for g in low[:3]))
+        return main, hd, low
+
+    @staticmethod
+    def _link_only_record(p, queries, v, res, low) -> dict:
+        """No HD photo: nothing saved, the photo links are kept (LINK_ONLY - tried again next run)."""
+        main = low[0] if low else {}
+        rec = empty_record("LINK_ONLY", v.status, f"no HD photo (all below {config.HQ_MIN_SIDE}px) - links only; "
+                           + v.reason[:700])
+        rec.update({"IMAGE_URL": main.get("url", ""), "SOURCE_PAGE": res["url"],
+                    "SOURCE_NAME": urlparse(res["url"]).netloc.removeprefix("www."), "MATCH_SCORE": v.score,
+                    "SEARCH_ENGINE": res.get("engine", ""), "WIDTH": main.get("width", ""),
+                    "HEIGHT": main.get("height", ""), "LOW_RES": "YES", "QUERY_USED": " | ".join(queries),
+                    "PRODUCT_ID": p.get("ITEM", ""), "LOW_RES_LINKS": [g["url"] for g in low]})
+        return rec
+
     @staticmethod
     def _link_table(ranked) -> dict:
         """Step 1: every collected link + what happened to it (report sheet "Links")."""

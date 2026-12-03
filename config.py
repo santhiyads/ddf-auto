@@ -435,6 +435,13 @@ DUPLICATE_MAX_BITS = 2          # same photo = fingerprints within 2 bits ...
 DUPLICATE_MAX_DIFF = 3.0        # ... AND tiny thumbnails differ by <= 3/255 on average ...
 DUPLICATE_MAX_CHANGED = 0.5     # ... AND <= 0.5 % strongly changed (blue vs green dial = 3 %) -> larger copy kept
 HQ_EXTRA_PAGES = 2              # VERIFIED but below HQ_MIN_SIDE: open up to N more pages for a larger photo
+# ---- More photos, HD only (2026-12-04, image_search/page_scan.py)
+HD_ONLY = True                  # photo files only when the shorter side >= HQ_MIN_SIDE; smaller proven photos
+                                # are kept as links (report column LOW_RES_LINKS); no HD photo at all ->
+                                # status LINK_ONLY (the search goes on; tried again next run)
+PHOTO_TARGET = 4                # different HD photos wanted per product ...
+EXTRA_PHOTO_PAGES = 3           # ... from up to N more result pages that prove the product (code / barcode
+                                # on the page, no other variant / size / barcode); no extra AI calls
 
 # ---- Verification thresholds
 VERIFIED_MIN_SCORE = 80
