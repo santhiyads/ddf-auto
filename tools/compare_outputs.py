@@ -58,8 +58,7 @@ def copy_database(source: Path, target: Path):
 def snapshot_templates(input_path, cache) -> dict:
     """Fill every searched product's template exactly as a run does, with the models replaced by
     'saved answers only'. Returns templates / prompts / llm_misses / template_files."""
-    import fill_templates
-    import template_llm
+    from template_filling import fill_product, model_providers, prompt_log
 
     misses, prompts = [], []
 
@@ -70,9 +69,9 @@ def snapshot_templates(input_path, cache) -> dict:
             raise RuntimeError(f"{provider}: no saved answer (snapshot never calls a model)")
         return ask
 
-    template_llm.ask_local = no_new_call("local")
-    template_llm.ask_groq = no_new_call("groq")
-    template_llm.ask_gemini = no_new_call("gemini")
+    model_providers.ask_local = no_new_call("local")
+    model_providers.ask_groq = no_new_call("groq")
+    model_providers.ask_gemini = no_new_call("gemini")
 
     def record_prompt(p, tpl, provider, by, prompt, answer, checks, usage=None):
         prompts.append({"key": p["_KEY"], "template": tpl.get("name", ""), "provider": provider, "by": by,
@@ -80,18 +79,18 @@ def snapshot_templates(input_path, cache) -> dict:
                         "checks": [[attr, json.dumps(ans, ensure_ascii=False, sort_keys=True), verdict]
                                    for attr, ans, verdict in checks]})
 
-    template_llm.log_prompt = record_prompt
+    prompt_log.log_prompt = record_prompt
 
     filled = {}
-    original_fill_one = fill_templates.fill_one
+    original_fill = fill_product.fill_product_template
 
-    def fill_one_and_keep(p, cache, providers=("local", "groq"), rec=None):
-        result = original_fill_one(p, cache, providers, rec)
+    def fill_and_keep(p, cache, providers=("local", "groq"), saved_record=None):
+        result = original_fill(p, cache, providers, saved_record)
         filled[p["_KEY"]] = result
         return result
 
-    fill_templates.fill_one = fill_one_and_keep
-    fill_templates.run(str(input_path), searched_only=True, cache=cache)
+    fill_product.fill_product_template = fill_and_keep
+    fill_product.fill_all_templates(str(input_path), searched_only=True, cache=cache)
 
     templates = {}
     for key, result in sorted(filled.items()):
@@ -105,13 +104,13 @@ def snapshot_templates(input_path, cache) -> dict:
             "notes": [str(n) for n in result.get("notes", [])],
         }
     return {"templates": templates, "prompts": prompts, "llm_misses": misses,
-            "template_files": read_written_workbooks(Path(config.TEMPLATE_OUTPUT_DIR), Path(config.OUTPUT_DIR))}
+            "template_files": read_written_workbooks(Path(config.TEMPLATE_OUTPUT_DIR))}
 
 
-def read_written_workbooks(template_dir: Path, output_dir: Path) -> dict:
-    """Every non-empty cell of the written templates and of template_review.xlsx."""
+def read_written_workbooks(template_dir: Path) -> dict:
+    """Every non-empty cell of the written templates (the review sheet repeats the 'templates' values)."""
     from openpyxl import load_workbook
-    files = sorted(template_dir.glob("*.xlsx")) + sorted(output_dir.glob("template_review.xlsx"))
+    files = sorted(template_dir.glob("*.xlsx"))
     out = {}
     for path in files:
         workbook = load_workbook(path, read_only=True, data_only=True)

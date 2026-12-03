@@ -18,11 +18,11 @@ sys.path[:0] = [str(ROOT), str(ROOT / "src")]
 
 import config  # noqa: E402
 import ddf_categories as D  # noqa: E402
-import template_reader as T  # noqa: E402
-import template_writer as W  # noqa: E402
+from template_filling.template_file import read_template, required_columns  # noqa: E402
+from template_filling import write_files  # noqa: E402
 from cache_manager import Cache  # noqa: E402
 from excel_reader import read_products  # noqa: E402
-from fill_templates import fill_one  # noqa: E402
+from template_filling.fill_product import fill_product_template  # noqa: E402
 
 st.set_page_config(page_title="DDF template filler", page_icon=":material/inventory_2:", layout="wide")
 
@@ -53,8 +53,8 @@ def product_rows(df, key):
 
 def show_result(res, cache):
     """One product card: image, filled share, every compulsory cell with its source."""
-    p, tpl = res["product"], T.read(res["template"])
-    req = T.required_columns(tpl)
+    p, tpl = res["product"], read_template(res["template"])
+    req = required_columns(tpl)
     filled = len(req) - len(res["missing"])
     rec = cache.get_product(p["_KEY"]) or {}
     with st.container(border=True):
@@ -95,8 +95,8 @@ def write_outputs(results):
     by_template = defaultdict(list)
     for r in results:
         by_template[r["template"]].append(r)
-    files = [W.write_template(name, rows) for name, rows in by_template.items()]
-    files.append(W.write_review(results))
+    files = [write_files.write_template(name, rows) for name, rows in by_template.items()]
+    files.append(write_files.write_review(results))
     return [str(f) for f in files]
 
 
@@ -195,10 +195,10 @@ if run and templates:
 
     def fill_and_show(p, label):
         status.update(label=label)
-        res = fill_one(p, cache, providers)
+        res = fill_product_template(p, cache, providers)
         st.session_state.results.append(res)
         filled_keys.add(p["_KEY"])
-        n_req = len(T.required_columns(T.read(res["template"])))
+        n_req = len(required_columns(read_template(res["template"])))
         say(f"  >> template filled [{len(filled_keys)}/{len(picked)}] {p['ITEM_DESC'][:60]}: "
             f"{n_req - len(res['missing'])}/{n_req} cells")
         try:                                   # output\templates + template_review.xlsx always up to date

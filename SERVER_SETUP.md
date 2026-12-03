@@ -38,7 +38,7 @@ Keys are recognised by their value, in the order written, whatever their name:
 
 Check them:
 ```
-python -c "import sys; sys.path[:0]=['src','.']; import template_llm as L; print('groq', len(L.groq_keys()), 'gemini', len(L.gemini_keys()))"
+python -c "import sys; sys.path[:0]=['src','.']; from template_filling import model_providers as M; print('groq', len(M.groq_keys()), 'gemini', len(M.gemini_keys()))"
 ```
 
 ## 4. Check the install (offline, 1 minute)

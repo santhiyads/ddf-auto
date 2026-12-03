@@ -1,0 +1,206 @@
+"""Turn a piece of text into a template value the column accepts.
+
+    code column    'Men's'            -> label 'Men' -> code from the template's sheet
+    number + unit  '42 mm'            -> 42 in the value column, 'Millimeters' code in its unit column
+    text column    'Bordeaux, France' -> 'Bordeaux'
+
+A value that can't be written the way the column wants is NOT written (nothing invalid, nothing guessed).
+Every value is a dict made by make_value(): value, code, source, method, note."""
+import re
+
+import config
+import temporary_rules as rules
+from template_filling import prompt_files
+from template_filling.template_file import encode_value, normalize_text, required_columns
+from template_filling.text_checks import clean_spaces, is_latin_text, is_product_prose, is_shop_text
+
+SKIPPED_COLUMN_KINDS = ("image", "fixed", "unit")    # never filled from text (units go with their number)
+CONTACT_GROUPS = ("customer service information", "distributors and importers information")
+
+
+def make_value(value, code="", source="", method="", note="") -> dict:
+    """A filled cell: what it says, what is written (the code), where it came from and how."""
+    return {"value": str(value), "code": str(code if code != "" else value), "source": source,
+            "method": method, "note": note}
+
+
+def columns_to_fill(template) -> list:
+    """The columns to fill: the compulsory (coloured) ones, then - with TEMPLATE_FILL_OPTIONAL - the
+    optional ones that describe the product (not our business data, packaging or contacts:
+    TEMPLATE_OPTIONAL_SKIP)."""
+    columns = [c for c in required_columns(template) if prompt_files.fill_mode(template, c) != "never"]
+    if config.TEMPLATE_FILL_OPTIONAL:
+        skip = re.compile(rules.TEMPLATE_OPTIONAL_SKIP)
+        columns += [c for c in template["columns"] if not c["required"] and c["kind"] not in ("image", "fixed")
+                    and not skip.search(normalize_text(c["attribute"]))
+                    and normalize_text(c["group"]) not in CONTACT_GROUPS
+                    and prompt_files.fill_mode(template, c) != "never"]
+    return columns
+
+
+def column_synonyms(column) -> list:
+    """The column's name and the page labels that mean it (TEMPLATE_FIELD_SYNONYMS), folded."""
+    name = normalize_text(column["attribute"]).replace(" value", "").replace(" unit", "")
+    extra = rules.TEMPLATE_FIELD_SYNONYMS.get(name, [])
+    words = [name, name.replace("color", "colour")] + [normalize_text(x) for x in extra]
+    return list(dict.fromkeys(w for w in words if w))
+
+
+def labels_named_in(text, column, many=False) -> list:
+    """The code labels of `column` named in `text`, longest first (word match; 'Men's' finds 'men').
+    One label, or with `many` every label found ('cabernet franc, merlot' -> both), each part of
+    the text used once."""
+    t = " " + re.sub(r"s\b", "", normalize_text(text)) + " "
+    found = []
+    for label in sorted(column.get("codes") or {}, key=lambda x: -len(x)):
+        folded = re.sub(r"s\b", "", normalize_text(label))
+        if folded and f" {folded} " in t:
+            found.append(label)
+            if not many:
+                break
+            t = t.replace(f" {folded} ", " | ")
+    return found
+
+
+def label_for_short_value(value, column, template) -> str:
+    """The one label a short page value means when the label only adds the column's own words:
+    'Red' -> 'Red Wine' (Wine Type), 'Rose' -> 'Rose Wine'. '' when none or several."""
+    value_words = set(re.sub(r"s\b", "", rules.translate_foreign_words(value)).split())
+    if not value_words or len(value_words) > 3:
+        return ""
+    generic = set(normalize_text(column["attribute"]).split()) | set(normalize_text(template.get("name", "")).split())
+    hits = []
+    for label in column.get("codes") or {}:
+        label_words = set(re.sub(r"s\b", "", normalize_text(label)).split())
+        if value_words <= label_words and (label_words - value_words) <= {re.sub(r"s\b", "", g) for g in generic}:
+            hits.append(label)
+    return hits[0] if len(hits) == 1 else ""
+
+
+def is_body_word(label, text) -> bool:
+    """'medium' in 'medium to full-bodied' is the body of a wine, not its style (sweetness)."""
+    return bool(re.search(rf"\b{re.escape(normalize_text(label))} (?:to [a-z]+ )?(?:bod(?:y|ied)|weight)\b",
+                          normalize_text(text)))
+
+
+def number_and_unit(text):
+    """('42', 'mm') from '42 mm' / '42MM' / '13,5 %', else (None, None)."""
+    m = re.search(r"(\d+(?:[.,]\d+)?)\s*(?:(%)|(mm|cm|ml|cl|l|g|kg|oz|fl\.?\s*oz|gb|tb|mb|m|in|inch|atm|bar|ft|feet|\")\b)",
+                  text or "", re.I)
+    if not m:
+        return None, None
+    unit = (m.group(2) or m.group(3)).lower().replace(" ", "").replace("fl.oz", "oz").replace("floz", "oz")
+    unit = {"\"": "in", "inch": "in", "feet": "ft"}.get(unit, unit)
+    return m.group(1).replace(",", "."), unit
+
+
+def unit_label_and_code(unit_column, unit):
+    """(label, code) of a unit in the column's unit sheet, else (None, '')."""
+    for label in rules.UNIT_LABELS.get(unit, []):
+        code = encode_value(unit_column, label)
+        if code:
+            return label, code
+    return None, ""
+
+
+def fill_column_from_text(column, text, source, method, template, out, fact=False) -> bool:
+    """Try to fill `column` (and its unit partner) from free text. True when filled.
+    fact=True: `text` is a page fact's value - foreign words are translated ('rot' -> red), a short
+    value may name a label without the column's own words ('Red' -> 'Red Wine'), and a long value
+    (prose) never gives a code."""
+    kind = column["kind"]
+    if kind == "code":
+        return _fill_code_column(column, text, source, method, template, out, fact)
+    if kind == "number":
+        return _fill_number_column(column, text, source, method, template, out)
+    if kind == "text" and text:
+        return _fill_text_column(column, text, source, method, out)
+    return False
+
+
+def _fill_code_column(column, text, source, method, template, out, fact) -> bool:
+    if fact and len(str(text).split()) > 10:
+        return False
+    many = bool(column.get("multi"))
+    labels = labels_named_in(text, column, many)
+    if not labels and fact:
+        labels = labels_named_in(rules.translate_foreign_words(text), column, many)
+        if not labels:
+            one = label_for_short_value(text, column, template)
+            labels = [one] if one else []
+    labels = [label for label in labels if not is_body_word(label, text)]
+    if labels:
+        code = encode_value(column, ", ".join(labels)) if many else encode_value(column, labels[0])
+        if code:
+            out[column["index"]] = make_value(", ".join(labels), code, source, method)
+            return True
+    return False
+
+
+def _fill_number_column(column, text, source, method, template, out) -> bool:
+    name = normalize_text(column["attribute"]).replace(" value", "")
+    unit_column = next((c for c in template["columns"] if c["kind"] == "unit"
+                        and normalize_text(c["attribute"]).replace(" unit", "") == name), None)
+    number, unit = number_and_unit(text)
+    if number is None:
+        return False
+    if unit_column is not None:
+        label, code = unit_label_and_code(unit_column, unit)
+        if not code:
+            return False
+        out[unit_column["index"]] = make_value(label, code, source, method)
+    out[column["index"]] = make_value(number, source=source, method=method)
+    return True
+
+
+def _fill_text_column(column, text, source, method, out) -> bool:
+    name = normalize_text(column["attribute"])
+    if is_shop_text(text) or not is_latin_text(text):
+        return False
+    if ("color" in name or "colour" in name) and len(str(text).split()) > 4:
+        return False                  # 'Dense and imposing. Dark... RED' is a tasting note, not a colour
+    if name in ("region", "sub region", "subregion"):
+        parts = [x.strip() for x in str(text).split(",")]
+        countries = {normalize_text(k) for k in rules.WINE_REGION_COUNTRY} | {"usa", "us", "united states"}
+        if len(parts) > 1 and normalize_text(parts[-1]) in countries:
+            text = ", ".join(parts[:-1])          # 'Bordeaux, France' -> 'Bordeaux'
+    long_text = is_long_text_column(column)
+    if name == "ingredients":
+        if len(re.findall(r"[A-Za-z]+", str(text))) < 3:
+            return False
+    elif long_text and not is_product_prose(text):
+        return False
+    out[column["index"]] = make_value(clean_spaces(text, 1500 if long_text else 200), source=source, method=method)
+    return True
+
+
+def is_long_text_column(column) -> bool:
+    """Marketing / tasting notes / ingredients (TEMPLATE_LLM_GROQ_ONLY): long free text."""
+    return normalize_text(column["attribute"]) in [normalize_text(x) for x in rules.TEMPLATE_LLM_GROQ_ONLY]
+
+
+def facts_for_column(column, facts) -> list:
+    """The page facts whose label names this column, best first: the label IS the column's name or
+    a synonym (in synonym order), then labels that start or end with one ('Case diameter' for
+    'diameter') - but not long headings that merely end with a word ('A Legendary Vertical
+    Tasting: Vintages 1998-2021' is not a tasting note)."""
+    synonyms = column_synonyms(column)
+    exact, loose = [], []
+    for synonym in synonyms:
+        exact += [(k, v) for k, v in facts if normalize_text(k) == synonym and (k, v) not in exact]
+    for label, value in facts:
+        folded = normalize_text(label)
+        if (label, value) in exact:
+            continue
+        for synonym in synonyms:
+            if len(folded.split()) <= len(synonym.split()) + 2 and (
+                    folded.startswith(synonym + " ") or folded.endswith(" " + synonym)):
+                loose.append((label, value))
+                break
+    return exact + loose
+
+
+def fact_for_column(column, facts):
+    """The best page fact for this column, or None."""
+    found = facts_for_column(column, facts)
+    return found[0] if found else None

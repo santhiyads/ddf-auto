@@ -1,0 +1,75 @@
+"""Save exactly what went to a model and what came back: one readable .txt per call plus a row in
+prompts_index.csv (opens in Excel), in output/logs/prompts/<run date_time>/. Key values are never
+written - only 'groq key 3'. Answers reused from the cache are logged too ('saved answer', no tokens)."""
+import csv
+import json
+import logging
+import re
+from datetime import datetime
+from pathlib import Path
+
+import config
+from template_filling import model_providers, prompt_files
+
+log = logging.getLogger(__name__)
+_run_folder = {"path": None}       # this run's folder (made on first use)
+
+
+def prompt_log_folder() -> Path:
+    if _run_folder["path"] is None:
+        base = Path(config.TEMPLATE_PROMPT_LOG_DIR or Path(config.LOG_DIR) / "prompts")
+        _run_folder["path"] = base / datetime.now().strftime("%Y%m%d_%H%M%S")
+        _run_folder["path"].mkdir(parents=True, exist_ok=True)
+    return _run_folder["path"]
+
+
+def prompt_file_note(template) -> str:
+    """Which instructions the prompt used: the template's prompt file, or the built-in ones."""
+    name = template.get("name", "")
+    if prompt_files.load_prompt_file(name):
+        return f"data/template_prompts/{name}.py (PROMPT_VERSION {prompt_files.prompt_version(template)})"
+    return "built-in (src/template_filling/fill_by_model.py build_prompt)"
+
+
+def log_prompt(product, template, provider, answered_by, prompt, answer, checks, usage=None):
+    """checks: [(column, answer, verdict)] - what was done with each answer ('USED', 'NOT USED: why')."""
+    if not config.TEMPLATE_PROMPT_LOG:
+        return
+    try:
+        from image_downloader import product_name           # same '<ITEM>_<BARCODE>' as the photo folder
+        folder = prompt_log_folder()
+        item = str(product.get("ITEM") or "").strip()
+        barcode = str(product.get("BARCODE") or "").strip()
+        who = re.sub(r"[^A-Za-z0-9 ._()-]+", "_", answered_by or provider).strip()
+        stem = re.sub(r'[<>:"/\\|?*]+', "_", f"{product_name(product)}__{template.get('name', '')}__{who}")
+        path, n = folder / f"{stem}.txt", 1
+        while path.exists():                       # same product + model asked again (retry pass)
+            n += 1
+            path = folder / f"{stem}__{n}.txt"
+        usage = usage or {}
+        tokens = (f"{usage.get('in', '?')} in + {usage.get('out', '?')} out tokens" if usage
+                  else ("saved answer - no tokens" if "saved" in str(answered_by) else "tokens not reported"))
+        used = [c for c in checks if c[2] == "USED"]
+        lines = [f"===== PRODUCT  {item} | {barcode} | {product.get('ITEM_DESC', '')} | template {template.get('name', '')}",
+                 f"===== MODEL    {answered_by} ({model_providers.model_name(provider)}) | "
+                 f"{datetime.now():%Y-%m-%d %H:%M:%S} | {tokens}",
+                 f"===== PROMPT FILE {prompt_file_note(template)}",
+                 f"===== SYSTEM   {'-' if provider == 'local' else model_providers.SYSTEM_TEXT}",
+                 "===== PROMPT", prompt,
+                 "===== ANSWER", json.dumps(answer, ensure_ascii=False, indent=1),
+                 f"===== CHECKED  {len(used)} of {len(checks)} field(s) used"]
+        for column, column_answer, verdict in checks:
+            a = column_answer if isinstance(column_answer, dict) else {"value": column_answer}
+            lines.append(f"  {column} = {str(a.get('value', ''))[:80]!r} (line {a.get('line', '-')}) -> {verdict}")
+        path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+        index = folder / "prompts_index.csv"
+        new = not index.exists()
+        with open(index, "a", newline="", encoding="utf-8-sig") as f:
+            writer = csv.writer(f)
+            if new:
+                writer.writerow(["TIME", "ITEM", "BARCODE", "TEMPLATE", "MODEL / KEY", "TOKENS IN", "TOKENS OUT",
+                                 "FIELDS ASKED", "FIELDS USED", "FILE"])
+            writer.writerow([f"{datetime.now():%Y-%m-%d %H:%M:%S}", item, barcode, template.get("name", ""),
+                             answered_by, usage.get("in", ""), usage.get("out", ""), len(checks), len(used), path.name])
+    except Exception as e:                         # the log must never stop template filling
+        log.warning("    prompt log not written: %s", e)

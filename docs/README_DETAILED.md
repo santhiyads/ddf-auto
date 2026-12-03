@@ -455,58 +455,64 @@ Before any page is opened, the top `URL_CHECK_TOP_N` results (URL, title, snippe
 ### `src/cache_manager.py`
 SQLite at `cache\cache.sqlite` (thread lock, `check_same_thread=False`) plus files on disk. See [section 9](#9-cache-resume-and-state).
 
-### Information pages: `src/info_collector.py`, `src/collect_info.py`, `tools/prune_page_cache.py`
-- `candidates(rec)`: the product's search links without junk / "not this product" / refusing sites, in this order: image winner page, pages that showed the product, then links not opened yet by search score.
-- `collect(p, rec, cache)`:
+### Information pages: `src/template_filling/info_pages.py`, `src/collect_info.py`, `tools/prune_page_cache.py`
+- `candidate_urls(rec)`: the product's search links without junk / "not this product" / refusing sites, in this order: image winner page, pages that showed the product, then links not opened yet by search score.
+- `collect_information_pages(p, rec, cache)`:
   - tries up to `INFO_MAX_FETCH` pages, saved ones first, else `fetch_page` (plain HTTP, refusing sites rested);
-  - keeps only pages where `template_fill.page_ok` holds: our barcode, model code or name; no other barcode, vintage, size, variant or sibling title; not a listing page;
-  - scores each page (`score`: compulsory columns of the template its facts can fill, + JSON-LD, + clean description, + barcode on page, + official brand site);
+  - keeps only pages where `page_facts.why_page_is_not_this_product` finds nothing: our barcode, model code or name; no other barcode, vintage, size, variant or sibling title; not a listing page;
+  - scores each page (`information_score`: compulsory columns of the template its facts can fill, + JSON-LD, + clean description, + barcode on page, + official brand site);
   - keeps the best `INFO_PAGES` (3), different sites first;
   - saves one record per product with `cache.put_info(_KEY, …)`, in the `product_info` table plus `cache/product_info/<KEY>.json`. `_KEY` is the barcode, or `ITEM_<id>` without one.
 
   `main.py` calls it after each product when `INFO_COLLECT`; `collect_info.py` does it for products searched before.
-- `fill_templates.py` reads the record's pages first, then any other saved page of the product (checked again). `template_fill.page_records` accepts both records and `(url, html)` pairs.
+- `fill_templates.py` reads the record's pages first, then any other saved page of the product (checked again). `page_facts.product_page_records` accepts both records and `(url, html)` pairs.
 - `prune_page_cache.py` lists, and deletes with `--apply`, saved pages that no finished product needs: not its image page, not in its record.
 - Pilot (15 products): 40 information pages kept in about 4 min. Compulsory cells filled went from about 83 % to 85–87 %, rules + Groq.
 
-### Template filling: `src/fill_templates.py`, `template_reader.py`, `template_fill.py`, `template_llm.py`, `template_writer.py`
+### Template filling: `src/fill_templates.py` + `src/template_filling/` + `src/temporary_rules.py`
+
+Module map (Stage 1 rewrite, same behaviour; old names in brackets):
+`template_file` (template_reader) · `fill_by_rules` + `value_matching` + `page_facts` + `text_checks` (template_fill) ·
+`fill_by_model` + `answer_checks` + `model_providers` + `prompt_log` (template_llm) · `prompt_files` (template_prompts) ·
+`product_title` (template_title) · `write_files` (template_writer) · `info_pages` (info_collector) ·
+`fill_product` (fill_templates.fill_one / run). Watch, wine, gender, origin and column-word rules: `temporary_rules.py`.
 
 **Template from the description (input without a Template column).** `ddf_categories.template_from_description` takes the first `config.TEMPLATE_DESC_RULES` rule that matches (retail shorthand included: `FP`/`RB` pens, `NL`/`NLC` necklaces, `ER` earrings, `PNDT`/`PE` pendants, `BRC`/`BNGL` bracelets, `EDP`/`EDT` perfume, watch codes `MQ ... 41MM`), only for the product's rule category, else the template of a DDF category that has exactly one. A Template label in the input always wins. On `input\products.xlsx` (2,586 rows) 1,006 products get a template; the rest have none that fits (1,282 clothing items, rings, skincare, batteries, Mac mini, `POLICE BP ...` which may be a pen or a backpack) and show `NO_TEMPLATE`.
 
-**Empty compulsory cells are highlighted.** `template_writer.write_template` gives every compulsory cell that nothing could fill a solid `TEMPLATE_HIGHLIGHT_EMPTY` fill (default light red `FFC7CE`) and a comment, so the person who finishes the file sees at once what is left. Filled cells keep the template's own look.
+**Empty compulsory cells are highlighted.** `write_files.write_template` gives every compulsory cell that nothing could fill a solid `TEMPLATE_HIGHLIGHT_EMPTY` fill (default light red `FFC7CE`) and a comment, so the person who finishes the file sees at once what is left. Filled cells keep the template's own look.
 
-**More rule sources (no model).** `title_phrases`: watch facts in a proven page's title ('Dial Black Stainless Steel Band' -> Dial Color Black, Strap Material Stainless Steel; 'Blue Dial Brown Leather Strap' -> Strap Color Brown; a colour written right after 'Dial' is never the strap's). Jewellery Color from the metal ('Metal: 18K Rose Gold', or RG / WG / YG / PG in the description). Manufacturer SKU = the model code in the description (the maker's reference), never a shop's own SKU. Template 'Product ID' = the input's ITEM.
+**More rule sources (no model).** `watch_facts_from_title`: watch facts in a proven page's title ('Dial Black Stainless Steel Band' -> Dial Color Black, Strap Material Stainless Steel; 'Blue Dial Brown Leather Strap' -> Strap Color Brown; a colour written right after 'Dial' is never the strap's). Jewellery Color from the metal ('Metal: 18K Rose Gold', or RG / WG / YG / PG in the description). Manufacturer SKU = the model code in the description (the maker's reference), never a shop's own SKU. Template 'Product ID' = the input's ITEM.
 
-**Other-model pages.** `sibling_code`: a page whose title or URL names a code of our family that is not ours (837008-5002 for 837008-5001, ECB-2200RC-1A9DF for ECB-2200RC-1A3DF) is not used, even when our code appears somewhere else on it (a size selector).
+**Other-model pages.** `sibling_model_code`: a page whose title or URL names a code of our family that is not ours (837008-5002 for 837008-5001, ECB-2200RC-1A9DF for ECB-2200RC-1A3DF) is not used, even when our code appears somewhere else on it (a size selector).
 
 **Gemini backup.** `ask_gemini` (REST `generateContent`, JSON answer, `GEMINI_MODEL`) with keys `GEMINI_API_KEY`, `GEMINI_API_KEY_2` ... When Groq fails or every Groq key is used up, the same one request goes to Gemini (`TEMPLATE_LLM_FALLBACK = {"groq": "gemini"}`); its answers pass the same `accept()` checks and are cached. Without a Gemini key nothing changes.
 
-**Several Groq keys.** `template_llm.groq_keys()` reads `GROQ_API_KEY`, then `GROQ_API_KEY_2`, `_3` ... (also `key2`) from `.env`; only `gsk_...` values count. A key at its daily limit (429 'per day') or refused (401) is set aside for the run and the next one is used; Groq stops only when all are used up. `GROQ_MAX_CALLS_PER_RUN` is per key. Limits are per Groq account (measured: 1,000 requests/day and 8,000 tokens/minute for `openai/gpt-oss-120b`), so keys of one account share them.
+**Several Groq keys.** `model_providers.groq_keys()` reads `GROQ_API_KEY`, then `GROQ_API_KEY_2`, `_3` ... (also `key2`) from `.env`; only `gsk_...` values count. A key at its daily limit (429 'per day') or refused (401) is set aside for the run and the next one is used; Groq stops only when all are used up. `GROQ_MAX_CALLS_PER_RUN` is per key. Limits are per Groq account (measured: 1,000 requests/day and 8,000 tokens/minute for `openai/gpt-oss-120b`), so keys of one account share them.
 
 **One Groq call per product, all fields.** The local model is asked for the compulsory columns (small model, small window). Groq then gets every column still empty that the template may take (`TEMPLATE_LLM_ASK_ALL`, except `TEMPLATE_LLM_NEVER_ASK`: the extra long marketing texts), with up to `TEMPLATE_LLM_GROQ_MAX_FACTS` page facts per page. Each call logs its tokens (`groq tokens: N in + M out`), and the run ends with a total. Measured on 7 watches: 24-29 fields per call, about 1,500-1,700 tokens per product. The cache key ignores the learned examples, so a rerun of the same product costs no call.
 
-**Answer checks added (`accept`)**: a bare `color:` / `material:` line does not prove a part's field (Case Color, Strap Color); a line about another property is rejected (`Dial Color: Black` is not Dial Finish); a finish that is a colour or the numerals is rejected; Yes/No columns need the feature stated (`Water resistance of 5 ATM` gives Water Resistant = Yes; silence is never No; water resistant is not Water Proof); country of origin needs origin wording (`Made in`, `Origin`, `Swiss Made`), not a shop name. Units `ATM`, `bar`, `ft` are read. Bad learned examples (`_good_pair`) are neither saved nor used.
-- `template_reader.read(name)` reads `data/DDF_Templates/<name>.xlsx`:
+**Answer checks added (`answer_checks.accept_answer`)**: a bare `color:` / `material:` line does not prove a part's field (Case Color, Strap Color); a line about another property is rejected (`Dial Color: Black` is not Dial Finish); a finish that is a colour or the numerals is rejected; Yes/No columns need the feature stated (`Water resistance of 5 ATM` gives Water Resistant = Yes; silence is never No; water resistant is not Water Proof); country of origin needs origin wording (`Made in`, `Origin`, `Swiss Made`), not a shop name. Units `ATM`, `bar`, `ft` are read. Bad learned examples (`is_good_example_pair`) are neither saved nor used.
+- `template_file.read_template(name)` reads `data/DDF_Templates/<name>.xlsx`:
   - headers from row 2 and guidance from row 3;
   - compulsory = header colour red (core), yellow (category) or green;
   - what each column wants: `code` (a label → code from the sheet named in the guidance, or inline `d for Draft`), `unit` (`598 - Millimeters`), `number` (the value half of a value + unit pair), `fixed` (`Must be 5759`), `image` (`Name of the attached file`), or `text`.
 
-  The result is cached as JSON in `cache/templates/` until the template file changes. `encode(col, value)` returns the code, or `''` when the value isn't allowed (nothing invalid is written).
-- `template_fill.fill(p, tpl, rec, pages)`, cheapest first, every value with source and method:
-  - `autofill`: GTIN, category id, status (`TEMPLATE_STATUS`), brand (`search_brand`), description, target markets (`TEMPLATE_TARGET_MARKETS`), barcode type from the GTIN length, front image file name;
-  - `_desc_rules`: our description, with watch words split (`split_watch_token` with `config.WATCH_PARTS/COLOURS/MATERIALS`) and the watch code (`watch_code`: M/L/U/K/G + Q/A = gender + quartz/automatic). Gender, sizes (number + allowed unit), dial and strap colour, strap material, movement, model number, and code labels named in the text;
-  - `_page_rules`: only pages where `page_ok` holds (no other barcode, vintage, size, variant or sibling title; barcode, model code or ≥ 60 % name on the page). Uses `page_facts` (JSON-LD fields and `additionalProperty`, `th/td`, `dt/dd`, `Key: Value` lines, fact lists inside descriptions), `TEMPLATE_FIELD_SYNONYMS` to match labels to columns, gender from the title (`GENDER_WORDS`), `origin_from_page` ("Swiss Made", "Made in …", origin facts) and `marketing_text` (HTML removed; promo / non-English text rejected by `MARKETING_REJECT`).
-- `template_llm.fill_missing`: only for compulsory columns still empty, providers in `TEMPLATE_LLM` order (local Ollama with a JSON-schema answer, then Groq `GROQ_MODEL` with `reasoning_effort` low). Inputs and checks:
+  The result is cached as JSON in `cache/templates/` until the template file changes. `encode_value(col, value)` returns the code, or `''` when the value isn't allowed (nothing invalid is written).
+- `fill_by_rules.fill_by_rules(p, tpl, rec, pages)`, cheapest first, every value with source and method:
+  - `fill_known_columns`: GTIN, category id, status (`TEMPLATE_STATUS`), brand (`search_brand`), description, target markets (`TEMPLATE_TARGET_MARKETS`), barcode type from the GTIN length, front image file name;
+  - `fill_from_description`: our description, with watch words split (`temporary_rules.split_watch_token` with `WATCH_PARTS/COLOURS/MATERIALS`) and the watch code (`watch_gender_and_movement`: M/L/U/K/G + Q/A = gender + quartz/automatic). Gender, sizes (number + allowed unit), dial and strap colour, strap material, movement, model number, and code labels named in the text;
+  - `fill_from_pages`: only pages that pass `why_page_is_not_this_product` (no other barcode, vintage, size, variant or sibling title; barcode, model code or ≥ 60 % name on the page). Uses `page_facts` (JSON-LD fields and `additionalProperty`, `th/td`, `dt/dd`, `Key: Value` lines, fact lists inside descriptions), `TEMPLATE_FIELD_SYNONYMS` to match labels to columns, gender from the title (`GENDER_WORDS`), `origin_from_page` ("Swiss Made", "Made in …", origin facts) and `marketing_text` (HTML removed; promo / non-English text rejected by `MARKETING_REJECT`).
+- `fill_by_model.fill_empty_columns_with_models`: only for compulsory columns still empty, providers in `TEMPLATE_LLM` order (local Ollama with a JSON-schema answer, then Groq `GROQ_MODEL` with `reasoning_effort` low). Inputs and checks:
   - `source_text` gives the model only the facts about the empty columns, a short description and the site name, from cached fact records (`facts|<url>`). That's about 300 tokens per call;
-  - `accept` keeps an answer only if its quote is in the sources and states that exact value (label words, or the same gender), coded answers encode, and numbers have an allowed unit;
+  - `accept_answer` keeps an answer only if its quote is in the sources and states that exact value (label words, or the same gender), coded answers encode, and numbers have an allowed unit;
   - answers are cached;
   - `GROQ_MAX_CALLS_PER_RUN` caps calls, and Groq stops for the run at its daily limit.
 - Helping the small local model:
   - **line pointing:** the source text is numbered (`[7] Alcohol: 13.5%`, the description one sentence per line), and models answer `{"value", "line"}`. Python takes that line as the quote and checks the value is in it. Small models choose a line far better than they copy words, and the check stays as strict;
-  - **routing** (`_for_provider`): the local model gets choice lists (≤ `TEMPLATE_LLM_MAX_CHOICES` labels), numbers and short facts; long free text (`TEMPLATE_LLM_GROQ_ONLY`: marketing, tasting notes) goes to Groq only;
-  - **examples:** correct answers (page facts found by the rules, and checked model answers) are kept per template (`tplex|<template>` in `llm_checks`, `learn`), and up to 4 are shown in the prompt for the same fields;
+  - **routing** (`model_providers.may_answer`): the local model gets choice lists (≤ `TEMPLATE_LLM_MAX_CHOICES` labels), numbers and short facts; long free text (`TEMPLATE_LLM_GROQ_ONLY`: marketing, tasting notes) goes to Groq only;
+  - **examples:** correct answers (page facts found by the rules, and checked model answers) are kept per template (`tplex|<template>` in `llm_checks`, `learn_examples`), and up to 4 are shown in the prompt for the same fields;
   - `--local-model qwen2.5:3b` picks the Ollama model for one run (`TEMPLATE_LLM_LOCAL_MODEL` in config). A text model fits this job better than the vision model.
-- `template_writer`: `write_template` copies the template (the original is never changed) with one row per product from row 4. `write_review` writes `output/template_review.xlsx` (Coverage + Values).
+- `write_files`: `write_template` copies the template (the original is never changed) with one row per product from row 4. `write_review` writes `output/template_review.xlsx` (Coverage + Values).
 - Pages are cached gzip-compressed (`cache_manager.put_page/get_page`, `PAGE_CACHE_GZIP`); `tools/compress_page_cache.py` converts older `.html` files.
 - Measured: on 57 archived watches, rules alone fill 75 % of the Watches template's compulsory cells. On the 15-product pilot (wine, perfume, chocolate, dates), rules plus Groq fill 82–92 %.
 

@@ -14,7 +14,8 @@ from pathlib import Path
 import pandas as pd
 
 import config
-import template_reader as T
+from template_filling import prompt_files
+from template_filling.template_file import read_template, required_columns
 
 log = logging.getLogger(__name__)
 
@@ -22,20 +23,19 @@ log = logging.getLogger(__name__)
 def write_template(name: str, rows: list, out_dir=None) -> Path:
     """rows: [{'values': {col index: value dict}}] in product order."""
     import openpyxl
-    tpl = T.read(name)
+    tpl = read_template(name)
     src = Path(config.DDF_TEMPLATES_DIR) / f"{name}.xlsx"
-    out_dir = Path(out_dir or getattr(config, "TEMPLATE_OUTPUT_DIR", Path(config.BASE_DIR) / "output" / "templates"))
+    out_dir = Path(out_dir or config.TEMPLATE_OUTPUT_DIR)
     out_dir.mkdir(parents=True, exist_ok=True)
     from openpyxl.comments import Comment
     from openpyxl.styles import PatternFill
     wb = openpyxl.load_workbook(src)
     ws = wb.worksheets[0]
-    colour = getattr(config, "TEMPLATE_HIGHLIGHT_EMPTY", "FFC7CE")
+    colour = config.TEMPLATE_HIGHLIGHT_EMPTY
     mark = PatternFill("solid", start_color=colour, end_color=colour) if colour else None
-    import template_prompts as TP
     # compulsory cells a person must finish; columns the template file marks 'never' (Product ID, front
     # face image - left empty like the DDF samples) are not highlighted
-    required = [c["index"] for c in T.required_columns(tpl) if TP.fill_mode(tpl, c) != "never"]
+    required = [c["index"] for c in required_columns(tpl) if prompt_files.fill_mode(tpl, c) != "never"]
     r = tpl["first_data_row"]
     for row in rows:
         vals = {int(k): v for k, v in row["values"].items()}
@@ -93,11 +93,11 @@ def evidence(v, p) -> str:
 
 def write_review(results: list, path=None) -> Path:
     """results: [{'product': p, 'template': name, 'values': {...}, 'missing': [...], 'notes': [...]}]"""
-    path = Path(path or Path(config.BASE_DIR) / "output" / "template_review.xlsx")
+    path = Path(path or Path(config.OUTPUT_DIR) / "template_review.xlsx")
     rows, cover = [], defaultdict(lambda: [0, 0, 0, 0])
     for res in results:
         p, name = res["product"], res["template"]
-        tpl = T.read(name)
+        tpl = read_template(name)
         for col in tpl["columns"]:
             v = res["values"].get(col["index"]) or res["values"].get(str(col["index"]))
             if not col["required"] and not v:

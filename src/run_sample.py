@@ -26,11 +26,11 @@ sys.path[:0] = [str(ROOT), str(ROOT / "src")]
 import config  # noqa: E402
 import ddf_categories as D  # noqa: E402
 import main as M  # noqa: E402
-import template_reader as T  # noqa: E402
-import template_writer as W  # noqa: E402
+from template_filling.template_file import read_template, required_columns  # noqa: E402
+from template_filling import write_files  # noqa: E402
 from cache_manager import Cache  # noqa: E402
 from excel_reader import read_products  # noqa: E402
-from fill_templates import fill_one  # noqa: E402
+from template_filling.fill_product import fill_product_template  # noqa: E402
 
 
 def say(msg):
@@ -102,18 +102,18 @@ def overview(results, cache, out):
     for r, res in enumerate(results, 2):
         p = res["product"]
         rec = cache.get_product(p["_KEY"]) or {}
-        req = T.required_columns(T.read(res["template"]))
+        req = required_columns(read_template(res["template"]))
         filled = len(req) - len(res["missing"])
         pct = round(100 * filled / len(req)) if req else 0
         empty = [c["attribute"] for c in req if c["index"] in {m["index"] for m in res["missing"]}] \
             if res["missing"] and isinstance(res["missing"][0], dict) else [str(m) for m in res["missing"]]
         cells = []
-        for col in T.read(res["template"])["columns"]:
+        for col in read_template(res["template"])["columns"]:
             v = res["values"].get(col["index"]) or {}
             if v.get("value") and col["kind"] != "fixed":
                 opt = "" if col["required"] else " (optional)"
                 cells.append(f'{col["attribute"]}{opt}: {str(v["value"])[:80]}  '
-                             f'[{v.get("method", "")} | {W.where_from(v, p)[:70]}]')
+                             f'[{v.get("method", "")} | {write_files.where_from(v, p)[:70]}]')
         folder = Path(rec.get("IMAGE_FOLDER") or (Path(config.IMAGES_DIR) / str(p["_KEY"])))
         n_photos = len([f for f in folder.glob("*") if f.is_file()]) if folder.exists() else 0
         ws.append(["", res["template"], str(p.get("BARCODE") or ""), str(p.get("ITEM") or ""), p["ITEM_DESC"],
@@ -157,7 +157,7 @@ def overview(results, cache, out):
     for res in results:
         rec = cache.get_product(res["product"]["_KEY"]) or {}
         st_ = rec.get("VERIFICATION_STATUS", "")
-        n = len(T.required_columns(T.read(res["template"])))
+        n = len(required_columns(read_template(res["template"])))
         a = agg[res["template"]]
         a["products"] += 1
         a["good"] += st_ in ("VERIFIED", "LIKELY_MATCH")
@@ -185,14 +185,14 @@ def overview(results, cache, out):
         c.fill = PatternFill("solid", fgColor="305496")
     for res in results:
         p = res["product"]
-        for col in T.read(res["template"])["columns"]:
+        for col in read_template(res["template"])["columns"]:
             v = res["values"].get(col["index"]) or res["values"].get(str(col["index"]))
             if col["kind"] == "fixed" or (not v and not col["required"]):
                 continue
             e.append([str(p.get("BARCODE") or ""), p["ITEM_DESC"], res["template"], col["attribute"],
                       "yes" if col["required"] else "optional", (v or {}).get("value", ""),
                       (v or {}).get("code", ""), (v or {}).get("method", "") or "EMPTY",
-                      W.where_from(v, p) if v else "", W.evidence(v, p) if v else ""])
+                      write_files.where_from(v, p) if v else "", write_files.evidence(v, p) if v else ""])
     for letter, w in zip("ABCDEFGHIJ", (15, 40, 18, 26, 10, 40, 14, 10, 50, 70)):
         e.column_dimensions[letter].width = w
     e.freeze_panes = "A2"
@@ -237,8 +237,8 @@ def main():
             by_t[r["template"]].append(r)
         (out / "templates").mkdir(exist_ok=True)
         for name, rows in by_t.items():
-            W.write_template(name, rows, out_dir=out / "templates")
-        rv = W.write_review(results, path=out / "template_review.xlsx")
+            write_files.write_template(name, rows, out_dir=out / "templates")
+        rv = write_files.write_review(results, path=out / "template_review.xlsx")
         try:                                   # the file people open: output\template_review.xlsx
             shutil.copy2(rv, ROOT / "output" / "template_review.xlsx")
         except PermissionError:                # open in Excel right now: next product updates it
@@ -254,9 +254,9 @@ def main():
         if p is None or key in done:
             return
         done.add(key)
-        res = fill_one(p, cache, providers)
+        res = fill_product_template(p, cache, providers)
         results.append(res)
-        n = len(T.required_columns(T.read(res["template"])))
+        n = len(required_columns(read_template(res["template"])))
         say(f"  >> template filled [{len(done)}/{len(picked)}] {res['template']}: {p['ITEM_DESC'][:55]} - "
             f"{n - len(res['missing'])}/{n} cells")
         save_all()

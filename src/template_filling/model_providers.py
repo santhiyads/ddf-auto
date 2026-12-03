@@ -1,0 +1,267 @@
+"""The model calls of template filling: local Ollama, Groq, Gemini - and their API keys.
+
+Every ask_*(prompt, columns) returns the model's JSON answer {'fields': {column: {'value', 'line'}}}.
+API keys come from .env, recognised by their value (gsk_... = Groq, AIza... / AQ.... = Gemini), whatever
+their name. A key at its daily limit or refused is set aside for the run and the next key is used.
+
+Run state (read by fill_by_model.py and the run summary):
+    last_usage      tokens of the last fresh call {'in', 'out'} (for the prompt log)
+    last_answered_by 'groq key 2' / 'gemini key 1': who gave the last fresh answer
+    groq_tokens / gemini_tokens   tokens this run (what the free limits count)"""
+import json
+import logging
+import os
+import re
+import time
+from pathlib import Path
+
+import requests
+
+import config
+from template_filling.template_file import normalize_text
+
+log = logging.getLogger(__name__)
+
+SYSTEM_TEXT = "You extract catalogue data and answer in JSON only."
+GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
+GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+
+last_usage = {}
+last_answered_by = ""
+groq_calls = 0
+groq_tokens = {"prompt": 0, "completion": 0, "calls": 0}
+groq_stopped_why = ""          # set when every Groq key is used up: no more Groq calls this run
+dead_groq_keys = {}            # key -> why it is not used any more this run (daily limit / invalid)
+calls_per_groq_key = {}
+gemini_calls = 0
+gemini_tokens = {"prompt": 0, "completion": 0, "calls": 0}
+dead_gemini_keys = {}
+
+
+def model_name(provider) -> str:
+    """The model a provider uses ('local' -> the Ollama model)."""
+    return {"local": config.TEMPLATE_LLM_LOCAL_MODEL or config.OLLAMA_MODEL,
+            "groq": config.GROQ_MODEL, "gemini": config.GEMINI_MODEL}.get(provider, provider)
+
+
+# ---------------------------------------------------------------- local Ollama
+def ask_local(prompt, columns):
+    """Ollama, answer forced into the JSON shape (and the allowed values of small code lists)."""
+    global last_usage
+    from template_filling.fill_by_model import field_spec
+    properties = {}
+    for column in columns:
+        spec = field_spec(column)
+        value = {"type": "string"}
+        if spec.get("one_of"):
+            value["enum"] = spec["one_of"] + [""]
+        properties[column["attribute"]] = {"type": "object",
+                                           "properties": {"value": value, "line": {"type": "integer"}},
+                                           "required": ["value", "line"]}
+    schema = {"type": "object", "properties": {"fields": {"type": "object", "properties": properties,
+                                                          "required": list(properties)}}, "required": ["fields"]}
+    payload = {"model": model_name("local"), "stream": False, "format": schema,
+               "keep_alive": config.OLLAMA_KEEP_ALIVE,
+               "options": {"temperature": 0, "num_ctx": config.TEMPLATE_LLM_LOCAL_CTX, "num_predict": 600},
+               "messages": [{"role": "user", "content": prompt}]}
+    r = requests.post(f"{config.OLLAMA_URL.rstrip('/')}/api/chat", json=payload,
+                      timeout=config.TEMPLATE_LLM_LOCAL_TIMEOUT)
+    r.raise_for_status()
+    data = r.json()
+    last_usage = {"in": data.get("prompt_eval_count", ""), "out": data.get("eval_count", "")}
+    return json.loads(data["message"]["content"])
+
+
+# ---------------------------------------------------------------- API keys (.env)
+def _env_values() -> list:
+    """Every value in .env (in the file's order, any name), then the environment's."""
+    from dotenv import dotenv_values
+    values = [str(v or "").strip().strip('"').strip("'")
+              for v in dotenv_values(Path(config.BASE_DIR) / ".env").values()]
+    values += [str(v).strip() for v in os.environ.values()]
+    return values
+
+
+def groq_keys() -> list:
+    """Every Groq key in .env, in the order written - recognised by its value (gsk_...), whatever
+    its name (GROQ_API_KEY, GROQ_API_KEY_2, key2, groq_3 ...)."""
+    keys = []
+    for value in _env_values():
+        if value.startswith("gsk_") and len(value) > 20 and value not in keys:
+            keys.append(value)
+    return keys
+
+
+def gemini_keys() -> list:
+    """Every Google (Gemini) API key in .env, in the order written - recognised by its value
+    (AIza... or the newer AQ....), whatever its name (GEMINI_API_KEY, gkey1 ...)."""
+    keys = []
+    for value in _env_values():
+        if value.startswith(("AIza", "AQ.")) and len(value) > 30 and value not in keys:
+            keys.append(value)
+    return keys
+
+
+def _working_groq_key() -> str:
+    """The first key that still works this run ('' = none left)."""
+    return next((k for k in groq_keys() if k not in dead_groq_keys), "")
+
+
+def _groq_key_number(key) -> int:
+    keys = groq_keys()
+    return keys.index(key) + 1 if key in keys else 0
+
+
+# ---------------------------------------------------------------- Groq
+def ask_groq(prompt, columns):
+    """Groq chat completion (OpenAI-compatible), JSON answer. Waits and retries on 429 (per-minute
+    limit). A key at its DAILY limit, or refused as invalid, is set aside and the next key in .env
+    is used; Groq stops for the run only when every key is used up."""
+    global groq_calls, groq_stopped_why, last_answered_by, last_usage
+    if groq_stopped_why:
+        raise RuntimeError(groq_stopped_why)
+    if not groq_keys():
+        raise RuntimeError("no GROQ_API_KEY in .env")
+    budget = config.GROQ_MAX_CALLS_PER_RUN * max(1, len(groq_keys()))
+    if groq_calls >= budget:
+        raise RuntimeError(f"Groq budget reached ({groq_calls} calls this run, GROQ_MAX_CALLS_PER_RUN per key)")
+    body = {"model": config.GROQ_MODEL, "temperature": 0,
+            "max_completion_tokens": config.GROQ_MAX_COMPLETION_TOKENS,
+            "response_format": {"type": "json_object"},
+            "messages": [{"role": "system", "content": SYSTEM_TEXT}, {"role": "user", "content": prompt}]}
+    if str(config.GROQ_MODEL).startswith("openai/gpt-oss"):
+        body["reasoning_effort"] = config.GROQ_REASONING
+    waits = 0
+    while True:
+        key = _working_groq_key()
+        if not key:
+            groq_stopped_why = (f"all {len(groq_keys())} Groq key(s) used up for today - no more Groq calls this run "
+                                "(rerun tomorrow or add a key to .env; answers so far are kept)")
+            log.warning("    %s", groq_stopped_why)
+            raise RuntimeError(groq_stopped_why)
+        groq_calls += 1
+        calls_per_groq_key[key] = calls_per_groq_key.get(key, 0) + 1
+        r = requests.post(GROQ_URL, json=body, headers={"Authorization": f"Bearer {key}"}, timeout=config.GROQ_TIMEOUT)
+        if r.status_code == 429:
+            message = ""
+            try:
+                message = r.json().get("error", {}).get("message", "")
+            except ValueError:
+                pass
+            if re.search(r"per day|\bTPD\b|\bRPD\b|daily", message, re.I):
+                dead_groq_keys[key] = "daily limit"
+                log.warning("    Groq key %d reached its daily limit - next key", _groq_key_number(key))
+                continue
+            if waits < 2:
+                waits += 1
+                wait = min(float(r.headers.get("retry-after", 10) or 10), 60)
+                log.info("    Groq rate limit (per minute) - waiting %.0f s", wait)
+                time.sleep(wait)
+                continue
+            raise RuntimeError("Groq: still rate limited")
+        if r.status_code == 401:
+            dead_groq_keys[key] = "invalid"
+            log.warning("    Groq key %d refused as invalid - next key (check it in .env)", _groq_key_number(key))
+            continue
+        r.raise_for_status()
+        data = r.json()
+        usage = data.get("usage") or {}
+        groq_tokens["prompt"] += int(usage.get("prompt_tokens") or 0)
+        groq_tokens["completion"] += int(usage.get("completion_tokens") or 0)
+        groq_tokens["calls"] += 1
+        log.info("    groq tokens: %s in + %s out (%d field(s) asked, key %d)", usage.get("prompt_tokens", "?"),
+                 usage.get("completion_tokens", "?"), len(columns), _groq_key_number(key))
+        last_answered_by = f"groq key {_groq_key_number(key)}"
+        last_usage = {"in": usage.get("prompt_tokens", ""), "out": usage.get("completion_tokens", "")}
+        return json.loads(data["choices"][0]["message"]["content"])
+
+
+# ---------------------------------------------------------------- Gemini (Groq's backup)
+def ask_gemini(prompt, columns):
+    """Google Gemini (generateContent, JSON answer) - the backup when Groq is used up or fails
+    (TEMPLATE_LLM_FALLBACK). A key at its daily quota or refused is set aside; the next key is used."""
+    global gemini_calls, last_answered_by, last_usage
+    keys = gemini_keys()
+    if not keys:
+        raise RuntimeError("no GEMINI_API_KEY in .env")
+    budget = config.GEMINI_MAX_CALLS_PER_RUN * len(keys)
+    if gemini_calls >= budget:
+        raise RuntimeError(f"Gemini budget reached ({gemini_calls} calls this run, GEMINI_MAX_CALLS_PER_RUN per key)")
+    models = [config.GEMINI_MODEL] + [m for m in config.GEMINI_MODELS_BACKUP if m != config.GEMINI_MODEL]
+    model = models[0]
+    body = {"systemInstruction": {"parts": [{"text": SYSTEM_TEXT}]},
+            "contents": [{"role": "user", "parts": [{"text": prompt}]}],
+            "generationConfig": {"temperature": 0, "responseMimeType": "application/json",
+                                 "maxOutputTokens": config.GEMINI_MAX_OUTPUT_TOKENS}}
+    waits = 0
+    while True:
+        key = next((k for k in keys if k not in dead_gemini_keys), "")
+        if not key:
+            raise RuntimeError(f"all {len(keys)} Gemini key(s) used up for today")
+        gemini_calls += 1
+        try:
+            r = requests.post(GEMINI_URL.format(model=model), json=body, headers={"x-goog-api-key": key},
+                              timeout=config.GEMINI_TIMEOUT)
+        except requests.RequestException as e:
+            r = None
+            why = f"no answer ({type(e).__name__})"
+        if r is None or r.status_code in (500, 503, 504):
+            # the model is busy ('high demand') or did not answer: the next model in GEMINI_MODELS_BACKUP
+            why = why if r is None else f"busy (HTTP {r.status_code})"
+            following = models.index(model) + 1
+            if following >= len(models):
+                raise RuntimeError(f"Gemini: every model {why} - try later")
+            log.info("    Gemini %s %s - trying %s", model, why, models[following])
+            model = models[following]
+            continue
+        if r.status_code == 429:
+            if re.search(r"per ?day|daily|PerDay", r.text, re.I) or waits >= 2:
+                dead_gemini_keys[key] = "quota"
+                log.warning("    Gemini key %d at its quota - next key", keys.index(key) + 1)
+                continue
+            waits += 1
+            wait = min(float(r.headers.get("retry-after", 20) or 20), 60)
+            log.info("    Gemini rate limit (per minute) - waiting %.0f s", wait)
+            time.sleep(wait)
+            continue
+        if r.status_code in (400, 401, 403) and re.search(r"API key|PERMISSION|API_KEY", r.text, re.I):
+            dead_gemini_keys[key] = "invalid"
+            log.warning("    Gemini key %d refused (check it in .env) - next key", keys.index(key) + 1)
+            continue
+        if r.status_code == 404:
+            raise RuntimeError(f"Gemini model '{model}' not found - set GEMINI_MODEL in config.py")
+        r.raise_for_status()
+        data = r.json()
+        usage = data.get("usageMetadata") or {}
+        gemini_tokens["prompt"] += int(usage.get("promptTokenCount") or 0)
+        gemini_tokens["completion"] += int(usage.get("candidatesTokenCount") or 0)
+        gemini_tokens["calls"] += 1
+        log.info("    gemini tokens: %s in + %s out (%d field(s) asked, key %d)", usage.get("promptTokenCount", "?"),
+                 usage.get("candidatesTokenCount", "?"), len(columns), keys.index(key) + 1)
+        last_answered_by = f"gemini key {keys.index(key) + 1}"
+        last_usage = {"in": usage.get("promptTokenCount", ""), "out": usage.get("candidatesTokenCount", "")}
+        parts = ((data.get("candidates") or [{}])[0].get("content") or {}).get("parts") or []
+        text = re.sub(r"^```(?:json)?\s*|\s*```$", "", "".join(p.get("text", "") for p in parts).strip())
+        return json.loads(text or "{}")
+
+
+def may_answer(provider, column) -> bool:
+    """Local (small model): choice lists, numbers and short facts; long free text only for Groq / Gemini."""
+    import temporary_rules as rules
+    if provider != "local":
+        return True
+    if normalize_text(column["attribute"]) in [normalize_text(x) for x in rules.TEMPLATE_LLM_GROQ_ONLY]:
+        return False
+    return not (column["kind"] == "code" and len(column.get("codes") or {}) > config.TEMPLATE_LLM_MAX_CHOICES
+                and normalize_text(column["attribute"]) != "country of origin")
+
+
+def log_run_totals():
+    """One line per provider used this run: calls and tokens."""
+    if groq_tokens["calls"]:
+        total = groq_tokens["prompt"] + groq_tokens["completion"]
+        log.info("Groq this run: %d call(s), %d tokens in + %d out (%.0f per call)", groq_tokens["calls"],
+                 groq_tokens["prompt"], groq_tokens["completion"], total / groq_tokens["calls"])
+    if gemini_tokens["calls"]:
+        log.info("Gemini this run: %d call(s), %d tokens in + %d out", gemini_tokens["calls"],
+                 gemini_tokens["prompt"], gemini_tokens["completion"])

@@ -703,14 +703,14 @@ M.fetch_page, M.download_best = _saved_fd
 
 # ---- template answers: the cache key ignores the learned examples (they change as products are
 # filled), so the same product + page text never costs a second model call
-import template_llm as _TL  # noqa: E402
+from template_filling import fill_by_model as _FM  # noqa: E402
 _tp = {"_KEY": "t1", "BARCODE": "1", "ITEM_DESC": "ALBA MQ AJ6219X1"}
 _tc = [{"index": 5, "attribute": "Dial Colour", "kind": "text"}]
-_k_a = _TL._cache_key("local", "m", _TL.build_prompt(_tp, _tc, "L1: dial silver", [("Dial Colour", "dial: black", "black")]))
-_k_b = _TL._cache_key("local", "m", _TL.build_prompt(_tp, _tc, "L1: dial silver", []))
+_k_a = _FM.saved_answer_key("local", "m", _FM.build_prompt(_tp, _tc, "L1: dial silver", [("Dial Colour", "dial: black", "black")]))
+_k_b = _FM.saved_answer_key("local", "m", _FM.build_prompt(_tp, _tc, "L1: dial silver", []))
 assert _k_a != _k_b                                                      # examples change the prompt ...
 import inspect as _insp  # noqa: E402
-assert "build_prompt(p, cols, sources, [])" in _insp.getsource(_TL.fill_missing)   # ... but not the key
+assert "build_prompt(product, columns, sources, [])" in _insp.getsource(_FM._saved_answer)   # ... but not the key
 
 # ---- regex image finder: gallery images written inside scripts / JSON
 from image_extractor import regex_image_urls  # noqa: E402
@@ -1078,25 +1078,25 @@ _pc = M.per_category_pick([{"ITEM_DESC": "LINDT A 100G", "DDF_TEMPLATE": "Candy 
 assert [x["DDF_TEMPLATE"] for x in _pc] == ["Candy & Chocolate", "Wine"]
 
 # ---- DDF template filling: template reading, rules (auto / description / page), model answers checked
-import template_reader as _T  # noqa: E402
-import template_fill as _TF  # noqa: E402
-import template_llm as _TL  # noqa: E402
-_wt = _T.read("Watches")
-assert _wt["category_id"] == "5759" and len(_T.required_columns(_wt)) == 20
+from template_filling import template_file as _TFILE, fill_by_rules as _FR, answer_checks as _AC  # noqa: E402
+from template_filling import fill_by_model as _FM, page_facts as _PF, text_checks as _TXT  # noqa: E402
+import temporary_rules as _RULES  # noqa: E402
+_wt = _TFILE.read_template("Watches")
+assert _wt["category_id"] == "5759" and len(_TFILE.required_columns(_wt)) == 20
 _g = next(c for c in _wt["columns"] if c["attribute"] == "Gender")
-assert _T.encode(_g, "WOMENS") == "1415" and _T.encode(_g, "Martian") == ""
+assert _TFILE.encode_value(_g, "WOMENS") == "1415" and _TFILE.encode_value(_g, "Martian") == ""
 _cu = next(c for c in _wt["columns"] if c["attribute"] == "Case Size unit")
-assert _cu["kind"] == "unit" and _T.encode(_cu, "Millimeters") == "598"
-assert _TF.split_watch_token("BLKLTHRSTRP") == "black leather strap" and _TF.split_watch_token("SILDL") == "silver dial"
-assert _TF.split_watch_token("SILSTRP") == "silicone strap" and _TF.watch_code("CITIZEN MA AUTOMATIC 40MM") == ("men", "Automatic")
+assert _cu["kind"] == "unit" and _TFILE.encode_value(_cu, "Millimeters") == "598"
+assert _RULES.split_watch_token("BLKLTHRSTRP") == "black leather strap" and _RULES.split_watch_token("SILDL") == "silver dial"
+assert _RULES.split_watch_token("SILSTRP") == "silicone strap" and _RULES.watch_gender_and_movement("CITIZEN MA AUTOMATIC 40MM") == ("men", "Automatic")
 _wp = {"ITEM_DESC": "CASIO MQ G-SHOCK BLKDL 48MM BLKRESSTRP GA-2100-1A1DR", "BARCODE": "4549526322822",
        "DDF_CATEGORY": "Traditional watches", "DDF_TEMPLATE": "Watches"}
-_wr = _TF.fill(_wp, _wt, {"IMAGE_PATH": "images/4549526322822/4549526322822_01.jpg"}, [])
-_by = {c["attribute"]: _wr["values"].get(c["index"]) for c in _T.required_columns(_wt)}
+_wr = _FR.fill_by_rules(_wp, _wt, {"IMAGE_PATH": "images/4549526322822/4549526322822_01.jpg"}, [])
+_by = {c["attribute"]: _wr["values"].get(c["index"]) for c in _TFILE.required_columns(_wt)}
 assert _by["category"]["code"] == "5759" and _by["status"]["code"] == "d" and _by["barcode type"]["code"] == "b"
 assert _by["target markets"]["code"] == "WOR" and _by["front face image"] is None   # empty like the DDF samples
 config.TEMPLATE_FRONT_IMAGE_NAME = True                                             # the switch still works
-assert _TF.fill(_wp, _wt, {"IMAGE_PATH": "images/4549526322822/4549526322822_01.jpg"}, [])["values"][
+assert _FR.fill_by_rules(_wp, _wt, {"IMAGE_PATH": "images/4549526322822/4549526322822_01.jpg"}, [])["values"][
     next(c["index"] for c in _wt["columns"] if c["attribute"] == "front face image")]["value"] == "4549526322822_01.jpg"
 config.TEMPLATE_FRONT_IMAGE_NAME = False
 assert _by["Gender"]["code"] == "1414" and _by["Movement"]["value"] == "Quartz" and _by["Model Number"]["value"] == "GA-2100-1A1DR"
@@ -1108,31 +1108,31 @@ _page = ('<html><head><title>Casio G-Shock GA-2100-1A1DR Men\'s Watch</title><sc
          'resistant to 200 metres, with a world time function and a bright LED light for the dial."}</script></head>'
          '<body><table><tr><th>Case shape</th><td>Octagon</td></tr><tr><th>Country of origin</th><td>Japan</td></tr>'
          '</table>EAN 4549526322822</body></html>')
-_wr = _TF.fill(_wp, _wt, {}, [("https://shop.example.com/ga-2100", _page)])
-_by = {c["attribute"]: _wr["values"].get(c["index"]) for c in _T.required_columns(_wt)}
+_wr = _FR.fill_by_rules(_wp, _wt, {}, [("https://shop.example.com/ga-2100", _page)])
+_by = {c["attribute"]: _wr["values"].get(c["index"]) for c in _TFILE.required_columns(_wt)}
 assert _by["country of origin"]["code"] == "JP" and _by["Product Marketing"]["method"] == "page"
-assert _TF.marketing_text("Dapatkan Diskon 5% untuk pembelian AIGNER AGW.271005.S FLORA S Women's Watches") == ""
-assert _TF.gender_from_text("Chopard Ladies Tuberose EDP") == "women" and _TF.gender_from_text("pour Homme") == "men"
+assert _TXT.marketing_text("Dapatkan Diskon 5% untuk pembelian AIGNER AGW.271005.S FLORA S Women's Watches") == ""
+assert _RULES.gender_from_text("Chopard Ladies Tuberose EDP") == "women" and _RULES.gender_from_text("pour Homme") == "men"
 # a page of another product gives no facts
-assert _TF.page_ok(_wp, _page.replace("4549526322822", "4549526999999").replace("GA-2100-1A1DR", "GA-2100-4ADR"),
+assert _PF.why_page_is_not_this_product(_wp, _page.replace("4549526322822", "4549526999999").replace("GA-2100-1A1DR", "GA-2100-4ADR"),
                    "https://x/y") != ""
 # model answers: kept only with a quote that is in the sources and states the value
 _src = "SOURCE 1: x\n- Dial finish: Sunray brushed\n- Case shape: Octagon\nDESCRIPTION: Made in Japan, a shock resistant watch."
 _col_fin = next(c for c in _wt["columns"] if c["attribute"] == "Dial Finish")
 _o = {}
-assert _TL.accept(_col_fin, _wt, {"value": "Sunray", "quote": "Dial finish: Sunray brushed"}, _src, "llm-groq", _o) == ""
-assert _TL.accept(_col_fin, _wt, {"value": "Matte", "quote": "matte black finish"}, _src, "llm-groq", {}) != ""  # quote not on page
+assert _AC.accept_answer(_col_fin, _wt, {"value": "Sunray", "quote": "Dial finish: Sunray brushed"}, _src, "llm-groq", _o) == ""
+assert _AC.accept_answer(_col_fin, _wt, {"value": "Matte", "quote": "matte black finish"}, _src, "llm-groq", {}) != ""  # quote not on page
 _col_case = next(c for c in _wt["columns"] if c["attribute"] == "Watch Case")
-assert _TL.accept(_col_case, _wt, {"value": "Round", "quote": "Case shape: Octagon"}, _src, "llm-groq", {}) != ""  # quote != label
+assert _AC.accept_answer(_col_case, _wt, {"value": "Round", "quote": "Case shape: Octagon"}, _src, "llm-groq", {}) != ""  # quote != label
 _col_sc = next(c for c in _wt["columns"] if c["attribute"] == "Strap Color")
-assert "not Strap Color" in _TL.accept(_col_sc, _wt, {"value": "Stainless Steel", "quote": "Case Material: Stainless Steel"},
+assert "not Strap Color" in _AC.accept_answer(_col_sc, _wt, {"value": "Stainless Steel", "quote": "Case Material: Stainless Steel"},
                                        "[1] Case Material: Stainless Steel", "llm-local", {})   # line about another field
-assert _TL.accept(_col_sc, _wt, {"value": "Black", "quote": "Strap colour: Black"}, "[1] Strap colour: Black", "llm-local", {}) == ""
-assert _TF.marketing_text("Finish: Natural, Satin Formulation: Balm Colour: Poppy Size: 3g Benefit: hydrating tint") == ""
-assert _TF.marketing_text("Everything you need to know about this watch before you buy it, with the full details and "
+assert _AC.accept_answer(_col_sc, _wt, {"value": "Black", "quote": "Strap colour: Black"}, "[1] Strap colour: Black", "llm-local", {}) == ""
+assert _TXT.marketing_text("Finish: Natural, Satin Formulation: Balm Colour: Poppy Size: 3g Benefit: hydrating tint") == ""
+assert _TXT.marketing_text("Everything you need to know about this watch before you buy it, with the full details and "
                           "the price in the store for you.") == ""
 _col_c = next(c for c in _wt["columns"] if c["attribute"] == "country of origin")
-assert _TL.accept(_col_c, _wt, {"value": "Japan", "quote": "Made in Japan"}, _src, "llm-local", {}) == ""
+assert _AC.accept_answer(_col_c, _wt, {"value": "Japan", "quote": "Made in Japan"}, _src, "llm-local", {}) == ""
 # fill_missing: local first, then Groq for what is still empty; fake models, answers cached
 _calls = []
 def _fake_local(prompt, cols):
@@ -1141,26 +1141,26 @@ def _fake_groq(prompt, cols):
     _calls.append("groq"); return {"fields": {"Watch Case": {"value": "Tonneau", "quote": "The case shape is Tonneau"}}}
 _page2 = _page.replace("<tr><th>Case shape</th><td>Octagon</td></tr>", "").replace(
     "bright LED light for the dial.", "bright LED light for the dial. Dial finish: Sunray brushed. The case shape is Tonneau.")
-_wr = _TF.fill(_wp, _wt, {}, [("https://shop.example.com/ga-2100", _page2)])
-_TL.fill_missing(_wp, _wt, [("https://shop.example.com/ga-2100", _page2)], _wr, app.cache, ["local", "groq"],
+_wr = _FR.fill_by_rules(_wp, _wt, {}, [("https://shop.example.com/ga-2100", _page2)])
+_FM.fill_empty_columns_with_models(_wp, _wt, [("https://shop.example.com/ga-2100", _page2)], _wr, app.cache, ["local", "groq"],
                  ask={"local": _fake_local, "groq": _fake_groq})
-_by = {c["attribute"]: _wr["values"].get(c["index"]) for c in _T.required_columns(_wt)}
+_by = {c["attribute"]: _wr["values"].get(c["index"]) for c in _TFILE.required_columns(_wt)}
 assert _calls == ["local", "groq"], _calls
 assert _by["Dial Finish"]["method"] == "llm-local" and _by["Watch Case"]["method"] == "llm-groq"
 assert _by["Watch Case"]["code"] == next(c for c in _wt["columns"] if c["attribute"] == "Watch Case")["codes"]["Tonneau"]
 # templates + review written; the original template file untouched
-import template_writer as _TW  # noqa: E402
+from template_filling import write_files as _WF  # noqa: E402
 config.TEMPLATE_OUTPUT_DIR = tmp / "templates"
-_tp = _TW.write_template("Watches", [_wr])
+_tp = _WF.write_template("Watches", [_wr])
 import openpyxl as _ox  # noqa: E402
 _ws = _ox.load_workbook(_tp, read_only=True).worksheets[0]
 _row4 = [c.value for c in next(_ws.iter_rows(min_row=4, max_row=4))]
 assert "5759" in [str(x) for x in _row4] and "4549526322822" in [str(x) for x in _row4]
-_rv = _TW.write_review([{**_wr, "product": _wp, "template": "Watches"}], tmp / "review.xlsx")
+_rv = _WF.write_review([{**_wr, "product": _wp, "template": "Watches"}], tmp / "review.xlsx")
 assert pd.read_excel(_rv, sheet_name="Coverage").iloc[0]["PRODUCTS"] == 1
 
 # ---- information pages: the best 3 pages of THIS product, one clean record per product (key = barcode or ITEM_<id>)
-import info_collector as _IC  # noqa: E402
+from template_filling import info_pages as _IP  # noqa: E402
 _bc = "4549526322822"
 _ip = {"_KEY": _bc, "BARCODE": _bc, "ITEM": "77", "DDF_TEMPLATE": "Watches", "DDF_CATEGORY": "Traditional watches",
        "ITEM_DESC": "CASIO MQ G-SHOCK BLKDL 48MM BLKRESSTRP GA-2100-1A1DR"}
@@ -1179,20 +1179,20 @@ for _u, _h in _ipages.items():
 _irec = {"SOURCE_PAGE": "https://b.example.com/p/ga-2100",
          "LINKS": [{"URL": u, "SCORE": 0.5, "RANK": i, "OUTCOME": "not opened (lower rank)"} for i, u in enumerate(_ipages)]
          + [{"URL": "https://junk.example.com/x", "SCORE": 0.9, "RANK": 9, "OUTCOME": "dropped: junk site"}]}
-assert "https://junk.example.com/x" not in _IC.candidates(_irec) and _IC.candidates(_irec)[0] == _irec["SOURCE_PAGE"]
-_info = _IC.collect(_ip, _irec, app.cache, fetch=False)
+assert "https://junk.example.com/x" not in _IP.candidate_urls(_irec) and _IP.candidate_urls(_irec)[0] == _irec["SOURCE_PAGE"]
+_info = _IP.collect_information_pages(_ip, _irec, app.cache, fetch=False)
 _sites = [pg["site"] for pg in _info["pages"]]
 assert _sites[0] == "a.example.com" and "c.example.com" not in _sites and "d.example.com" not in _sites, _sites
 assert len(_sites) == 3 and app.cache.get_info(_bc)["pages"][0]["info_score"] >= 3
 assert (config.CACHE_DIR / "product_info" / f"{_bc}.json").exists()
 _ip2 = {**_ip, "_KEY": "ITEM_77", "BARCODE": ""}                                   # no barcode: saved by ITEM id
-_IC.collect(_ip2, _irec, app.cache, fetch=False)
+_IP.collect_information_pages(_ip2, _irec, app.cache, fetch=False)
 assert app.cache.get_info("ITEM_77") is not None
 # filling reads the record: its facts fill the template without any HTML
-_wr = _TF.fill(_ip, _T.read("Watches"), {}, _info["pages"])
-_by = {c["attribute"]: _wr["values"].get(c["index"]) for c in _T.required_columns(_T.read("Watches"))}
+_wr = _FR.fill_by_rules(_ip, _TFILE.read_template("Watches"), {}, _info["pages"])
+_by = {c["attribute"]: _wr["values"].get(c["index"]) for c in _TFILE.required_columns(_TFILE.read_template("Watches"))}
 assert _by["country of origin"]["code"] == "JP" and _by["Dial Finish"]["value"] == "Sunray"
-assert _by["Watch Case"]["code"] == _T.encode(next(c for c in _T.read("Watches")["columns"] if c["attribute"] == "Watch Case"), "Round")
+assert _by["Watch Case"]["code"] == _TFILE.encode_value(next(c for c in _TFILE.read_template("Watches")["columns"] if c["attribute"] == "Watch Case"), "Round")
 
 # ---- browser start: when undetected-chromedriver fails (e.g. Windows blocks its patched driver),
 # the Chrome it already opened is closed BEFORE plain Selenium starts on the same profile
@@ -1324,16 +1324,16 @@ assert _bs2._index("TESTBRAND") is None and "TESTBRAND" in _bs2.failed
 print("bug.txt fixes ok")
 
 # ---- template model answers: all fields in one Groq call; Yes/No and country of origin guarded
-import template_llm as _TL2, template_reader as _TR2  # noqa: E402
-_wt = _TR2.read("Watches")
-_gq = {c["attribute"] for c in _TL2._ask_columns(_wt, "groq")}
-_lc = {c["attribute"] for c in _TL2._ask_columns(_wt, "local")}
+from template_filling import model_providers as _MP, prompt_log as _PL  # noqa: E402
+_wt = _TFILE.read_template("Watches")
+_gq = {c["attribute"] for c in _FM.columns_to_ask(_wt, "groq")}
+_lc = {c["attribute"] for c in _FM.columns_to_ask(_wt, "local")}
 assert {"Water Resistant", "Alarm", "Lug Width Value", "Case Color", "Product Marketing"} <= _gq, _gq
 assert "Brand Marketing" not in _gq and "Product ID" not in _gq and len(_lc) < len(_gq)
 _col = {c["attribute"]: c for c in _wt["columns"]}
 def _acc(attr, value, quote):
     o = {}
-    return _TL2.accept(_col[attr], _wt, {"value": value, "quote": quote}, quote, "llm-groq", o), o
+    return _AC.accept_answer(_col[attr], _wt, {"value": value, "quote": quote}, quote, "llm-groq", o), o
 assert _acc("Alarm", "No", "Alarm: No")[0] == ""                                  # the page says no
 assert _acc("Alarm", "No", "Water resistance: 50m")[0] != ""                       # silence is not 'No'
 assert _acc("Water Proof", "Yes", "Water resistant to 100 m")[0] != ""             # resistant is not waterproof
@@ -1341,7 +1341,7 @@ assert _acc("Water Proof", "Yes", "Waterproof to 200 m")[0] == ""
 assert _acc("Water Resistant", "Yes", "Water resistant to 100 m")[0] == ""
 assert _acc("country of origin", "Philippines", "Alba Philippines (Official Store)")[0] != ""   # a shop name
 assert _acc("country of origin", "Japan", "Made in Japan")[0] == ""
-assert not _TL2._good_example("country of origin", "Alba Philippines (Official Store)", _wt)
+assert not _FM.is_good_example("country of origin", "Alba Philippines (Official Store)", _wt)
 assert _acc("Water Resistant", "Yes", "Water resistance of 5 ATM handles splashes")[0] == ""    # word stems
 _ok, _o = _acc("Water Resistance Value", "5", "Water resistance of 5 ATM handles splashes")
 assert _ok == "" and any(v["value"] == "Atmospheres" for v in _o.values()), (_ok, _o)          # ATM unit
@@ -1350,51 +1350,50 @@ assert _acc("Case Color", "Silver", "case color: Silver")[0] == ""
 assert _acc("Dial Finish", "Black", "Dial Color: Black")[0] != ""    # colour is not finish
 assert _acc("Dial Finish", "Arabic numerals", "Dial: Gold, Arabic numerals")[0] != ""
 assert _acc("Dial Finish", "Sunray", "Dial: Blue sunray")[0] == ""
-assert not _TL2._good_pair("Dial Finish", "Dial Color: Black", "Black", _wt)
+assert not _FM.is_good_example_pair("Dial Finish", "Dial Color: Black", "Black", _wt)
 # template 'Product ID': EMPTY like the DDF samples (user 2026-12-03); with the switch on: the ITEM, never the barcode
-import template_fill as _TF2  # noqa: E402
-_pid = next(c["index"] for c in _wt["columns"] if _TR2.norm(c["header"]) == "product id")
-assert _pid not in _TF2.autofill({"ITEM": "118193189", "BARCODE": "4549526399299", "ITEM_DESC": "CASIO MQ"}, _wt)
+_pid = next(c["index"] for c in _wt["columns"] if _TFILE.normalize_text(c["header"]) == "product id")
+assert _pid not in _FR.fill_known_columns({"ITEM": "118193189", "BARCODE": "4549526399299", "ITEM_DESC": "CASIO MQ"}, _wt)
 config.TEMPLATE_PRODUCT_ID_FROM_ITEM = True
-assert _TF2.autofill({"ITEM": "118193189", "BARCODE": "4549526399299", "ITEM_DESC": "CASIO MQ"}, _wt)[_pid]["value"] == "118193189"
-assert _pid not in _TF2.autofill({"ITEM": "4549526399299", "BARCODE": "4549526399299", "ITEM_DESC": "CASIO MQ"}, _wt)
-assert _pid not in _TF2.autofill({"ITEM": "", "BARCODE": "9110528000154", "ITEM_DESC": "CHOPARD ER"}, _wt)
+assert _FR.fill_known_columns({"ITEM": "118193189", "BARCODE": "4549526399299", "ITEM_DESC": "CASIO MQ"}, _wt)[_pid]["value"] == "118193189"
+assert _pid not in _FR.fill_known_columns({"ITEM": "4549526399299", "BARCODE": "4549526399299", "ITEM_DESC": "CASIO MQ"}, _wt)
+assert _pid not in _FR.fill_known_columns({"ITEM": "", "BARCODE": "9110528000154", "ITEM_DESC": "CHOPARD ER"}, _wt)
 config.TEMPLATE_PRODUCT_ID_FROM_ITEM = False
 # Manufacturer SKU = the maker's reference in our description, never a shop's own SKU
-_pt = _TR2.read("Pens")
+_pt = _TFILE.read_template("Pens")
 _ms = next(c["index"] for c in _pt["columns"] if c["attribute"] == "Manufacturer SKU")
-assert _TF2.autofill({"ITEM": "1", "BARCODE": "4069153038144",
+assert _FR.fill_known_columns({"ITEM": "1", "BARCODE": "4069153038144",
                       "ITEM_DESC": "MONT BLANC FP 146 MST GREAT MASTERS FERRARI INEDITA 129768"}, _pt)[_ms]["value"] == "129768"
 # a page whose own title / URL names a sibling code (837008-5002 for our 837008-5001) is another model
 _ch = {"ITEM_DESC": "CHOPARD ER ICE CUBE RG DIA 837008-5001"}
-assert _TF2.sibling_code(_ch, "Ice Cube", "https://www.chopard.com/en-sg/earrings/837008-5002.html") == "8370085002"
-assert _TF2.sibling_code(_ch, "Ice Cube", "https://www.chopard.com/en-gb/earrings/837008-5001.html") == ""
-assert _TF2.record_ok(_ch, {"title": "Ice Cube", "url": "https://www.chopard.com/en-sg/earrings/837008-5002.html"})
+assert _PF.sibling_model_code(_ch, "Ice Cube", "https://www.chopard.com/en-sg/earrings/837008-5002.html") == "8370085002"
+assert _PF.sibling_model_code(_ch, "Ice Cube", "https://www.chopard.com/en-gb/earrings/837008-5001.html") == ""
+assert _PF.why_record_is_not_this_product(_ch, {"title": "Ice Cube", "url": "https://www.chopard.com/en-sg/earrings/837008-5002.html"})
 # watch facts written in a shop's title; the dial's colour is never taken as the strap's
-assert _TF2.title_phrases("Casio Edifice Windflow Digital Analog Dial Black Stainless Steel Band") == \
+assert _RULES.watch_facts_from_title("Casio Edifice Windflow Digital Analog Dial Black Stainless Steel Band") == \
     {"dial color": "Black", "strap material": "Stainless Steel"}
-assert "strap color" not in _TF2.title_phrases(                       # the shop repeats its title in the text
+assert "strap color" not in _RULES.watch_facts_from_title(                       # the shop repeats its title in the text
     "Casio Dial Black Stainless Steel Band | JAMTANGAN | Casio Dial Black Stainless Steel Band - Daftar")
-assert _TF2.title_phrases("Guess Black Dial Black Silicone Strap")["strap color"] == "Black"
-assert _TF2.title_phrases("Tissot PRX Blue Dial Brown Leather Strap") == \
+assert _RULES.watch_facts_from_title("Guess Black Dial Black Silicone Strap")["strap color"] == "Black"
+assert _RULES.watch_facts_from_title("Tissot PRX Blue Dial Brown Leather Strap") == \
     {"dial color": "Blue", "strap material": "Leather", "strap color": "Brown"}
 # jewellery colour from the metal ('Metal: 18K Rose Gold', or RG in the description)
-_et = _TR2.read("Earrings")
-_ec = next(c["index"] for c in _et["columns"] if _TR2.norm(c["attribute"]) == "color")
-_er = _TF2.fill({"ITEM": "", "BARCODE": "1", "ITEM_DESC": "CHOPARD ER ICE CUBE RG DIA 837008-5001"}, _et, {},
+_et = _TFILE.read_template("Earrings")
+_ec = next(c["index"] for c in _et["columns"] if _TFILE.normalize_text(c["attribute"]) == "color")
+_er = _FR.fill_by_rules({"ITEM": "", "BARCODE": "1", "ITEM_DESC": "CHOPARD ER ICE CUBE RG DIA 837008-5001"}, _et, {},
                 [{"url": "https://x.com/837008-5001", "title": "Ice Cube 837008-5001", "description": "",
                   "facts": [("Metal", "18K Rose Gold")]}])
 assert _er["values"][_ec]["value"] == "Rose Gold", _er["values"].get(_ec)
 # compulsory cells left empty are highlighted (+ a comment) in the written template
-import template_writer as _TW2, openpyxl as _ox  # noqa: E402
-_wp = _TW2.write_template("Earrings", [_er], out_dir=tmp / "tplhl")
+import openpyxl as _ox  # noqa: E402
+_wp = _WF.write_template("Earrings", [_er], out_dir=tmp / "tplhl")
 _ws = _ox.load_workbook(_wp).worksheets[0]
-_req = [c["index"] for c in _TR2.required_columns(_et)]
-import template_prompts as _TPx  # noqa: E402
+_req = [c["index"] for c in _TFILE.required_columns(_et)]
+from template_filling import prompt_files as _PFILES  # noqa: E402
 _colx = {c["index"]: c for c in _et["columns"]}
-_emp = [i for i in _req if i not in _er["values"] and _TPx.fill_mode(_et, _colx[i]) != "never"]
+_emp = [i for i in _req if i not in _er["values"] and _PFILES.fill_mode(_et, _colx[i]) != "never"]
 # 'never' columns (front face image, left empty like the DDF samples) are not highlighted
-_nev = [i for i in _req if _TPx.fill_mode(_et, _colx[i]) == "never"]
+_nev = [i for i in _req if _PFILES.fill_mode(_et, _colx[i]) == "never"]
 assert _nev and all(_ws.cell(_et["first_data_row"], i).fill.fill_type is None for i in _nev)
 assert _emp and all(_ws.cell(_et["first_data_row"], i).fill.start_color.rgb.endswith("FFC7CE") for i in _emp)
 assert all(_ws.cell(_et["first_data_row"], i).fill.fill_type is None for i in _req if i in _er["values"])
@@ -1410,18 +1409,18 @@ def _post(url, json=None, headers=None, timeout=None):
     if k == "gsk_one":
         return _R(429, {"error": {"message": "Rate limit reached on tokens per day (TPD)"}})
     return _R(200, {"choices": [{"message": {"content": '{"fields": {}}'}}], "usage": {"prompt_tokens": 5}})
-_saved_keys, _saved_post = _TL2.groq_keys, _TL2.requests.post
-_TL2.groq_keys = lambda: ["gsk_one", "gsk_two"]; _TL2.requests.post = _post
-_TL2._dead_keys.clear(); _TL2._groq_off = ""
-assert _TL2.ask_groq("p", []) == {"fields": {}} and _used == ["gsk_one", "gsk_two"]
-assert _TL2.ask_groq("p", []) == {"fields": {}} and _used[-1] == "gsk_two"      # the used-up key is not tried again
-_TL2._dead_keys["gsk_two"] = "daily limit"
+_saved_keys, _saved_post = _MP.groq_keys, _MP.requests.post
+_MP.groq_keys = lambda: ["gsk_one", "gsk_two"]; _MP.requests.post = _post
+_MP.dead_groq_keys.clear(); _MP.groq_stopped_why = ""
+assert _MP.ask_groq("p", []) == {"fields": {}} and _used == ["gsk_one", "gsk_two"]
+assert _MP.ask_groq("p", []) == {"fields": {}} and _used[-1] == "gsk_two"      # the used-up key is not tried again
+_MP.dead_groq_keys["gsk_two"] = "daily limit"
 try:
-    _TL2.ask_groq("p", []); raise AssertionError("all keys used up: Groq must stop")
+    _MP.ask_groq("p", []); raise AssertionError("all keys used up: Groq must stop")
 except RuntimeError as _e:
     assert "used up" in str(_e)
-_TL2.groq_keys, _TL2.requests.post = _saved_keys, _saved_post
-_TL2._dead_keys.clear(); _TL2._groq_off = ""
+_MP.groq_keys, _MP.requests.post = _saved_keys, _saved_post
+_MP.dead_groq_keys.clear(); _MP.groq_stopped_why = ""
 # Groq used up -> the SAME one request goes to Gemini (the backup); its answer passes the same checks
 _calls = []
 def _groq_down(prompt, cols):
@@ -1431,7 +1430,7 @@ def _gem(prompt, cols):
     return {"fields": {"Dial Color": {"value": "Blue", "line": 2}, "Strap Color": {"value": "Red", "line": 2}}}
 _gp = {"_KEY": "gm1", "BARCODE": "4894138722999", "ITEM_DESC": "ALBA MQ AJ6299X1"}
 _gres = {"values": {}, "notes": []}
-_TL2.fill_missing(_gp, _wt, [{"url": "https://s.com/aj6299x1", "title": "Alba AJ6299X1",
+_FM.fill_empty_columns_with_models(_gp, _wt, [{"url": "https://s.com/aj6299x1", "title": "Alba AJ6299X1",
                               "description": "", "facts": [("Dial color", "Blue")]}],
                   _gres, None, ["groq"], ask={"groq": _groq_down, "gemini": _gem})
 assert _calls == ["groq", "gemini"], _calls                                         # one try each, never both answers
@@ -1440,7 +1439,7 @@ _sc = next(c["index"] for c in _wt["columns"] if c["attribute"] == "Strap Color"
 assert _gres["values"][_dc]["method"] == "llm-gemini" and _gres["values"][_dc]["value"] == "Blue"
 assert _sc not in _gres["values"]                                                   # 'Dial color' line is not the strap
 # prompt log: every call saved as a readable file + an index row; never a key value
-_plog = _TL2._prompt_log_dir()
+_plog = _PL.prompt_log_folder()
 assert str(_plog).startswith(str(config.LOG_DIR)), _plog                           # sandbox, not the real output
 _pf = [f for f in _plog.glob("*.txt") if "4894138722999" in f.name]
 assert _pf, list(_plog.glob("*"))
@@ -1453,60 +1452,59 @@ assert (_plog / "prompts_index.csv").read_text(encoding="utf-8-sig").splitlines(
 assert "===== PROMPT FILE data/template_prompts/Watches.py (PROMPT_VERSION 1)" in _pt   # which prompt file was used
 
 # ---- per-template prompt files (data/template_prompts/<Template>.py): every column, the template's OWN codes
-import template_prompts as _TP  # noqa: E402
 import importlib.util as _ilu2  # noqa: E402
 _mk_spec = _ilu2.spec_from_file_location("mk_prompts", ROOT / "tools" / "make_template_prompts.py")
 _MK = _ilu2.module_from_spec(_mk_spec); _mk_spec.loader.exec_module(_MK)
-_wf = _TP.load("Watches")
+_wf = _PFILES.load_prompt_file("Watches")
 assert list(_wf["COLUMNS"]) == [c["header"] for c in _wt["columns"]]                 # one entry per column, in order
 assert _MK.check("Watches") == [] and _MK.check("Vehicle Magnets") == [] and _MK.check("Earrings") == []
 _wg = next(c for c in _wt["columns"] if c["attribute"] == "Gender")
 _eg = next(c for c in _et["columns"] if c["attribute"] == "Gender")
-assert _TP.entry(_wt, _wg)["values"]["Men's"] == "1414" and _TP.entry(_et, _eg)["values"]["Men"] == "22517"
-assert "1414" not in str(_TP.entry(_et, _eg)) and "22517" not in str(_TP.entry(_wt, _wg))   # never mixed
-assert _TP.fill_mode(_wt, next(c for c in _wt["columns"] if c["attribute"] == "Product ID")) == "never"
+assert _PFILES.column_entry(_wt, _wg)["values"]["Men's"] == "1414" and _PFILES.column_entry(_et, _eg)["values"]["Men"] == "22517"
+assert "1414" not in str(_PFILES.column_entry(_et, _eg)) and "22517" not in str(_PFILES.column_entry(_wt, _wg))   # never mixed
+assert _PFILES.fill_mode(_wt, next(c for c in _wt["columns"] if c["attribute"] == "Product ID")) == "never"
 # the prompt: the asked columns' instructions + labels, never codes; without the template: as before
 _fin = next(c for c in _wt["columns"] if c["attribute"] == "Dial Finish")
-_pr_t = _TL2.build_prompt({"ITEM_DESC": "X"}, [_wg, _fin], "[1] a", [], tpl=_wt)
+_pr_t = _FM.build_prompt({"ITEM_DESC": "X"}, [_wg, _fin], "[1] a", [], template=_wt)
 assert "who it is for, as stated" in _pr_t and "Men's" in _pr_t and "1414" not in _pr_t and "Case Size" not in _pr_t
-assert "who it is for" not in _TL2.build_prompt({"ITEM_DESC": "X"}, [_wg, _fin], "[1] a", [])
+assert "who it is for" not in _FM.build_prompt({"ITEM_DESC": "X"}, [_wg, _fin], "[1] a", [])
 # saved answers keep their key (PROMPT_VERSION 1); a bumped version asks again
 import hashlib as _hl3  # noqa: E402
-assert _TL2._cache_key("groq", "m", "P", 1) == "tpl|" + _hl3.sha1("groq|m|P".encode()).hexdigest()
-assert _TL2._cache_key("groq", "m", "P", 2) != _TL2._cache_key("groq", "m", "P", 1)
+assert _FM.saved_answer_key("groq", "m", "P", 1) == "tpl|" + _hl3.sha1("groq|m|P".encode()).hexdigest()
+assert _FM.saved_answer_key("groq", "m", "P", 2) != _FM.saved_answer_key("groq", "m", "P", 1)
 # the generated files ask exactly the columns asked before them (no paid re-asking)
 for _tn in ("Watches", "Earrings", "Perfume & Cologne"):
-    _tt = _TR2.read(_tn)
-    _with = {pv: [c["header"] for c in _TL2._ask_columns(_tt, pv)] for pv in ("groq", "local")}
-    config.TEMPLATE_PROMPTS_ENABLED = False; _TP.load.cache_clear()
-    _without = {pv: [c["header"] for c in _TL2._ask_columns(_tt, pv)] for pv in ("groq", "local")}
-    config.TEMPLATE_PROMPTS_ENABLED = True; _TP.load.cache_clear()
+    _tt = _TFILE.read_template(_tn)
+    _with = {pv: [c["header"] for c in _FM.columns_to_ask(_tt, pv)] for pv in ("groq", "local")}
+    config.TEMPLATE_PROMPTS_ENABLED = False; _PFILES.load_prompt_file.cache_clear()
+    _without = {pv: [c["header"] for c in _FM.columns_to_ask(_tt, pv)] for pv in ("groq", "local")}
+    config.TEMPLATE_PROMPTS_ENABLED = True; _PFILES.load_prompt_file.cache_clear()
     assert _with == _without, _tn
 # tokens: an optional column is asked only when the page mentions it; compulsory always; prompt capped
 _lug = next(c for c in _wt["columns"] if c["attribute"] == "Lug Width Value")
-_rel = _TL2._relevant_columns([_wg, _lug], "[1] Dial colour: blue\n[2] Gender: men")
+_rel = _FM.columns_the_pages_mention([_wg, _lug], "[1] Dial colour: blue\n[2] Gender: men")
 assert _wg in _rel and _lug not in _rel
-assert _lug in _TL2._relevant_columns([_wg, _lug], "[1] Lug width: 20 mm")
-_ct = _TR2.read("Candy & Chocolate")
-_many = [c for c in _TL2._ask_columns(_ct, "groq")]
+assert _lug in _FM.columns_the_pages_mention([_wg, _lug], "[1] Lug width: 20 mm")
+_ct = _TFILE.read_template("Candy & Chocolate")
+_many = [c for c in _FM.columns_to_ask(_ct, "groq")]
 config.TEMPLATE_PROMPT_MAX_TOKENS = 600
-_fit = _TL2._fit_budget({"ITEM_DESC": "X"}, _many, "[1] x", [], _ct)
-assert len(_TL2.build_prompt({"ITEM_DESC": "X"}, _fit, "[1] x", [], tpl=_ct)) // 4 <= 600 or all(c["required"] for c in _fit)
+_fit = _FM.fit_token_budget({"ITEM_DESC": "X"}, _many, "[1] x", [], _ct)
+assert len(_FM.build_prompt({"ITEM_DESC": "X"}, _fit, "[1] x", [], template=_ct)) // 4 <= 600 or all(c["required"] for c in _fit)
 assert all(c in _fit for c in _many if c["required"])                              # compulsory never dropped
 config.TEMPLATE_PROMPT_MAX_TOKENS = 2500
 # a column's extra 'check' can only reject
-_saved_load = _TP.load
-_TP.load = lambda name: {"COLUMNS": {_fin["header"]: {"fill": "model", "check": {"not_words": ["Dial"]}}}}
-assert _TP.extra_check(_wt, _fin, "Sunray Dial", "") != "" and _TP.extra_check(_wt, _fin, "Sunray", "") == ""
-_TP.load = _saved_load
+_saved_load = _PFILES.load_prompt_file
+_PFILES.load_prompt_file = lambda name: {"COLUMNS": {_fin["header"]: {"fill": "model", "check": {"not_words": ["Dial"]}}}}
+assert _PFILES.extra_check(_wt, _fin, "Sunray Dial", "") != "" and _PFILES.extra_check(_wt, _fin, "Sunray", "") == ""
+_PFILES.load_prompt_file = _saved_load
 # clean product title in the template's order (Watches: brand gender line dial specs ref colour)
-import template_title as _TT  # noqa: E402
-_tw = _TT.build_title({"ITEM_DESC": "CASIO MQ EDIFICE ANLG 48.2MM BLK ECB-2200RC-1A3DF"}, _wt,
+from template_filling import product_title as _TITLE  # noqa: E402
+_tw = _TITLE.build_title({"ITEM_DESC": "CASIO MQ EDIFICE ANLG 48.2MM BLK ECB-2200RC-1A3DF"}, _wt,
                       {_wg["index"]: {"value": "Men's"}, next(c for c in _wt["columns"] if c["attribute"] == "brand name")["index"]: {"value": "Casio"}})
 assert _tw == "Casio Mens Edifice Analog 48.2mm ECB-2200RC-1A3DF Black", _tw
-assert _TT.build_title({"ITEM_DESC": "ESTEE LAUDER WHITE LINEN LEGACY EDP 100ML G3XY01"}, _TR2.read("Perfume & Cologne"), {}) \
+assert _TITLE.build_title({"ITEM_DESC": "ESTEE LAUDER WHITE LINEN LEGACY EDP 100ML G3XY01"}, _TFILE.read_template("Perfume & Cologne"), {}) \
     .endswith("White Linen Legacy Eau de Parfum 100ml G3XY01")                    # colour words of a name stay in the name
-assert _TT.derive_order([("Longines Mens Automatic Spirit Flyback Blue Dial 42mm Steel L38214936 Grey",
+assert _TITLE.derive_order([("Longines Mens Automatic Spirit Flyback Blue Dial 42mm Steel L38214936 Grey",
                           {"brand name": "Longines", "model number": "L38214936", "gender": "Men's"})], "Watches")["order"][:4] \
     == ["brand", "gender", "line", "dial"]
 
