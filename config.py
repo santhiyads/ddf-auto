@@ -50,6 +50,12 @@ REDO_PASS_FILE = CACHE_DIR / "redo_unverified_pass.json"   # start time of the o
 TYPE_CHUNK_DELAY = (0.03, 0.09) # pause between typed chunks
 CONSENT_BUTTON_TEXTS = ["reject all", "accept all", "i agree", "accept"]
 
+# ---- Language and region of every search and website: Indian English (one place for all)
+SEARCH_LANGUAGE = "en-IN"       # Chrome's language + the language every website is asked for
+SEARCH_COUNTRY = "IN"           # Google results for India (gl=IN)
+ACCEPT_LANGUAGE = "en-IN,en;q=0.9"   # sent with every page / image download (sites then serve English)
+ECOSIA_MARKET = "en-in"         # Ecosia region cookie set before each search; None = Ecosia chooses
+
 # ---- Ecosia (direct search-URL technique; raw SERP HTML is cached for offline re-parsing)
 ECOSIA_SEARCH_URL = "https://www.ecosia.org/search?q="
 ECOSIA_WAIT_SECONDS = 40        # wait for the results page to render
@@ -86,7 +92,7 @@ ECOSIA_PAGES_PER_QUERY = 3      # pages opened per Ecosia query (so the barcode 
 ECOSIA_MAX_PAGES = 12           # pages opened by all Ecosia queries together (cached plain HTTP: cheap)
 GOOGLE_MAX_QUERIES = 2          # queries Google gets when Ecosia's answer is not good enough
 GOOGLE_DIRECT_URL = True        # open google.com/search?q=... directly (typing into Google's new
-GOOGLE_SEARCH_URL = "https://www.google.com/search?hl=en&q="   # home page often did not submit)
+GOOGLE_SEARCH_URL = f"https://www.google.com/search?hl=en&gl={SEARCH_COUNTRY}&q="   # home page often did not submit)
 REVIEW_RESCUE = True            # product only REVIEW / LIKELY / not found after Ecosia + Google:
 RESCUE_SITE_QUERIES = 1         # second chance may add this many '<name> site:<trusted shop>' searches
 RESCUE_MAX_SEARCHES = 3         # run up to this many of the searches that were skipped, open only
@@ -339,12 +345,12 @@ USER_AGENT = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
               "(KHTML, like Gecko) Chrome/124.0 Safari/537.36")
 PAGE_HEADERS = {
     "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8",
-    "Accept-Language": "en-US,en;q=0.9",
+    "Accept-Language": ACCEPT_LANGUAGE,
     "Upgrade-Insecure-Requests": "1",
 }
 IMAGE_HEADERS = {
     "Accept": "image/webp,image/jpeg,image/png,image/*;q=0.8,*/*;q=0.5",   # no AVIF: hard to use downstream
-    "Accept-Language": "en-US,en;q=0.9",
+    "Accept-Language": ACCEPT_LANGUAGE,
 }
 IMAGE_FETCH_DELAY = (0.3, 1.2)  # random pause (s) before each image download
 # How photos are written to output\images: "png" = every photo as a lossless PNG (EXIF rotation
