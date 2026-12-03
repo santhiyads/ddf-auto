@@ -79,19 +79,18 @@ def information_score(product, template, page, evidence, url) -> int:
             score += 1
     score += bool(evidence.get("product_cards"))
     score += bool(evidence.get("barcode_match"))
-    host = urlparse(url).netloc.lower().removeprefix("www.")
-    if any(host == d or host.endswith("." + d) for d in brand_websites.official_domains(product.get("ITEM_DESC", ""))):
-        score += 1
+    if brand_websites.is_brand_host(url, product.get("ITEM_DESC", "")):
+        score += config.INFO_BRAND_SITE_BONUS      # the brand's own page: the first trusted source
     return score
 
 
 def collect_information_pages(product, saved_record, cache, fetch=True) -> dict:
     """Find, check, score and save the best information pages of one product. Returns the record."""
-    from image_search.page_images import fetch_page, page_evidence
+    from image_search.page_images import fetch_page
     template = read_template(product["DDF_TEMPLATE"]) if product.get("DDF_TEMPLATE") else None
     tried, kept, notes = 0, [], []
     for url in candidate_urls(saved_record):
-        if tried >= config.INFO_MAX_FETCH:
+        if tried >= config.INFO_MAX_FETCH_BY_TEMPLATE.get(product.get("DDF_TEMPLATE"), config.INFO_MAX_FETCH):
             break
         html = cache.get_page(url)
         if html is None:
@@ -102,23 +101,15 @@ def collect_information_pages(product, saved_record, cache, fetch=True) -> dict:
         if not html:
             notes.append(f"not fetched: {url[:90]}")
             continue
-        why = why_page_is_not_this_product(product, html, url)
+        page, why = checked_page(product, template, url, html)
         if why:
             notes.append(f"not this product ({why}): {url[:90]}")
             continue
-        page = read_page_facts(html, url)
-        evidence = page_evidence(html, product.get("BARCODE", ""), product.get("ITEM_DESC", ""), url)
-        score = information_score(product, template, page, evidence, url) if template else 0
-        identity = "barcode" if evidence.get("barcode_match") else "model" if evidence.get("model_match") else "name"
-        site = urlparse(url).netloc.lower().removeprefix("www.")
-        kept.append({"url": url, "site": site, "identity": identity, "info_score": score,
-                     "title": page["title"][:200], "facts": page["facts"][:80],
-                     "description": marketing_text(page["description"]) or page["description"][:1500],
-                     "gtins": evidence.get("page_gtins", [])})
+        kept.append(page)
         good = [k for k in kept if k["info_score"] >= config.INFO_MIN_SCORE]
-        if len({k["site"] for k in good}) >= config.INFO_PAGES:
+        if len({k["site"] for k in good}) >= pages_wanted(product):
             break
-    chosen = _best_pages_one_per_site(kept)
+    chosen = _best_pages_one_per_site(kept, pages_wanted(product))
     record = {"key": product.get("_KEY", ""), "barcode": product.get("BARCODE", ""), "item": product.get("ITEM", ""),
               "desc": product.get("ITEM_DESC", ""), "template": product.get("DDF_TEMPLATE", ""),
               "collected_at": time.strftime("%Y-%m-%d %H:%M"), "pages_tried": tried,
@@ -130,7 +121,30 @@ def collect_information_pages(product, saved_record, cache, fetch=True) -> dict:
     return record
 
 
-def _best_pages_one_per_site(kept) -> list:
+def pages_wanted(product) -> int:
+    """Information pages kept for this product's template (INFO_PAGES_BY_TEMPLATE, else INFO_PAGES)."""
+    return config.INFO_PAGES_BY_TEMPLATE.get(product.get("DDF_TEMPLATE"), config.INFO_PAGES)
+
+
+def checked_page(product, template, url, html):
+    """(page record, '') for a page of THIS product - the same identity gate as the images - or
+    (None, why not). The record: site, identity proof, information score, title, facts, description."""
+    from image_search.page_images import page_evidence
+    why = why_page_is_not_this_product(product, html, url)
+    if why:
+        return None, why
+    page = read_page_facts(html, url)
+    evidence = page_evidence(html, product.get("BARCODE", ""), product.get("ITEM_DESC", ""), url)
+    score = information_score(product, template, page, evidence, url) if template else 0
+    identity = "barcode" if evidence.get("barcode_match") else "model" if evidence.get("model_match") else "name"
+    site = urlparse(url).netloc.lower().removeprefix("www.")
+    return {"url": url, "site": site, "identity": identity, "info_score": score,
+            "title": page["title"][:200], "facts": page["facts"][:80],
+            "description": marketing_text(page["description"]) or page["description"][:1500],
+            "gtins": evidence.get("page_gtins", [])}, ""
+
+
+def _best_pages_one_per_site(kept, wanted=None) -> list:
     """Best pages, one per site first (a second page of the same shop only fills a free place)."""
     kept.sort(key=lambda k: -k["info_score"])
     chosen, sites = [], set()
@@ -139,4 +153,4 @@ def _best_pages_one_per_site(kept) -> list:
             chosen.append(page)
             sites.add(page["site"])
     chosen += [k for k in kept if k not in chosen]
-    return chosen[:config.INFO_PAGES]
+    return chosen[:wanted or config.INFO_PAGES]
