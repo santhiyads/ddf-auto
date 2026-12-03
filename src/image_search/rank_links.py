@@ -4,7 +4,7 @@ from urllib.parse import urlparse, urlunparse, parse_qsl, urlencode
 
 import config
 from search_queries.barcode_numbers import barcode_variants
-from search_queries.brand_websites import trusted_domains
+from search_queries.brand_websites import is_brand_host, trusted_domains
 from search_queries.item_description import brand_forms, compact, desc_tokens, model_codes, size_check, size_info, variant_check, variant_info
 
 JUNK_DOMAINS = ("facebook.", "instagram.", "twitter.", "x.com", "youtube.", "youtu.be",
@@ -115,9 +115,17 @@ def rank_results(results, barcode, desc) -> list:
         r = dict(r)
         sc, off, tr = _score(r, barcodes, brand, toks, codes, trusted, si, vi)
         ev = r.pop("_evidence", 0.0)
+        listing = is_listing_url(r["url"])
+        # the brand's own page of THIS product (our model code / barcode in its title, snippet or URL):
+        # the first trusted source - ranked and opened before every shop (BRAND_SITE_FIRST)
+        text = f'{r.get("title", "")} {r.get("snippet", "")} {r["url"]}'.upper()
+        proof = (bool(codes) and any(compact(c) in compact(text) for c in codes)) \
+            or any(b in text for b in barcodes if len(b) >= 8)
+        brand_page = bool(config.BRAND_SITE_FIRST and sc > 0 and proof and not listing
+                          and is_brand_host(r["url"], desc))
         out.append({**r, "relevance": round(sc, 3), "evidence": ev, "is_official": off,
-                    "is_trusted": tr, "is_listing": is_listing_url(r["url"])})
-    return sorted(out, key=lambda x: (x["relevance"], x["is_trusted"], x["is_official"]),
+                    "is_trusted": tr, "is_listing": listing, "is_brand_page": brand_page})
+    return sorted(out, key=lambda x: (x["is_brand_page"], x["relevance"], x["is_trusted"], x["is_official"]),
                   reverse=True)
 
 

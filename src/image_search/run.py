@@ -12,6 +12,7 @@ from collections import Counter
 from datetime import datetime
 from pathlib import Path
 import config
+from search_queries import brand_site_learning
 from nopecha_client import NoPechaClient
 from image_search.brand_sites import BrandSiteResting
 from storage.cache import Cache
@@ -387,6 +388,7 @@ def main():
     finally:
         if not args.search_only:
             write_report(df, cache)
+        brand_site_learning.flush_pending()       # brand sites that waited for the Excel file
         app.close()
         mins = (time.time() - run_t0) / 60
         log.info("=== RUN SUMMARY: %d product(s) finished in %.1f min (%.1f min per product)",

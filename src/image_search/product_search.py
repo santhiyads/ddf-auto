@@ -12,7 +12,7 @@ from storage.report import empty_record
 from image_search.verify_image import STATUS_RANK, OllamaVerifier
 from image_search.ollama import OllamaVision
 from search_queries.item_shorthand import category_of
-from search_queries import category_search, ddf_classify
+from search_queries import brand_site_learning, category_search, ddf_classify
 from search_queries.barcode_numbers import search_barcode
 from search_queries.item_description import size_info, size_label, variant_info
 from search_queries.query_list import build_queries, site_queries
@@ -139,7 +139,9 @@ class App(PageScan):
     def rank(p, found):
         """rank_results + the category's section-7 rules (data/CATEGORY_SEARCH_RULES.py):
         results that break them are pushed to the bottom."""
-        return category_search.apply_exclusions(rank_results(found, p["BARCODE"], p["ITEM_DESC"]), p)
+        ranked = category_search.apply_exclusions(rank_results(found, p["BARCODE"], p["ITEM_DESC"]), p)
+        brand_site_learning.learn_from_results(p, ranked)     # a brand site not in the file yet is added
+        return ranked
 
     @staticmethod
     def rec_rank(rec):

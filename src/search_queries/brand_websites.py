@@ -71,3 +71,47 @@ def trusted_domains(desc: str) -> list:
     doms += [d for d in td.get(brand, []) if d not in doms]
     doms += [d for d in config.GLOBAL_TRUSTED if d not in doms]
     return doms
+
+
+# ---------------------------------------------------------------- is this link on the brand's own site?
+SECOND_LEVEL = {"co", "com", "net", "org", "ac", "gov", "edu", "ne", "or"}   # example.co.uk, example.com.au
+
+
+def registrable_domain(host: str) -> str:
+    """'shop.casio.com' -> 'casio.com', 'www.tissotwatches.co.uk' -> 'tissotwatches.co.uk'."""
+    labels = [x for x in str(host or "").lower().removeprefix("www.").split(".") if x]
+    if len(labels) >= 3 and labels[-2] in SECOND_LEVEL and len(labels[-1]) == 2:
+        return ".".join(labels[-3:])
+    return ".".join(labels[-2:])
+
+
+def brand_keys(desc: str) -> list:
+    """The brand written as a site name would write it: 'TAG HEUER' -> 'tagheuer'."""
+    keys = []
+    for b in item_description.brand_forms(desc):
+        k = _brand_key(b)
+        if len(k) >= 3 and k not in keys:
+            keys.append(k)
+    return keys
+
+
+def named_after_brand(host: str, desc: str) -> bool:
+    """The site's own name is the brand, alone or with a plain word: tissotwatches.com, tagheuer.com,
+    orient-watch.com, omegawatches.com - not a shop that sells it (watches-of-switzerland.com,
+    casio-dubai.ae: config.BRAND_DOMAIN_WORDS lists the plain words)."""
+    domain = registrable_domain(host)
+    name = re.sub(r"[^a-z0-9]", "", domain.split(".")[0])
+    return any(name == k or (name.startswith(k) and name[len(k):] in config.BRAND_DOMAIN_WORDS)
+               or (name.endswith(k) and name[:-len(k)] in config.BRAND_DOMAIN_PREFIXES)
+               for k in brand_keys(desc))
+
+
+def is_brand_host(url: str, desc: str) -> bool:
+    """The link is on the brand's own site: a domain of the official-sites file (or a sub-domain of
+    one), or a site named after the brand (named_after_brand)."""
+    host = urlparse(url or "").netloc.lower().removeprefix("www.")
+    if not host:
+        return False
+    if any(host == d or host.endswith("." + d) for d in official_domains(desc)):
+        return True
+    return named_after_brand(host, desc)

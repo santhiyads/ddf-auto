@@ -199,6 +199,20 @@ OFFICIAL_SITES_FILE = BASE_DIR / "data" / "Official_Brand_Worldwide_Websites.xls
 GLOBAL_TRUSTED = []             # trusted for EVERY brand - keep empty: a shop trusted for all brands
                                 # would also boost its pages of other, similar products
 MAX_SITE_QUERIES = 0            # site:<official domain> searches per product; 0 = off (user: Ecosia + Google only)
+# ---- Brand site first (2026-12-04). The brand's own site is the first trusted source:
+#  - the search right after the barcode is '<model code> site:<brand site>' (site known) or
+#    '<brand> <model code> official site' (not known yet) - search_queries/category_search.py
+#  - a brand-site page that shows our model code / barcode is ranked (and opened) first
+#  - a brand site found that way but missing from OFFICIAL_SITES_FILE is added to it (column C
+#    'Added' says when and from which page) - search_queries/brand_site_learning.py
+BRAND_SITE_FIRST = True
+BRAND_SITE_LEARN = True
+# a site counts as the brand's own when its name is the brand alone or the brand + one of these
+# words (tissotwatches.com, orient-watch.com) - never a shop name (watches-of-switzerland.com)
+BRAND_DOMAIN_WORDS = ("", "watches", "watch", "official", "global", "group", "intl", "international",
+                      "world", "usa", "us", "uk", "india", "me", "middleeast", "arabia", "time")
+BRAND_DOMAIN_PREFIXES = ("the",)    # thebrand.com
+BRAND_SITES_PENDING_FILE = CACHE_DIR / "brand_sites_to_add.json"   # rows waiting while the Excel file is open
 
 # ---- Brand websites looked up directly by model code (no search engine) - src/brand_sites.py
 # Tried BEFORE Ecosia/Google. Only sites that answered plain requests in the probe are listed.
