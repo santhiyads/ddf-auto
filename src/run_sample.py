@@ -207,7 +207,7 @@ def main():
     ap.add_argument("--total", type=int, default=100, help="products in the sample (default 100)")
     ap.add_argument("--input", default=str(config.INPUT_FILE))
     ap.add_argument("--no-search", action="store_true", help="no image search: fill from saved data only")
-    ap.add_argument("--llm", default="local,groq", help='"local,groq", "local", "groq" or "" (rules only)')
+    ap.add_argument("--llm", default=config.TEMPLATE_LLM, help='"local,groq", "local", "groq" or "" (rules only)')
     ap.add_argument("--keys", help="rerun exactly the products listed in this file (e.g. an old products.txt)")
     ap.add_argument("--out", help="results folder (default output\\sample_<date_time>)")
     args = ap.parse_args()
