@@ -28,7 +28,9 @@ class BrowserSession:
     def __init__(self):
         self.driver = None
 
-    _ARGS = ("--start-maximized", "--lang=en-US", "--no-first-run", "--no-default-browser-check")
+    # language of Chrome and of every website it opens: config.SEARCH_LANGUAGE (Indian English)
+    _ARGS = ("--start-maximized", f"--lang={config.SEARCH_LANGUAGE}",
+             f"--accept-lang={config.SEARCH_LANGUAGE},en", "--no-first-run", "--no-default-browser-check")
 
     def start(self):
         """Visible Chrome with the persistent profile. undetected-chromedriver hides Selenium's

@@ -32,7 +32,7 @@ def resolve_google_link(url: str) -> str:
         time.sleep(random.uniform(0.2, 0.6))
         r = requests.get(url, allow_redirects=False, timeout=config.HTTP_TIMEOUT,
                          headers={"User-Agent": config.USER_AGENT,
-                                  "Accept-Language": "en-US,en;q=0.9"})
+                                  "Accept-Language": config.ACCEPT_LANGUAGE})
         loc = r.headers.get("Location", "")
         return loc if loc.startswith("http") and "google." not in urlparse(loc).netloc else ""
     except requests.RequestException as e:
@@ -70,7 +70,7 @@ def parse_google_html(page_html: str) -> list:
 
 class GoogleSearch(BaseSearch):
     name = "google"
-    home_url = "https://www.google.com/?hl=en"
+    home_url = f"https://www.google.com/?hl=en&gl={config.SEARCH_COUNTRY}"
     own_hosts = ("google.", "gstatic.com", "googleusercontent.com")
     input_selectors = ('textarea[name="q"]', 'input[name="q"]')
     blocked_url_markers = ("/sorry/", "sorry/index", "captcha")

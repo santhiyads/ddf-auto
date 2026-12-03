@@ -154,6 +154,18 @@ class EcosiaSearch(BaseSearch):
             log.debug("[ecosia] could not clear cookies: %s", e)
             return 0
 
+    def _set_region(self):
+        """Ecosia's region (config.ECOSIA_MARKET, 'en-in' = India, English) in its settings cookie,
+        set again after the cookies are cleared - otherwise Ecosia picks a region itself."""
+        if not config.ECOSIA_MARKET:
+            return
+        try:
+            self.driver.execute_cdp_cmd("Network.setCookie", {
+                "name": "ECFG", "value": f"mc={config.ECOSIA_MARKET}:l=en", "domain": ".ecosia.org",
+                "path": "/", "secure": True})
+        except Exception as e:
+            log.debug("[ecosia] could not set the region cookie: %s", e)
+
     def _attempt(self, query):
         """Open the results (typed like a human, or the direct search URL) and wait (up to
         ECOSIA_WAIT_SECONDS) for them. An interstitial that clears by itself is waited through
@@ -162,6 +174,7 @@ class EcosiaSearch(BaseSearch):
         d = self.driver
         if getattr(config, "ECOSIA_CLEAR_COOKIES", True):
             self._clear_cookies()
+        self._set_region()
         mode = self._open_results(query)
         start = time.time()
         deadline = start + config.ECOSIA_WAIT_SECONDS
@@ -180,6 +193,10 @@ class EcosiaSearch(BaseSearch):
                 path = html_path(query)
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_text(page, encoding="utf-8")
+                market = re.search(r'"market":"([a-z]{2}-[a-z]{2})"', page)
+                if config.ECOSIA_MARKET and market and market.group(1) != config.ECOSIA_MARKET:
+                    log.warning("[ecosia] results are for region %s, not %s (ECOSIA_MARKET)",
+                                market.group(1), config.ECOSIA_MARKET)
                 results = parse_ecosia_html(page)
                 if not results:                  # markup changed? use the generic JS extractor
                     results = [{k: r[k] for k in ("title", "url", "snippet")}
