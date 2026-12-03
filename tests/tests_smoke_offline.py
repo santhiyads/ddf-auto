@@ -1531,4 +1531,25 @@ import temporary_rules as _RW  # noqa: E402
 assert _RW.is_wine_classification_only("AOP (AOC)") and not _RW.is_wine_classification_only("Pauillac AOC")
 print("spec lists ok")
 
+# ---- non-English source lines are translated (fake Groq), numbers must survive, originals kept as evidence
+from template_filling import translate_sources as _TRS  # noqa: E402
+from cache_manager import Cache as _CacheT  # noqa: E402
+_tcache = _CacheT(tmp / "translate.sqlite")
+assert _TRS.needs_translation("Warna: Hitam") and _TRS.needs_translation("لندن")
+assert not _TRS.needs_translation("Case Diameter: 41 mm") and not _TRS.needs_translation("Sauvignon Blanc, Pinot Noir")
+_asked = []
+def _fake_translate(prompt, cols):
+    _asked.append(prompt)
+    return {"lines": ["Colour: Black", "Size: 41 mm", "Alcohol: 12%"]}   # the last one changed 14 -> 12
+_tr = _TRS.translate_lines(["Warna: Hitam", "Ukuran: 41 mm", "Alkoholgehalt: 14", "Case: Round"], _tcache, _fake_translate)
+assert _tr == {"Warna: Hitam": "Colour: Black", "Ukuran: 41 mm": "Size: 41 mm"}, _tr   # 14 -> 12 refused
+assert "Case: Round" not in _asked[0]                                                      # English lines not sent
+assert _TRS.translate_lines(["Warna: Hitam"], _tcache, None) == {"Warna: Hitam": "Colour: Black"}  # saved: no call
+_blocks, _orig = _FM._in_english(["jamtangan.com | Jam Tangan Pria Alba", "Warna: Hitam", "Case: Round"], {0}, _tcache,
+                                 lambda p, c: {"lines": ["Men's Watch Alba"]})
+assert _blocks == ["jamtangan.com | Men's Watch Alba", "Colour: Black", "Case: Round"] and _orig == {
+    1: "jamtangan.com | Jam Tangan Pria Alba", 2: "Warna: Hitam"}, (_blocks, _orig)
+_tcache.db.close()
+print("translation ok")
+
 print("SMOKE PASSED")
