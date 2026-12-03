@@ -2,190 +2,9 @@
  "input": "DDF_1000_Product_Input_Text_Barcodes.xlsx",
  "llm_misses": [
   {
-   "columns": [
-    "country of origin",
-    "Watch Case",
-    "Dial Finish",
-    "Strap Color",
-    "Strap Material",
-    "Case Color",
-    "Case Finish",
-    "Top Ring Material",
-    "Model Year",
-    "Shock Resistance",
-    "Water Resistant",
-    "Water Resistance Value",
-    "Water Proof",
-    "Other Complications",
-    "Time Zone"
-   ],
-   "prompt_start": "Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value \"\".\nline = the number [n] of the source line that states the value. 'one of' -> that exact value.\nNumber",
-   "provider": "groq"
-  },
-  {
-   "columns": [
-    "country of origin",
-    "Watch Case",
-    "Dial Finish",
-    "Strap Color",
-    "Strap Material",
-    "Case Color",
-    "Case Finish",
-    "Top Ring Material",
-    "Model Year",
-    "Shock Resistance",
-    "Water Resistant",
-    "Water Resistance Value",
-    "Water Proof",
-    "Other Complications",
-    "Time Zone"
-   ],
-   "prompt_start": "Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value \"\".\nline = the number [n] of the source line that states the value. 'one of' -> that exact value.\nNumber",
-   "provider": "gemini"
-  },
-  {
    "columns": [],
    "prompt_start": "Translate each line into English. Keep numbers, units, codes, brand, product and place names exactly as written. Translate only - never add, explain or drop anything. A line already in English stays u",
    "provider": "groq"
-  },
-  {
-   "columns": [],
-   "prompt_start": "Translate each line into English. Keep numbers, units, codes, brand, product and place names exactly as written. Translate only - never add, explain or drop anything. A line already in English stays u",
-   "provider": "groq"
-  },
-  {
-   "columns": [
-    "country of origin",
-    "Dial Finish",
-    "Case Thickness Value",
-    "Case Finish",
-    "Top Ring Material",
-    "Top Ring Color",
-    "Lifestyle",
-    "Strap Size Value",
-    "Strap Finish",
-    "Strap Type",
-    "Model Year",
-    "Shock Resistance",
-    "Water Resistant",
-    "Water Resistance Value",
-    "Water Proof",
-    "Date Display",
-    "Other Complications",
-    "Dial Function",
-    "Time Zone"
-   ],
-   "prompt_start": "Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value \"\".\nline = the number [n] of the source line that states the value. 'one of' -> that exact value.\nNumber",
-   "provider": "groq"
-  },
-  {
-   "columns": [
-    "country of origin",
-    "Dial Finish",
-    "Case Thickness Value",
-    "Case Finish",
-    "Top Ring Material",
-    "Top Ring Color",
-    "Lifestyle",
-    "Strap Size Value",
-    "Strap Finish",
-    "Strap Type",
-    "Model Year",
-    "Shock Resistance",
-    "Water Resistant",
-    "Water Resistance Value",
-    "Water Proof",
-    "Date Display",
-    "Other Complications",
-    "Dial Function",
-    "Time Zone"
-   ],
-   "prompt_start": "Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value \"\".\nline = the number [n] of the source line that states the value. 'one of' -> that exact value.\nNumber",
-   "provider": "gemini"
-  },
-  {
-   "columns": [
-    "country of origin",
-    "Processor family",
-    "Processor model",
-    "Processor cores",
-    "Internal Capacity Value",
-    "Memory (RAM) Value",
-    "Display Type",
-    "Screen Size Value",
-    "Rear Camera Value",
-    "Rear Camera (Other Feature)",
-    "Front Camera (Other Feature)",
-    "Battery Capacity Value",
-    "Brand Description",
-    "Water Resistance Value",
-    "Other Processor Details",
-    "External Capacity (Up to): Value",
-    "Multi-Touch",
-    "Front Camera Value",
-    "Retina Flash",
-    "Audio Playback Format",
-    "Audio Recording",
-    "Audio Playback",
-    "Audio Calling",
-    "Audio (Other Detail/Feature)",
-    "Video Playback Format",
-    "Standby (Up To) Value",
-    "Wireless Talk Time (Up To) Value",
-    "Wire Audio Playback (Up To) Value",
-    "Wireless Video Playback (Up To) Value",
-    "Internet Use on 3G (Up To) Value",
-    "Internet Use on 4G LTE (Up To) Value",
-    "Internet Use on WiFi (Up To) Value",
-    "Battery (Other Details)",
-    "Weight Value",
-    "Storage Type",
-    "Maximum Temperature Value"
-   ],
-   "prompt_start": "Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value \"\".\nline = the number [n] of the source line that states the value. 'one of' -> that exact value.\nNumber",
-   "provider": "groq"
-  },
-  {
-   "columns": [
-    "country of origin",
-    "Processor family",
-    "Processor model",
-    "Processor cores",
-    "Internal Capacity Value",
-    "Memory (RAM) Value",
-    "Display Type",
-    "Screen Size Value",
-    "Rear Camera Value",
-    "Rear Camera (Other Feature)",
-    "Front Camera (Other Feature)",
-    "Battery Capacity Value",
-    "Brand Description",
-    "Water Resistance Value",
-    "Other Processor Details",
-    "External Capacity (Up to): Value",
-    "Multi-Touch",
-    "Front Camera Value",
-    "Retina Flash",
-    "Audio Playback Format",
-    "Audio Recording",
-    "Audio Playback",
-    "Audio Calling",
-    "Audio (Other Detail/Feature)",
-    "Video Playback Format",
-    "Standby (Up To) Value",
-    "Wireless Talk Time (Up To) Value",
-    "Wire Audio Playback (Up To) Value",
-    "Wireless Video Playback (Up To) Value",
-    "Internet Use on 3G (Up To) Value",
-    "Internet Use on 4G LTE (Up To) Value",
-    "Internet Use on WiFi (Up To) Value",
-    "Battery (Other Details)",
-    "Weight Value",
-    "Storage Type",
-    "Maximum Temperature Value"
-   ],
-   "prompt_start": "Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value \"\".\nline = the number [n] of the source line that states the value. 'one of' -> that exact value.\nNumber",
-   "provider": "gemini"
   },
   {
    "columns": [
@@ -211,32 +30,6 @@
     "Lenght Value",
     "Height Value",
     "Weight Value"
-   ],
-   "prompt_start": "Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value \"\".\nline = the number [n] of the source line that states the value. 'one of' -> that exact value.\nNumber",
-   "provider": "gemini"
-  },
-  {
-   "columns": [
-    "country of origin",
-    "Gender",
-    "Occasions",
-    "Color",
-    "Regional Style",
-    "Stone Color",
-    "Pearl Minimum Color"
-   ],
-   "prompt_start": "Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value \"\".\nline = the number [n] of the source line that states the value. 'one of' -> that exact value.\nNumber",
-   "provider": "groq"
-  },
-  {
-   "columns": [
-    "country of origin",
-    "Gender",
-    "Occasions",
-    "Color",
-    "Regional Style",
-    "Stone Color",
-    "Pearl Minimum Color"
    ],
    "prompt_start": "Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value \"\".\nline = the number [n] of the source line that states the value. 'one of' -> that exact value.\nNumber",
    "provider": "gemini"
@@ -309,175 +102,6 @@
   },
   {
    "columns": [
-    "country of origin",
-    "Gender",
-    "Occasions",
-    "Manufacturer Name",
-    "Metal Type",
-    "Carat",
-    "Metal Stamp",
-    "Stone Cut",
-    "Stone Color",
-    "Stone Clarity",
-    "Stone Shape",
-    "Stone Weight Value",
-    "Stone Creation Method",
-    "Stone Treatment Method",
-    "Inscription",
-    "Pearl Minimum Color",
-    "Number Of Pearls",
-    "Pearl Size Value"
-   ],
-   "prompt_start": "Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value \"\".\nline = the number [n] of the source line that states the value. 'one of' -> that exact value.\nNumber",
-   "provider": "groq"
-  },
-  {
-   "columns": [
-    "country of origin",
-    "Gender",
-    "Occasions",
-    "Manufacturer Name",
-    "Metal Type",
-    "Carat",
-    "Metal Stamp",
-    "Stone Cut",
-    "Stone Color",
-    "Stone Clarity",
-    "Stone Shape",
-    "Stone Weight Value",
-    "Stone Creation Method",
-    "Stone Treatment Method",
-    "Inscription",
-    "Pearl Minimum Color",
-    "Number Of Pearls",
-    "Pearl Size Value"
-   ],
-   "prompt_start": "Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value \"\".\nline = the number [n] of the source line that states the value. 'one of' -> that exact value.\nNumber",
-   "provider": "gemini"
-  },
-  {
-   "columns": [],
-   "prompt_start": "Translate each line into English. Keep numbers, units, codes, brand, product and place names exactly as written. Translate only - never add, explain or drop anything. A line already in English stays u",
-   "provider": "groq"
-  },
-  {
-   "columns": [],
-   "prompt_start": "Translate each line into English. Keep numbers, units, codes, brand, product and place names exactly as written. Translate only - never add, explain or drop anything. A line already in English stays u",
-   "provider": "groq"
-  },
-  {
-   "columns": [
-    "country of origin",
-    "Processor family",
-    "Processor model",
-    "Processor cores",
-    "Internal Capacity Value",
-    "Memory (RAM) Value",
-    "Display Type",
-    "Rear Camera Value",
-    "Rear Camera (Other Feature)",
-    "Front Camera (Other Feature)",
-    "Battery Capacity Value",
-    "Brand Description",
-    "Water Resistance Value",
-    "System Requirements",
-    "Features",
-    "Free Apps",
-    "Other Processor Details",
-    "External Capacity (Up to): Value",
-    "Multi-Touch",
-    "Front Camera Value",
-    "Retina Flash",
-    "Audio Playback Format",
-    "Audio Recording",
-    "Audio Playback",
-    "Audio Calling",
-    "Audio (Other Detail/Feature)",
-    "WiFi (Other Details)",
-    "4G LTE (Other Details)",
-    "Bluetooth (Other Details)",
-    "Network  & Connectivity (Other Details)",
-    "4G LTE",
-    "WiFi",
-    "Video Playback Format",
-    "Video Recording",
-    "Standby (Up To) Value",
-    "Wireless Talk Time (Up To) Value",
-    "Wire Audio Playback (Up To) Value",
-    "Wireless Video Playback (Up To) Value",
-    "Internet Use on 3G (Up To) Value",
-    "Internet Use on 4G LTE (Up To) Value",
-    "Internet Use on WiFi (Up To) Value",
-    "Battery (Other Details)",
-    "Operating temperature",
-    "Non Operating Temperature",
-    "Operating altitude",
-    "Storage Type",
-    "Maximum Temperature Value"
-   ],
-   "prompt_start": "Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value \"\".\nline = the number [n] of the source line that states the value. 'one of' -> that exact value.\nNumber",
-   "provider": "groq"
-  },
-  {
-   "columns": [
-    "country of origin",
-    "Processor family",
-    "Processor model",
-    "Processor cores",
-    "Internal Capacity Value",
-    "Memory (RAM) Value",
-    "Display Type",
-    "Rear Camera Value",
-    "Rear Camera (Other Feature)",
-    "Front Camera (Other Feature)",
-    "Battery Capacity Value",
-    "Brand Description",
-    "Water Resistance Value",
-    "System Requirements",
-    "Features",
-    "Free Apps",
-    "Other Processor Details",
-    "External Capacity (Up to): Value",
-    "Multi-Touch",
-    "Front Camera Value",
-    "Retina Flash",
-    "Audio Playback Format",
-    "Audio Recording",
-    "Audio Playback",
-    "Audio Calling",
-    "Audio (Other Detail/Feature)",
-    "WiFi (Other Details)",
-    "4G LTE (Other Details)",
-    "Bluetooth (Other Details)",
-    "Network  & Connectivity (Other Details)",
-    "4G LTE",
-    "WiFi",
-    "Video Playback Format",
-    "Video Recording",
-    "Standby (Up To) Value",
-    "Wireless Talk Time (Up To) Value",
-    "Wire Audio Playback (Up To) Value",
-    "Wireless Video Playback (Up To) Value",
-    "Internet Use on 3G (Up To) Value",
-    "Internet Use on 4G LTE (Up To) Value",
-    "Internet Use on WiFi (Up To) Value",
-    "Battery (Other Details)",
-    "Operating temperature",
-    "Non Operating Temperature",
-    "Operating altitude",
-    "Storage Type",
-    "Maximum Temperature Value"
-   ],
-   "prompt_start": "Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value \"\".\nline = the number [n] of the source line that states the value. 'one of' -> that exact value.\nNumber",
-   "provider": "gemini"
-  },
-  {
-   "columns": [],
-   "prompt_start": "Translate each line into English. Keep numbers, units, codes, brand, product and place names exactly as written. Translate only - never add, explain or drop anything. A line already in English stays u",
-   "provider": "groq"
-  },
-  {
-   "columns": [
     "Skin Type",
     "Gender",
     "Size Value",
@@ -539,230 +163,6 @@
    "provider": "gemini"
   },
   {
-   "columns": [],
-   "prompt_start": "Translate each line into English. Keep numbers, units, codes, brand, product and place names exactly as written. Translate only - never add, explain or drop anything. A line already in English stays u",
-   "provider": "groq"
-  },
-  {
-   "columns": [
-    "country of origin",
-    "Gender",
-    "Product Marketing",
-    "Occasions",
-    "Color",
-    "Chain Type",
-    "Regional Style",
-    "Target Audience",
-    "Certificate Type",
-    "Pearl Surface Markings And Blemishes"
-   ],
-   "prompt_start": "Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value \"\".\nline = the number [n] of the source line that states the value. 'one of' -> that exact value.\nNumber",
-   "provider": "groq"
-  },
-  {
-   "columns": [
-    "country of origin",
-    "Gender",
-    "Product Marketing",
-    "Occasions",
-    "Color",
-    "Chain Type",
-    "Regional Style",
-    "Target Audience",
-    "Certificate Type",
-    "Pearl Surface Markings And Blemishes"
-   ],
-   "prompt_start": "Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value \"\".\nline = the number [n] of the source line that states the value. 'one of' -> that exact value.\nNumber",
-   "provider": "gemini"
-  },
-  {
-   "columns": [],
-   "prompt_start": "Translate each line into English. Keep numbers, units, codes, brand, product and place names exactly as written. Translate only - never add, explain or drop anything. A line already in English stays u",
-   "provider": "groq"
-  },
-  {
-   "columns": [
-    "country of origin",
-    "Dial Finish",
-    "Case Finish",
-    "Top Ring Material",
-    "Top Ring Color",
-    "Lifestyle",
-    "Buckle Type",
-    "Strap Size Value",
-    "Strap Finish",
-    "Strap Type",
-    "Clasp Type",
-    "Model Year",
-    "Shock Resistance",
-    "Water Resistant",
-    "Water Resistance Value",
-    "Water Proof",
-    "Date Display",
-    "Other Complications",
-    "Dial Function",
-    "Time Zone"
-   ],
-   "prompt_start": "Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value \"\".\nline = the number [n] of the source line that states the value. 'one of' -> that exact value.\nNumber",
-   "provider": "groq"
-  },
-  {
-   "columns": [
-    "country of origin",
-    "Dial Finish",
-    "Case Finish",
-    "Top Ring Material",
-    "Top Ring Color",
-    "Lifestyle",
-    "Buckle Type",
-    "Strap Size Value",
-    "Strap Finish",
-    "Strap Type",
-    "Clasp Type",
-    "Model Year",
-    "Shock Resistance",
-    "Water Resistant",
-    "Water Resistance Value",
-    "Water Proof",
-    "Date Display",
-    "Other Complications",
-    "Dial Function",
-    "Time Zone"
-   ],
-   "prompt_start": "Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value \"\".\nline = the number [n] of the source line that states the value. 'one of' -> that exact value.\nNumber",
-   "provider": "gemini"
-  },
-  {
-   "columns": [],
-   "prompt_start": "Translate each line into English. Keep numbers, units, codes, brand, product and place names exactly as written. Translate only - never add, explain or drop anything. A line already in English stays u",
-   "provider": "groq"
-  },
-  {
-   "columns": [
-    "country of origin",
-    "Product Marketing",
-    "Color",
-    "Screen Size Value",
-    "Display Resolution (In Pixels)",
-    "Internal Memory Value",
-    "Internal Capacity Value",
-    "Rear Camera",
-    "Front Camera",
-    "Bluetooth",
-    "WiFi Direct",
-    "Battery Capacity Value",
-    "Tablet Type",
-    "Default Application(s)",
-    "Compatible Memory Cards",
-    "Internet Use on 3G (Up To) Value",
-    "Internet Use on 4G LTE (Up To) Value",
-    "Internet Use on WiFi (Up To) Value"
-   ],
-   "prompt_start": "Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value \"\".\nline = the number [n] of the source line that states the value. 'one of' -> that exact value.\nNumber",
-   "provider": "groq"
-  },
-  {
-   "columns": [
-    "country of origin",
-    "Product Marketing",
-    "Color",
-    "Screen Size Value",
-    "Display Resolution (In Pixels)",
-    "Internal Memory Value",
-    "Internal Capacity Value",
-    "Rear Camera",
-    "Front Camera",
-    "Bluetooth",
-    "WiFi Direct",
-    "Battery Capacity Value",
-    "Tablet Type",
-    "Default Application(s)",
-    "Compatible Memory Cards",
-    "Internet Use on 3G (Up To) Value",
-    "Internet Use on 4G LTE (Up To) Value",
-    "Internet Use on WiFi (Up To) Value"
-   ],
-   "prompt_start": "Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value \"\".\nline = the number [n] of the source line that states the value. 'one of' -> that exact value.\nNumber",
-   "provider": "gemini"
-  },
-  {
-   "columns": [
-    "country of origin",
-    "Gender",
-    "Occasions",
-    "Metal Type",
-    "Metal Stamp",
-    "Stone Cut",
-    "Stone Color",
-    "Stone Clarity",
-    "Stone Shape",
-    "Stone Weight Value",
-    "Stone Creation Method",
-    "Stone Treatment Method",
-    "Inscription",
-    "Pearl Minimum Color",
-    "Pearl Surface Markings And Blemishes",
-    "Number Of Pearls",
-    "Pearl Size Value"
-   ],
-   "prompt_start": "Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value \"\".\nline = the number [n] of the source line that states the value. 'one of' -> that exact value.\nNumber",
-   "provider": "groq"
-  },
-  {
-   "columns": [
-    "country of origin",
-    "Gender",
-    "Occasions",
-    "Metal Type",
-    "Metal Stamp",
-    "Stone Cut",
-    "Stone Color",
-    "Stone Clarity",
-    "Stone Shape",
-    "Stone Weight Value",
-    "Stone Creation Method",
-    "Stone Treatment Method",
-    "Inscription",
-    "Pearl Minimum Color",
-    "Pearl Surface Markings And Blemishes",
-    "Number Of Pearls",
-    "Pearl Size Value"
-   ],
-   "prompt_start": "Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value \"\".\nline = the number [n] of the source line that states the value. 'one of' -> that exact value.\nNumber",
-   "provider": "gemini"
-  },
-  {
-   "columns": [
-    "country of origin",
-    "Gender",
-    "Product Marketing",
-    "Occasions",
-    "Color",
-    "Carat",
-    "Stone Cut"
-   ],
-   "prompt_start": "Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value \"\".\nline = the number [n] of the source line that states the value. 'one of' -> that exact value.\nNumber",
-   "provider": "groq"
-  },
-  {
-   "columns": [
-    "country of origin",
-    "Gender",
-    "Product Marketing",
-    "Occasions",
-    "Color",
-    "Carat",
-    "Stone Cut"
-   ],
-   "prompt_start": "Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value \"\".\nline = the number [n] of the source line that states the value. 'one of' -> that exact value.\nNumber",
-   "provider": "gemini"
-  },
-  {
-   "columns": [],
-   "prompt_start": "Translate each line into English. Keep numbers, units, codes, brand, product and place names exactly as written. Translate only - never add, explain or drop anything. A line already in English stays u",
-   "provider": "groq"
-  },
-  {
    "columns": [
     "Manufacturer Name",
     "Product Marketing",
@@ -782,24 +182,6 @@
     "Type",
     "Product Awards Name",
     "Weight Value"
-   ],
-   "prompt_start": "Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value \"\".\nline = the number [n] of the source line that states the value. 'one of' -> that exact value.\nNumber",
-   "provider": "gemini"
-  },
-  {
-   "columns": [
-    "country of origin",
-    "Type",
-    "Manufacturer Name"
-   ],
-   "prompt_start": "Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value \"\".\nline = the number [n] of the source line that states the value. 'one of' -> that exact value.\nNumber",
-   "provider": "groq"
-  },
-  {
-   "columns": [
-    "country of origin",
-    "Type",
-    "Manufacturer Name"
    ],
    "prompt_start": "Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value \"\".\nline = the number [n] of the source line that states the value. 'one of' -> that exact value.\nNumber",
    "provider": "gemini"
@@ -927,6 +309,90 @@
    ],
    "key": "7611608325469",
    "prompt": "Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value \"\".\nline = the number [n] of the source line that states the value. 'one of' -> that exact value.\nNumbers with their unit as written (42 mm, 100 ml).\nPRODUCT: TISSOT LA BALLADE BLUDL 30MM SSBRC T1562081135300\nFIELDS:\n- Dial Finish (dial texture/treatment (Sunray, Brushed, Mother-Of-Pearl, Textured) only if a source names it; hour markers and hands are not a finish)\n- Case Color (colour of the case as stated (not of another part))\n- Case Finish\n- Top Ring Material (material of the top ring as stated)\n- Top Ring Color (colour of the top ring as stated (not of another part))\n- Lifestyle one of: Activity Tracker|Casual|Dive|Dress|Fashion|Hybrid|Luxury|Smartwatch|Sports\n- Family / Platform\n- Buckle Type one of: Ardillon Buckle|Deployment Buckle|Tang Buckle\n- Strap Size Value\n- Strap Finish\n- Strap Type one of: Aviator|Bund|Contrast Stitching|Double Ridge|Engineer|Jubilee|Link|Milanese|NASA|NATO|Oyster|Perlon|President|Rally|Shark Mesh|Tropic|Tropic/Rubber|Waffle|Zulu\n- Clasp Type one of: Deployment Clasp|Deployment Clasp with Safety|Hidden (Butterfly) Clasp|Jewelry Clasp|Push Button Deployment Clasp\n- Model Year\n- Shock Resistance (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)\n- Water Resistant (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)\n- Water Resistance Value\n- Water Proof (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)\n- Alarm (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)\n- Date Display one of: Annual Calendar|Big Date|Date Window|Day-Date|Equation of Time|None|Perpetual Calendar|Pointer Date|Subsidiary Dial|Triple Calendar\n- Other Complications one of: Alarm (Reveil)|Jump Hour|Minute Repeater|Moonphase|None|Power Reverse Indicator|The Tourbillon\n- Dial Function one of: Analog|Chronograph|Digital\n- Time Zone one of: Dual Movement|Dual Time|GMT|World Time Zone\n- Other Feature\nEXAMPLES (other products):\n- line \"Case material finish: Brushed, Polished\" -> Dial Finish: Brushed\n- line \"Case color: Silver\" -> Case Color: Silver\n- line \"Case material finish: Brushed, Polished\" -> Case Finish: Brushed, Polished\n- line \"Casio Edifice is a series from the Casio brand of watches designed for those who want a wa\" -> Family / Platform: Edifice\nSOURCES:\n[1] fashbrands.com | Tissot Ballade Swiss Automatic Ice Blue Dial 30mm Men`s Watch T1562081135300 | Fash Brands\n[2] color: Dial: Ice Blue, Band: Grey / Silver, Bezel: Grey / Silver\n[3] model: Tissot Ballade\n[4] Bezel Color:: Grey / Silver\n[5] Band Color:: Grey / Silver\n[6] Dial Color:: Ice Blue\n[7] Case Size:: 30 mm\n[8] Band/Strap:: Bracelet\n[9] Case Thickness:: 10.98 mm\n[10] Caseback:: Exhibition\n[11] Features:: 12-Hour Dial Swiss Movement Water-Resistant interchangeable quick release bracelet butterfly clasp with push-buttons\n[12] Case Material:: 316L Stainless Steel\n[13] Water Resistance:: 10 bar (100 m / 330 ft)\n[14] Type:: Wristwatch\n[15] Band Material:: Stainless Steel\n[16] Display:: Analog\n[17] Handling time: Our handling time is 1-3 business days after the payment has been received.\n[18] Dial: Ice Blue, Band: Grey / Silver, Bezel: Grey / Silver\n[19] Dial: Ice Blue, Band: Grey / Silver, Bezel: Grey / Silver. Worldwide shipping & 30-day hassle-free returns.\n[20] Shop Tissot Ballade Swiss Automatic Ice Blue Dial 30mm Men`s Watch T1562081135300 at Fash Brands.\n[21] Tissot watch - Tissot Ballade - Ballade - T1562081135300 - Dial: Ice Blue, Band: Grey / Silver, Bezel: Grey / Silver.\n[22] Worldwide shipping & 30-day hassle-free returns.\n[23] christinejewellers.com | Tissot Ballade 30mm T1562081135300\n – Christine Jewellers\n[24] Case length: 30.00 mm\n[25] Case width: 30.00 mm\n[26] Case thickness: 10.55 mm\n[27] Water resistance: 10 bar (100 m / 330 ft)\n[28] Case shape: Round\n[29] Case material: 316L stainless steel case\n[30] Case options: See-through caseback\n[31] Functions: Patented Nivachron balance spring\n[32] Dial color: Ice blue\n[33] Luminescent material: Super-LumiNova®\n[34] Strap reference: T605050923\n[35] Strap color: Grey\n[36] Buckle: Butterfly clasp with push-buttons, Interchangeable quick release bracelet\n[37] Buckle options: Interchangeable quick release bracelet\n[38] The Ballade COSC is an evolution of a model with deep roots in the Tissot collection — reintroduced in 2024 and now elevated with chronometer-certified performance.\n[39] At its core is the Powermatic 80 movement, officially recognized for its accuracy and reliability.\n[40] Its fluted bezel defines the watch’s identity, with finely cut ridges that add depth a\n[41] elitekicks.in | Tissot Ballade 30Mm T1562081135300\n – Elite Kicks Co\n[42] At Elite Kicks, we curate 100% authentic sneakers and luxury products for those who appreciate originality, quality, and exclusivity.\n[43] From hyped releases and timeless classics to premium streetwear, watches, and fragrances, every piece we sell is carefully sourced, verified, and handled with care.\nJSON: {\"fields\":{\"<field>\":{\"value\":\"\",\"line\":0}}}",
+   "provider": "groq",
+   "template": "Watches"
+  },
+  {
+   "by": "groq (saved answer)",
+   "checks": [
+    [
+     "country of origin",
+     "null",
+     "empty (not stated)"
+    ],
+    [
+     "Watch Case",
+     "null",
+     "empty (not stated)"
+    ],
+    [
+     "Dial Finish",
+     "null",
+     "empty (not stated)"
+    ],
+    [
+     "Strap Color",
+     "null",
+     "empty (not stated)"
+    ],
+    [
+     "Strap Material",
+     "null",
+     "empty (not stated)"
+    ],
+    [
+     "Case Color",
+     "null",
+     "empty (not stated)"
+    ],
+    [
+     "Case Finish",
+     "null",
+     "empty (not stated)"
+    ],
+    [
+     "Top Ring Material",
+     "null",
+     "empty (not stated)"
+    ],
+    [
+     "Model Year",
+     "null",
+     "empty (not stated)"
+    ],
+    [
+     "Shock Resistance",
+     "null",
+     "empty (not stated)"
+    ],
+    [
+     "Water Resistant",
+     "null",
+     "empty (not stated)"
+    ],
+    [
+     "Water Resistance Value",
+     "null",
+     "empty (not stated)"
+    ],
+    [
+     "Water Proof",
+     "null",
+     "empty (not stated)"
+    ],
+    [
+     "Other Complications",
+     "null",
+     "empty (not stated)"
+    ],
+    [
+     "Time Zone",
+     "null",
+     "empty (not stated)"
+    ]
+   ],
+   "key": "7611608333167",
+   "prompt": "Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value \"\".\nline = the number [n] of the source line that states the value. 'one of' -> that exact value.\nNumbers with their unit as written (42 mm, 100 ml).\nPRODUCT: TISSOT LA BALLADE SILDL 30MM TT SSBRCLT T1562082203301\nFIELDS:\n- country of origin (only if a source states where it is made ('Made in ...', 'Swiss Made'))\n- Watch Case one of: Asymmetrical|Carage|Oval|Rectangle|Round|Square|Tank|Tonneau (the case outline (Round, Rectangle, Square, Tonneau ...), only if a source names it)\n- Dial Finish (dial texture/treatment (Sunray, Brushed, Mother-Of-Pearl, Textured) only if a source names it; hour markers and hands are not a finish)\n- Strap Color (colour of the strap as stated (not of another part))\n- Strap Material (the strap/bracelet material, e.g. Stainless Steel, Leather, Rubber, Silicone)\n- Case Color (colour of the case as stated (not of another part))\n- Case Finish\n- Top Ring Material (material of the top ring as stated)\n- Model Year\n- Shock Resistance (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)\n- Water Resistant (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)\n- Water Resistance Value\n- Water Proof (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)\n- Other Complications one of: Alarm (Reveil)|Jump Hour|Minute Repeater|Moonphase|None|Power Reverse Indicator|The Tourbillon\n- Time Zone one of: Dual Movement|Dual Time|GMT|World Time Zone\nEXAMPLES (other products):\n- line \"Country of Origin:: Switzerland\" -> country of origin: Switzerland\n- line \"Watch Shape:: Round\" -> Watch Case: Round\n- line \"Case material finish: Brushed, Polished\" -> Dial Finish: Brushed\n- line \"Band Color:: Grey / Silver\" -> Strap Color: Grey / Silver\nSOURCES:\n[1] goodtimesbysaicreations.com | Tissot Ballade 30mm Womens Automatic Watch T156.208.22.033.01 | Buy Online at Good Times by Sai Crea\n[2] Country of Manufacture: Switzerland\n[3] Case Length: 30.00 mm\n[4] Case Width / Diameter: 30.00 mm\n[5] Case Thickness: 10.55 mm\n[6] Water Resistance: 10 bar (100 m / 330 ft)\n[7] Case Material: 316L Stainless Steel & PVD Coating\n[8] Case Options: See-through Caseback, Bicolour Execution: PVD Coating\n[9] Bezel Material: Plated Stainless Steel\n[10] Specification Details SKU T1562082203301 Weight 79 g Warranty 3 Years Country of Manufacture Switzerland Case Length 30.00 mm Case Width / Diameter 30.00 mm Case Thickness 10.55 mm Lug Width 16.00 mm Water Resistance 10 bar (100 m / 330 ft) Case Material 316L Stainless Steel & PVD Coating Case Options See-through Caseback, Bicolour Execution: PVD C\n[11] harveystore.com | Tissot T156.208.22.033.01 Ballade Automatic Woman's Watch\n[12] Switzerland: for orders delivered in Switzerland, we do not accept returns of products over 1000 CHF. The limit applies to each singl\n[13] The Tissot Ballade 30mm, reference T156.208.22.033.01, is a Swiss-made automatic watch featuring a 30.00 mm 316L stainless steel case with PVD coating.\n[14] It has a thickness of 10.55 mm and a lug width of 16.00 mm.\n[15] The watch is powered by a COSC-certified mechanical automatic movement with a 48-hour power reserve and includes a patented Nivachron™ bal\nJSON: {\"fields\":{\"<field>\":{\"value\":\"\",\"line\":0}}}",
    "provider": "groq",
    "template": "Watches"
   },
@@ -1412,6 +878,115 @@
    "by": "groq (saved answer)",
    "checks": [
     [
+     "country of origin",
+     "{\"line\": 26, \"value\": \"IN\"}",
+     "NOT USED: the quote does not say 'IN'"
+    ],
+    [
+     "Dial Finish",
+     "{\"line\": 0, \"value\": \"\"}",
+     "empty (not stated)"
+    ],
+    [
+     "Case Thickness Value",
+     "{\"line\": 0, \"value\": \"\"}",
+     "empty (not stated)"
+    ],
+    [
+     "Case Finish",
+     "{\"line\": 11, \"value\": \"Brushed, Polished\"}",
+     "USED"
+    ],
+    [
+     "Top Ring Material",
+     "{\"line\": 0, \"value\": \"\"}",
+     "empty (not stated)"
+    ],
+    [
+     "Top Ring Color",
+     "{\"line\": 0, \"value\": \"\"}",
+     "empty (not stated)"
+    ],
+    [
+     "Lifestyle",
+     "{\"line\": 0, \"value\": \"\"}",
+     "empty (not stated)"
+    ],
+    [
+     "Buckle Type",
+     "{\"line\": 20, \"value\": \"Deployment Buckle\"}",
+     "NOT USED: the line is about 'Clasp Type', not Buckle Type"
+    ],
+    [
+     "Strap Size Value",
+     "{\"line\": 18, \"value\": \"22 mm\"}",
+     "USED"
+    ],
+    [
+     "Strap Finish",
+     "{\"line\": 0, \"value\": \"\"}",
+     "empty (not stated)"
+    ],
+    [
+     "Strap Type",
+     "{\"line\": 0, \"value\": \"\"}",
+     "empty (not stated)"
+    ],
+    [
+     "Model Year",
+     "{\"line\": 4, \"value\": \"2026\"}",
+     "USED"
+    ],
+    [
+     "Shock Resistance",
+     "{\"line\": 0, \"value\": \"\"}",
+     "empty (not stated)"
+    ],
+    [
+     "Water Resistant",
+     "{\"line\": 2, \"value\": \"Yes\"}",
+     "USED"
+    ],
+    [
+     "Water Resistance Value",
+     "{\"line\": 2, \"value\": \"5 Bar\"}",
+     "NOT USED: '5 Bar' has no number with an allowed unit"
+    ],
+    [
+     "Water Proof",
+     "{\"line\": 0, \"value\": \"\"}",
+     "empty (not stated)"
+    ],
+    [
+     "Date Display",
+     "{\"line\": 25, \"value\": \"Date Window\"}",
+     "USED"
+    ],
+    [
+     "Other Complications",
+     "{\"line\": 0, \"value\": \"\"}",
+     "empty (not stated)"
+    ],
+    [
+     "Dial Function",
+     "{\"line\": 5, \"value\": \"Analog\"}",
+     "NOT USED: the line is about 'Display Type', not Dial Function"
+    ],
+    [
+     "Time Zone",
+     "{\"line\": 0, \"value\": \"\"}",
+     "empty (not stated)"
+    ]
+   ],
+   "key": "4894816210151",
+   "prompt": "Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value \"\".\nline = the number [n] of the source line that states the value. 'one of' -> that exact value.\nNumbers with their unit as written (42 mm, 100 ml).\nPRODUCT: POLICE MQ STRIA GRNDL 40MM SSBRC PEWGH0001503\nFIELDS:\n- country of origin (only if a source states where it is made ('Made in ...', 'Swiss Made'))\n- Dial Finish (dial texture/treatment (Sunray, Brushed, Mother-Of-Pearl, Textured) only if a source names it; hour markers and hands are not a finish)\n- Case Thickness Value\n- Case Finish\n- Top Ring Material (material of the top ring as stated)\n- Top Ring Color (colour of the top ring as stated (not of another part))\n- Lifestyle one of: Activity Tracker|Casual|Dive|Dress|Fashion|Hybrid|Luxury|Smartwatch|Sports\n- Buckle Type one of: Ardillon Buckle|Deployment Buckle|Tang Buckle\n- Strap Size Value\n- Strap Finish\n- Strap Type one of: Aviator|Bund|Contrast Stitching|Double Ridge|Engineer|Jubilee|Link|Milanese|NASA|NATO|Oyster|Perlon|President|Rally|Shark Mesh|Tropic|Tropic/Rubber|Waffle|Zulu\n- Model Year\n- Shock Resistance (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)\n- Water Resistant (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)\n- Water Resistance Value\n- Water Proof (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)\n- Date Display one of: Annual Calendar|Big Date|Date Window|Day-Date|Equation of Time|None|Perpetual Calendar|Pointer Date|Subsidiary Dial|Triple Calendar\n- Other Complications one of: Alarm (Reveil)|Jump Hour|Minute Repeater|Moonphase|None|Power Reverse Indicator|The Tourbillon\n- Dial Function one of: Analog|Chronograph|Digital\n- Time Zone one of: Dual Movement|Dual Time|GMT|World Time Zone\nEXAMPLES (other products):\n- line \"Country of Origin:: Switzerland\" -> country of origin: Switzerland\n- line \"Case material finish: Brushed, Polished\" -> Dial Finish: Brushed\n- line \"Case Thickness:: 10.98 mm\" -> Case Thickness Value: 10.98\n- line \"Case material finish: Brushed, Polished\" -> Case Finish: Brushed, Polished\nSOURCES:\n[1] hollandwatchgroup.com | Police PEWGH0001503 Stria Watch • EAN: 4894816210151 • hollandwatchgroup.com\n[2] Water Resistance: 5 Bar (Shower)\n[3] Time: hours - Analogue hand\n[4] Year: 2026 Fall / Winter\n[5] Display Type: Analog\n[6] Swiss Made: No\n[7] Dial color: Champagne\n[8] Hand colors (h-m-s): Gold, Gold, Gold\n[9] Case code: GH00015\n[10] Case material: Stainless steel\n[11] Case material finish: Brushed, Polished\n[12] Case Shape: Round\n[13] Case color: Gold\n[14] Back case material: Stainless steel\n[15] Back Case: Screwed case back\n[16] Material crystal: Mineral\n[17] Band material: Stainless steel\n[18] Strap width: 22 mm\n[19] Band color: Gold\n[20] Clasp Type: Deployment clasp with push buttons\n[21] Clasp color: Gold\n[22] Mount type: Pushpins\n[23] Straight strap mount: Yes\n[24] Suitable for wrist size: 160 mm - 220 mm\n[25] Date: Window\n[26] Country: IN\n[27] This Police watch has a case made of stainless steel with a diameter of 41 mm and is fitted with a stainless steel band.\n[28] Inside the case lies a Seiko Instruments Inc.\n[29] movement and the watch features a Mineral crystal.\n[30] The watch is 5 ATM.\n[31] This means the watch is suitable for showering.\n[32] The watch comes with 2 Year Warranty.\n[33] montre.com | Montre Police PEWGH0001503 Stria • EAN: 4894816210151 • Montre.com\n[34] Type d'affichage: Analogique\n[35] Clasp type: Deployant buckle with push buttons\n[36] Type de montage: Épingles à ressort\n[37] Date: Fenêtr\n[38] This Police watch has a 41 mm diameter Inox case and is equipped with an Inox strap.\n[39] The case contains a Seiko Instruments Inc. movement.\n[40] et la montre est dotée d'un cristal Minéral..\n[41] La montre est 5 ATM.\n[42] Cela signifie que la montre est adaptée à la douche.\n[43] The watch comes with a 2-year warranty.\nJSON: {\"fields\":{\"<field>\":{\"value\":\"\",\"line\":0}}}",
+   "provider": "groq",
+   "template": "Watches"
+  },
+  {
+   "by": "groq (saved answer)",
+   "checks": [
+    [
      "Product Marketing",
      "null",
      "empty (not stated)"
@@ -1476,6 +1051,195 @@
    "prompt": "Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value \"\".\nline = the number [n] of the source line that states the value. 'one of' -> that exact value.\nNumbers with their unit as written (42 mm, 100 ml).\nPRODUCT: SCARECROW CABERNET SAUVIGNON NAPA 2013 750ML\nFIELDS:\n- Product Marketing (copy 2-4 sentences of the source's own product description; never write new text)\n- Alcohol by Volume Value\n- Style one of: Dry|Medium|Sweet (the wine's sweetness: Dry, Medium (off-dry / medium-sweet) or Sweet; 'medium-bodied' is the body, not the style)\n- Tasting Notes (copy the source's sentences about aromas, palate and finish; never write new text)\n- Ingredients (copy the ingredient list exactly)\n- Allergens one of: Casein|Chitosan|Egg Whites|Gelatin|Gluten|Isinglass|Lipid Transfer Proteins|Sulfites\n- Width Value\n- Height Value\n- Depth Value\n- Product Color (colour of the product as stated (not of another part))\n- Wine Type one of: Dessert Wine|Fortified Wine|Light-Bodied Red Wine|Light-Bodied White|Medium-Bodied Red Wine|Red Wine|Rose Wine|Sparkling Wine|White Wine (the colour/kind the source states (red, white, rose, sparkling, fortified, dessert))\n- Awards\nEXAMPLES (other products):\n- line \"Alcohol Percentage: 12.5 Percent\" -> Alcohol by Volume Value: 12.5\n- line \"heinemann-shop.com | Buy Baron Philippe de Rothschild, Mouton Cadet, Héritage, Bordeaux, A\" -> Style: Dry\n- line \"Amuse Bouche Winery Vin Perdu 2021 is a 64% Merlot, 32% Petit Verdot, 4% Petite Sirah wine\" -> Ingredients: 64% Merlot, 32% Petit Verdot, 4% Petite \n- line \"Allergenkennzeichnung: enthält Sulfite\" -> Allergens: Sulfites\nSOURCES:\n[1] flaskfinewines.com | Scarecrow Cabernet Sauvignon Napa Valley 2013 | Californian Red Wine | Rutherford | California Red W\n[2] category: Wine-Red - Cabernet Sauvignon\n[3] Scarecrow Cabernet Sauvignon Napa Valley 2013 Savouring the 2013 Scarecrow serves as a journey through a dreamscape of succulent dark fruits dancing alongside bittersweet chocolate, anise, graphite, and a multifaceted terroir expression.\n[4] A wine retains its essence not just in taste but how it unfolds on the tongue, and recognized here is a harmonious correlation between firm yet fine-grained tannins and vibrant acidity – bestowing longevity that fits hand-in-glove with graceful aging potential.\n[5] An investment in 2013 Scarecrow is an investment in a sublime representation of Napa Valley's viticulture.\n[6] For those seeking a gem in their fine wines from the USA portfolio, Scarecrow is an essential notch on the collector's belt.\n[7] Critical Acclaim 100 Wine Advocate The prodigious 2013 Cabernet Sauvignon Estate is 100% Cabernet Sauvignon, including fruit from some of the oldest Cabernet vines stil\n[8] worldclasswine.us | Scarecrow 2013 750ml | WA 100 | World Class Wine\n[9] category: Wine\n[10] \"The prodigious 2013 Cabernet Sauvignon Estate is 100% Cabernet Sauvignon, including fruit from some of the oldest Cabernet vines still in existence in Napa.\n[11] This full-bodied classic displays notes of forest floor, earth, crème de cassis, blackberry liqueur, licorice and some pen ink.\n[12] It is dense, full-bodied, prodigiously rich, massive in intensity, yet relatively light on its feet.\n[13] This great ballerina of a wine has extraordinary ripeness but pulls back from the edge before going over the top.\n[14] There are 1,000 cases of this classic, which should age effortlessly for 30+ years.\" RP 100\nJSON: {\"fields\":{\"<field>\":{\"value\":\"\",\"line\":0}}}",
    "provider": "groq",
    "template": "Wine"
+  },
+  {
+   "by": "gemini (saved answer)",
+   "checks": [
+    [
+     "country of origin",
+     "{\"line\": 0, \"value\": \"\"}",
+     "empty (not stated)"
+    ],
+    [
+     "Processor family",
+     "{\"line\": 31, \"value\": \"Exynos 2500\"}",
+     "USED"
+    ],
+    [
+     "Processor model",
+     "{\"line\": 31, \"value\": \"Exynos 2500\"}",
+     "USED"
+    ],
+    [
+     "Processor cores",
+     "{\"line\": 2, \"value\": \"Deca-Core\"}",
+     "NOT USED: the line is about 'CPU Type', not Processor cores"
+    ],
+    [
+     "Internal Capacity Value",
+     "{\"line\": 18, \"value\": \"512\"}",
+     "NOT USED: the line is about 'Storage (GB)', not Internal Capacity Value"
+    ],
+    [
+     "Memory (RAM) Value",
+     "{\"line\": 17, \"value\": \"8\"}",
+     "NOT USED: '8' has no number with an allowed unit"
+    ],
+    [
+     "Display Type",
+     "{\"line\": 5, \"value\": \"AMOLED\"}",
+     "USED"
+    ],
+    [
+     "Screen Size Value",
+     "{\"line\": 3, \"value\": \"6.7\\\"\"}",
+     "NOT USED: '6.7\"' has no number with an allowed unit"
+    ],
+    [
+     "Rear Camera Value",
+     "{\"line\": 8, \"value\": \"50.0 MP + 12.0 MP + 8.0 MP\"}",
+     "NOT USED: '50.0 MP + 12.0 MP + 8.0 MP' has no number with an allowed unit"
+    ],
+    [
+     "Rear Camera (Other Feature)",
+     "{\"line\": 11, \"value\": \"Optical Zoom 3x, Optical quality Zoom 2x (Enabled by Adaptive Pixel sensor) , Digital Zoom up to 30x\"}",
+     "USED"
+    ],
+    [
+     "Front Camera (Other Feature)",
+     "{\"line\": 13, \"value\": \"F2.2\"}",
+     "USED"
+    ],
+    [
+     "Battery Capacity Value",
+     "{\"line\": 24, \"value\": \"4900\"}",
+     "NOT USED: '4900' has no number with an allowed unit"
+    ],
+    [
+     "Brand Description",
+     "{\"line\": 0, \"value\": \"\"}",
+     "empty (not stated)"
+    ],
+    [
+     "Water Resistance Value",
+     "{\"line\": 31, \"value\": \"IP68\"}",
+     "NOT USED: 'IP68' has no number with an allowed unit"
+    ],
+    [
+     "Other Processor Details",
+     "{\"line\": 0, \"value\": \"\"}",
+     "empty (not stated)"
+    ],
+    [
+     "External Capacity (Up to): Value",
+     "{\"line\": 0, \"value\": \"\"}",
+     "empty (not stated)"
+    ],
+    [
+     "Multi-Touch",
+     "null",
+     "empty (not stated)"
+    ],
+    [
+     "Front Camera Value",
+     "{\"line\": 12, \"value\": \"12.0 MP\"}",
+     "NOT USED: '12.0 MP' has no number with an allowed unit"
+    ],
+    [
+     "Retina Flash",
+     "null",
+     "empty (not stated)"
+    ],
+    [
+     "Audio Playback Format",
+     "{\"line\": 27, \"value\": \"MP3\"}",
+     "USED"
+    ],
+    [
+     "Audio Recording",
+     "{\"line\": 0, \"value\": \"\"}",
+     "empty (not stated)"
+    ],
+    [
+     "Audio Playback",
+     "{\"line\": 0, \"value\": \"\"}",
+     "empty (not stated)"
+    ],
+    [
+     "Audio Calling",
+     "{\"line\": 0, \"value\": \"\"}",
+     "empty (not stated)"
+    ],
+    [
+     "Audio (Other Detail/Feature)",
+     "{\"line\": 0, \"value\": \"\"}",
+     "empty (not stated)"
+    ],
+    [
+     "Video Playback Format",
+     "{\"line\": 25, \"value\": \"MP4\"}",
+     "USED"
+    ],
+    [
+     "Standby (Up To) Value",
+     "{\"line\": 0, \"value\": \"\"}",
+     "empty (not stated)"
+    ],
+    [
+     "Wireless Talk Time (Up To) Value",
+     "{\"line\": 0, \"value\": \"\"}",
+     "empty (not stated)"
+    ],
+    [
+     "Wire Audio Playback (Up To) Value",
+     "{\"line\": 0, \"value\": \"\"}",
+     "empty (not stated)"
+    ],
+    [
+     "Wireless Video Playback (Up To) Value",
+     "{\"line\": 0, \"value\": \"\"}",
+     "empty (not stated)"
+    ],
+    [
+     "Internet Use on 3G (Up To) Value",
+     "{\"line\": 0, \"value\": \"\"}",
+     "empty (not stated)"
+    ],
+    [
+     "Internet Use on 4G LTE (Up To) Value",
+     "{\"line\": 0, \"value\": \"\"}",
+     "empty (not stated)"
+    ],
+    [
+     "Internet Use on WiFi (Up To) Value",
+     "{\"line\": 0, \"value\": \"\"}",
+     "empty (not stated)"
+    ],
+    [
+     "Battery (Other Details)",
+     "{\"line\": 0, \"value\": \"\"}",
+     "empty (not stated)"
+    ],
+    [
+     "Weight Value",
+     "{\"line\": 22, \"value\": \"193\"}",
+     "NOT USED: '193' has no number with an allowed unit"
+    ],
+    [
+     "Storage Type",
+     "{\"line\": 0, \"value\": \"\"}",
+     "empty (not stated)"
+    ],
+    [
+     "Maximum Temperature Value",
+     "{\"line\": 0, \"value\": \"\"}",
+     "empty (not stated)"
+    ]
+   ],
+   "key": "8806099434762",
+   "prompt": "Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value \"\".\nline = the number [n] of the source line that states the value. 'one of' -> that exact value.\nNumbers with their unit as written (42 mm, 100 ml).\nPRODUCT: SAMSUNG GALAXY S26 FE 8/512GB BLUEBERRY SM-S741BZVWMEA\nFIELDS:\n- country of origin (only if a source states where it is made ('Made in ...', 'Swiss Made'))\n- Processor family\n- Processor model\n- Processor cores\n- Internal Capacity Value\n- Memory (RAM) Value\n- Display Type one of: AMOLED|Capacitive Touchsceen LCD|Full HD+|Full HD+ PureDisplay|Gorilla Glass|Haptic / Tactile Touchscreen|IPS-LCD|OLED|Resistive Touchscreen LCD|Retina Display|Retina HD Display|Super AMOLED|TFT LCD\n- Screen Size Value\n- Rear Camera Value\n- Rear Camera (Other Feature)\n- Front Camera (Other Feature)\n- Battery Capacity Value\n- Brand Description\n- Water Resistance Value\n- Other Processor Details\n- External Capacity (Up to): Value\n- Multi-Touch (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)\n- Front Camera Value\n- Retina Flash (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)\n- Audio Playback Format one of: 3GA|AAC|AMR|AWB|DFF|DSF|FLAC|IMY|M4A|MID|MIDI|MP3|MXMF|OGA|OGG|OTA|RTTTL|RTX|WAV|WMA|XMF\n- Audio Recording\n- Audio Playback\n- Audio Calling\n- Audio (Other Detail/Feature)\n- Video Playback Format one of: 3G2|3GP|ASF|AVI|FLV|M4V|MKV|MP4|WEBM|WMV\n- Standby (Up To) Value\n- Wireless Talk Time (Up To) Value\n- Wire Audio Playback (Up To) Value\n- Wireless Video Playback (Up To) Value\n- Internet Use on 3G (Up To) Value\n- Internet Use on 4G LTE (Up To) Value\n- Internet Use on WiFi (Up To) Value\n- Battery (Other Details)\n- Weight Value (product weight number as stated (not shipping weight))\n- Storage Type one of: Box|Clear Window|Other|Plastic Insert\n- Maximum Temperature Value\nEXAMPLES (other products):\n- line \"Processor: A20Pro\" -> Processor family: A20Pro\n- line \"Processor: A20Pro\" -> Processor model: A20Pro\n- line \"Internal Memory: 1 TB\" -> Internal Capacity Value: 1\n- line \"RAM: 12 GB\" -> Memory (RAM) Value: 12\nSOURCES:\n[1] samsung.com | Galaxy S26 FE Blueberry 512GB | Samsung Jordan\n[2] CPU Type: Deca-Core\n[3] Size (Main_Display): 171.1mm (6.7\")\n[4] Resolution (Main Display): 1080 x 2340 (FHD+)\n[5] Technology (Main Display): Dynamic AMOLED 2X\n[6] Color Depth (Main Display): 16M\n[7] Max Refresh Rate (Main Display): 120 Hz\n[8] Rear Camera - Resolution (Multiple): 50.0 MP + 12.0 MP + 8.0 MP\n[9] Rear Camera - Auto Focus: Yes\n[10] Rear Camera - OIS: Yes\n[11] Rear Camera - Zoom: Optical Zoom 3x, Optical quality Zoom 2x (Enabled by Adaptive Pixel sensor) , Digital Zoom up to 30x\n[12] Front Camera - Resolution: 12.0 MP\n[13] Front Camera - F Number: F2.2\n[14] Front Camera - Auto Focus: No\n[15] Rear Camera - Flash: Yes\n[16] Video Recording Resolution: UHD 8K (7680 x 4320) @30fps\n[17] Memory_(GB): 8\n[18] Storage (GB): 512\n[19] Available Storage (GB): 479.1\n[20] SIM size: Nano-SIM (4FF), Embedded-SIM\n[21] SIM Slot Type: SIM 1 + SIM 2 / SIM 1 + eSIM / Dual eSIM\n[22] Weight (g): 193\n[23] Video Playback Time (Hours): Up to 29\n[24] Battery Capacity (mAh, Typical): 4900\n[25] Video Playing Format: MP4, M4V, 3GP, 3G2, AVI, FLV, MKV, WEBM\n[26] Video Playing Resolution: UHD 8K (7680 x 4320) @60fps\n[27] Audio Playing Format: MP3, M4A, 3GA, AAC, OGG, OGA, WAV, AMR, AWB, FLAC, MID, MIDI, XMF, MXMF, IMY, RTTTL, RTX, OTA, DFF, DSF, APE\n[28] Original Price: {{priceAnchor.priceWrapper.info.orignalPrice}}\n[29] Storage: 512 GB\n[30] Storage: 256 GB\n[31] Discover Galaxy S26 FE in Blueberry with 512GB, Galaxy AI, an Exynos 2500 processor, 50MP main camera, ProVisual Engine and IP68 protection from Samsung Jordan.\n[32] faydaqatar.com | Samsung Galaxy S26 FE 5G Smartphone, 8 GB RAM, 512 GB Storage, Blueberry, S741 price in Qatar | Comp\n[33] brand: Samsung\n[34] samsung.com | Galaxy S26 FE Blueberry 512 GB | Samsung Saudi Arabia\n[35] Main Camera - Auto Focus: Yes\n[36] Main Camera - Flash: Yes\n[37] Video Playing Resolution: UHD 8K (7680 x 4320)@60fps\n[38] Original Price: , Was {{priceAnchor.priceWrapper.info.orignalPrice}}\n[39] Features Product Ratings: 5.0\n[40] Storage: 128 GB\n[41] Explore Galaxy S26 FE in Blueberry, 512 GB: 6.7-inch FHD+ 120Hz display, 50MP triple camera, 4,900mAh battery, Galaxy AI and 7 OS upgrades.\n[42] samsung.com | Galaxy S26 FE phone blue blueberry 512GB | Samsung Jordan\n[43] Galaxy S26 FE phone blueberry with 512GB capacity includes Galaxy AI, Exynos 2500 processor, 50MP main camera, ProVisual engine and water and dust resistance rated IP68 from Samsung Jordan.\nJSON: {\"fields\":{\"<field>\":{\"value\":\"\",\"line\":0}}}",
+   "provider": "gemini",
+   "template": "Mobile Phones"
   },
   {
    "by": "groq (saved answer)",
@@ -2239,6 +2003,50 @@
    "prompt": "Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value \"\".\nline = the number [n] of the source line that states the value. 'one of' -> that exact value.\nNumbers with their unit as written (42 mm, 100 ml).\nPRODUCT: ATOSSA ARAXIA ABRAHAMIAN THE HIDDEN GLOBE: HOW WEALTH HACKS  63\nFIELDS:\n- country of origin (only if a source states where it is made ('Made in ...', 'Swiss Made'))\n- Author\n- Type of Book one of: Arts & Photography|Biographies & Memoirs|Business & Money|Calendars|Children's Books|Christian Books & Bibles|Comics & Graphic Novels|Computers & Technology|Contemporary Literature & Fiction|Cookbooks, Food & Wine|Crafts, Hobbies & Home|Education & Teaching|Engineering & Transportation|Health, Fitness & Dieting|History|Humor & Entertainment|Law|Lesbian, Gay, Bisexual & Transgender Books|Literature & Fiction|Medical Books|Mystery, Thriller & Suspense|Parenting & Relationships|Politics & Social Sciences|Reference|Religion & Spirituality|Romance|Science & Math|Science Fiction & Fantasy|Self-Help|Sports & Outdoors|Teen & Young Adult|Teen & Young Adult Literature & Fiction|Test Preparation|Travel\n- Book Format one of: Audible Audiobook|Audio CD|Board Book|Hardcover|Kindle Edition|Large Print|Paperback\n- Book Language\n- Condition one of: Collectible|New|Used\n- Paperback Value\n- Book Series\n- Publisher\n- Award Winning\n- Children's Books Age Range one of: Ages 3 to 5|Ages 6 to 8|Ages 9 to 12|Baby to 2\n- Children's Book Type one of: Bath Books|Beginning Readers|Board Books|Chapter Books|Cloth Books|Coloring Books|Magnetic Books|Picture Books|Pop-Up & Lift-the-Flap|Sound Books|Sticker Books|Touch & Feel Books\n- Net/Drained Weight Value\n- Gross Weight Value\n- Width Value\n- Height Value\n- Depth Value\n- Size Value (net size number (unit separately))\n- Net Content Value\nEXAMPLES (other products):\n- line \"Country of Origin: UK\" -> country of origin: United Kingdom of Great Britain and Nort\n- line \"omahonys.ie | Counting Miracles - Nicholas Sparks - 9780751585575\" -> Author: Nicholas Sparks\n- line \"Format: Hardcover\" -> Book Format: Hardcover\n- line \"Language: English\" -> Book Language: English\nSOURCES:\n[1] panmacmillan.com | The Hidden Globe by Atossa Araxia Abrahamian - Pan Macmillan\n[2] ‘This book did nothing less than make me re-see the world .\n[3] Original, and very clever’ – Sathnam Sanghera, author of Empireland Borders draw one map of the…\n[4] amazon.co.uk | The Hidden Globe: How Wealth Hacks the World: Amazon.co.uk: Abrahamian, Atossa Araxia: 9781529058376\n[5] Format: Hardcover\n[6] Format: Kindle Edition\nJSON: {\"fields\":{\"<field>\":{\"value\":\"\",\"line\":0}}}",
    "provider": "groq",
    "template": "Books"
+  },
+  {
+   "by": "groq (saved answer)",
+   "checks": [
+    [
+     "country of origin",
+     "{\"line\": 0, \"value\": \"\"}",
+     "empty (not stated)"
+    ],
+    [
+     "Gender",
+     "{\"line\": 0, \"value\": \"\"}",
+     "empty (not stated)"
+    ],
+    [
+     "Occasions",
+     "{\"line\": 0, \"value\": \"\"}",
+     "empty (not stated)"
+    ],
+    [
+     "Color",
+     "{\"line\": 1, \"value\": \"Gold + Rhodium\"}",
+     "USED"
+    ],
+    [
+     "Regional Style",
+     "{\"line\": 0, \"value\": \"\"}",
+     "empty (not stated)"
+    ],
+    [
+     "Stone Color",
+     "{\"line\": 0, \"value\": \"\"}",
+     "empty (not stated)"
+    ],
+    [
+     "Pearl Minimum Color",
+     "{\"line\": 0, \"value\": \"\"}",
+     "empty (not stated)"
+    ]
+   ],
+   "key": "5030202226293",
+   "prompt": "Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value \"\".\nline = the number [n] of the source line that states the value. 'one of' -> that exact value.\nNumbers with their unit as written (42 mm, 100 ml).\nPRODUCT: BUCKLEY TWO-TONE PAVE DOUBLE HOOP EARRINGS E2365\nFIELDS:\n- country of origin (only if a source states where it is made ('Made in ...', 'Swiss Made'))\n- Gender one of: Men|Unisex|Women (who it is for, as stated (men / women / unisex / children))\n- Occasions one of: Anniversary|Baptism|Bar Mitzvah|Birthday|Christening|Christmas|Engagement|Fathers Day|Graduation|Hanukkah|Holiday|Kwanzaa|Mothers Day|Promise Ring|Valentines Day|Wedding\n- Color (the product's colour as stated)\n- Regional Style one of: African Style|Asian Style|Egyptian Style|European Style|Indian Style|Native American Style|Southwestern Style\n- Stone Color (colour of the stone as stated (not of another part))\n- Pearl Minimum Color (colour of the pearl minimum as stated (not of another part))\nEXAMPLES (other products):\n- line \"parigallery.com | Buckley London Two Tone Pave Double Hoop Earrings Gold + Rhodium - Paris\" -> Color: Gold + Rhodium\n- line \"Color:: Clear\" -> Stone Color: Clear\nSOURCES:\n[1] parigallery.com | Buckley London Two Tone Pave Double Hoop Earrings Gold + Rhodium - Paris Gallery Qatar\n[2] Elevate your style with the Buckley London Two-Tone Pave Double Hoop Earrings, a sophisticated accessory that effortlessly combines modern design with sparkling elegance.\n[3] These earrings feature a smaller hoop gracefully embracing a larger one, creating a dynamic layered effect that catches the eye.\n[4] The larger hoop is adorned with dazzling cubic zir\n[5] buckleylondon.com | Two – Tone Pavé Double Hoop Earrings | Buckley London\n[6] Two – Tone Pavé Double Hoop Earrings is a versatile earrings designed for everyday wear and easy styling.\n[7] It combines rhodium and gold-tone finish.\n[8] Wear it alone or combine it with other pieces from the collection.\nJSON: {\"fields\":{\"<field>\":{\"value\":\"\",\"line\":0}}}",
+   "provider": "groq",
+   "template": "Earrings"
   },
   {
    "by": "groq (saved answer)",
@@ -3513,6 +3321,105 @@
    "checks": [
     [
      "country of origin",
+     "null",
+     "empty (not stated)"
+    ],
+    [
+     "Gender",
+     "null",
+     "empty (not stated)"
+    ],
+    [
+     "Occasions",
+     "null",
+     "empty (not stated)"
+    ],
+    [
+     "Manufacturer Name",
+     "null",
+     "empty (not stated)"
+    ],
+    [
+     "Metal Type",
+     "null",
+     "empty (not stated)"
+    ],
+    [
+     "Carat",
+     "null",
+     "empty (not stated)"
+    ],
+    [
+     "Metal Stamp",
+     "null",
+     "empty (not stated)"
+    ],
+    [
+     "Stone Cut",
+     "null",
+     "empty (not stated)"
+    ],
+    [
+     "Stone Color",
+     "null",
+     "empty (not stated)"
+    ],
+    [
+     "Stone Clarity",
+     "null",
+     "empty (not stated)"
+    ],
+    [
+     "Stone Shape",
+     "null",
+     "empty (not stated)"
+    ],
+    [
+     "Stone Weight Value",
+     "null",
+     "empty (not stated)"
+    ],
+    [
+     "Stone Creation Method",
+     "null",
+     "empty (not stated)"
+    ],
+    [
+     "Stone Treatment Method",
+     "null",
+     "empty (not stated)"
+    ],
+    [
+     "Inscription",
+     "null",
+     "empty (not stated)"
+    ],
+    [
+     "Pearl Minimum Color",
+     "null",
+     "empty (not stated)"
+    ],
+    [
+     "Number Of Pearls",
+     "null",
+     "empty (not stated)"
+    ],
+    [
+     "Pearl Size Value",
+     "null",
+     "empty (not stated)"
+    ]
+   ],
+   "key": "5700303031132",
+   "prompt": "Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value \"\".\nline = the number [n] of the source line that states the value. 'one of' -> that exact value.\nNumbers with their unit as written (42 mm, 100 ml).\nPRODUCT: PANDORA FEATHER SLV CLIP WITH BLUE CRYSTAL 792552C01\nFIELDS:\n- country of origin (only if a source states where it is made ('Made in ...', 'Swiss Made'))\n- Gender one of: Men|Unisex|Women (who it is for, as stated (men / women / unisex / children))\n- Occasions one of: Anniversary|Baptism|Bar Mitzvah|Birthday|Christening|Christmas|Engagement|Fathers Day|Graduation|Hanukkah|Holiday|Kwanzaa|Mothers Day|Promise Ring|Valentines Day|Wedding\n- Manufacturer Name (the maker named on the page)\n- Metal Type\n- Carat\n- Metal Stamp one of: 10K|14K|18K|20K|22K|24K|925 Sterling|925 Sterling And 14k|925 Sterling And 18k|925 Sterling And 22k|925 Sterling And 24k|950 Pall|950 Palladium|950 Pd|No Metal Stamp (Fashion Only)|Plat 900|plat-950\n- Stone Cut one of: Checkerboard Cut|Fair Cut|Fantasy Cut|Good Cut|Ideal Cut|Mixed Cut|Poor Cut|Very Good Cut\n- Stone Color (colour of the stone as stated (not of another part))\n- Stone Clarity one of: FL|I1-I2|I2-I3|SI1-SI2|SI2-I1|VS1-VS2|VS2-SI1|VVS1-VVS2|VVS2-VS1\n- Stone Shape\n- Stone Weight Value\n- Stone Creation Method\n- Stone Treatment Method one of: Bleached|Coated|Dyed|Filled|Heat-treated|Impregnated|Irradiated|Lasered|Not-known|Not-treated|Oiled|Reconstituted\n- Inscription one of: No|Setting|Stone|Stone and Setting\n- Pearl Minimum Color (colour of the pearl minimum as stated (not of another part))\n- Number Of Pearls\n- Pearl Size Value\nEXAMPLES (other products):\n- line \"Gender: ladies\" -> Gender: Women\n- line \"Metal: Sterling Silver (925)\" -> Metal Type: Sterling Silver\n- line \"Metal: Sterling Silver (925)\" -> Metal Stamp: 925 Sterling\n- line \"This sterling silver double dangle charm features one crescent moon crafted in moonstone i\" -> Inscription: Stone\nSOURCES:\n[1] uhrenschmuck24.ch | Pandora Moments Curved Feather & Pavé Clip Charm\n[2] Gender: ladies\n[3] Jewellery type: Charm\n[4] Jewellery color: Blue, Silver\n[5] Stones: Crystal\n[6] Country: Shipping costs\n[7] Switzerland: free of charge\n[8] Availability: Sold out\n[9] Determine size in advance: It's best to order our free ring sizer before you buy to determine your exact size. It can be ordered directly on the pr\n[10] Take flight with our Curved Feather & Pavé Clip Charm.\n[11] Hand-finished in sterling silver, this charm features blue man-made crystals and floating feathers detailed with realistic texturing.\n[12] Inspired by the idea that each feather has the power to give you wings, gift it to the one who always lifts you up.\n[13] Please note: this clip charm is not lined wit\n[14] uhrcenter.de | Pandora Silver Clip Curved Feather & Pavé 792552C01\n[15] color: silver\n[16] Model Number: 792552C01\n[17] Stone: Crystal\n[18] Colour: silver\n[19] from the Pandora Moments collection, clip element made of polished 925 sterling silver, partly blackened, stop element, decorated with filigree feathers and blue crystals, size 10 x 6.5 mm\n[20] ninistreasures.com | Curved Feather & Pavé Clip Charm\n– Nini's Treasures\n[21] Stone: Man-made crystal\n[22] Colour: Blue\n[23] Product Type: Charms\n[24] Metal: Sterling silver\n[25] jomashop.com | Pandora Curved Feather & Pave Clip Charm\n[26] Shop for Curved Feather & Pave Clip Charm by Pandora at JOMASHOP.\nJSON: {\"fields\":{\"<field>\":{\"value\":\"\",\"line\":0}}}",
+   "provider": "groq",
+   "template": "Charms & Pendants"
+  },
+  {
+   "by": "groq (saved answer)",
+   "checks": [
+    [
+     "country of origin",
      "{\"line\": 0, \"value\": \"\"}",
      "empty (not stated)"
     ],
@@ -4183,57 +4090,7 @@
      "empty (not stated)"
     ],
     [
-     "Manufacturer Name",
-     "{\"line\": 0, \"value\": \"\"}",
-     "empty (not stated)"
-    ],
-    [
-     "Shock Resistance",
-     "{\"line\": 0, \"value\": \"\"}",
-     "empty (not stated)"
-    ],
-    [
-     "Water Resistant",
-     "{\"line\": 0, \"value\": \"\"}",
-     "empty (not stated)"
-    ],
-    [
-     "Water Resistance Value",
-     "{\"line\": 0, \"value\": \"\"}",
-     "empty (not stated)"
-    ],
-    [
-     "Water Proof",
-     "{\"line\": 0, \"value\": \"\"}",
-     "empty (not stated)"
-    ],
-    [
-     "Alarm",
-     "{\"line\": 0, \"value\": \"\"}",
-     "empty (not stated)"
-    ],
-    [
      "Date Display",
-     "{\"line\": 0, \"value\": \"\"}",
-     "empty (not stated)"
-    ],
-    [
-     "Other Complications",
-     "{\"line\": 0, \"value\": \"\"}",
-     "empty (not stated)"
-    ],
-    [
-     "Dial Function",
-     "{\"line\": 0, \"value\": \"\"}",
-     "empty (not stated)"
-    ],
-    [
-     "Time Zone",
-     "{\"line\": 0, \"value\": \"\"}",
-     "empty (not stated)"
-    ],
-    [
-     "Other Feature",
      "{\"line\": 0, \"value\": \"\"}",
      "empty (not stated)"
     ],
@@ -4253,78 +4110,13 @@
      "empty (not stated)"
     ],
     [
-     "Top Ring Material",
-     "{\"line\": 0, \"value\": \"\"}",
-     "empty (not stated)"
-    ],
-    [
      "Top Ring Color",
-     "{\"line\": 0, \"value\": \"\"}",
-     "empty (not stated)"
-    ],
-    [
-     "Family / Platform",
-     "{\"line\": 0, \"value\": \"\"}",
-     "empty (not stated)"
-    ],
-    [
-     "Lug Width Value",
-     "{\"line\": 0, \"value\": \"\"}",
-     "empty (not stated)"
-    ],
-    [
-     "Buckle Type",
-     "{\"line\": 0, \"value\": \"\"}",
-     "empty (not stated)"
-    ],
-    [
-     "Strap Size Value",
-     "{\"line\": 0, \"value\": \"\"}",
-     "empty (not stated)"
-    ],
-    [
-     "Strap Finish",
-     "{\"line\": 0, \"value\": \"\"}",
-     "empty (not stated)"
-    ],
-    [
-     "Strap Type",
-     "{\"line\": 0, \"value\": \"\"}",
-     "empty (not stated)"
-    ],
-    [
-     "Clasp Type",
-     "{\"line\": 0, \"value\": \"\"}",
-     "empty (not stated)"
-    ],
-    [
-     "Model Year",
-     "{\"line\": 0, \"value\": \"\"}",
-     "empty (not stated)"
-    ],
-    [
-     "Height",
-     "{\"line\": 0, \"value\": \"\"}",
-     "empty (not stated)"
-    ],
-    [
-     "Weight",
-     "{\"line\": 0, \"value\": \"\"}",
-     "empty (not stated)"
-    ],
-    [
-     "Length",
-     "{\"line\": 0, \"value\": \"\"}",
-     "empty (not stated)"
-    ],
-    [
-     "Width",
      "{\"line\": 0, \"value\": \"\"}",
      "empty (not stated)"
     ]
    ],
    "key": "195951236407",
-   "prompt": "Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value \"\".\nline = the number [n] of the source line that states the value. 'one of' -> that exact value.\nNumbers with their unit as written (42 mm, 100 ml).\nPRODUCT: APPLE WATCH SERIES 12 GPS + CELLULAR 46MM PEARL WHITE CERAMIC CASE WITH SAND SPORT BAND S/M MJH14AF/A\nFIELDS:\n- country of origin (only if a source states where it is made ('Made in ...', 'Swiss Made'))\n- Gender one of: Children|Men's|Unisex|Women's (who it is for, as stated (men / women / unisex / children))\n- Movement\n- Watch Case one of: Asymmetrical|Carage|Oval|Rectangle|Round|Square|Tank|Tonneau (the case outline (Round, Rectangle, Square, Tonneau ...), only if a source names it)\n- Dial Color (colour of the dial as stated (not of another part))\n- Dial Finish (dial texture/treatment (Sunray, Brushed, Mother-Of-Pearl, Textured) only if a source names it; hour markers and hands are not a finish)\n- Strap Color (colour of the strap as stated (not of another part))\n- Manufacturer Name (the maker named on the page)\n- Shock Resistance (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)\n- Water Resistant (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)\n- Water Resistance Value\n- Water Proof (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)\n- Alarm (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)\n- Date Display one of: Annual Calendar|Big Date|Date Window|Day-Date|Equation of Time|None|Perpetual Calendar|Pointer Date|Subsidiary Dial|Triple Calendar\n- Other Complications one of: Alarm (Reveil)|Jump Hour|Minute Repeater|Moonphase|None|Power Reverse Indicator|The Tourbillon\n- Dial Function one of: Analog|Chronograph|Digital\n- Time Zone one of: Dual Movement|Dual Time|GMT|World Time Zone\n- Other Feature\n- Case Color (colour of the case as stated (not of another part))\n- Case Thickness Value\n- Case Finish\n- Top Ring Material (material of the top ring as stated)\n- Top Ring Color (colour of the top ring as stated (not of another part))\n- Family / Platform\n- Lug Width Value\n- Buckle Type one of: Ardillon Buckle|Deployment Buckle|Tang Buckle\n- Strap Size Value\n- Strap Finish\n- Strap Type one of: Aviator|Bund|Contrast Stitching|Double Ridge|Engineer|Jubilee|Link|Milanese|NASA|NATO|Oyster|Perlon|President|Rally|Shark Mesh|Tropic|Tropic/Rubber|Waffle|Zulu\n- Clasp Type one of: Deployment Clasp|Deployment Clasp with Safety|Hidden (Butterfly) Clasp|Jewelry Clasp|Push Button Deployment Clasp\n- Model Year\n- Height\n- Weight\n- Length\n- Width\nSOURCES:\n[1] jomla.ae | اطلب ساعة ابل 12 جي بي اس + شريحة هيكل من سيراميك مع سوار رياضي Apple Watch Series 12 GPS + Cellular\n[2] استمتع بتجربة تتبع صحي ولياقة أكثر دقة مع ساعة ابل 12 جي بي اي + شريحة، بتصميم أنيق وهيكل بلون فاتح مع سوار رياضي مريح وشاشة كبيرة بحواف مستديرة تمنحك قراءة ...\n[3] papita.co | Buy Apple Watch Series 12 GPS + Cellular Ceramic Online Qatar - PAPITA.co\n[4] Shop Apple Watch Series 12 GPS + Cellular Ceramic online in Qatar at PAPITA.co.\n[5] Explore premium ceramic designs, advanced health tracking, and fast delivery.\nJSON: {\"fields\":{\"<field>\":{\"value\":\"\",\"line\":0}}}",
+   "prompt": "Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value \"\".\nline = the number [n] of the source line that states the value. 'one of' -> that exact value.\nNumbers with their unit as written (42 mm, 100 ml).\nPRODUCT: APPLE WATCH SERIES 12 GPS + CELLULAR 46MM PEARL WHITE CERAMIC CASE WITH SAND SPORT BAND S/M MJH14AF/A\nFIELDS:\n- country of origin (only if a source states where it is made ('Made in ...', 'Swiss Made'))\n- Gender one of: Children|Men's|Unisex|Women's (who it is for, as stated (men / women / unisex / children))\n- Movement\n- Watch Case one of: Asymmetrical|Carage|Oval|Rectangle|Round|Square|Tank|Tonneau (the case outline (Round, Rectangle, Square, Tonneau ...), only if a source names it)\n- Dial Color (colour of the dial as stated (not of another part))\n- Dial Finish (dial texture/treatment (Sunray, Brushed, Mother-Of-Pearl, Textured) only if a source names it; hour markers and hands are not a finish)\n- Strap Color (colour of the strap as stated (not of another part))\n- Date Display one of: Annual Calendar|Big Date|Date Window|Day-Date|Equation of Time|None|Perpetual Calendar|Pointer Date|Subsidiary Dial|Triple Calendar\n- Case Color (colour of the case as stated (not of another part))\n- Case Thickness Value\n- Case Finish\n- Top Ring Color (colour of the top ring as stated (not of another part))\nSOURCES:\n[1] jomla.ae | Order Apple Watch 12 GPS + Cellular with a ceramic case and sport band Apple Watch Series 12 GPS + Cellular\n[2] Enjoy a more accurate health and fitness tracking experience with Apple Watch 12 GPS + Cellular, featuring a sleek design and a light-colored case with a comfortable sport band and a large rounded-edge display that gives you reading ...\n[3] papita.co | Buy Apple Watch Series 12 GPS + Cellular Ceramic Online Qatar - PAPITA.co\n[4] Shop Apple Watch Series 12 GPS + Cellular Ceramic online in Qatar at PAPITA.co.\n[5] Explore premium ceramic designs, advanced health tracking, and fast delivery.\nJSON: {\"fields\":{\"<field>\":{\"value\":\"\",\"line\":0}}}",
    "provider": "groq",
    "template": "Smartwatch"
   },
@@ -4688,6 +4480,250 @@
    "checks": [
     [
      "country of origin",
+     "null",
+     "empty (not stated)"
+    ],
+    [
+     "Processor family",
+     "null",
+     "empty (not stated)"
+    ],
+    [
+     "Processor model",
+     "null",
+     "empty (not stated)"
+    ],
+    [
+     "Processor cores",
+     "null",
+     "empty (not stated)"
+    ],
+    [
+     "Internal Capacity Value",
+     "null",
+     "empty (not stated)"
+    ],
+    [
+     "Memory (RAM) Value",
+     "null",
+     "empty (not stated)"
+    ],
+    [
+     "Display Type",
+     "null",
+     "empty (not stated)"
+    ],
+    [
+     "Rear Camera Value",
+     "null",
+     "empty (not stated)"
+    ],
+    [
+     "Rear Camera (Other Feature)",
+     "null",
+     "empty (not stated)"
+    ],
+    [
+     "Front Camera (Other Feature)",
+     "null",
+     "empty (not stated)"
+    ],
+    [
+     "Battery Capacity Value",
+     "null",
+     "empty (not stated)"
+    ],
+    [
+     "Brand Description",
+     "null",
+     "empty (not stated)"
+    ],
+    [
+     "Water Resistance Value",
+     "null",
+     "empty (not stated)"
+    ],
+    [
+     "System Requirements",
+     "null",
+     "empty (not stated)"
+    ],
+    [
+     "Features",
+     "null",
+     "empty (not stated)"
+    ],
+    [
+     "Free Apps",
+     "null",
+     "empty (not stated)"
+    ],
+    [
+     "Other Processor Details",
+     "null",
+     "empty (not stated)"
+    ],
+    [
+     "External Capacity (Up to): Value",
+     "null",
+     "empty (not stated)"
+    ],
+    [
+     "Multi-Touch",
+     "null",
+     "empty (not stated)"
+    ],
+    [
+     "Front Camera Value",
+     "null",
+     "empty (not stated)"
+    ],
+    [
+     "Retina Flash",
+     "null",
+     "empty (not stated)"
+    ],
+    [
+     "Audio Playback Format",
+     "null",
+     "empty (not stated)"
+    ],
+    [
+     "Audio Recording",
+     "null",
+     "empty (not stated)"
+    ],
+    [
+     "Audio Playback",
+     "null",
+     "empty (not stated)"
+    ],
+    [
+     "Audio Calling",
+     "null",
+     "empty (not stated)"
+    ],
+    [
+     "Audio (Other Detail/Feature)",
+     "null",
+     "empty (not stated)"
+    ],
+    [
+     "WiFi (Other Details)",
+     "null",
+     "empty (not stated)"
+    ],
+    [
+     "4G LTE (Other Details)",
+     "null",
+     "empty (not stated)"
+    ],
+    [
+     "Bluetooth (Other Details)",
+     "null",
+     "empty (not stated)"
+    ],
+    [
+     "Network  & Connectivity (Other Details)",
+     "null",
+     "empty (not stated)"
+    ],
+    [
+     "4G LTE",
+     "null",
+     "empty (not stated)"
+    ],
+    [
+     "WiFi",
+     "null",
+     "empty (not stated)"
+    ],
+    [
+     "Video Playback Format",
+     "null",
+     "empty (not stated)"
+    ],
+    [
+     "Video Recording",
+     "null",
+     "empty (not stated)"
+    ],
+    [
+     "Standby (Up To) Value",
+     "null",
+     "empty (not stated)"
+    ],
+    [
+     "Wireless Talk Time (Up To) Value",
+     "null",
+     "empty (not stated)"
+    ],
+    [
+     "Wire Audio Playback (Up To) Value",
+     "null",
+     "empty (not stated)"
+    ],
+    [
+     "Wireless Video Playback (Up To) Value",
+     "null",
+     "empty (not stated)"
+    ],
+    [
+     "Internet Use on 3G (Up To) Value",
+     "null",
+     "empty (not stated)"
+    ],
+    [
+     "Internet Use on 4G LTE (Up To) Value",
+     "null",
+     "empty (not stated)"
+    ],
+    [
+     "Internet Use on WiFi (Up To) Value",
+     "null",
+     "empty (not stated)"
+    ],
+    [
+     "Battery (Other Details)",
+     "null",
+     "empty (not stated)"
+    ],
+    [
+     "Operating temperature",
+     "null",
+     "empty (not stated)"
+    ],
+    [
+     "Non Operating Temperature",
+     "null",
+     "empty (not stated)"
+    ],
+    [
+     "Operating altitude",
+     "null",
+     "empty (not stated)"
+    ],
+    [
+     "Storage Type",
+     "null",
+     "empty (not stated)"
+    ],
+    [
+     "Maximum Temperature Value",
+     "null",
+     "empty (not stated)"
+    ]
+   ],
+   "key": "195951410753",
+   "prompt": "Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value \"\".\nline = the number [n] of the source line that states the value. 'one of' -> that exact value.\nNumbers with their unit as written (42 mm, 100 ml).\nPRODUCT: APPLE IPHONE 18 PRO MAX 1TB SILVER MJXF4AH/A\nFIELDS:\n- country of origin (only if a source states where it is made ('Made in ...', 'Swiss Made'))\n- Processor family\n- Processor model\n- Processor cores\n- Internal Capacity Value\n- Memory (RAM) Value\n- Display Type one of: AMOLED|Capacitive Touchsceen LCD|Full HD+|Full HD+ PureDisplay|Gorilla Glass|Haptic / Tactile Touchscreen|IPS-LCD|OLED|Resistive Touchscreen LCD|Retina Display|Retina HD Display|Super AMOLED|TFT LCD\n- Rear Camera Value\n- Rear Camera (Other Feature)\n- Front Camera (Other Feature)\n- Battery Capacity Value\n- Brand Description\n- Water Resistance Value\n- System Requirements\n- Features (features the page lists, comma-separated)\n- Free Apps\n- Other Processor Details\n- External Capacity (Up to): Value\n- Multi-Touch (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)\n- Front Camera Value\n- Retina Flash (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)\n- Audio Playback Format one of: 3GA|AAC|AMR|AWB|DFF|DSF|FLAC|IMY|M4A|MID|MIDI|MP3|MXMF|OGA|OGG|OTA|RTTTL|RTX|WAV|WMA|XMF\n- Audio Recording\n- Audio Playback\n- Audio Calling\n- Audio (Other Detail/Feature)\n- WiFi (Other Details)\n- 4G LTE (Other Details)\n- Bluetooth (Other Details)\n- Network  & Connectivity (Other Details)\n- 4G LTE (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)\n- WiFi (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)\n- Video Playback Format one of: 3G2|3GP|ASF|AVI|FLV|M4V|MKV|MP4|WEBM|WMV\n- Video Recording\n- Standby (Up To) Value\n- Wireless Talk Time (Up To) Value\n- Wire Audio Playback (Up To) Value\n- Wireless Video Playback (Up To) Value\n- Internet Use on 3G (Up To) Value\n- Internet Use on 4G LTE (Up To) Value\n- Internet Use on WiFi (Up To) Value\n- Battery (Other Details)\n- Operating temperature\n- Non Operating Temperature\n- Operating altitude\n- Storage Type one of: Box|Clear Window|Other|Plastic Insert\n- Maximum Temperature Value\nEXAMPLES (other products):\n- line \"Processor: A20Pro\" -> Processor family: A20Pro\n- line \"Processor: A20Pro\" -> Processor model: A20Pro\n- line \"Internal Memory: 1 TB\" -> Internal Capacity Value: 1\n- line \"RAM: 12 GB\" -> Memory (RAM) Value: 12\nSOURCES:\n[1] saco.sa | Apple iPhone 18 Pro Max 1TB 12GB RAM 5G Smartphone Silver 6.9inch MJXF4AH/A | SACO\n[2] brand: Apple\n[3] Brands: Apple\n[4] Model Number: MJXF4AH/A\n[5] Type: Smartphone\n[6] Battery Type: Li-ion\n[7] Bluetooth: 6.0 ، A2DP ، LE\n[8] RAM: 12 GB\n[9] Battery Capacity: 5567 mAh\n[10] WiFi Type: Wi-Fi 802.11 a/b/g/n/ac/6e/7 ، tri-band ، hotspot\n[11] Internal Memory: 1 TB\n[12] Screen Type: LTPO Super Retina XDR OLED ، 120Hz ، HDR10 ، Dolby Vision ، 1000 nits (typ) ، 1600 nits (HBM) ، 3000 nits (peak)\n[13] Network: GSM / HSPA / LTE / 5G\n[14] Multitouch: No\n[15] Usage Time: Typical use: Up to 29 hours ، Video playback: Up to 43 hours ، Video playback (streamed): Up to 38 hours\n[16] Typical use: Up to 29 hours ، Video playback: Up to 43 hours ، Video playback (streamed): Up to 38 hours\n[17] Rear / Front Camera: 48 MP + 48 MP + 48 MP/18 MP\n[18] Video Resolution: 4K@24/25/30/60fps ، 1080p@25/30/60/120fps ، gyro-EIS\n[19] Front Camera: 18 MP multi-aspect ، f/1.9 ، 20mm (ultrawide) ، PDAF\n[20] Loudspeaker: Yes\n[21] Buy the Apple iPhone 18 Pro Max 1TB 12GB RAM 5G Smartphone Silver 6.9inch MJXF4AH/A.\n[22] Available now at SACO with fast delivery across Saudi Arabia.\n[23] gizmocrest.com | Apple iPhone 18 Pro Max | Gizmocrest\n[24] Storage: Choose an option 1 TB 2 TB 256 GB 512 GB\n[25] Memory: Choose an option 12 GB Not specified\n[26] Network: 5G\n[27] Type: Mobiles (not specified for every configuration)\n[28] Bluetooth: Yes (not specified for every configuration)\n[29] RAM: 12GB (not specified for every configuration)\n[30] Secondary Camera: 18 MP multi-aspect, f/1.9, 20mm (ultrawide), (depth/biometrics sensor) (not specified for every configuration)\n[31] Video: 4K@120fps, 1080p@240fps, HDR (up to 120fps), (up to 120fps), (spatial) video/audio, stereo sound rec. (not specified for\n[32] Capacity: 256GB · 1TB · 512GB · 1 TB · 256 GB · 2 TB · 512 GB (varies by configuration)\n[33] Storage: 256 GB · 1 TB · 512 GB · 2 TB (varies by configuration)\n[34] Memory: 12 GB · Not specified (varies by configuration)\n[35] Back Camera: 48 MP + 48 MP + 48 MP (not specified for every configuration)\n[36] Battery Capacity: Up to 30 hours (Typical Use) (not specified for every configuration)\n[37] Front Camera: 18 MP (not specified for every configuration)\n[38] Model No.: MJXE4AH/A · MJXG4AH/A · MJXH4AH/A · MJXF4AH/A · MJX54AH/A · MJX74AH/A · MJX84AH/A · MJX64AH/A · MJXJ4AH/A · MJXL4AH/A · \n[39] Operating System: iOS 27 (not specified for every configuration)\n[40] Screen Type: Super Retina XDR display (not specified for every configuration)\n[41] Water & Dust Resistant: IP68 (not specified for every configuration)\n[42] Wireless Charging: Supported (not specified for every configuration)\n[43] Model: MJXE4AH/A · MJXG4AH/A · MJXH4AH/A · MJXF4AH/A · MJX54AH/A · MJX74AH/A · MJX84AH/A · MJX64AH/A · MJXJ4AH/A · MJXL4AH/A · \n[44] Original price was: $163.10.\n[45] Original price was: $299.25.\n[46] Original price was: $40.57.\n[47] Your model.\n[48] Your configuration.\n[49] Select the options below to find your fit.\n[50] Sold by Gizmocrest as a new and unused product.\n[51] Review the listed specifications, compatibility and selected configuration before ordering.\n[52] xcite.com | iPhone 18 Pro Max 1TB Silver | Xcite Kuwait\n[53] Display: 6.9-Inch LTPO Super Retina XDR OLED\n[54] Processor: A20Pro\n[55] Camera: 48MP + 48MP + 48MP\n[56] Battery: Li-Ion\n[57] Shop iPhone 18 Pro Max 1TB Silver at Xcite Kuwait.\n[58] The ultimate Pro iPhone delivers a powerful upgrade with advanced features.\n[59] Order now.\n[60] apple.com | Buy iPhone 18 Pro Max 1TB Silver - Apple (IN)\n[61] Get the new iPhone 18 Pro or iPhone 18 Pro Max from Apple.\n[62] Shop online with free shipping.\nJSON: {\"fields\":{\"<field>\":{\"value\":\"\",\"line\":0}}}",
+   "provider": "groq",
+   "template": "Mobile Phones"
+  },
+  {
+   "by": "groq (saved answer)",
+   "checks": [
+    [
+     "country of origin",
      "{\"line\": 0, \"value\": \"\"}",
      "empty (not stated)"
     ],
@@ -4697,89 +4733,14 @@
      "empty (not stated)"
     ],
     [
-     "Manufacturer Name",
-     "{\"line\": 0, \"value\": \"\"}",
-     "empty (not stated)"
-    ],
-    [
-     "Necklaces",
-     "{\"line\": 13, \"value\": \"Pendant Necklaces\"}",
-     "NOT USED: the quote does not say 'Pendant Necklaces'"
-    ],
-    [
      "Chain Type",
      "{\"line\": 0, \"value\": \"\"}",
      "empty (not stated)"
     ],
     [
-     "Used For",
-     "{\"line\": 0, \"value\": \"\"}",
-     "empty (not stated)"
-    ],
-    [
-     "Regional Style",
-     "{\"line\": 0, \"value\": \"\"}",
-     "empty (not stated)"
-    ],
-    [
-     "Shapes",
-     "{\"line\": 0, \"value\": \"\"}",
-     "empty (not stated)"
-    ],
-    [
-     "Target Audience",
-     "{\"line\": 13, \"value\": \"Women\"}",
-     "NOT USED: the quote does not say 'Women'"
-    ],
-    [
-     "Metal Type",
-     "{\"line\": 13, \"value\": \"Gold\"}",
-     "NOT USED: value is not in its quote"
-    ],
-    [
      "Carat",
      "{\"line\": 13, \"value\": \"18K\"}",
      "USED"
-    ],
-    [
-     "Metal Stamp",
-     "{\"line\": 13, \"value\": \"18K\"}",
-     "USED"
-    ],
-    [
-     "Setting Type",
-     "{\"line\": 0, \"value\": \"\"}",
-     "empty (not stated)"
-    ],
-    [
-     "Certificate Type",
-     "{\"line\": 0, \"value\": \"\"}",
-     "empty (not stated)"
-    ],
-    [
-     "Width Value",
-     "{\"line\": 0, \"value\": \"\"}",
-     "empty (not stated)"
-    ],
-    [
-     "Lenght Value",
-     "{\"line\": 0, \"value\": \"\"}",
-     "empty (not stated)"
-    ],
-    [
-     "Height Value",
-     "{\"line\": 0, \"value\": \"\"}",
-     "empty (not stated)"
-    ],
-    [
-     "Weight Value",
-     "{\"line\": 0, \"value\": \"\"}",
-     "empty (not stated)"
-    ],
-    [
-     "Gem Type",
-     "{\"line\": 5, \"value\": \"Cubic zirconia\"}",
-     "NOT USED: the line is about 'Stones', not Gem Type"
     ],
     [
      "Stone Cut",
@@ -4788,8 +4749,8 @@
     ],
     [
      "Stone Color",
-     "{\"line\": 15, \"value\": \"White\"}",
-     "NOT USED: value is not in its quote"
+     "{\"line\": 14, \"value\": \"White\"}",
+     "USED"
     ],
     [
      "Stone Clarity",
@@ -4817,17 +4778,7 @@
      "empty (not stated)"
     ],
     [
-     "Lab Created",
-     "{\"line\": 0, \"value\": \"\"}",
-     "empty (not stated)"
-    ],
-    [
      "Inscription",
-     "{\"line\": 0, \"value\": \"\"}",
-     "empty (not stated)"
-    ],
-    [
-     "Pearl Type",
      "{\"line\": 0, \"value\": \"\"}",
      "empty (not stated)"
     ],
@@ -4837,37 +4788,7 @@
      "empty (not stated)"
     ],
     [
-     "Pearl Lustre",
-     "{\"line\": 0, \"value\": \"\"}",
-     "empty (not stated)"
-    ],
-    [
      "Pearl Shape",
-     "{\"line\": 0, \"value\": \"\"}",
-     "empty (not stated)"
-    ],
-    [
-     "Pearl Uniformity",
-     "{\"line\": 0, \"value\": \"\"}",
-     "empty (not stated)"
-    ],
-    [
-     "Pearl Surface Markings And Blemishes",
-     "{\"line\": 0, \"value\": \"\"}",
-     "empty (not stated)"
-    ],
-    [
-     "Pearl Stringing Method",
-     "{\"line\": 0, \"value\": \"\"}",
-     "empty (not stated)"
-    ],
-    [
-     "Number Of Pearls",
-     "{\"line\": 0, \"value\": \"\"}",
-     "empty (not stated)"
-    ],
-    [
-     "Pearl Weight Value",
      "{\"line\": 0, \"value\": \"\"}",
      "empty (not stated)"
     ],
@@ -4878,7 +4799,7 @@
     ]
    ],
    "key": "9009657577881",
-   "prompt": "Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value \"\".\nline = the number [n] of the source line that states the value. 'one of' -> that exact value.\nNumbers with their unit as written (42 mm, 100 ml).\nPRODUCT: SWAROVSKI MP MAGIC:PEND WHITE/GOS 5757788\nFIELDS:\n- country of origin (only if a source states where it is made ('Made in ...', 'Swiss Made'))\n- Occasions one of: Anniversary|Baptism|Bar Mitzvah|Birthday|Christening|Christmas|Engagement|Fathers Day|Graduation|Hanukkah|Holiday|Kwanzaa|Mothers Day|Promise Ring|Valentines Day|Wedding\n- Manufacturer Name (the maker named on the page)\n- Necklaces one of: Chain Necklaces|Choker Necklaces|Collar Necklaces|Hoker Pearl Strands|Locket Necklaces|Matinee Pearl Strands|Pearl Strands|Pendant Necklaces|Pera Pearl Strands|Princess Pearl Strands|Rope Pearl Strands\n- Chain Type\n- Used For one of: Anniversary|Baptism|Bar Mitzvah|Birthday|Business Gifts|Christening|Christmas|Engagement|Fathers Day|Graduation|Hanukkah|Kwanzaa|Mothers Day|Valentines Day|Wedding\n- Regional Style one of: African Style|Asian Style|Egyptian Style|European Style|Indian Style|Native American Style|Southwestern Style\n- Shapes one of: Crescent|Cross Shaped|Cylindrical|Heart Shaped|Nonstandard Shape|Oval|Rectangular|Round|Spherical|Square|Triangular\n- Target Audience one of: Baby Boys|Baby Girls|Boys|Bridegrooms|Brides|Bridesmaids|Fathers Of The Bride|Flower Girls|Girls|Groomsmen|Men|Mothers Of The Bride|Ring Bearers|Unisex Adult|Unisex Baby|Unisex Children|Wedding Party Members|Women (the audience the page names)\n- Metal Type\n- Carat\n- Metal Stamp one of: 10K|14K|18K|20K|22K|24K|925 Sterling|925 Sterling And 14k|925 Sterling And 18k|925 Sterling And 22k|925 Sterling And 24k|950 Pall|950 Palladium|950 Pd|No Metal Stamp (Fashion Only)|Plat 900|plat-950\n- Setting Type one of: 2 Prong|3 Prong|3 Stone|4 Prong|6 Prong|Bar|Bead Set|Bezel|Bypass|Channel|Classic Solitaire|Cluster|Cocktail|Designer|Eternity Band|Flat-top|Flush|Freedom|Guard|Gypsy|Half Bezel|Hand Wired|Illusion|Invisible|Other Type|Pave|Prongs|Semimount|Shared Prong|Side Stone|Solitaire|Stackable|Strung|Tension Mount|Tricolor Rolling|Two Tone Freedom|V Prong|Waterfall|Wrap\n- Certificate Type one of: AGS|GIA|IGI\n- Width Value\n- Lenght Value\n- Height Value\n- Weight Value (product weight number as stated (not shipping weight))\n- Gem Type\n- Stone Cut one of: Checkerboard Cut|Fair Cut|Fantasy Cut|Good Cut|Ideal Cut|Mixed Cut|Poor Cut|Very Good Cut\n- Stone Color (colour of the stone as stated (not of another part))\n- Stone Clarity one of: FL|I1-I2|I2-I3|SI1-SI2|SI2-I1|VS1-VS2|VS2-SI1|VVS1-VVS2|VVS2-VS1\n- Stone Shape\n- Stone Weight Value\n- Stone Creation Method\n- Stone Treatment Method one of: Bleached|Coated|Dyed|Filled|Heat-treated|Impregnated|Irradiated|Lasered|Not-known|Not-treated|Oiled|Reconstituted\n- Lab Created (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)\n- Inscription one of: No|Setting|Stone|Stone and Setting\n- Pearl Type one of: Akoya Cultured|Biwa Cultured|Chinese Freshwater Cultured|Freshwater Cultured|Hybrid Cultured|Keshi Cultured|Mabe Cultured|Majorca Cultured|Natural Pearl|Simulated Pearl|South Sea Baroque Cultured|South Sea Cultured|Tahitian Cultured\n- Pearl Minimum Color (colour of the pearl minimum as stated (not of another part))\n- Pearl Lustre one of: High Luster|Low Luster|Medium Luster\n- Pearl Shape\n- Pearl Uniformity one of: Fair To Good|Good|Good To Very Good|Very Good\n- Pearl Surface Markings And Blemishes one of: Clean|Heavily Blemished|Lightly Blemished|Moderately Blemished|Very Lightly Blemished\n- Pearl Stringing Method\n- Number Of Pearls\n- Pearl Weight Value\n- Pearl Size Value\nEXAMPLES (other products):\n- line \"xdmg.it | Collana Pendente Magic, Fiocco di Neve, Finitura Oro 18K Donna Swarovski\" -> Carat: 18K\n- line \"xdmg.it | Collana Pendente Magic, Fiocco di Neve, Finitura Oro 18K Donna Swarovski\" -> Metal Stamp: 18K\n- line \"jomashop.com | Swarovski Magic Pendant, Mixed Cuts, Snowflake, White, 18K Gold Finish\" -> Stone Cut: Mixed Cut\nSOURCES:\n[1] uhrenschmuck24.ch | Swarovski Magic Necklace Snowflake gold-plated\n[2] Jewellery type: Necklace\n[3] Jewellery color: Golden, White\n[4] Clasp type: Lobster clasp\n[5] Stones: Cubic zirconia\n[6] Country: Shipping costs\n[7] Switzerland: free of charge\n[8] Availability: Sold out\n[9] Determine size in advance: It's best to order our free ring sizer before you buy to determine your exact size. It can be ordered directly on the pr\n[10] Embrace the enchantment of this small snowflake pendant, made with the timeless glow of grayish blue Swarovski Zirconia.\n[11] The rhodium plated design features a delicate chain and will effortlessly take you from day to night celebrations.\n[12] Mix and match with other Magic jewelry pieces to dial up the glamour.\n[13] xdmg.it | Collana Pendente Magic, Fiocco di Neve, Finitura Oro 18K Donna Swarovski\n[14] Colore: Bianco\n[15] Lasciati conquistare dal fascino di questo piccolo pendente a forma di fiocco di neve, realizzato con la radiosa brillantezza delle Swarovski Zirconia trasparenti.\n[16] Questo splendido motivo è montato su una catena sottile, regalandoti un punto luce perfetto per tutti i festeggiamenti della stagione.\n[17] Divertiti ad abbinarlo ad altri gioielli della line\n[18] itstimeshop.hu | Swarovski Magic női medál 5757788 | It's Time Shop\n[19] Kis hópehely medál a Magic kollekcióból, átlátszó Swarovski Zirconia kövekkel kirakva.\n[20] A 18 karátos arany színű bevonatú motívum finom láncon függ, ünnepi alkalmakra is ragyogó kiegészítő.\n[21] Más Magic darabokkal rétegezve még látványosabb.\n[22] A lánc 38 és 45 cm között állítható.\n[23] Swarovski Magic női medál 5757788 – a legfontosabb tudnivalókA Swarovski Ma\n[24] jomashop.com | Swarovski Magic Pendant, Mixed Cuts, Snowflake, White, 18K Gold Finish\n[25] Shop for Magic Pendant, Mixed Cuts, Snowflake, White, 18K Gold Finish by Swarovski at JOMASHOP.\nJSON: {\"fields\":{\"<field>\":{\"value\":\"\",\"line\":0}}}",
+   "prompt": "Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value \"\".\nline = the number [n] of the source line that states the value. 'one of' -> that exact value.\nNumbers with their unit as written (42 mm, 100 ml).\nPRODUCT: SWAROVSKI MP MAGIC:PEND WHITE/GOS 5757788\nFIELDS:\n- country of origin (only if a source states where it is made ('Made in ...', 'Swiss Made'))\n- Occasions one of: Anniversary|Baptism|Bar Mitzvah|Birthday|Christening|Christmas|Engagement|Fathers Day|Graduation|Hanukkah|Holiday|Kwanzaa|Mothers Day|Promise Ring|Valentines Day|Wedding\n- Chain Type\n- Carat\n- Stone Cut one of: Checkerboard Cut|Fair Cut|Fantasy Cut|Good Cut|Ideal Cut|Mixed Cut|Poor Cut|Very Good Cut\n- Stone Color (colour of the stone as stated (not of another part))\n- Stone Clarity one of: FL|I1-I2|I2-I3|SI1-SI2|SI2-I1|VS1-VS2|VS2-SI1|VVS1-VVS2|VVS2-VS1\n- Stone Shape\n- Stone Weight Value\n- Stone Creation Method\n- Stone Treatment Method one of: Bleached|Coated|Dyed|Filled|Heat-treated|Impregnated|Irradiated|Lasered|Not-known|Not-treated|Oiled|Reconstituted\n- Inscription one of: No|Setting|Stone|Stone and Setting\n- Pearl Minimum Color (colour of the pearl minimum as stated (not of another part))\n- Pearl Shape\n- Pearl Size Value\nEXAMPLES (other products):\n- line \"xdmg.it | Collana Pendente Magic, Fiocco di Neve, Finitura Oro 18K Donna Swarovski\" -> Carat: 18K\n- line \"jomashop.com | Swarovski Magic Pendant, Mixed Cuts, Snowflake, White, 18K Gold Finish\" -> Stone Cut: Mixed Cut\n- line \"Color: White (translated from: Colore: Bianco)\" -> Stone Color: White\nSOURCES:\n[1] uhrenschmuck24.ch | Swarovski Magic Necklace Snowflake gold-plated\n[2] Jewellery type: Necklace\n[3] Jewellery color: Golden, White\n[4] Clasp type: Lobster clasp\n[5] Stones: Cubic zirconia\n[6] Country: Shipping costs\n[7] Switzerland: free of charge\n[8] Availability: Sold out\n[9] Determine size in advance: It's best to order our free ring sizer before you buy to determine your exact size. It can be ordered directly on the pr\n[10] Embrace the enchantment of this small snowflake pendant, made with the timeless glow of grayish blue Swarovski Zirconia.\n[11] The rhodium plated design features a delicate chain and will effortlessly take you from day to night celebrations.\n[12] Mix and match with other Magic jewelry pieces to dial up the glamour.\n[13] xdmg.it | Magic Pendant Necklace, Snowflake, 18K Gold Finish Women Swarovski\n[14] Color: White\n[15] Let yourself be captivated by the charm of this small snowflake-shaped pendant, made with the radiant brilliance of transparent Swarovski Zirconia.\n[16] Questo splendido motivo è montato su una catena sottile, regalandoti un punto luce perfetto per tutti i festeggiamenti della stagione.\n[17] Divertiti ad abbinarlo ad altri gioielli della line\n[18] itstimeshop.hu | Swarovski Magic női medál 5757788 | It's Time Shop\n[19] Kis hópehely medál a Magic kollekcióból, átlátszó Swarovski Zirconia kövekkel kirakva.\n[20] A 18 karátos arany színű bevonatú motívum finom láncon függ, ünnepi alkalmakra is ragyogó kiegészítő.\n[21] Más Magic darabokkal rétegezve még látványosabb.\n[22] A lánc 38 és 45 cm között állítható.\n[23] Swarovski Magic női medál 5757788 – a legfontosabb tudnivalókA Swarovski Ma\n[24] jomashop.com | Swarovski Magic Pendant, Mixed Cuts, Snowflake, White, 18K Gold Finish\n[25] Shop for Magic Pendant, Mixed Cuts, Snowflake, White, 18K Gold Finish by Swarovski at JOMASHOP.\nJSON: {\"fields\":{\"<field>\":{\"value\":\"\",\"line\":0}}}",
    "provider": "groq",
    "template": "Necklaces"
   },
@@ -6336,6 +6257,179 @@
    "by": "groq (saved answer)",
    "checks": [
     [
+     "country of origin",
+     "{\"line\": 0, \"value\": \"\"}",
+     "empty (not stated)"
+    ],
+    [
+     "Gender",
+     "{\"line\": 0, \"value\": \"\"}",
+     "empty (not stated)"
+    ],
+    [
+     "Product Marketing",
+     "{\"line\": 0, \"value\": \"\"}",
+     "empty (not stated)"
+    ],
+    [
+     "Occasions",
+     "{\"line\": 0, \"value\": \"\"}",
+     "empty (not stated)"
+    ],
+    [
+     "Color",
+     "{\"line\": 0, \"value\": \"\"}",
+     "empty (not stated)"
+    ],
+    [
+     "Clasp Type",
+     "{\"line\": 0, \"value\": \"\"}",
+     "empty (not stated)"
+    ],
+    [
+     "Chain Type",
+     "{\"line\": 0, \"value\": \"\"}",
+     "empty (not stated)"
+    ],
+    [
+     "Target Audience",
+     "{\"line\": 0, \"value\": \"\"}",
+     "empty (not stated)"
+    ],
+    [
+     "Stone Color",
+     "{\"line\": 0, \"value\": \"\"}",
+     "empty (not stated)"
+    ],
+    [
+     "Pearl Minimum Color",
+     "{\"line\": 0, \"value\": \"\"}",
+     "empty (not stated)"
+    ],
+    [
+     "Pearl Surface Markings And Blemishes",
+     "{\"line\": 0, \"value\": \"\"}",
+     "empty (not stated)"
+    ]
+   ],
+   "key": "5700303007366",
+   "prompt": "Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value \"\".\nline = the number [n] of the source line that states the value. 'one of' -> that exact value.\nNumbers with their unit as written (42 mm, 100 ml).\nPRODUCT: PANDORA 14K GOLDPLTD LINK NL 362303C0045\nFIELDS:\n- country of origin (only if a source states where it is made ('Made in ...', 'Swiss Made'))\n- Gender one of: Men|Unisex|Women (who it is for, as stated (men / women / unisex / children))\n- Product Marketing (copy 2-4 sentences of the source's own product description; never write new text)\n- Occasions one of: Anniversary|Baptism|Bar Mitzvah|Birthday|Christening|Christmas|Engagement|Fathers Day|Graduation|Hanukkah|Holiday|Kwanzaa|Mothers Day|Promise Ring|Valentines Day|Wedding\n- Color (the product's colour as stated)\n- Clasp Type\n- Chain Type\n- Target Audience one of: Baby Boys|Baby Girls|Boys|Bridegrooms|Brides|Bridesmaids|Fathers Of The Bride|Flower Girls|Girls|Groomsmen|Men|Mothers Of The Bride|Ring Bearers|Unisex Adult|Unisex Baby|Unisex Children|Wedding Party Members|Women (the audience the page names)\n- Stone Color (colour of the stone as stated (not of another part))\n- Pearl Minimum Color (colour of the pearl minimum as stated (not of another part))\n- Pearl Surface Markings And Blemishes one of: Clean|Heavily Blemished|Lightly Blemished|Moderately Blemished|Very Lightly Blemished\nEXAMPLES (other products):\n- line \"Jewellery color: Golden, White\" -> Color: Golden, White\n- line \"Clasp type: Lobster clasp\" -> Clasp Type: Lobster clasp\n- line \"Color: White (translated from: Colore: Bianco)\" -> Stone Color: White\nSOURCES:\n[1] uhrenschmuck24.ch | Pandora Gold ME Collier Double Link\n[2] Type de bijou: Collier\n[3] Pays: Frais de port\n[4] Ton parcours d’expression personnelle commence ici : ce Collier Double Link Pandora ME offre une infinité de possibilités de personnalisation.\n[5] It features two openable link connectors designed with grooved surfaces that distinguish them, five links between each link connector and a small carabiner clasp.\n[6] La moitié du collier forme une double chaîne qui ajoute à l'ensemble une touche d'audace.\n[7] You can keep the original length, lengthen your chain of links or turn it into a choker, all by adding or removing links as you wish.\n[8] Après avoir personnalisé ta chaîne de links, réinvente-la en portant des médaillons et des mini dangles symboliques sur les links connecteurs ouvrables pour raconter ton histoire.\nJSON: {\"fields\":{\"<field>\":{\"value\":\"\",\"line\":0}}}",
+   "provider": "groq",
+   "template": "Necklaces"
+  },
+  {
+   "by": "groq (saved answer)",
+   "checks": [
+    [
+     "country of origin",
+     "{\"line\": 30, \"value\": \"IN\"}",
+     "NOT USED: the quote does not say 'IN'"
+    ],
+    [
+     "Dial Finish",
+     "{\"line\": 0, \"value\": \"\"}",
+     "empty (not stated)"
+    ],
+    [
+     "Case Finish",
+     "{\"line\": 13, \"value\": \"Brushed, PVD\"}",
+     "USED"
+    ],
+    [
+     "Top Ring Material",
+     "{\"line\": 0, \"value\": \"\"}",
+     "empty (not stated)"
+    ],
+    [
+     "Top Ring Color",
+     "{\"line\": 0, \"value\": \"\"}",
+     "empty (not stated)"
+    ],
+    [
+     "Lifestyle",
+     "{\"line\": 0, \"value\": \"\"}",
+     "empty (not stated)"
+    ],
+    [
+     "Buckle Type",
+     "{\"line\": 0, \"value\": \"\"}",
+     "empty (not stated)"
+    ],
+    [
+     "Strap Size Value",
+     "{\"line\": 20, \"value\": \"26\"}",
+     "USED"
+    ],
+    [
+     "Strap Finish",
+     "{\"line\": 0, \"value\": \"\"}",
+     "empty (not stated)"
+    ],
+    [
+     "Strap Type",
+     "{\"line\": 0, \"value\": \"\"}",
+     "empty (not stated)"
+    ],
+    [
+     "Clasp Type",
+     "{\"line\": 0, \"value\": \"\"}",
+     "empty (not stated)"
+    ],
+    [
+     "Model Year",
+     "{\"line\": 5, \"value\": \"2026 Fall / Winter\"}",
+     "USED"
+    ],
+    [
+     "Shock Resistance",
+     "{\"line\": 0, \"value\": \"\"}",
+     "empty (not stated)"
+    ],
+    [
+     "Water Resistant",
+     "{\"line\": 2, \"value\": \"Yes\"}",
+     "USED"
+    ],
+    [
+     "Water Resistance Value",
+     "{\"line\": 2, \"value\": \"3 Bar\"}",
+     "NOT USED: '3 Bar' has no number with an allowed unit"
+    ],
+    [
+     "Water Proof",
+     "{\"line\": 34, \"value\": \"Yes\"}",
+     "USED"
+    ],
+    [
+     "Date Display",
+     "{\"line\": 28, \"value\": \"Date Window\"}",
+     "USED"
+    ],
+    [
+     "Other Complications",
+     "{\"line\": 0, \"value\": \"\"}",
+     "empty (not stated)"
+    ],
+    [
+     "Dial Function",
+     "{\"line\": 6, \"value\": \"Analog\"}",
+     "NOT USED: the line is about 'Display Type', not Dial Function"
+    ],
+    [
+     "Time Zone",
+     "{\"line\": 0, \"value\": \"\"}",
+     "empty (not stated)"
+    ]
+   ],
+   "key": "4894816208851",
+   "prompt": "Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value \"\".\nline = the number [n] of the source line that states the value. 'one of' -> that exact value.\nNumbers with their unit as written (42 mm, 100 ml).\nPRODUCT: POLICE MQ CONNECTOR BLUDL 46MM SILBRC PEWGO0000701\nFIELDS:\n- country of origin (only if a source states where it is made ('Made in ...', 'Swiss Made'))\n- Dial Finish (dial texture/treatment (Sunray, Brushed, Mother-Of-Pearl, Textured) only if a source names it; hour markers and hands are not a finish)\n- Case Finish\n- Top Ring Material (material of the top ring as stated)\n- Top Ring Color (colour of the top ring as stated (not of another part))\n- Lifestyle one of: Activity Tracker|Casual|Dive|Dress|Fashion|Hybrid|Luxury|Smartwatch|Sports\n- Buckle Type one of: Ardillon Buckle|Deployment Buckle|Tang Buckle\n- Strap Size Value\n- Strap Finish\n- Strap Type one of: Aviator|Bund|Contrast Stitching|Double Ridge|Engineer|Jubilee|Link|Milanese|NASA|NATO|Oyster|Perlon|President|Rally|Shark Mesh|Tropic|Tropic/Rubber|Waffle|Zulu\n- Clasp Type one of: Deployment Clasp|Deployment Clasp with Safety|Hidden (Butterfly) Clasp|Jewelry Clasp|Push Button Deployment Clasp\n- Model Year\n- Shock Resistance (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)\n- Water Resistant (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)\n- Water Resistance Value\n- Water Proof (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)\n- Date Display one of: Annual Calendar|Big Date|Date Window|Day-Date|Equation of Time|None|Perpetual Calendar|Pointer Date|Subsidiary Dial|Triple Calendar\n- Other Complications one of: Alarm (Reveil)|Jump Hour|Minute Repeater|Moonphase|None|Power Reverse Indicator|The Tourbillon\n- Dial Function one of: Analog|Chronograph|Digital\n- Time Zone one of: Dual Movement|Dual Time|GMT|World Time Zone\nEXAMPLES (other products):\n- line \"Country of Origin:: Switzerland\" -> country of origin: Switzerland\n- line \"Case material finish: Brushed, Polished\" -> Dial Finish: Brushed\n- line \"Case material finish: Brushed, Polished\" -> Case Finish: Brushed, Polished\n- line \"Strap width: 22 mm\" -> Strap Size Value: 22\nSOURCES:\n[1] hollandwatchgroup.com | Police PEWGO0000701 Connector Rebel Watch • EAN: 4894816208851 • hollandwatchgroup.com\n[2] Water Resistance: 3 Bar (Wash hands)\n[3] Time: hours - Analogue hand\n[4] Chronograph and timers: Stopwatch /Chronograph - 1/10 seconds, 1 hour\n[5] Year: 2026 Fall / Winter\n[6] Display Type: Analog\n[7] Swiss Made: No\n[8] Dial color: Dark grey\n[9] Hand colors (h-m-s): Gold, Gold, White\n[10] Case code: GO00007\n[11] Case Thickness: 15.5 mm\n[12] Case material: Metal alloy\n[13] Case material finish: Brushed, PVD\n[14] Case Shape: Tonneau\n[15] Case color: Dark grey\n[16] Back case material: Stainless steel\n[17] Back Case: Snap on\n[18] Material crystal: Mineral\n[19] Band material: Silicone\n[20] Strap width: 26 mm\n[21] Band width at clasp: 20 mm\n[22] Band color: Dark blue\n[23] Clasp Type: Buckle\n[24] Clasp color: Dark grey\n[25] Mount type: Quick release pushpins\n[26] Straight strap mount: Yes\n[27] Suitable for wrist size: 160 mm - 210 mm\n[28] Date: Window\n[29] Stopwatch /Chronograph: 1/10 seconds, 1 hour\n[30] Country: IN\n[31] This Police watch has a case made of metal alloy with a diameter of 46 mm and is fitted with a rubber band.\n[32] Inside the case lies a Sunon movement and the watch features a Mineral crystal.\n[33] The watch is 3 ATM.\n[34] This means the watch is splash waterproof.\n[35] The watch comes with 2 Year Warranty.\n[36] auer.lu | Montre Police PEWGO0000701 Connector Rebel • EAN: 4894816208851 • Auer.lu\n[37] Type d'affichage: Analogique\n[38] Type de fermoir: Boucle\n[39] Type de montage: Épingles à ressort à dégagement rapide\n[40] Date: Fenêtr\n[41] This Police watch has a Metal Alloy case 46 mm in diameter and is equipped with a rubber strap.\n[42] The case contains a Sunon movement and the watch is equipped with a Mineral crystal.\n[43] La montre est 3 ATM.\n[44] This means that the watch is splash resistant.\n[45] The watch comes with a 2-year warranty.\n[46] auer.lu | Police PEWGO0000701 Connector Rebel Uhr • EAN: 4894816208851 • Auer.lu\n[47] Chronograph and Timer: Stopwatch/Chronograph - 1/10 seconds, 1 hour\n[48] Displaytyp: Analog\n[49] Material: Metalllegierung\n[50] Oberflächenausführung des Gehäusematerials: Gebürstet, PVD\n[51] Back material: Stainless steel\n[52] Material des Armbands: Silikon\n[53] Stoppuhr/Chronograph: 1/10 Sekunden, 1 Stunde\n[54] This Police watch has a metal alloy case with a diameter of 46 mm and is fitted with a rubber strap.\n[55] The watch contains a Sunon movement.\n[56] The watch glass is made of mineral glass.\n[57] The watch is water resistant up to 3 ATM.\n[58] Das bedeutet, dass die Uhr spritzwassergeschützt ist..\n[59] The watch comes with a 2-year warranty.\nJSON: {\"fields\":{\"<field>\":{\"value\":\"\",\"line\":0}}}",
+   "provider": "groq",
+   "template": "Watches"
+  },
+  {
+   "by": "groq (saved answer)",
+   "checks": [
+    [
      "Product Marketing",
      "null",
      "empty (not stated)"
@@ -6938,6 +7032,199 @@
    "by": "groq (saved answer)",
    "checks": [
     [
+     "country of origin",
+     "{\"line\": 0, \"value\": \"\"}",
+     "empty (not stated)"
+    ],
+    [
+     "Product Marketing",
+     "{\"line\": 0, \"value\": \"\"}",
+     "empty (not stated)"
+    ],
+    [
+     "Color",
+     "{\"line\": 0, \"value\": \"\"}",
+     "empty (not stated)"
+    ],
+    [
+     "Screen Size Value",
+     "{\"line\": 0, \"value\": \"\"}",
+     "empty (not stated)"
+    ],
+    [
+     "Display Resolution (In Pixels)",
+     "null",
+     "empty (not stated)"
+    ],
+    [
+     "Internal Memory Value",
+     "{\"line\": 0, \"value\": \"\"}",
+     "empty (not stated)"
+    ],
+    [
+     "Internal Capacity Value",
+     "{\"line\": 0, \"value\": \"\"}",
+     "empty (not stated)"
+    ],
+    [
+     "Rear Camera",
+     "{\"line\": 0, \"value\": \"\"}",
+     "empty (not stated)"
+    ],
+    [
+     "Front Camera",
+     "{\"line\": 0, \"value\": \"\"}",
+     "empty (not stated)"
+    ],
+    [
+     "Bluetooth",
+     "{\"line\": 0, \"value\": \"\"}",
+     "empty (not stated)"
+    ],
+    [
+     "WiFi Direct",
+     "{\"line\": 0, \"value\": \"\"}",
+     "empty (not stated)"
+    ],
+    [
+     "Battery Capacity Value",
+     "{\"line\": 0, \"value\": \"\"}",
+     "empty (not stated)"
+    ],
+    [
+     "Tablet Type",
+     "{\"line\": 0, \"value\": \"\"}",
+     "empty (not stated)"
+    ],
+    [
+     "Default Application(s)",
+     "{\"line\": 0, \"value\": \"\"}",
+     "empty (not stated)"
+    ],
+    [
+     "Compatible Memory Cards",
+     "{\"line\": 0, \"value\": \"\"}",
+     "empty (not stated)"
+    ],
+    [
+     "Internet Use on 3G (Up To) Value",
+     "{\"line\": 0, \"value\": \"\"}",
+     "empty (not stated)"
+    ],
+    [
+     "Internet Use on 4G LTE (Up To) Value",
+     "{\"line\": 0, \"value\": \"\"}",
+     "empty (not stated)"
+    ],
+    [
+     "Internet Use on WiFi (Up To) Value",
+     "{\"line\": 0, \"value\": \"\"}",
+     "empty (not stated)"
+    ]
+   ],
+   "key": "8806097714774",
+   "prompt": "Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value \"\".\nline = the number [n] of the source line that states the value. 'one of' -> that exact value.\nNumbers with their unit as written (42 mm, 100 ml).\nPRODUCT: SAMSUNG GALAXY TAB S11 ULTRA 12/256GB WIFI GRAY SM-X930NZAAMEA\nFIELDS:\n- country of origin (only if a source states where it is made ('Made in ...', 'Swiss Made'))\n- Product Marketing (copy 2-4 sentences of the source's own product description; never write new text)\n- Color (the product's colour as stated)\n- Screen Size Value\n- Display Resolution (In Pixels)\n- Internal Memory Value\n- Internal Capacity Value\n- Rear Camera (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)\n- Front Camera (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)\n- Bluetooth (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)\n- WiFi Direct (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)\n- Battery Capacity Value\n- Tablet Type\n- Default Application(s)\n- Compatible Memory Cards one of: Micro SD|Micro SD (TransFlash)|Micro SDHC|Micro SDXC|N/A\n- Internet Use on 3G (Up To) Value\n- Internet Use on 4G LTE (Up To) Value\n- Internet Use on WiFi (Up To) Value\nEXAMPLES (other products):\n- line \"hnak.com | Samsung Galaxy Tab S11 Ultra 14-6-inch Wi-Fi Gray (12GB, 256GB) | Samsung Table\" -> Color: Gray\n- line \"hnak.com | Samsung Galaxy Tab S11 Ultra 14-6-inch Wi-Fi Gray (12GB, 256GB) | Samsung Table\" -> Internal Memory Value: 12\n- line \"hnak.com | Samsung Galaxy Tab S11 Ultra 14-6-inch Wi-Fi Gray (12GB, 256GB) | Samsung Table\" -> Internal Capacity Value: 256\nSOURCES:\n[1] hnak.com | Samsung Galaxy Tab S11 Ultra 14-6-inch Wi-Fi Gray (12GB, 256GB) | Samsung Tablets, Tablets Offers | \n[2] Shop Samsung Galaxy Tab S11 Ultra 14-6-inch Wi-Fi Gray (12GB, 256GB) online from HNAK.\n[3] Wide range of Samsung Tablets, Tablets Offers available at great offers.\n[4] Get an additional discount on your first order\n[5] hnak.com | Samsung Tablet Galaxy Tab S11 Ultra Wi-Fi (12 GB, 256 GB) - Gray - 14.6 inches\n[6] Shop Samsung Tablet Galaxy Tab S11 Ultra Wi-Fi (12 GB, 256 GB) - Gray - 14.6 inches - Gray online from HNAK.\n[7] A large selection of Samsung tablets is available, tablet deals in great offers.\n[8] Get an extra discount on your first order.\nJSON: {\"fields\":{\"<field>\":{\"value\":\"\",\"line\":0}}}",
+   "provider": "groq",
+   "template": "Tablet Computers"
+  },
+  {
+   "by": "groq (saved answer)",
+   "checks": [
+    [
+     "country of origin",
+     "{\"line\": 0, \"value\": \"\"}",
+     "empty (not stated)"
+    ],
+    [
+     "Gender",
+     "{\"line\": 2, \"value\": \"Women\"}",
+     "USED"
+    ],
+    [
+     "Occasions",
+     "{\"line\": 0, \"value\": \"\"}",
+     "empty (not stated)"
+    ],
+    [
+     "Metal Type",
+     "{\"line\": 19, \"value\": \"Sterling Silver\"}",
+     "USED"
+    ],
+    [
+     "Metal Stamp",
+     "{\"line\": 19, \"value\": \"925 Sterling\"}",
+     "USED"
+    ],
+    [
+     "Stone Cut",
+     "{\"line\": 0, \"value\": \"\"}",
+     "empty (not stated)"
+    ],
+    [
+     "Stone Color",
+     "{\"line\": 0, \"value\": \"\"}",
+     "empty (not stated)"
+    ],
+    [
+     "Stone Clarity",
+     "{\"line\": 0, \"value\": \"\"}",
+     "empty (not stated)"
+    ],
+    [
+     "Stone Shape",
+     "{\"line\": 0, \"value\": \"\"}",
+     "empty (not stated)"
+    ],
+    [
+     "Stone Weight Value",
+     "{\"line\": 0, \"value\": \"\"}",
+     "empty (not stated)"
+    ],
+    [
+     "Stone Creation Method",
+     "{\"line\": 0, \"value\": \"\"}",
+     "empty (not stated)"
+    ],
+    [
+     "Stone Treatment Method",
+     "{\"line\": 0, \"value\": \"\"}",
+     "empty (not stated)"
+    ],
+    [
+     "Inscription",
+     "{\"line\": 14, \"value\": \"Stone\"}",
+     "USED"
+    ],
+    [
+     "Pearl Minimum Color",
+     "{\"line\": 0, \"value\": \"\"}",
+     "empty (not stated)"
+    ],
+    [
+     "Pearl Surface Markings And Blemishes",
+     "{\"line\": 0, \"value\": \"\"}",
+     "empty (not stated)"
+    ],
+    [
+     "Number Of Pearls",
+     "{\"line\": 0, \"value\": \"\"}",
+     "empty (not stated)"
+    ],
+    [
+     "Pearl Size Value",
+     "{\"line\": 0, \"value\": \"\"}",
+     "empty (not stated)"
+    ]
+   ],
+   "key": "5700303230887",
+   "prompt": "Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value \"\".\nline = the number [n] of the source line that states the value. 'one of' -> that exact value.\nNumbers with their unit as written (42 mm, 100 ml).\nPRODUCT: PANDORA MOON SLV DOUBLE DANGLE WITH MOONSTONE IRIDESCENT GLASS 794272C01\nFIELDS:\n- country of origin (only if a source states where it is made ('Made in ...', 'Swiss Made'))\n- Gender one of: Men|Unisex|Women (who it is for, as stated (men / women / unisex / children))\n- Occasions one of: Anniversary|Baptism|Bar Mitzvah|Birthday|Christening|Christmas|Engagement|Fathers Day|Graduation|Hanukkah|Holiday|Kwanzaa|Mothers Day|Promise Ring|Valentines Day|Wedding\n- Metal Type\n- Metal Stamp one of: 10K|14K|18K|20K|22K|24K|925 Sterling|925 Sterling And 14k|925 Sterling And 18k|925 Sterling And 22k|925 Sterling And 24k|950 Pall|950 Palladium|950 Pd|No Metal Stamp (Fashion Only)|Plat 900|plat-950\n- Stone Cut one of: Checkerboard Cut|Fair Cut|Fantasy Cut|Good Cut|Ideal Cut|Mixed Cut|Poor Cut|Very Good Cut\n- Stone Color (colour of the stone as stated (not of another part))\n- Stone Clarity one of: FL|I1-I2|I2-I3|SI1-SI2|SI2-I1|VS1-VS2|VS2-SI1|VVS1-VVS2|VVS2-VS1\n- Stone Shape\n- Stone Weight Value\n- Stone Creation Method\n- Stone Treatment Method one of: Bleached|Coated|Dyed|Filled|Heat-treated|Impregnated|Irradiated|Lasered|Not-known|Not-treated|Oiled|Reconstituted\n- Inscription one of: No|Setting|Stone|Stone and Setting\n- Pearl Minimum Color (colour of the pearl minimum as stated (not of another part))\n- Pearl Surface Markings And Blemishes one of: Clean|Heavily Blemished|Lightly Blemished|Moderately Blemished|Very Lightly Blemished\n- Number Of Pearls\n- Pearl Size Value\nEXAMPLES (other products):\n- line \"Gender: ladies\" -> Gender: Women\n- line \"Metal: Sterling Silver (925)\" -> Metal Type: Sterling Silver\n- line \"Metal: Sterling Silver (925)\" -> Metal Stamp: 925 Sterling\n- line \"This sterling silver double dangle charm features one crescent moon crafted in moonstone i\" -> Inscription: Stone\nSOURCES:\n[1] uhrenschmuck24.ch | 794272C01 | Pandora Moments Crescent Moon Double Dangle Charm 925 Silver\n[2] Gender: ladies\n[3] Jewellery type: Charm\n[4] Jewellery color: Blue, Silver, White\n[5] Surface: polished\n[6] Clasp type: Grommet\n[7] Stones: Artificial stone\n[8] Country: Shipping costs\n[9] Switzerland: free of charge\n[10] Availability: In Stock\n[11] Ready for delivery: 1-3 Workdays\n[12] Determine size in advance: It's best to order our free ring sizer before you buy to determine your exact size. It can be ordered directly on the pr\n[13] Give them the moon.\n[14] This sterling silver double dangle charm features one crescent moon crafted in moonstone iridescent glass, and another engraved with a heartfelt message.\n[15] A radiant reminder of love’s infinite glow.\n[16] uhrcenter.de | Pandora Double Dangle Charm Crescent Moon Silver\n[17] color: silver\n[18] Model Number: 794272C01\n[19] Metal: Sterling Silver (925)\n[20] Colour: silver\n[21] dangle charm from the Pandora Moments collection, bi-partite charm pendant made of polished 925 sterling silver, partly blackened, crescent moon decorated with frosted shimmering resin, one crescent moon with engraving \"I Would Give You The Moon\", total length 18 mm, loop width 1.2 mm\n[22] joyeriabartolome.com | Charm Pandora Colgante Doble Luna Creciente 794272C01 | Joyería Bartolomé\n[23] Tipo de metal: Plata de ley\n[24] Gema: Cristal iridiscente\nJSON: {\"fields\":{\"<field>\":{\"value\":\"\",\"line\":0}}}",
+   "provider": "groq",
+   "template": "Charms & Pendants"
+  },
+  {
+   "by": "groq (saved answer)",
+   "checks": [
+    [
      "Style",
      "{\"line\": 0, \"value\": \"\"}",
      "empty (not stated)"
@@ -7142,8 +7429,52 @@
     ],
     [
      "Color",
-     "{\"line\": 9, \"value\": \"シルバー\"}",
-     "NOT USED: the text is not in English / Latin letters"
+     "{\"line\": 1, \"value\": \"White\"}",
+     "USED"
+    ],
+    [
+     "Carat",
+     "{\"line\": 0, \"value\": \"\"}",
+     "empty (not stated)"
+    ],
+    [
+     "Stone Cut",
+     "{\"line\": 1, \"value\": \"Cushion Cut\"}",
+     "NOT USED: 'Cushion Cut' is not an allowed value"
+    ]
+   ],
+   "key": "9009657543404",
+   "prompt": "Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value \"\".\nline = the number [n] of the source line that states the value. 'one of' -> that exact value.\nNumbers with their unit as written (42 mm, 100 ml).\nPRODUCT: SWAROVSKI UNA:PEND CUSHION CRY/RHS 5754340\nFIELDS:\n- country of origin (only if a source states where it is made ('Made in ...', 'Swiss Made'))\n- Gender one of: Men|Unisex|Women (who it is for, as stated (men / women / unisex / children))\n- Product Marketing (copy 2-4 sentences of the source's own product description; never write new text)\n- Occasions one of: Anniversary|Baptism|Bar Mitzvah|Birthday|Christening|Christmas|Engagement|Fathers Day|Graduation|Hanukkah|Holiday|Kwanzaa|Mothers Day|Promise Ring|Valentines Day|Wedding\n- Color (the product's colour as stated)\n- Carat\n- Stone Cut one of: Checkerboard Cut|Fair Cut|Fantasy Cut|Good Cut|Ideal Cut|Mixed Cut|Poor Cut|Very Good Cut\nEXAMPLES (other products):\n- line \"Jewellery color: Golden, White\" -> Color: Golden, White\n- line \"xdmg.it | Collana Pendente Magic, Fiocco di Neve, Finitura Oro 18K Donna Swarovski\" -> Carat: 18K\n- line \"jomashop.com | Swarovski Magic Pendant, Mixed Cuts, Snowflake, White, 18K Gold Finish\" -> Stone Cut: Mixed Cut\nSOURCES:\n[1] jomashop.com | Swarovski Una Angelic Pendant, Cushion Cut, White, Rhodium Plated\n[2] Shop for Una Angelic Pendant, Cushion Cut, White, Rhodium Plated by Swarovski at JOMASHOP.\nJSON: {\"fields\":{\"<field>\":{\"value\":\"\",\"line\":0}}}",
+   "provider": "groq",
+   "template": "Necklaces"
+  },
+  {
+   "by": "groq (saved answer)",
+   "checks": [
+    [
+     "country of origin",
+     "{\"line\": 0, \"value\": \"\"}",
+     "empty (not stated)"
+    ],
+    [
+     "Gender",
+     "{\"line\": 0, \"value\": \"\"}",
+     "empty (not stated)"
+    ],
+    [
+     "Product Marketing",
+     "{\"line\": 0, \"value\": \"\"}",
+     "empty (not stated)"
+    ],
+    [
+     "Occasions",
+     "{\"line\": 0, \"value\": \"\"}",
+     "empty (not stated)"
+    ],
+    [
+     "Color",
+     "{\"line\": 9, \"value\": \"Silver\"}",
+     "USED"
     ],
     [
      "Manufacturer Name",
@@ -7162,18 +7493,18 @@
     ],
     [
      "Material",
-     "{\"line\": 21, \"value\": \"シルバー\"}",
-     "NOT USED: the text is not in English / Latin letters"
+     "{\"line\": 21, \"value\": \"Silver\"}",
+     "USED"
     ],
     [
      "Metal Type",
-     "{\"line\": 22, \"value\": \"合金\"}",
-     "NOT USED: the text is not in English / Latin letters"
+     "{\"line\": 22, \"value\": \"Alloy\"}",
+     "USED"
     ],
     [
      "Carat",
-     "{\"line\": 3, \"value\": \"1 Carats\"}",
-     "NOT USED: the line is about 'Stone Weight', not Carat"
+     "{\"line\": 16, \"value\": \"1 Carats\"}",
+     "NOT USED: the line is about 'Total Diamond Weight', not Carat"
     ],
     [
      "Metal Stamp",
@@ -7192,8 +7523,8 @@
     ],
     [
      "Gem Type",
-     "{\"line\": 23, \"value\": \"キュービックジルコニア, クリスタル\"}",
-     "NOT USED: 'キュービックジルコニア, クリスタル' is not an allowed value"
+     "{\"line\": 23, \"value\": \"Cubic Zirconia, Crystal\"}",
+     "USED"
     ],
     [
      "Stone Cut",
@@ -7202,13 +7533,13 @@
     ],
     [
      "Stone Color",
-     "{\"line\": 14, \"value\": \"シルバー\"}",
-     "NOT USED: the text is not in English / Latin letters"
+     "{\"line\": 14, \"value\": \"Silver\"}",
+     "USED"
     ],
     [
      "Stone Shape",
-     "{\"line\": 0, \"value\": \"\"}",
-     "empty (not stated)"
+     "{\"line\": 13, \"value\": \"Other Cut\"}",
+     "USED"
     ],
     [
      "Stone Weight Value",
@@ -7247,7 +7578,7 @@
     ]
    ],
    "key": "5700303030814",
-   "prompt": "Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value \"\".\nline = the number [n] of the source line that states the value. 'one of' -> that exact value.\nNumbers with their unit as written (42 mm, 100 ml).\nPRODUCT: PANDORA MARVEL SNAKE CHAIN SLV BRACELET WITH MARVEL CLASP AND WHITE ENM 592561C01-20\nFIELDS:\n- country of origin (only if a source states where it is made ('Made in ...', 'Swiss Made'))\n- Gender one of: Men|Unisex|Women (who it is for, as stated (men / women / unisex / children))\n- Product Marketing (copy 2-4 sentences of the source's own product description; never write new text)\n- Occasions one of: Anniversary|Baptism|Bar Mitzvah|Birthday|Christening|Christmas|Engagement|Fathers Day|Graduation|Hanukkah|Holiday|Kwanzaa|Mothers Day|Promise Ring|Valentines Day|Wedding\n- Color (the product's colour as stated)\n- Manufacturer Name (the maker named on the page)\n- Bracelet Size\n- Regional Style one of: African Style|Asian Style|Egyptian Style|European Style|Indian Style|Native American Style|Southwestern Style\n- Material (the main material as stated)\n- Metal Type\n- Carat\n- Metal Stamp one of: 10K|14K|18K|20K|22K|24K|925 Sterling|925 Sterling And 14k|925 Sterling And 18k|925 Sterling And 22k|925 Sterling And 24k|950 Pall|950 Palladium|950 Pd|No Metal Stamp (Fashion Only)|Plat 900|plat-950\n- Width Value\n- Weight Value (product weight number as stated (not shipping weight))\n- Gem Type\n- Stone Cut one of: Checkerboard Cut|Fair Cut|Fantasy Cut|Good Cut|Ideal Cut|Mixed Cut|Poor Cut|Very Good Cut\n- Stone Color (colour of the stone as stated (not of another part))\n- Stone Shape\n- Stone Weight Value\n- Stone Treatment Method one of: Bleached|Coated|Dyed|Filled|Heat-treated|Impregnated|Irradiated|Lasered|Not-known|Not-treated|Oiled|Reconstituted\n- Pearl Minimum Color (colour of the pearl minimum as stated (not of another part))\n- Pearl Shape\n- Pearl Stringing Method\n- Number Of Pearls\n- Pearl Weight Value\nEXAMPLES (other products):\n- line \"Color: No color\" -> Color: No color\n- line \"Ce bracelet jonc Chopard en or rose 18 carats, sertie de diamants et ornée de nacre incarn\" -> Manufacturer Name: Chopard\n- line \"douxjoaillier.com | Achat Bracelet jonc Chopard Happy Hearts en or rose, nacre et diamant,\" -> Bracelet Size: M\n- line \"Ce bracelet jonc Chopard en or rose 18 carats, sertie de diamants et ornée de nacre incarn\" -> Material: Rose Gold 18 carats\nSOURCES:\n[1] amazon.co.jp | Amazon.co.jp: Pandora Moments Marvel Logo Clasp Snake Chain Bracelet 592561C01-20\n[2] Item Weight: 15 Grams\n[3] Stone Weight: 1 Carats\n[4] Band Width: 6\n[5] Brand Name: PANDORA\n[6] Manufacturer: Pandora\n[7] Style Number: 592561C01\n[8] Part Number: 592561C01\n[9] Color: シルバー\n[10] Collection Name: すべて。\n[11] Bracelet Form: Chain\n[12] Stone Cut: エクセレント\n[13] Stone Shape: その他のカット\n[14] Stone Color: シルバー\n[15] Item Shape: 円形\n[16] Total Diamond Weight: 1 Carats\n[17] Clasp Type: 留め金なし\n[18] Metal Stamp: 925\n[19] Chain Type: スネークチェーン\n[20] Stone Clarity: I1-I2, I3\n[21] Material: シルバー\n[22] Metal Type: 合金\n[23] Gem Type: キュービックジルコニア, クリスタル\n[24] Stone Creation Method: Simulated\n[25] Amazon.co.jp: Pandora Moments Marvel Logo Clasp Snake Chain Bracelet 592561C01-20\n[26] jacobtime.com | Pandora Moments Marvel Logo Clasp Snake Chain Bracelet 592561C01-20 - Jacob Time Inc\n[27] Authentic, brand new, apparel & accessories at wholesale prices\nJSON: {\"fields\":{\"<field>\":{\"value\":\"\",\"line\":0}}}",
+   "prompt": "Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value \"\".\nline = the number [n] of the source line that states the value. 'one of' -> that exact value.\nNumbers with their unit as written (42 mm, 100 ml).\nPRODUCT: PANDORA MARVEL SNAKE CHAIN SLV BRACELET WITH MARVEL CLASP AND WHITE ENM 592561C01-20\nFIELDS:\n- country of origin (only if a source states where it is made ('Made in ...', 'Swiss Made'))\n- Gender one of: Men|Unisex|Women (who it is for, as stated (men / women / unisex / children))\n- Product Marketing (copy 2-4 sentences of the source's own product description; never write new text)\n- Occasions one of: Anniversary|Baptism|Bar Mitzvah|Birthday|Christening|Christmas|Engagement|Fathers Day|Graduation|Hanukkah|Holiday|Kwanzaa|Mothers Day|Promise Ring|Valentines Day|Wedding\n- Color (the product's colour as stated)\n- Manufacturer Name (the maker named on the page)\n- Bracelet Size\n- Regional Style one of: African Style|Asian Style|Egyptian Style|European Style|Indian Style|Native American Style|Southwestern Style\n- Material (the main material as stated)\n- Metal Type\n- Carat\n- Metal Stamp one of: 10K|14K|18K|20K|22K|24K|925 Sterling|925 Sterling And 14k|925 Sterling And 18k|925 Sterling And 22k|925 Sterling And 24k|950 Pall|950 Palladium|950 Pd|No Metal Stamp (Fashion Only)|Plat 900|plat-950\n- Width Value\n- Weight Value (product weight number as stated (not shipping weight))\n- Gem Type\n- Stone Cut one of: Checkerboard Cut|Fair Cut|Fantasy Cut|Good Cut|Ideal Cut|Mixed Cut|Poor Cut|Very Good Cut\n- Stone Color (colour of the stone as stated (not of another part))\n- Stone Shape\n- Stone Weight Value\n- Stone Treatment Method one of: Bleached|Coated|Dyed|Filled|Heat-treated|Impregnated|Irradiated|Lasered|Not-known|Not-treated|Oiled|Reconstituted\n- Pearl Minimum Color (colour of the pearl minimum as stated (not of another part))\n- Pearl Shape\n- Pearl Stringing Method\n- Number Of Pearls\n- Pearl Weight Value\nEXAMPLES (other products):\n- line \"Color: No color\" -> Color: No color\n- line \"Ce bracelet jonc Chopard en or rose 18 carats, sertie de diamants et ornée de nacre incarn\" -> Manufacturer Name: Chopard\n- line \"douxjoaillier.com | Achat Bracelet jonc Chopard Happy Hearts en or rose, nacre et diamant,\" -> Bracelet Size: M\n- line \"Ce bracelet jonc Chopard en or rose 18 carats, sertie de diamants et ornée de nacre incarn\" -> Material: Rose Gold 18 carats\nSOURCES:\n[1] amazon.co.jp | Amazon.co.jp: Pandora Moments Marvel Logo Clasp Snake Chain Bracelet 592561C01-20\n[2] Item Weight: 15 Grams\n[3] Stone Weight: 1 Carats\n[4] Band Width: 6\n[5] Brand Name: PANDORA\n[6] Manufacturer: Pandora\n[7] Style Number: 592561C01\n[8] Part Number: 592561C01\n[9] Color: Silver\n[10] Collection Name: All.\n[11] Bracelet Form: Chain\n[12] Stone Cut: Excellent\n[13] Stone Shape: Other Cut\n[14] Stone Color: Silver\n[15] Item Shape: Round\n[16] Total Diamond Weight: 1 Carats\n[17] Clasp Type: No clasp\n[18] Metal Stamp: 925\n[19] Chain Type: Snake Chain\n[20] Stone Clarity: I1-I2, I3\n[21] Material: Silver\n[22] Metal Type: Alloy\n[23] Gem Type: Cubic Zirconia, Crystal\n[24] Stone Creation Method: Simulated\n[25] Amazon.co.jp: Pandora Moments Marvel Logo Clasp Snake Chain Bracelet 592561C01-20\n[26] jacobtime.com | Pandora Moments Marvel Logo Clasp Snake Chain Bracelet 592561C01-20 - Jacob Time Inc\n[27] Authentic, brand new, apparel & accessories at wholesale prices\nJSON: {\"fields\":{\"<field>\":{\"value\":\"\",\"line\":0}}}",
    "provider": "groq",
    "template": "Bracelets"
   },
@@ -9908,6 +10239,30 @@
    "prompt": "Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value \"\".\nline = the number [n] of the source line that states the value. 'one of' -> that exact value.\nNumbers with their unit as written (42 mm, 100 ml).\nPRODUCT: SAMSUNG FOLD 8 ULTRA ANTI-REFLECTING FILM EF-UF976CTEG\nFIELDS:\n- country of origin (only if a source states where it is made ('Made in ...', 'Swiss Made'))\n- Suitable for\n- Manufacturer Name (the maker named on the page)\nEXAMPLES (other products):\n- line \"Galaxy Z Fold8 Ultra Anti-reflecting Film Transparent EF-UF976CTEGIN.\" -> Suitable for: Galaxy Z Fold8 Ultra\nSOURCES:\n[1] samsung.com | Galaxy Z Fold8 Ultra Anti-reflecting Film Transparent | Samsung India\n[2] Model Name: Purchase Price\n[3] Galaxy Z Fold8 Ultra Anti-reflecting Film Transparent EF-UF976CTEGIN.\n[4] Crystal clear visibility even in sunlight.\n[5] The anti-fingerprint coating keeps the surface smooth.\nJSON: {\"fields\":{\"<field>\":{\"value\":\"\",\"line\":0}}}",
    "provider": "groq",
    "template": "Screen Protectors"
+  },
+  {
+   "by": "groq (saved answer)",
+   "checks": [
+    [
+     "country of origin",
+     "{\"line\": 0, \"value\": \"\"}",
+     "empty (not stated)"
+    ],
+    [
+     "Type",
+     "{\"line\": 1, \"value\": \"Roller\"}",
+     "USED"
+    ],
+    [
+     "Manufacturer Name",
+     "{\"line\": 1, \"value\": \"Montblanc\"}",
+     "USED"
+    ]
+   ],
+   "key": "4062037145914",
+   "prompt": "Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value \"\".\nline = the number [n] of the source line that states the value. 'one of' -> that exact value.\nNumbers with their unit as written (42 mm, 100 ml).\nPRODUCT: MONT BLANC RB GCH BRUCE LEE LE 1940 MOP 133431\nFIELDS:\n- country of origin (only if a source states where it is made ('Made in ...', 'Swiss Made'))\n- Type one of: Ballpoint|Fountain Pen|Roller\n- Manufacturer Name (the maker named on the page)\nEXAMPLES (other products):\n- line \"rivolishop.com | Montblanc Great Characters Enzo Ferrari Special Edition Rollerball Pen  |\" -> Type: Roller\n- line \"rivolishop.com | Montblanc The Origin Collection Classique Fountain Pen Green Resin  | Riv\" -> Manufacturer Name: Montblanc\nSOURCES:\n[1] rivolishop.com | Montblanc Great Characters Homage to Bruce Lee Limited Edition 1940 Rollerball  | RivoliShop.com\n[2] A lean figure flies through the air, the soles of his feet pointing forwards like a drawn arrow.\n[3] It’s an image inextricably linked with the name Bruce Lee.\n[4] The actor, director, philosopher and martial arts legend set the standard which is still aspired to today.\n[5] Born in San Francisco in 1940, he grew up in Hong Kong and was from the very start the\nJSON: {\"fields\":{\"<field>\":{\"value\":\"\",\"line\":0}}}",
+   "provider": "groq",
+   "template": "Pens"
   },
   {
    "by": "groq (saved answer)",
@@ -31106,6 +31461,7 @@
    "AF7": "21788",
    "AG2": "[Details & Materials] Color (243 2118)",
    "AG4": "Rose Gold",
+   "AG6": "Silver",
    "AG7": "No color",
    "AH2": "[Details & Materials] Target Audience (243 1459)",
    "AH3": "Please enter comma-separated list of values' IDs, e.g. 1,3,5\nList of available choices can be found in \"Target Audience\" sheet.",
@@ -31117,8 +31473,10 @@
    "AK3": "Please enter comma-separated list of values' IDs, e.g. 1,3,5\nList of available choices can be found in \"Other Item Attribute\" sheet.",
    "AL2": "[Details & Materials] Material (243 1463)",
    "AL4": "Rose Gold 18 carats",
+   "AL6": "Silver",
    "AL7": "No Other Material",
    "AM2": "[Details & Materials] Metal Type (243 1464)",
+   "AM6": "Alloy",
    "AM7": "14k Rose gold-plated unique metal blend",
    "AN2": "[Details & Materials] Carat (243 1497)",
    "AN4": "18",
@@ -31156,13 +31514,16 @@
    "BA2": "[Quantity, Dimension & Size] Weight Value (244 1458 v)",
    "BB2": "[Stone Information] Gem Type (247 1478)",
    "BB3": "Please enter comma-separated list of values' IDs, e.g. 1,3,5\nList of available choices can be found in \"Gem Type\" sheet.",
+   "BB6": "22057",
    "BC2": "[Stone Information] Stone Cut (247 1473)",
    "BC3": "ID of selected value.\nList of available choices can be found in \"Stone Cut\" sheet.",
    "BD2": "[Stone Information] Stone Color (247 1470)",
+   "BD6": "Silver",
    "BE2": "[Stone Information] Stone Clarity (247 1476)",
    "BE3": "ID of selected value.\nList of available choices can be found in \"Stone Clarity\" sheet.",
    "BE6": "22002",
    "BF2": "[Stone Information] Stone Shape (247 1471)",
+   "BF6": "Other Cut",
    "BG2": "[Stone Information] Stone Weight unit (247 1479 u)",
    "BG3": "Allowed values:\n560 - Gram\n561 - Ounce\n562 - Deadweight",
    "BH2": "[Stone Information] Stone Weight Value (247 1479 v)",
@@ -37562,9 +37923,11 @@
    "AK5": "Silver 925",
    "AK6": "Silver 925",
    "AL2": "[Details & Materials] Metal Type (243 1464)",
+   "AL6": "Sterling Silver",
    "AM2": "[Details & Materials] Carat (243 1497)",
    "AN2": "[Details & Materials] Metal Stamp (243 1466)",
    "AN3": "ID of selected value.\nList of available choices can be found in \"Metal Stamp\" sheet.",
+   "AN6": "21921",
    "AO2": "[Details & Materials] Setting Type (243 1467)",
    "AO3": "ID of selected value.\nList of available choices can be found in \"Setting Type\" sheet.",
    "AP2": "[Certificate Information] Certificate Type (245 1469)",
@@ -37613,6 +37976,7 @@
    "BJ3": "ID of selected value.\nList of available choices can be found in \"Lab Created\" sheet.",
    "BK2": "[Stone Information] Inscription (247 1475)",
    "BK3": "ID of selected value.\nList of available choices can be found in \"Inscription\" sheet.",
+   "BK6": "21992",
    "BL2": "[Pearl Information] Pearl Type (248 1484)",
    "BL3": "ID of selected value.\nList of available choices can be found in \"Pearl Type\" sheet.",
    "BM2": "[Pearl Information] Pearl Minimum Color (248 1480)",
@@ -37723,6 +38087,7 @@
    "P6": "794272C01",
    "Q2": "[Product Details] Gender (235 1781)",
    "Q3": "ID of selected value.\nList of available choices can be found in \"Gender\" sheet.",
+   "Q6": "22518",
    "R2": "[Product Details] Manufacturer Name (235 1402)",
    "S2": "[Product Details] Manufacturer SKU (235 1403)",
    "S4": "792366C01",
@@ -40762,6 +41127,7 @@
    "AF2": "[Details & Materials] Shapes (243 1451)",
    "AF3": "ID of selected value.\nList of available choices can be found in \"Shapes\" sheet.",
    "AG2": "[Details & Materials] Color (243 2118)",
+   "AG4": "Gold + Rhodium",
    "AG5": "silver",
    "AH2": "[Details & Materials] Target Audience (243 1459)",
    "AH3": "Please enter comma-separated list of values' IDs, e.g. 1,3,5\nList of available choices can be found in \"Target Audience\" sheet.",
@@ -55771,7 +56137,9 @@
    "AG2": "[Product Detail] Built-In Apps (69 1126)",
    "AH2": "[Product Detail] Free Apps (69 1127)",
    "AI2": "[Processor] Processor family (155 1118)",
+   "AI4": "Exynos 2500",
    "AJ2": "[Processor] Processor model (155 1119)",
+   "AJ4": "Exynos 2500",
    "AK2": "[Processor] Processor cores (155 1120)",
    "AL2": "[Processor] Other Processor Details (155 1129)",
    "AM2": "[Storage & Capacity] Internal Capacity unit (64 464 u)",
@@ -55785,6 +56153,7 @@
    "AR2": "[Storage & Capacity] Memory (RAM) Value (64 458 v)",
    "AS2": "[Display] Display Type (65 466)",
    "AS3": "ID of selected value.\nList of available choices can be found in \"Display Type\" sheet.",
+   "AS4": "1937",
    "AT2": "[Display] Screen Size unit (65 467 u)",
    "AT3": "Allowed values:\n102 - Inch",
    "AT5": "102",
@@ -55799,6 +56168,7 @@
    "AX3": "Allowed values:\n103 - Mega Pixel",
    "AY2": "[Camera] Rear Camera Value (66 472 v)",
    "AZ2": "[Camera] Rear Camera (Other Feature) (66 470)",
+   "AZ4": "Optical Zoom 3x, Optical quality Zoom 2x (Enabled by Adaptive Pixel sensor) , Digital Zoom up to 30x",
    "B2": "category",
    "B3": "ID of product category. Must be 11300 for every product.",
    "B4": "11300",
@@ -55809,6 +56179,7 @@
    "BC2": "[Camera] Flash (66 2395)",
    "BC4": "Yes",
    "BD2": "[Camera] Front Camera (Other Feature) (66 471)",
+   "BD4": "F2.2",
    "BE2": "[Camera] Retina Flash (66 2967)",
    "BE3": "ID of selected value.\nList of available choices can be found in \"Retina Flash\" sheet.",
    "BF2": "[Camera] Panorama (66 2966)",
@@ -55816,6 +56187,7 @@
    "BG2": "[Audio] Speaker (67 2394)",
    "BH2": "[Audio] Audio Playback Format (67 482)",
    "BH3": "Please enter comma-separated list of values' IDs, e.g. 1,3,5\nList of available choices can be found in \"Audio Playback Format\" sheet.",
+   "BH4": "1943",
    "BI2": "[Audio] Headphones/Earphones (67 485)",
    "BJ2": "[Audio] Bluetooth (67 483)",
    "BJ5": "6.0 ، A2DP ، LE",
@@ -55838,6 +56210,7 @@
    "BV3": "ID of selected value.\nList of available choices can be found in \"WiFi\" sheet.",
    "BW2": "[Video & TV] Video Playback Format (68 487)",
    "BW3": "Please enter comma-separated list of values' IDs, e.g. 1,3,5\nList of available choices can be found in \"Video Playback Format\" sheet.",
+   "BW4": "1964",
    "BX2": "[Video & TV] Video Recording (68 488)",
    "BX4": "UHD 8K (7680 x 4320) @30fps",
    "BY2": "[Video & TV] TV Connection (68 490)",
@@ -57342,6 +57715,7 @@
    "AG3": "ID of selected value.\nList of available choices can be found in \"Shapes\" sheet.",
    "AH2": "[Details & Materials] Color (243 2118)",
    "AH4": "Golden, White",
+   "AH6": "White",
    "AI2": "[Details & Materials] Target Audience (243 1459)",
    "AI3": "Please enter comma-separated list of values' IDs, e.g. 1,3,5\nList of available choices can be found in \"Target Audience\" sheet.",
    "AJ2": "[Details & Materials] Parentage (243 1454)",
@@ -57356,7 +57730,6 @@
    "AO4": "18K",
    "AP2": "[Details & Materials] Metal Stamp (243 1466)",
    "AP3": "ID of selected value.\nList of available choices can be found in \"Metal Stamp\" sheet.",
-   "AP4": "21915",
    "AP5": "21914",
    "AQ2": "[Details & Materials] Setting Type (243 1467)",
    "AQ3": "ID of selected value.\nList of available choices can be found in \"Setting Type\" sheet.",
@@ -57390,6 +57763,7 @@
    "BD3": "ID of selected value.\nList of available choices can be found in \"Stone Cut\" sheet.",
    "BD4": "21986",
    "BE2": "[Stone Information] Stone Color (247 1470)",
+   "BE4": "White",
    "BF2": "[Stone Information] Stone Clarity (247 1476)",
    "BF3": "ID of selected value.\nList of available choices can be found in \"Stone Clarity\" sheet.",
    "BG2": "[Stone Information] Stone Shape (247 1471)",
@@ -58340,6 +58714,7 @@
    "P2": "[Product Details] Manufacturer Name (289 1794)",
    "P4": "Montblanc",
    "P5": "Montblanc",
+   "P7": "Montblanc",
    "Q2": "[Product Details] Manufacturer SKU (289 1795)",
    "Q4": "132145",
    "Q5": "131342",
@@ -58364,6 +58739,7 @@
    "X4": "22530",
    "X5": "22529",
    "X6": "22529",
+   "X7": "22530",
    "Y2": "[Feature] Available for Degrees of Writing (291 1804)",
    "Y3": "Please enter comma-separated list of values' IDs, e.g. 1,3,5\nList of available choices can be found in \"Available for Degrees of Writi\" sheet.",
    "Y5": "22534",
@@ -68715,7 +69091,9 @@
    "AD9": "21",
    "AE12": "Polished",
    "AE16": "Polished",
+   "AE18": "Brushed, PVD",
    "AE2": "[Details & Materials] Case Finish (61 1370)",
+   "AE7": "Brushed, Polished",
    "AF2": "[Details & Materials] Top Ring Material (61 1371)",
    "AG2": "[Details & Materials] Top Ring Color (61 1372)",
    "AH11": "Brown",
@@ -68812,15 +69190,19 @@
    "AO6": "Brown",
    "AO7": "Gold",
    "AO9": "Silver",
+   "AP18": "85",
    "AP19": "85",
    "AP2": "[Details & Materials] Strap Size unit (61 428 u)",
    "AP22": "85",
    "AP27": "85",
    "AP3": "Allowed values:\n85 - Millimeters",
+   "AP7": "85",
+   "AQ18": "26",
    "AQ19": "16",
    "AQ2": "[Details & Materials] Strap Size Value (61 428 v)",
    "AQ22": "22",
    "AQ27": "18",
+   "AQ7": "22",
    "AR11": "Silicone",
    "AR12": "Stainless steel",
    "AR14": "Leather",
@@ -68865,8 +69247,10 @@
    "AU36": "1531",
    "AU7": "1531",
    "AU9": "1535",
+   "AV18": "2026 Fall / Winter",
    "AV2": "[Details & Materials] Model Year (61 435)",
    "AV22": "2026",
+   "AV7": "2026",
    "AW2": "[Details & Materials] Warranty unit (61 433 u)",
    "AW3": "Allowed values:\n88 - Months\n89 - Years",
    "AX2": "[Details & Materials] Warranty Value (61 433 v)",
@@ -68874,6 +69258,7 @@
    "AY3": "ID of selected value.\nList of available choices can be found in \"Shock Resistance\" sheet.",
    "AY39": "21561",
    "AZ15": "21566",
+   "AZ18": "21566",
    "AZ19": "21566",
    "AZ2": "[Watch Feature] Water Resistant (62 1234)",
    "AZ21": "21566",
@@ -68886,6 +69271,7 @@
    "AZ33": "21566",
    "AZ39": "21566",
    "AZ4": "21566",
+   "AZ7": "21566",
    "AZ9": "21566",
    "B10": "5759",
    "B11": "5759",
@@ -68947,13 +69333,16 @@
    "BB36": "10",
    "BB8": "200",
    "BC15": "21562",
+   "BC18": "21562",
    "BC2": "[Watch Feature] Water Proof (62 1232)",
    "BC3": "ID of selected value.\nList of available choices can be found in \"Water Proof\" sheet.",
    "BD2": "[Watch Feature] Alarm (62 1233)",
    "BD3": "ID of selected value.\nList of available choices can be found in \"Alarm\" sheet.",
+   "BE18": "1510",
    "BE2": "[Watch Feature] Date Display (62 419)",
    "BE22": "1510",
    "BE3": "ID of selected value.\nList of available choices can be found in \"Date Display\" sheet.",
+   "BE7": "1510",
    "BF2": "[Watch Feature] Other Complications (62 421)",
    "BF3": "ID of selected value.\nList of available choices can be found in \"Other Complications\" sheet.",
    "BG2": "[Watch Feature] Dial Function (62 432)",
@@ -73067,9 +73456,7 @@
     "Battery Capacity Value"
    ],
    "notes": [
-    "page not used (another barcode on the page): https://www.pricevary.com/bh/p/apple-iphone-18-pro-max-1tb-middle-east-glacier-identity-e2",
-    "groq: groq: no saved answer (snapshot never calls a model)",
-    "gemini: gemini: no saved answer (snapshot never calls a model)"
+    "page not used (another barcode on the page): https://www.pricevary.com/bh/p/apple-iphone-18-pro-max-1tb-middle-east-glacier-identity-e2"
    ],
    "pages": 5,
    "rules_filled": 11,
@@ -75669,17 +76056,21 @@
   "4062037145914": {
    "missing": [
     "country of origin",
-    "front face image",
-    "Type"
+    "front face image"
    ],
-   "notes": [
-    "groq: groq: no saved answer (snapshot never calls a model)",
-    "gemini: gemini: no saved answer (snapshot never calls a model)"
-   ],
+   "notes": [],
    "pages": 1,
    "rules_filled": 9,
    "template": "Pens",
    "values": {
+    "16": {
+     "by": "groq (saved answer)",
+     "code": "Montblanc",
+     "method": "llm-groq",
+     "note": "rivolishop.com | Montblanc Great Characters Homage to Bruce Lee Limited Edition 1940 Rollerball  | RivoliShop.com",
+     "source": "https://www.rivolishop.com/en-ae/product/00Montblanc-Great-Characters-Homage-to-Bruce-Lee-Limited-Edition-1940-Rollerball-133431?srsltid=AY6E960Hn_hAI0OuEo__LvAL3JVNFPalt07emga15GApUFuLGqBDWtND",
+     "value": "Montblanc"
+    },
     "17": {
      "code": "133431",
      "method": "desc",
@@ -75707,6 +76098,14 @@
      "note": "",
      "source": "template",
      "value": "13818"
+    },
+    "24": {
+     "by": "groq (saved answer)",
+     "code": "22530",
+     "method": "llm-groq",
+     "note": "rivolishop.com | Montblanc Great Characters Homage to Bruce Lee Limited Edition 1940 Rollerball  | RivoliShop.com",
+     "source": "https://www.rivolishop.com/en-ae/product/00Montblanc-Great-Characters-Homage-to-Bruce-Lee-Limited-Edition-1940-Rollerball-133431?srsltid=AY6E960Hn_hAI0OuEo__LvAL3JVNFPalt07emga15GApUFuLGqBDWtND",
+     "value": "Roller"
     },
     "3": {
      "code": "4062037145914",
@@ -76754,8 +77153,9 @@
     "page not used (a listing / category page): https://sa.ontime.com/collections/police-watches?page=2",
     "page not used (a listing / category page): https://ontime.com/ar/collections/police?page=10",
     "page not used (a listing / category page): https://ae.ontime.com/collections/watches_men",
-    "groq: groq: no saved answer (snapshot never calls a model)",
-    "gemini: gemini: no saved answer (snapshot never calls a model)"
+    "groq country of origin: not used (the quote does not say 'IN')",
+    "groq Water Resistance Value: not used ('3 Bar' has no number with an allowed unit)",
+    "groq Dial Function: not used (the line is about 'Display Type', not Dial Function)"
    ],
    "pages": 6,
    "rules_filled": 17,
@@ -76852,6 +77252,14 @@
      "source": "description",
      "value": "46"
     },
+    "31": {
+     "by": "groq (saved answer)",
+     "code": "Brushed, PVD",
+     "method": "llm-groq",
+     "note": "Case material finish: Brushed, PVD",
+     "source": "https://www.hollandwatchgroup.com/police-connector-rebel-tonneau-chronograph-with-date-pewgo0000701.htm",
+     "value": "Brushed, PVD"
+    },
     "34": {
      "code": "Blue",
      "method": "desc",
@@ -76887,6 +77295,22 @@
      "source": "https://www.hollandwatchgroup.com/police-connector-rebel-tonneau-chronograph-with-date-pewgo0000701.htm",
      "value": "Dark blue"
     },
+    "42": {
+     "by": "groq (saved answer)",
+     "code": "85",
+     "method": "llm-groq",
+     "note": "Strap width: 26 mm",
+     "source": "https://www.hollandwatchgroup.com/police-connector-rebel-tonneau-chronograph-with-date-pewgo0000701.htm",
+     "value": "Millimeters"
+    },
+    "43": {
+     "by": "groq (saved answer)",
+     "code": "26",
+     "method": "llm-groq",
+     "note": "Strap width: 26 mm",
+     "source": "https://www.hollandwatchgroup.com/police-connector-rebel-tonneau-chronograph-with-date-pewgo0000701.htm",
+     "value": "26"
+    },
     "44": {
      "code": "Silicone",
      "method": "desc",
@@ -76894,12 +77318,44 @@
      "source": "description",
      "value": "Silicone"
     },
+    "48": {
+     "by": "groq (saved answer)",
+     "code": "2026 Fall / Winter",
+     "method": "llm-groq",
+     "note": "Year: 2026 Fall / Winter",
+     "source": "https://www.hollandwatchgroup.com/police-connector-rebel-tonneau-chronograph-with-date-pewgo0000701.htm",
+     "value": "2026 Fall / Winter"
+    },
     "5": {
      "code": "Police",
      "method": "auto",
      "note": "",
      "source": "input",
      "value": "Police"
+    },
+    "52": {
+     "by": "groq (saved answer)",
+     "code": "21566",
+     "method": "llm-groq",
+     "note": "Water Resistance: 3 Bar (Wash hands)",
+     "source": "https://www.hollandwatchgroup.com/police-connector-rebel-tonneau-chronograph-with-date-pewgo0000701.htm",
+     "value": "Yes"
+    },
+    "55": {
+     "by": "groq (saved answer)",
+     "code": "21562",
+     "method": "llm-groq",
+     "note": "This means the watch is splash waterproof.",
+     "source": "https://www.hollandwatchgroup.com/police-connector-rebel-tonneau-chronograph-with-date-pewgo0000701.htm",
+     "value": "Yes"
+    },
+    "57": {
+     "by": "groq (saved answer)",
+     "code": "1510",
+     "method": "llm-groq",
+     "note": "Date: Window",
+     "source": "https://www.hollandwatchgroup.com/police-connector-rebel-tonneau-chronograph-with-date-pewgo0000701.htm",
+     "value": "Date Window"
     },
     "6": {
      "code": "Police Mens Connector Silbrc Blue Dial 46mm PEWGO0000701",
@@ -76932,8 +77388,10 @@
    ],
    "notes": [
     "page not used (no barcode / model code / name on the page): https://www.ommall.in/p/18007",
-    "groq: groq: no saved answer (snapshot never calls a model)",
-    "gemini: gemini: no saved answer (snapshot never calls a model)"
+    "groq country of origin: not used (the quote does not say 'IN')",
+    "groq Buckle Type: not used (the line is about 'Clasp Type', not Buckle Type)",
+    "groq Water Resistance Value: not used ('5 Bar' has no number with an allowed unit)",
+    "groq Dial Function: not used (the line is about 'Display Type', not Dial Function)"
    ],
    "pages": 3,
    "rules_filled": 17,
@@ -77016,6 +77474,14 @@
      "source": "description",
      "value": "40"
     },
+    "31": {
+     "by": "groq (saved answer)",
+     "code": "Brushed, Polished",
+     "method": "llm-groq",
+     "note": "Case material finish: Brushed, Polished",
+     "source": "https://www.hollandwatchgroup.com/police-stria-gold-quartz-watch-with-date-pewgh0001503.htm",
+     "value": "Brushed, Polished"
+    },
     "34": {
      "code": "Green",
      "method": "desc",
@@ -77051,6 +77517,22 @@
      "source": "https://www.hollandwatchgroup.com/police-stria-gold-quartz-watch-with-date-pewgh0001503.htm",
      "value": "Gold"
     },
+    "42": {
+     "by": "groq (saved answer)",
+     "code": "85",
+     "method": "llm-groq",
+     "note": "Strap width: 22 mm",
+     "source": "https://www.hollandwatchgroup.com/police-stria-gold-quartz-watch-with-date-pewgh0001503.htm",
+     "value": "Millimeters"
+    },
+    "43": {
+     "by": "groq (saved answer)",
+     "code": "22",
+     "method": "llm-groq",
+     "note": "Strap width: 22 mm",
+     "source": "https://www.hollandwatchgroup.com/police-stria-gold-quartz-watch-with-date-pewgh0001503.htm",
+     "value": "22"
+    },
     "44": {
      "code": "Stainless Steel",
      "method": "desc",
@@ -77065,12 +77547,36 @@
      "source": "https://www.hollandwatchgroup.com/police-stria-gold-quartz-watch-with-date-pewgh0001503.htm",
      "value": "Deployment Clasp"
     },
+    "48": {
+     "by": "groq (saved answer)",
+     "code": "2026",
+     "method": "llm-groq",
+     "note": "Year: 2026 Fall / Winter",
+     "source": "https://www.hollandwatchgroup.com/police-stria-gold-quartz-watch-with-date-pewgh0001503.htm",
+     "value": "2026"
+    },
     "5": {
      "code": "Police",
      "method": "auto",
      "note": "",
      "source": "input",
      "value": "Police"
+    },
+    "52": {
+     "by": "groq (saved answer)",
+     "code": "21566",
+     "method": "llm-groq",
+     "note": "Water Resistance: 5 Bar (Shower)",
+     "source": "https://www.hollandwatchgroup.com/police-stria-gold-quartz-watch-with-date-pewgh0001503.htm",
+     "value": "Yes"
+    },
+    "57": {
+     "by": "groq (saved answer)",
+     "code": "1510",
+     "method": "llm-groq",
+     "note": "Date: Window",
+     "source": "https://www.hollandwatchgroup.com/police-stria-gold-quartz-watch-with-date-pewgh0001503.htm",
+     "value": "Date Window"
     },
     "6": {
      "code": "Police Mens Stria Stainless Steel Bracelet Green Dial 40mm PEWGH0001503",
@@ -77715,15 +78221,12 @@
     "country of origin",
     "front face image",
     "Gender",
-    "Occasions",
-    "Color"
+    "Occasions"
    ],
    "notes": [
     "page not used (no barcode / model code / name on the page): https://rbskyshop.com/homedelivery/product/buckley-london-two-tone-pendant-bangle-earrings",
     "page not used (the page title names another product): https://theparfumerie.lk/luxury/jewelry/buckley-london/?srsltid=AY6E961Sy9rWGqXaVQPan9oTAU",
-    "page not used (the page title names another product): https://www.hnak.com/en-sa/buckley-london-pave-hoop-earrings-two-tone-e2375",
-    "groq: groq: no saved answer (snapshot never calls a model)",
-    "gemini: gemini: no saved answer (snapshot never calls a model)"
+    "page not used (the page title names another product): https://www.hnak.com/en-sa/buckley-london-pave-hoop-earrings-two-tone-e2375"
    ],
    "pages": 5,
    "rules_filled": 8,
@@ -77770,6 +78273,14 @@
      "note": "",
      "source": "input",
      "value": "5030202226293"
+    },
+    "33": {
+     "by": "groq (saved answer)",
+     "code": "Gold + Rhodium",
+     "method": "llm-groq",
+     "note": "parigallery.com | Buckley London Two Tone Pave Double Hoop Earrings Gold + Rhodium - Paris Gallery Qatar",
+     "source": "https://parigallery.com/products/buckley-london-two-tone-pave-double-hoop-earrings-gold-rhodium?srsltid=AY6E961Sr-ucbIm1gNo54sFHJELJVNOaEQIIa0oeP5LXY-7A28S7HfPb",
+     "value": "Gold + Rhodium"
     },
     "37": {
      "code": "21876",
@@ -78369,9 +78880,7 @@
     "page not used (the page title names another product): https://casadeigioielli.it/products/collana-doppia-maglia-link-pandora-me-362303c00-45?srs",
     "page not used (the page title names another product): https://es.product-search.net/57003030",
     "page not used (the page is another model (362303C00SH)): https://www.aprilegioielli.it/nl/collana-doppia-maglia-link-pandora-me-362303c00-shine-933",
-    "page not used (the page title names another product): https://www.trendyol.com/pandora/me-cift-zincirli-halka-kolye-p-358782439",
-    "groq: groq: no saved answer (snapshot never calls a model)",
-    "gemini: gemini: no saved answer (snapshot never calls a model)"
+    "page not used (the page title names another product): https://www.trendyol.com/pandora/me-cift-zincirli-halka-kolye-p-358782439"
    ],
    "pages": 5,
    "rules_filled": 7,
@@ -78552,19 +79061,13 @@
     "front face image",
     "Gender",
     "Product Marketing",
-    "Occasions",
-    "Color"
+    "Occasions"
    ],
    "notes": [
-    "groq Color: not used (the text is not in English / Latin letters)",
-    "groq Material: not used (the text is not in English / Latin letters)",
-    "groq Metal Type: not used (the text is not in English / Latin letters)",
-    "groq Carat: not used (the line is about 'Stone Weight', not Carat)",
+    "groq Carat: not used (the line is about 'Total Diamond Weight', not Carat)",
     "groq Metal Stamp: not used ('925' is not an allowed value)",
     "groq Width Value: not used ('6' has no number with an allowed unit)",
     "groq Weight Value: not used ('15 Grams' has no number with an allowed unit)",
-    "groq Gem Type: not used ('キュービックジルコニア, クリスタル' is not an allowed value)",
-    "groq Stone Color: not used (the text is not in English / Latin letters)",
     "groq Stone Weight Value: not used ('1 Carats' has no number with an allowed unit)"
    ],
    "pages": 2,
@@ -78614,6 +79117,30 @@
      "source": "input",
      "value": "5700303030814"
     },
+    "33": {
+     "by": "groq (saved answer)",
+     "code": "Silver",
+     "method": "llm-groq",
+     "note": "Color: Silver (translated from: Color: シルバー)",
+     "source": "https://www.amazon.co.jp/-/en/Pandora-Moments-Marvel-Bracelet-592561C01-20/dp/B0BSHJ1FJ7",
+     "value": "Silver"
+    },
+    "38": {
+     "by": "groq (saved answer)",
+     "code": "Silver",
+     "method": "llm-groq",
+     "note": "Material: Silver (translated from: Material: シルバー)",
+     "source": "https://www.amazon.co.jp/-/en/Pandora-Moments-Marvel-Bracelet-592561C01-20/dp/B0BSHJ1FJ7",
+     "value": "Silver"
+    },
+    "39": {
+     "by": "groq (saved answer)",
+     "code": "Alloy",
+     "method": "llm-groq",
+     "note": "Metal Type: Alloy (translated from: Metal Type: 合金)",
+     "source": "https://www.amazon.co.jp/-/en/Pandora-Moments-Marvel-Bracelet-592561C01-20/dp/B0BSHJ1FJ7",
+     "value": "Alloy"
+    },
     "4": {
      "code": "d",
      "method": "auto",
@@ -78628,12 +79155,36 @@
      "source": "input",
      "value": "Pandora"
     },
+    "54": {
+     "by": "groq (saved answer)",
+     "code": "22057",
+     "method": "llm-groq",
+     "note": "Gem Type: Cubic Zirconia, Crystal (translated from: Gem Type: キュービックジルコニア, クリスタル)",
+     "source": "https://www.amazon.co.jp/-/en/Pandora-Moments-Marvel-Bracelet-592561C01-20/dp/B0BSHJ1FJ7",
+     "value": "Cubic Zirconia"
+    },
+    "56": {
+     "by": "groq (saved answer)",
+     "code": "Silver",
+     "method": "llm-groq",
+     "note": "Stone Color: Silver (translated from: Stone Color: シルバー)",
+     "source": "https://www.amazon.co.jp/-/en/Pandora-Moments-Marvel-Bracelet-592561C01-20/dp/B0BSHJ1FJ7",
+     "value": "Silver"
+    },
     "57": {
      "code": "22002",
      "method": "page",
      "note": "Stone Clarity: I1-I2, I3",
      "source": "https://www.amazon.co.jp/-/en/Pandora-Moments-Marvel-Bracelet-592561C01-20/dp/B0BSHJ1FJ7",
      "value": "I1-I2"
+    },
+    "58": {
+     "by": "groq (saved answer)",
+     "code": "Other Cut",
+     "method": "llm-groq",
+     "note": "Stone Shape: Other Cut (translated from: Stone Shape: その他のカット)",
+     "source": "https://www.amazon.co.jp/-/en/Pandora-Moments-Marvel-Bracelet-592561C01-20/dp/B0BSHJ1FJ7",
+     "value": "Other Cut"
     },
     "6": {
      "code": "Pandora Marvel Snake Chain Slv Bracelet with Clasp and White Enm 592561C01-20",
@@ -78672,10 +79223,7 @@
     "Gender",
     "Occasions"
    ],
-   "notes": [
-    "groq: groq: no saved answer (snapshot never calls a model)",
-    "gemini: gemini: no saved answer (snapshot never calls a model)"
-   ],
+   "notes": [],
    "pages": 4,
    "rules_filled": 9,
    "template": "Charms & Pendants",
@@ -78963,14 +79511,11 @@
    "missing": [
     "country of origin",
     "front face image",
-    "Gender",
     "Occasions"
    ],
    "notes": [
     "page not used (the page title names another product): https://www.samparfums.es/fr/charms/pandora-charm-colgante-luna-crescente-bijou-celeste-85",
-    "page not used (the page title names another product): https://casadeigioielli.it/en/products/charm-pandora-pendente-doppio-luna-crescente-i-woul",
-    "groq: groq: no saved answer (snapshot never calls a model)",
-    "gemini: gemini: no saved answer (snapshot never calls a model)"
+    "page not used (the page title names another product): https://casadeigioielli.it/en/products/charm-pandora-pendente-doppio-luna-crescente-i-woul"
    ],
    "pages": 5,
    "rules_filled": 9,
@@ -78982,6 +79527,14 @@
      "note": "",
      "source": "description",
      "value": "794272C01"
+    },
+    "17": {
+     "by": "groq (saved answer)",
+     "code": "22518",
+     "method": "llm-groq",
+     "note": "Gender: ladies",
+     "source": "https://www.uhrenschmuck24.ch/en/pandora-moments-mondsichel-doppelter-charm-anhanger-925-silber-794272c01.html?srsltid=AY6E961TJn3UigJC2-MEG_eP-RA66LGf6d_UE8zKzv5mB8Pa-v538Ol9",
+     "value": "Women"
     },
     "19": {
      "code": "794272C01",
@@ -79025,12 +79578,28 @@
      "source": "https://www.uhrenschmuck24.ch/en/pandora-moments-mondsichel-doppelter-charm-anhanger-925-silber-794272c01.html?srsltid=AY6E961TJn3UigJC2-MEG_eP-RA66LGf6d_UE8zKzv5mB8Pa-v538Ol9",
      "value": "Silver 925"
     },
+    "38": {
+     "by": "groq (saved answer)",
+     "code": "Sterling Silver",
+     "method": "llm-groq",
+     "note": "Metal: Sterling Silver (925)",
+     "source": "https://www.uhrcenter.de/en/product/pandora-silber-charm-anhaenger-halbmond-794272c01/?srsltid=AY6E960KThkzBqu38Y8qruZJQvENKaXf0ocjMfDBleLrzyVOPth8mKSm",
+     "value": "Sterling Silver"
+    },
     "4": {
      "code": "d",
      "method": "auto",
      "note": "",
      "source": "config",
      "value": "Draft"
+    },
+    "40": {
+     "by": "groq (saved answer)",
+     "code": "21921",
+     "method": "llm-groq",
+     "note": "Metal: Sterling Silver (925)",
+     "source": "https://www.uhrcenter.de/en/product/pandora-silber-charm-anhaenger-halbmond-794272c01/?srsltid=AY6E960KThkzBqu38Y8qruZJQvENKaXf0ocjMfDBleLrzyVOPth8mKSm",
+     "value": "925 Sterling"
     },
     "45": {
      "code": "563",
@@ -79059,6 +79628,14 @@
      "note": "clean title from: PANDORA MOON SLV DOUBLE DANGLE WITH MOONSTONE IRIDESCENT GLASS 794272C01",
      "source": "description",
      "value": "Pandora Moon Slv Double Dangle with Moonstone Iridescent Glass 794272C01"
+    },
+    "63": {
+     "by": "groq (saved answer)",
+     "code": "21992",
+     "method": "llm-groq",
+     "note": "This sterling silver double dangle charm features one crescent moon crafted in moonstone iridescent glass, and another e",
+     "source": "https://www.uhrenschmuck24.ch/en/pandora-moments-mondsichel-doppelter-charm-anhanger-925-silber-794272c01.html?srsltid=AY6E961TJn3UigJC2-MEG_eP-RA66LGf6d_UE8zKzv5mB8Pa-v538Ol9",
+     "value": "Stone"
     },
     "7": {
      "code": "WOR",
@@ -82527,10 +83104,7 @@
     "Strap Color",
     "Strap Material"
    ],
-   "notes": [
-    "groq: groq: no saved answer (snapshot never calls a model)",
-    "gemini: gemini: no saved answer (snapshot never calls a model)"
-   ],
+   "notes": [],
    "pages": 2,
    "rules_filled": 14,
    "template": "Watches",
@@ -85692,10 +86266,7 @@
     "Battery Capacity unit",
     "Battery Capacity Value"
    ],
-   "notes": [
-    "groq: groq: no saved answer (snapshot never calls a model)",
-    "gemini: gemini: no saved answer (snapshot never calls a model)"
-   ],
+   "notes": [],
    "pages": 2,
    "rules_filled": 7,
    "template": "Tablet Computers",
@@ -85840,28 +86411,30 @@
    "missing": [
     "country of origin",
     "front face image",
-    "Processor family",
-    "Processor model",
     "Processor cores",
     "Internal Capacity unit",
     "Internal Capacity Value",
     "Memory (RAM) unit",
     "Memory (RAM) Value",
-    "Display Type",
     "Screen Size unit",
     "Screen Size Value",
     "Rear Camera unit",
     "Rear Camera Value",
-    "Rear Camera (Other Feature)",
-    "Front Camera (Other Feature)",
     "Battery Capacity unit",
     "Battery Capacity Value"
    ],
    "notes": [
     "page not used (the page title names another product): https://eshop.ooredoo.qa/en/collections/mobile-phones/samsung-mobile-phones",
     "page not used (the page title names another product): https://www.jiomart.com/product/groceries/metabu-intense-color-moisture-matte-vibrant-shad",
-    "groq: groq: no saved answer (snapshot never calls a model)",
-    "gemini: gemini: no saved answer (snapshot never calls a model)"
+    "gemini Processor cores: not used (the line is about 'CPU Type', not Processor cores)",
+    "gemini Internal Capacity Value: not used (the line is about 'Storage (GB)', not Internal Capacity Value)",
+    "gemini Memory (RAM) Value: not used ('8' has no number with an allowed unit)",
+    "gemini Screen Size Value: not used ('6.7\"' has no number with an allowed unit)",
+    "gemini Rear Camera Value: not used ('50.0 MP + 12.0 MP + 8.0 MP' has no number with an allowed unit)",
+    "gemini Battery Capacity Value: not used ('4900' has no number with an allowed unit)",
+    "gemini Water Resistance Value: not used ('IP68' has no number with an allowed unit)",
+    "gemini Front Camera Value: not used ('12.0 MP' has no number with an allowed unit)",
+    "gemini Weight Value: not used ('193' has no number with an allowed unit)"
    ],
    "pages": 6,
    "rules_filled": 9,
@@ -85902,12 +86475,36 @@
      "source": "https://www.samsung.com/sa_en/smartphones/galaxy-s/galaxy-s26-fe-blueberry-512gb-sm-s741bzvwmea/",
      "value": "5.0"
     },
+    "35": {
+     "by": "gemini (saved answer)",
+     "code": "Exynos 2500",
+     "method": "llm-gemini",
+     "note": "Discover Galaxy S26 FE in Blueberry with 512GB, Galaxy AI, an Exynos 2500 processor, 50MP main camera, ProVisual Engine ",
+     "source": "https://www.samsung.com/levant/smartphones/galaxy-s/galaxy-s26-fe-blueberry-512gb-sm-s741bzvwmea/",
+     "value": "Exynos 2500"
+    },
+    "36": {
+     "by": "gemini (saved answer)",
+     "code": "Exynos 2500",
+     "method": "llm-gemini",
+     "note": "Discover Galaxy S26 FE in Blueberry with 512GB, Galaxy AI, an Exynos 2500 processor, 50MP main camera, ProVisual Engine ",
+     "source": "https://www.samsung.com/levant/smartphones/galaxy-s/galaxy-s26-fe-blueberry-512gb-sm-s741bzvwmea/",
+     "value": "Exynos 2500"
+    },
     "4": {
      "code": "d",
      "method": "auto",
      "note": "",
      "source": "config",
      "value": "Draft"
+    },
+    "45": {
+     "by": "gemini (saved answer)",
+     "code": "1937",
+     "method": "llm-gemini",
+     "note": "Technology (Main Display): Dynamic AMOLED 2X",
+     "source": "https://www.samsung.com/levant/smartphones/galaxy-s/galaxy-s26-fe-blueberry-512gb-sm-s741bzvwmea/",
+     "value": "AMOLED"
     },
     "48": {
      "code": "1080 x 2340 (FHD+)",
@@ -85923,12 +86520,28 @@
      "source": "input",
      "value": "Samsung"
     },
+    "52": {
+     "by": "gemini (saved answer)",
+     "code": "Optical Zoom 3x, Optical quality Zoom 2x (Enabled by Adaptive Pixel sensor) , Digital Zoom up to 30x",
+     "method": "llm-gemini",
+     "note": "Rear Camera - Zoom: Optical Zoom 3x, Optical quality Zoom 2x (Enabled by Adaptive Pixel sensor) , Digital Zoom up to 30x",
+     "source": "https://www.samsung.com/levant/smartphones/galaxy-s/galaxy-s26-fe-blueberry-512gb-sm-s741bzvwmea/",
+     "value": "Optical Zoom 3x, Optical quality Zoom 2x (Enabled by Adaptive Pixel sensor) , Digital Zoom up to 30x"
+    },
     "55": {
      "code": "Yes",
      "method": "page",
      "note": "Rear Camera - Flash: Yes",
      "source": "https://www.samsung.com/levant/smartphones/galaxy-s/galaxy-s26-fe-blueberry-512gb-sm-s741bzvwmea/",
      "value": "Yes"
+    },
+    "56": {
+     "by": "gemini (saved answer)",
+     "code": "F2.2",
+     "method": "llm-gemini",
+     "note": "Front Camera - F Number: F2.2",
+     "source": "https://www.samsung.com/levant/smartphones/galaxy-s/galaxy-s26-fe-blueberry-512gb-sm-s741bzvwmea/",
+     "value": "F2.2"
     },
     "6": {
      "code": "Samsung Galaxy S26 Fe 8/512GB Blueberry SM-S741BZVWMEA",
@@ -85937,12 +86550,28 @@
      "source": "description",
      "value": "Samsung Galaxy S26 Fe 8/512GB Blueberry SM-S741BZVWMEA"
     },
+    "60": {
+     "by": "gemini (saved answer)",
+     "code": "1943",
+     "method": "llm-gemini",
+     "note": "Audio Playing Format: MP3, M4A, 3GA, AAC, OGG, OGA, WAV, AMR, AWB, FLAC, MID, MIDI, XMF, MXMF, IMY, RTTTL, RTX, OTA, DFF",
+     "source": "https://www.samsung.com/levant/smartphones/galaxy-s/galaxy-s26-fe-blueberry-512gb-sm-s741bzvwmea/",
+     "value": "MP3"
+    },
     "7": {
      "code": "WOR",
      "method": "auto",
      "note": "",
      "source": "config",
      "value": "World"
+    },
+    "75": {
+     "by": "gemini (saved answer)",
+     "code": "1964",
+     "method": "llm-gemini",
+     "note": "Video Playing Format: MP4, M4V, 3GP, 3G2, AVI, FLV, MKV, WEBM",
+     "source": "https://www.samsung.com/levant/smartphones/galaxy-s/galaxy-s26-fe-blueberry-512gb-sm-s741bzvwmea/",
+     "value": "MP4"
     },
     "76": {
      "code": "UHD 8K (7680 x 4320) @30fps",
@@ -86140,12 +86769,10 @@
     "front face image",
     "Gender",
     "Product Marketing",
-    "Occasions",
-    "Color"
+    "Occasions"
    ],
    "notes": [
-    "groq: groq: no saved answer (snapshot never calls a model)",
-    "gemini: gemini: no saved answer (snapshot never calls a model)"
+    "groq Stone Cut: not used ('Cushion Cut' is not an allowed value)"
    ],
    "pages": 1,
    "rules_filled": 7,
@@ -86178,6 +86805,14 @@
      "note": "",
      "source": "input",
      "value": "9009657543404"
+    },
+    "34": {
+     "by": "groq (saved answer)",
+     "code": "White",
+     "method": "llm-groq",
+     "note": "jomashop.com | Swarovski Una Angelic Pendant, Cushion Cut, White, Rhodium Plated",
+     "source": "https://www.jomashop.com/swarovski-una-angelic-pendant-cushion-cut-white-rhodium-plated-5754340.html?srsltid=AY6E960K0GdVnDMDCglf958rAV7QsgHna6P_AoBCgD-l-ZMOJjhHmisX",
+     "value": "White"
     },
     "4": {
      "code": "d",
@@ -86222,13 +86857,7 @@
     "front face image",
     "Occasions"
    ],
-   "notes": [
-    "groq Necklaces: not used (the quote does not say 'Pendant Necklaces')",
-    "groq Target Audience: not used (the quote does not say 'Women')",
-    "groq Metal Type: not used (value is not in its quote)",
-    "groq Gem Type: not used (the line is about 'Stones', not Gem Type)",
-    "groq Stone Color: not used (value is not in its quote)"
-   ],
+   "notes": [],
    "pages": 4,
    "rules_filled": 10,
    "template": "Necklaces",
@@ -86307,15 +86936,7 @@
      "by": "groq (saved answer)",
      "code": "18K",
      "method": "llm-groq",
-     "note": "xdmg.it | Collana Pendente Magic, Fiocco di Neve, Finitura Oro 18K Donna Swarovski",
-     "source": "https://www.xdmg.it/collane/17485-collana-pendente-magic-fiocco-di-neve-finitura-oro-18k-donna-swarovski-9009657577881.html",
-     "value": "18K"
-    },
-    "42": {
-     "by": "groq (saved answer)",
-     "code": "21915",
-     "method": "llm-groq",
-     "note": "xdmg.it | Collana Pendente Magic, Fiocco di Neve, Finitura Oro 18K Donna Swarovski",
+     "note": "xdmg.it | Magic Pendant Necklace, Snowflake, 18K Gold Finish Women Swarovski (translated from: xdmg.it | Collana Pendente Magic, Fiocco di Neve, Finitura Oro 18K Donna Swarovski)",
      "source": "https://www.xdmg.it/collane/17485-collana-pendente-magic-fiocco-di-neve-finitura-oro-18k-donna-swarovski-9009657577881.html",
      "value": "18K"
     },
@@ -86333,6 +86954,14 @@
      "note": "jomashop.com | Swarovski Magic Pendant, Mixed Cuts, Snowflake, White, 18K Gold Finish",
      "source": "https://www.jomashop.com/swarovski-magic-pendant-mixed-cuts-snowflake-white-18k-gold-finish-5757788.html?srsltid=AY6E96388QZpsNjKy9lVIWxT68ux7au_wmvRXEh3do_UmqJ1RYosJKlp",
      "value": "Mixed Cut"
+    },
+    "57": {
+     "by": "groq (saved answer)",
+     "code": "White",
+     "method": "llm-groq",
+     "note": "Color: White (translated from: Colore: Bianco)",
+     "source": "https://www.xdmg.it/collane/17485-collana-pendente-magic-fiocco-di-neve-finitura-oro-18k-donna-swarovski-9009657577881.html",
+     "value": "White"
     },
     "6": {
      "code": "Swarovski Mp Magic:Pend White/Gos 5757788",
