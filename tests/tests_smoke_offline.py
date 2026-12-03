@@ -1510,4 +1510,25 @@ assert _TITLE.derive_order([("Longines Mens Automatic Spirit Flyback Blue Dial 4
 
 app.cache.db.close()
 shutil.rmtree(tmp, ignore_errors=True)
+# ---- spec lists of label / value elements (no table): read, but never menus, prices or 2-row lists
+from template_filling import page_facts as _PFS  # noqa: E402
+def _spec(rows, wrap="<ul>{}</ul>"):
+    li = "".join(f'<li aria-label="specification item"><div><span>{a}</span></div><div>{b}</div></li>' for a, b in rows)
+    return "<html><head><title>X</title></head><body>" + wrap.format(li) + "</body></html>"
+_rows = [("Movement", "Quartz / Battery"), ("Clasp", "Fold Over With Double Push Button"),
+         ("Glass Material", "Mineral Crystal"), ("Case Diameter", "41 mm")]
+_got = _PFS.read_page_facts(_spec(_rows), "https://shop.example.com/aj6207x1")["facts"]
+assert all(r in _got for r in _rows), _got
+assert not _PFS._spec_list_facts(_PFS.BeautifulSoup(_spec(_rows, "<nav><ul>{}</ul></nav>"), "html.parser"))  # a menu
+assert not _PFS._spec_list_facts(_PFS.BeautifulSoup(_spec(_rows, '<div class="related-products"><ul>{}</ul></div>'),
+                                                    "html.parser"))                                # other products
+assert not _PFS._spec_list_facts(_PFS.BeautifulSoup(_spec(_rows[:2]), "html.parser"))            # only 2 rows
+assert not _PFS._spec_list_facts(_PFS.BeautifulSoup(_spec([("Movement", "Quartz"), ("Price", "AED 120"),
+                                                           ("Shop", "Add to cart"), ("Gift", "Buy now")]), "html.parser"))
+assert _PFS.read_page_facts("<html><head><meta name='description' content='Men&amp;#039;s Watch'></head></html>")[
+    "description"] == "Men's Watch"
+import temporary_rules as _RW  # noqa: E402
+assert _RW.is_wine_classification_only("AOP (AOC)") and not _RW.is_wine_classification_only("Pauillac AOC")
+print("spec lists ok")
+
 print("SMOKE PASSED")
