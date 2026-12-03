@@ -81,7 +81,7 @@ def _has(tok, words, glued) -> bool:
         return True
     if re.search(r"\d", tok):
         return False         # codes, years, sizes: exact only (AJ6207X1 is not its sibling AJ6209X1)
-    ratio = getattr(config, "FUZZY_TOKEN_RATIO", 0.85)
+    ratio = config.FUZZY_TOKEN_RATIO
     return len(tok) >= 4 and any(abs(len(w) - len(tok)) <= 2 and SequenceMatcher(None, tok, w).ratio() >= ratio
                                  for w in words)
 
@@ -163,9 +163,9 @@ def judge(text, desc, checks=("year", "variant")):
         return "other", f"another model code {'/'.join(sib[:2])}"
     cov = coverage(text, desc)
     real = [w for w in fold(text).split() if w not in GENERIC and not w.isdigit() and len(w) >= 3]
-    if len(real) >= 3 and cov < getattr(config, "FUZZY_OTHER_MAX", 0.25):
+    if len(real) >= 3 and cov < config.FUZZY_OTHER_MAX:
         return "other", f"names another product ({cov:.0%} of our words)"
     years = set(_YEAR.findall(desc or ""))
-    if cov >= getattr(config, "FUZZY_MATCH_MIN", 0.6) and all(y in text for y in years):
+    if cov >= config.FUZZY_MATCH_MIN and all(y in text for y in years):
         return "match", f"{cov:.0%} of our words"
     return "unknown", f"{cov:.0%} of our words"

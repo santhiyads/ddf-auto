@@ -28,8 +28,8 @@ from search_queries import ddf_classify  # noqa: E402
 from image_search import run as image_search_run  # noqa: E402
 from template_filling.template_file import read_template, required_columns  # noqa: E402
 from template_filling import write_files  # noqa: E402
-from cache_manager import Cache  # noqa: E402
-from excel_reader import read_products  # noqa: E402
+from storage.cache import Cache  # noqa: E402
+from storage.read_input import read_products  # noqa: E402
 from template_filling.fill_product import fill_product_template  # noqa: E402
 
 

@@ -193,7 +193,7 @@ def category_queries(p, existing=()) -> list:
     have = [_word_set(q) for q in existing]
     out = [q for q in drop_redundant([q for q in qs if len(q.split()) >= 2])
            if not any(_word_set(q) <= h for h in have)]
-    return out[:getattr(config, "CATEGORY_QUERIES_MAX", 5)]
+    return out[:config.CATEGORY_QUERIES_MAX]
 
 
 # ---------------------------------------------------------------- section 7: exclusions
@@ -239,12 +239,12 @@ def exclusion(cat, desc_text, result) -> str:
 def apply_exclusions(ranked, p) -> list:
     """Results that break section 7 keep their place in the list but their relevance is cut to
     DDF_EXCLUDE_FACTOR, so they rank last and no longer make the results look 'sufficient'."""
-    if not getattr(config, "DDF_EXCLUSIONS", True) or not ranked:
+    if not config.DDF_EXCLUSIONS or not ranked:
         return ranked
     from search_queries import item_description
     cat = p.get("DDF_CATEGORY") or ddf_classify.OTHER
     desc_text = f"{item_description.clean_description(p.get('ITEM_DESC', '')) or ''} {p.get('ITEM_DESC', '')}"
-    factor = getattr(config, "DDF_EXCLUDE_FACTOR", 0.2)
+    factor = config.DDF_EXCLUDE_FACTOR
     out = []
     for r in ranked:
         why = exclusion(cat, desc_text, r)

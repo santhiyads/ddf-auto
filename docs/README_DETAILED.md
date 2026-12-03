@@ -87,26 +87,45 @@ Product_Image_Project/
 ├── README.md                  # this file
 │
 ├── src/
-│   ├── main.py                # entry point, CLI, App class, per-product pipeline, run loop
-│   ├── search_queries/        # ITEM_DESC -> brand, codes, size, variant; rule category + shorthand; barcode forms;
-│   │                          #   official sites; DDF category/template; category queries + exclusions; query list
+│   ├── main.py                # entry point: python src\main.py ... (starts image_search/run.py)
+│   ├── fill_templates.py      # entry point: template filling only
+│   ├── collect_info.py        # entry point: information pages per product (plain HTTP)
+│   ├── run_sample.py          # entry point: search + fill a sample; frontend_app.py = Streamlit app
 │   ├── ddf_product_category_mapper.py  # stand-alone: input -> output/ddf_input_categorized.xlsx
-│   ├── image_search/page_reader.py         # text-LLM page reader (picks the product's photos)
-│   ├── excel_reader.py        # read input Excel as text, build _KEY / _VALID / _DUP
-│   ├── excel_writer.py        # build output Excel (Results + Links sheets) from the cache
-│   ├── image_search/brand_sites.py         # brand-website lookup through product sitemaps (no search engine)
-│   ├── http_health.py         # counts 401/403/429 per host -> "rest this site"
-│   ├── search_engines/browser_session.py     # one shared visible Chrome (persistent profile, consent click)
-│   ├── search_engines/search_base.py         # BaseSearch: human-like search flow, CAPTCHA detection, cooldown
-│   ├── search_engines/ecosia_search.py       # Ecosia: clear cookies + human typing (URL fallback) + saved HTML + parser
-│   ├── search_engines/google_search.py       # Google: settings only (uses the BaseSearch flow)
-│   ├── image_search/rank_links.py    # score, rank, dedupe search results; "is it enough?"
-│   ├── image_search/url_validator.py       # Ollama text check of the top result URLs before opening them
-│   ├── image_search/page_images.py     # fetch product page, page evidence, image candidates, gallery
-│   ├── image_search/download_image.py    # download + validate images, CDN upsizing, save final files
-│   ├── image_search/verify_image.py      # rules + vision model -> VERIFIED / LIKELY / REVIEW
-│   ├── image_search/ollama.py           # thin Ollama client (vision + text), image downscale for model
-│   └── cache_manager.py       # SQLite cache + resume state + page HTML cache
+│   ├── temporary_rules.py     # hard-coded product rules and word lists (temporary, kept together)
+│   ├── fuzzy.py               # fuzzy name matching (standard library only)
+│   ├── search_queries/        # ITEM_DESC -> searches (its __init__.py shows the flow)
+│   │   ├── item_description.py   # brand, model codes, size, variant, clean description
+│   │   ├── item_shorthand.py     # rule category (watch, wine ...) + shop shorthand
+│   │   ├── barcode_numbers.py    # barcode forms (EAN-13 / UPC-A), the search barcode
+│   │   ├── brand_websites.py     # official brand sites, trusted shops
+│   │   ├── ddf_classify.py       # DDF category + template: label -> description rules -> Ollama
+│   │   ├── category_search.py    # category queries + section-7 exclusions
+│   │   └── query_list.py         # the final query list
+│   ├── search_engines/        # one shared visible Chrome; never headless, robot checks never solved
+│   │   ├── browser_session.py    # Chrome session (persistent profile, consent click, en-IN)
+│   │   ├── search_base.py        # BaseSearch: human-like search flow, CAPTCHA detection, cooldown
+│   │   ├── ecosia_search.py      # Ecosia: clear cookies + human typing (URL fallback) + saved HTML + parser
+│   │   └── google_search.py      # Google: settings only (uses the BaseSearch flow)
+│   ├── image_search/          # the image run (its __init__.py lists the modules in run order)
+│   │   ├── run.py                # command line, run lock, row selection, passes, report + templates
+│   │   ├── product_search.py     # App: engines, pacing, process_product, rescue
+│   │   ├── page_scan.py          # PageScan.scan_pages: open pages, prove the product, pick + save photos
+│   │   ├── results.py            # statuses, settle_result, skip_product, timing log
+│   │   ├── rank_links.py         # score, rank, dedupe search results; "is it enough?"
+│   │   ├── url_validator.py      # Ollama text check of the top result URLs before opening them
+│   │   ├── page_images.py        # fetch product page, page evidence, image candidates, gallery
+│   │   ├── page_reader.py        # text-LLM page reader (picks the product's photos)
+│   │   ├── verify_image.py       # rules + vision model -> VERIFIED / LIKELY / REVIEW
+│   │   ├── ollama.py             # thin Ollama client (vision + text), image downscale for model
+│   │   ├── download_image.py     # download + validate images, CDN upsizing, save final files
+│   │   └── brand_sites.py        # brand-website lookup through product sitemaps (no search engine)
+│   ├── template_filling/      # DDF template filling (its __init__.py shows the flow)
+│   └── storage/
+│       ├── cache.py              # SQLite cache + resume state + page HTML cache
+│       ├── read_input.py         # read input Excel as text, build _KEY / _VALID / _DUP
+│       ├── report.py             # build output Excel (Results + Links sheets) from the cache
+│       └── http_health.py        # counts 401/403/429 per host -> "rest this site"
 │
 ├── tools/                     # diag_ecosia, clear_product_cache, pilot_report, audit_galleries, learn_examples
 ├── tests/
@@ -135,9 +154,9 @@ Product_Image_Project/
 
 ```mermaid
 flowchart TD
-    A[Start: python src\main.py] --> B[excel_reader.read_products<br/>all cells as text, _KEY = BARCODE]
+    A[Start: python src\main.py] --> B[read_input.read_products<br/>all cells as text, _KEY = BARCODE]
     B --> C{--report-only?}
-    C -- yes --> R[excel_writer.write_report] --> Z[End]
+    C -- yes --> R[report.write_report] --> Z[End]
     C -- no --> D[App: start Chrome + check Ollama + open SQLite cache]
     D --> E[Mark invalid rows SKIPPED_MISSING_DATA]
     E --> F[Pass 0: list products NOT in COMPLETE state]
@@ -244,8 +263,8 @@ stateDiagram-v2
 ### `config.py` (project root)
 The single place for every setting: paths, Chrome and driver paths, delays, retry counts, search sufficiency thresholds, trusted domains per brand, brand sitemaps, image size limits, Ollama model and verification thresholds. **Change behaviour here, not in code.** See [section 7](#7-configuration-reference-configpy).
 
-### `src/main.py`: entry point and orchestrator
-- Adds the project root and `src\` to `sys.path`, so modules import each other flat (`import config`, `from cache_manager import Cache`).
+### `src/main.py` + `src/image_search/` (run, product_search, page_scan, results): entry point and orchestrator
+- Adds the project root and `src\` to `sys.path`, so modules import each other flat (`import config`, `from storage.cache import Cache`). The run itself is `image_search/run.py` (`main()`, logging, run lock, row selection), `image_search/product_search.py` (`class App`), `image_search/page_scan.py` (`PageScan.scan_pages` and its steps) and `image_search/results.py` (statuses).
 - `setup_logging()` logs to the console, to the daily `output\logs\run_YYYYMMDD.log`, and to one complete file per run, `output\logs\runs\run_YYYYMMDD_HHMMSS.log` (everything the terminal shows, plus crashes via `sys.excepthook`). `log_timing()` appends a row per step to `output\logs\timing.csv`.
 - **`class App`**
   - `__init__`: creates the `Cache`, the shared `BrowserSession` with `EcosiaSearch` and `GoogleSearch` (skipped in `--brand-sites-only`), the `OllamaVerifier`, the `UrlValidator` and `BrandSites`.
@@ -268,14 +287,14 @@ A second category layer, kept apart from `search_queries/item_shorthand.py` (who
 - Data files, read with `ast.literal_eval` (never executed): `data/search_quries.py` (`DDF_SEARCH_CATEGORIES`, 37 categories) and `data/CATEGORY_SEARCH_QUERY_PROMPTS.py` (a prompt per category + `Other Product Categories`).
 - `classify(template, desc, llm, cache)` returns `(category, source)`; the first answer wins:
   1. the Template label is a DDF template or category name (`template`); suffixes like `Watches-31`, `Watches_4`, `Watch-nandhini` are removed;
-  2. `config.TEMPLATE_ALIASES` (`alias`);
+  2. `temporary_rules.TEMPLATE_ALIASES` (`alias`);
   3. `DESCRIPTION_RULES` keyword rules (`rule`);
   4. Ollama picks an exact category name with confidence ≥ `DDF_LLM_MIN_CONF` (`llm`, cached in `llm_checks`);
   5. `Other Product Categories` (`other`).
 
   With `llm=None` only cached LLM answers are used.
 - `annotate(df, llm, cache)` adds `DDF_TEMPLATE`, `DDF_CATEGORY` and `CATEGORY_SOURCE` to the input frame, so they appear in the report. `main` runs it without the LLM at start; `App.ddf_category` asks Ollama per product while processing.
-- `template_of(label)`: the template file in `data/DDF_Templates` that the Template label names (the same label clean-up as above, plus `config.TEMPLATE_FILE_ALIASES`), or `""`. With `ONLY_WITH_TEMPLATE` (default), `main.select_rows` runs only products that have one; the others are `NO_TEMPLATE` in the report. `--all` and `--item` run them anyway, and an input without a `Template` column is not filtered.
+- `template_of(label)`: the template file in `data/DDF_Templates` that the Template label names (the same label clean-up as above, plus `temporary_rules.TEMPLATE_FILE_ALIASES`), or `""`. With `ONLY_WITH_TEMPLATE` (default), `main.select_rows` runs only products that have one; the others are `NO_TEMPLATE` in the report. `--all` and `--item` run them anyway, and an input without a `Template` column is not filtered.
 - Shorthand and query tidying:
   - `expand_shorthand(cat, text)` applies the category's `"abbrev"` table (whole words only, never inside a code) to the category queries and to the older `build_queries` queries;
   - `_cut` sets how much of the product line is kept (see `name_words` in the rules file);
@@ -301,13 +320,13 @@ A second category layer, kept apart from `search_queries/item_shorthand.py` (who
   A word is never repeated in one query, sizes are not doubled, queries already planned are dropped, and at most `CATEGORY_QUERIES_MAX` are returned. With `CATEGORY_QUERIES_MODE="primary"` (the default), `App.process_product` searches the barcode, then these queries, then the `build_queries` queries not yet planned.
 - `src/ddf_product_category_mapper.py` is the stand-alone Excel tool on the same logic: `python src\ddf_product_category_mapper.py [--use-llm]` → `output/ddf_input_categorized.xlsx`, a sheet per category.
 
-### `src/excel_reader.py`
+### `src/storage/read_input.py`
 `read_products(path)` reads every column as **text** (`dtype=str`), so leading zeros survive. It repairs barcodes Excel saved as numbers (`1234.0`, `1.23E+12`) and strips ` 00:00:00` from dates. It adds:
 - `_KEY`: the BARCODE, or `ITEM_<n>` when there is no barcode.
 - `_DUP`: a second or later row with the same key (reported as `DUPLICATE_BARCODE`, not processed twice).
 - `_VALID`: has a key and at least a barcode or a description.
 
-### `src/excel_writer.py`
+### `src/storage/report.py`
 - `RESULT_COLS`: the result columns appended to each input row.
 - `empty_record(status, ...)`: a blank result with a processing status.
 - `write_report(df, cache)`: rebuilds the **whole** report from SQLite. It writes the **Results** sheet (one row per input row, plus `ALSO_USED_BY` for shared images) and the **Links** sheet (every collected link per product). It writes to a `.tmp.xlsx` first and then replaces the old file, so a crash never leaves a half-written report. Column widths are set automatically, BARCODE/ITEM are formatted as text, and the header row is frozen.
@@ -334,7 +353,7 @@ A second category layer, kept apart from `search_queries/item_shorthand.py` (who
 - Safety: `check_health()` reads `http_health`. After `BRAND_REFUSAL_LIMIT` refusals in a row it raises `BrandSiteResting` and rests that brand for `BRAND_REST_MINUTES`.
 - Special match levels: `style` (only images carrying the requested colour code are used) and `exact-no-colour` (code without a colour segment, so the result is capped at `LIKELY_MATCH` and the gallery is limited to one colour).
 
-### `src/http_health.py`
+### `src/storage/http_health.py`
 A small in-memory counter of consecutive 401/403/429 responses per host (`note`, `refusals`, `reset`). `fetch_page` and `download_candidate` report into it, and `BrandSites` reads it.
 
 ### `src/search_engines/browser_session.py`
@@ -451,7 +470,7 @@ Before any page is opened, the top `URL_CHECK_TOP_N` results (URL, title, snippe
   - `_parse_json()`: tolerant JSON parsing (takes the `{...}` part when the model adds extra text).
 - `downscale_for_model()`: the model receives a 512 px JPEG **copy**. The saved original is never changed.
 
-### `src/cache_manager.py`
+### `src/storage/cache.py`
 SQLite at `cache\cache.sqlite` (thread lock, `check_same_thread=False`) plus files on disk. See [section 9](#9-cache-resume-and-state).
 
 ### Information pages: `src/template_filling/info_pages.py`, `src/collect_info.py`, `tools/prune_page_cache.py`
@@ -512,7 +531,7 @@ Module map (Stage 1 rewrite, same behaviour; old names in brackets):
   - **examples:** correct answers (page facts found by the rules, and checked model answers) are kept per template (`tplex|<template>` in `llm_checks`, `learn_examples`), and up to 4 are shown in the prompt for the same fields;
   - `--local-model qwen2.5:3b` picks the Ollama model for one run (`TEMPLATE_LLM_LOCAL_MODEL` in config). A text model fits this job better than the vision model.
 - `write_files`: `write_template` copies the template (the original is never changed) with one row per product from row 4. `write_review` writes `output/template_review.xlsx` (Coverage + Values).
-- Pages are cached gzip-compressed (`cache_manager.put_page/get_page`, `PAGE_CACHE_GZIP`); `tools/compress_page_cache.py` converts older `.html` files.
+- Pages are cached gzip-compressed (`storage.cache put_page/get_page`, `PAGE_CACHE_GZIP`); `tools/compress_page_cache.py` converts older `.html` files.
 - Measured: on 57 archived watches, rules alone fill 75 % of the Watches template's compulsory cells. On the 15-product pilot (wine, perfume, chocolate, dates), rules plus Groq fill 82–92 %.
 
 ### `tools/query_report.py`
@@ -527,17 +546,17 @@ Query quality without searching. For every product (default: only those with a t
 `--only <name> --examples N` prints real queries. Run it before and after every query change.
 
 ### `tools/brand_candidates.py`
-Lists first words that are almost always followed by the same second word (`PRETTY MISS` 16/16): likely two-word brands for `config.MULTIWORD_BRANDS`. Some are a brand + product range (`OMEGA MA`), so check each one.
+Lists first words that are almost always followed by the same second word (`PRETTY MISS` 16/16): likely two-word brands for `temporary_rules.MULTIWORD_BRANDS`. Some are a brand + product range (`OMEGA MA`), so check each one.
 
 ### Reading a description (search_queries: item_description / item_shorthand)
-- `dejunk(desc)` removes Excel `TRUE`/`FALSE` junk glued to a code (`FALSEFALSE1502865` → `1502865`) and applies `config.DESC_REWRITES` (`EP2016` → `2016`).
+- `dejunk(desc)` removes Excel `TRUE`/`FALSE` junk glued to a code (`FALSEFALSE1502865` → `1502865`) and applies `temporary_rules.DESC_REWRITES` (`EP2016` → `2016`).
 - `categories.is_size_token` says a token is a size or pack (`750ML`, `3X750ML`, `14X145GMS`, `75ML/2.5LG`). Such a token is never a model code; otherwise a size printed on a page and in an image name could pass the VERIFIED rule.
 - Two item codes joined by `/` (`4317727/4304280`) count as two codes; `6/128GB` (RAM/storage) never does.
 - Official brand websites: `official_sites()` reads `config.OFFICIAL_SITES_FILE` (brand in column A, URL in column B, one row per site) once per run.
   - `official_domains(desc)` matches the longest start of the description (up to 6 words) against the brand names, with accents folded (`Château Ausone` = `CHATEAU AUSONE`), then the search name and the brand.
   - Regional sub-domains under a domain already listed are dropped.
   - `trusted_domains(desc)` = these official sites first, then `TRUSTED_DOMAINS[brand]`, then `GLOBAL_TRUSTED`. So ranking (`is_trusted`), the official-domain check and the category "official site" query (`CODE site:<first domain>`) all use them.
-- `brand_of` uses `config.MULTIWORD_BRANDS` and the `TRUSTED_DOMAINS` keys. `brand_forms(desc)` returns every spelling (`E ARDEN`, `ELIZABETH ARDEN` from `BRAND_SEARCH_NAMES`); the brand-on-page check (`page_evidence`), the official-domain check (`rank_links`) and the image-name checks accept any of them.
+- `brand_of` uses `temporary_rules.MULTIWORD_BRANDS` and the `TRUSTED_DOMAINS` keys. `brand_forms(desc)` returns every spelling (`E ARDEN`, `ELIZABETH ARDEN` from `BRAND_SEARCH_NAMES`); the brand-on-page check (`page_evidence`), the official-domain check (`rank_links`) and the image-name checks accept any of them.
 
 ### `tools/diag_ecosia.py`
 A standalone diagnosis tool. It opens Ecosia, lists every input field (including inside shadow DOM) and saves screenshots, HTML and a JSON report to `output\logs\diag\`. Use it when Ecosia changes its page.
@@ -551,7 +570,7 @@ An offline end-to-end test. See [section 10](#10-testing).
 
 | # | Technique | Where | Why |
 |---|---|---|---|
-| 1 | **Barcode as primary key**, text-only Excel reading | `excel_reader` | Excel turns barcodes into numbers and loses leading zeros. |
+| 1 | **Barcode as primary key**, text-only Excel reading | `storage/read_input` | Excel turns barcodes into numbers and loses leading zeros. |
 | 2 | **GTIN check-digit restoration** (UPC-A ↔ EAN-13) | `barcode_numbers.barcode_variants` | Finds the barcode on pages that print it in another form. |
 | 3 | **Model-code extraction with regex filters** (sizes, units, seasons, glued words) | `item_description.model_codes` | The model code is the most precise search and match key. |
 | 4 | **Retail shorthand expansion** (`ABBREV`, `COLOURS`) | `clean_description` | `BLKDL SSBRC` → `black dial stainless steel bracelet`: searchable text. |
@@ -578,7 +597,7 @@ An offline end-to-end test. See [section 10](#10-testing).
 | 24 | **Local vision LLM** (Ollama, `qwen2.5vl:3b`, JSON mode, temperature 0, downscaled copy) | `ollama` | Free, private, deterministic, CPU-friendly. |
 | 25 | **Gallery filtering** (JSON-LD/zoom, identity in name, same CDN folder) + size-variant dedupe + natural ordering | `extract_gallery`, `image_base`, `_natural_order` | All photos of *this* product, front first, without "related products". |
 | 26 | **Content hashing** (SHA-256) for shared images | `image_hashes`, `ALSO_USED_BY` | Size variants may share an image; the report shows it. |
-| 27 | **Resumable state machine** (SQLite per-product records, COMPLETE set, retry passes) | `cache_manager`, `main` | Ctrl+C at any time; rerun continues where it stopped. |
+| 27 | **Resumable state machine** (SQLite per-product records, COMPLETE set, retry passes) | `storage/cache`, `image_search/run` | Ctrl+C at any time; rerun continues where it stopped. |
 | 28 | **Negative-result discipline** (failed/empty searches are not cached) | `App.search` | A temporary failure never becomes a permanent "not found". |
 | 29 | **Atomic report writing** (`.tmp.xlsx` → replace) | `write_report` | The report is never half-written. |
 | 30 | **Full audit trail** (Links sheet, timing CSV, saved blocked/empty pages) | `scan_pages`, `log_timing` | Every decision can be checked afterwards. |
@@ -718,7 +737,7 @@ barcode keys, duplicate-barcode flagging, the Ecosia HTML parser, URL-check reje
 | Wrong colour/variant images | Check `MATCH_REASON` and the Links sheet; files in `output\images\review\` need a manual check. |
 | Report locked | Close `product_image_results.xlsx` in Excel, then run `--report-only`. |
 | Old photos still in a folder after a re-run | A re-run that ends with a definite "nothing found" removes the product's old folders; one that only failed temporarily (robot check, error) keeps the earlier result and photos and is retried later. |
-| Suspect gallery photos from older runs | `python toolsudit_galleries.py` lists them; `--apply` moves them out. |
+| Suspect gallery photos from older runs | `python tools\audit_galleries.py` lists them; `--apply` moves them out. |
 | "Another run is already active" | Only one run at a time (two runs kill each other's Chrome and overload Ollama). Wait for it or stop it; a lock left by a crashed run is taken over automatically. |
 | Google "page did not navigate" / "results page did not load" | Google is opened directly at `google.com/search?q=…` (`GOOGLE_DIRECT_URL = True`), because typing into its new home page often did not submit. |
 | Google "page did not navigate" | Page saved as `output\logs\nonav_google_*.html`. After `ENGINE_FAIL_LIMIT` such failures Google rests. Google pages without `<h3>` result titles are read by `parse_google_html`. |

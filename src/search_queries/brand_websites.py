@@ -25,7 +25,7 @@ def _brand_key(name) -> str:
 def official_sites() -> dict:
     """{brand key: [official domains]} from config.OFFICIAL_SITES_FILE (brand, URL per row).
     Regional sub-domains of a domain already listed are left out (uk.afnan.com under afnan.com)."""
-    path = getattr(config, "OFFICIAL_SITES_FILE", None)
+    path = config.OFFICIAL_SITES_FILE
     if not path or not Path(path).exists():
         return {}
     import openpyxl
@@ -66,8 +66,8 @@ def official_domains(desc: str) -> list:
 def trusted_domains(desc: str) -> list:
     """Official sites (OFFICIAL_SITES_FILE) first, then the brand's TRUSTED_DOMAINS, then GLOBAL_TRUSTED."""
     brand = item_description.brand_of(desc)
-    td = {k.upper(): v for k, v in getattr(config, "TRUSTED_DOMAINS", {}).items()}
+    td = {k.upper(): v for k, v in config.TRUSTED_DOMAINS.items()}
     doms = official_domains(desc)
     doms += [d for d in td.get(brand, []) if d not in doms]
-    doms += [d for d in getattr(config, "GLOBAL_TRUSTED", []) if d not in doms]
+    doms += [d for d in config.GLOBAL_TRUSTED if d not in doms]
     return doms

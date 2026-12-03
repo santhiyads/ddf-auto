@@ -262,12 +262,12 @@ def variant_spec(desc: str, cat: str, codes: list, expanded_text: str) -> dict:
                 required.extend(w for w in hits if w not in required)
                 siblings.update(w for w in g if w not in hits)
 
-    all_groups = getattr(config, "VARIANT_GROUPS", [])
+    all_groups = config.VARIANT_GROUPS
     choc = [g for g in all_groups if "MILK" in [w.upper() for w in g]]
     gender = [g for g in all_groups if "MEN" in [w.upper() for w in g]]
     colours = [g for g in all_groups if g not in choc and g not in gender]
     if colours:
-        colours = [list(colours[0]) + list(getattr(config, "EXTRA_COLOURS", []))] + colours[1:]
+        colours = [list(colours[0]) + list(config.EXTRA_COLOURS)] + colours[1:]
 
     if cat == "food":
         groups_hit(choc, expanded_text)

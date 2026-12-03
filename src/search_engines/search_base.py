@@ -215,7 +215,7 @@ class BaseSearch:
         if self.blocked:
             raise SearchBlocked(self.name)
         last = None
-        retries = getattr(config, "SEARCH_RETRIES_BY_ENGINE", {}).get(self.name, config.SEARCH_RETRIES)
+        retries = config.SEARCH_RETRIES_BY_ENGINE.get(self.name, config.SEARCH_RETRIES)
         for attempt in range(retries + 1):
             try:
                 self.session.ensure()
@@ -248,7 +248,7 @@ class BaseSearch:
         # the page keeps not working: after ENGINE_FAIL_LIMIT failed searches in a row the
         # engine rests (same cooldown as a robot check) instead of costing minutes per product
         self.fail_streak = getattr(self, "fail_streak", 0) + 1
-        if self.fail_streak >= getattr(config, "ENGINE_FAIL_LIMIT", 3):
+        if self.fail_streak >= config.ENGINE_FAIL_LIMIT:
             log.warning("[%s] %d searches in a row failed - resting the engine", self.name,
                         self.fail_streak)
             self.fail_streak = 0

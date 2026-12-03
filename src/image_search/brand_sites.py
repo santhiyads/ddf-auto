@@ -16,7 +16,7 @@ import time
 import requests
 
 import config
-import http_health
+from storage import http_health
 from search_queries.item_description import brand_of, compact, model_codes
 
 log = logging.getLogger(__name__)
@@ -132,7 +132,7 @@ class BrandSites:
     def lookup(self, product) -> list:
         """Ranked-result dicts (engine 'brandsite') for this product, best first; [] if the
         brand is not configured or the model code is not in the brand's sitemap."""
-        if not getattr(config, "BRAND_SITES_ENABLED", False):
+        if not config.BRAND_SITES_ENABLED:
             return []
         desc = product.get("ITEM_DESC", "")
         brand = brand_of(desc)

@@ -83,8 +83,8 @@ def fill_all_templates(input_path=None, template=None, item=None, limit=None, ll
     of products main.py already filled in this run: used as they are, not filled a second time.
     Returns the number of products filled."""
     from search_queries import ddf_classify
-    from cache_manager import Cache
-    from excel_reader import read_products
+    from storage.cache import Cache
+    from storage.read_input import read_products
     prefilled = prefilled or {}
     products = read_products(input_path or str(config.INPUT_FILE))
     ddf_classify.annotate(products)

@@ -14,7 +14,7 @@ import re
 import time
 from urllib.parse import urlparse
 import config
-from excel_writer import empty_record
+from storage.report import empty_record
 from image_search.download_image import DownloadError, download_best, product_name, same_picture, save_final
 from image_search.page_images import extract_candidates, extract_gallery, fetch_page, image_base, image_rank, page_evidence, product_link_on_listing
 from image_search.verify_image import STATUS_RANK, VerificationResult, size_guard, variant_guard
@@ -93,10 +93,10 @@ class PageScan:
                 cands = sorted(cands, key=lambda c: -c["rank"])
             # Ollama page reader: the page shows no barcode / model code, so the free checks can't
             # prove it - the text model reads the page summary + numbered image list once
-            reader, min_rc = None, getattr(config, "PAGE_READER_MIN_CONF", 70)
+            reader, min_rc = None, config.PAGE_READER_MIN_CONF
             if (cands and not ceiling_review and not evidence["barcode_match"]
                     and not evidence["model_match"]
-                    and p.get("_reads", 0) < getattr(config, "PAGE_READER_MAX_PER_PRODUCT", 2)):
+                    and p.get("_reads", 0) < config.PAGE_READER_MAX_PER_PRODUCT):
                 p["_reads"] = p.get("_reads", 0) + 1
                 reader = read_page(getattr(self.verifier, "llm", None), self.cache, p, html, res["url"], cands)
                 if reader:
@@ -116,7 +116,7 @@ class PageScan:
                         if not picked:
                             reader["images"] = []
             rejected = self.cache.rejected_bases(key)
-            vision_mode = getattr(config, "VISION_MODE", "fallback")
+            vision_mode = config.VISION_MODE
             free_only = budget.get("free_after_vision", False)
             for cand in cands:
                 if tried >= config.MAX_CANDIDATES_TO_VERIFY and not free_only:
@@ -174,7 +174,7 @@ class PageScan:
                     else:
                         log.info("    skipped: page reader says this image is not the product")
                         continue
-                if not v and res.get("is_listing") and getattr(config, "NO_AI_ON_LISTING_PAGES", True):
+                if not v and res.get("is_listing") and config.NO_AI_ON_LISTING_PAGES:
                     # search / category page: an unproven image here can be at most REVIEW, and the
                     # AI often calls a logo or another product a 'match' - not worth 30-120 s
                     log.info("    skipped: listing page image not proven by its name/text (no AI check)")
@@ -189,7 +189,7 @@ class PageScan:
                     # judge only for a LARGER photo when ours is small - never vision again
                     small = min(best[1]["width"], best[1]["height"]) < config.HQ_MIN_SIDE
                     bigger = min(img["width"], img["height"]) >= config.HQ_MIN_SIDE
-                    if not (small and bigger and judged < getattr(config, "LLM_JUDGE_MAX_PER_PRODUCT", 2)):
+                    if not (small and bigger and judged < config.LLM_JUDGE_MAX_PER_PRODUCT):
                         log.info("    skipped: a VERIFIED image is already found (no extra model check)")
                         continue
                     judged += 1
@@ -198,7 +198,7 @@ class PageScan:
                         log.info("    larger photo not confirmed - keeping the VERIFIED one")
                         continue
                 if not v and vision_mode != "always" and reader is None \
-                        and judged < getattr(config, "LLM_JUDGE_MAX_PER_PRODUCT", 2):
+                        and judged < config.LLM_JUDGE_MAX_PER_PRODUCT:
                     # (the page reader already gave the text model's view of this page)
                     judged += 1
                     v = self.verifier.llm_judge(p, evidence, cand["url"], ctx)
@@ -247,7 +247,7 @@ class PageScan:
                 lk["OUTCOME"] = "opened: no usable image (too small / broken / none found)"
             if best and best[2].status == "VERIFIED":
                 small = min(best[1]["width"], best[1]["height"]) < config.HQ_MIN_SIDE
-                if small and extra_pages < getattr(config, "HQ_EXTRA_PAGES", 2):
+                if small and extra_pages < config.HQ_EXTRA_PAGES:
                     extra_pages += 1
                     log.info("  VERIFIED image is small (%dx%d) - trying the next page for a larger photo",
                              best[1]["width"], best[1]["height"])
@@ -270,7 +270,7 @@ class PageScan:
         # the winner is a listing page (one card of many): the product's own page has its full
         # photo gallery - followed only when that page proves the same product
         gal_url, gal_html = res["url"], best_html
-        if config.GALLERY_ENABLED and res.get("is_listing") and getattr(config, "GALLERY_FOLLOW_LISTING", True):
+        if config.GALLERY_ENABLED and res.get("is_listing") and config.GALLERY_FOLLOW_LISTING:
             got = self.product_page_of_listing(p, res["url"], best_html, links)
             if got:
                 gal_url, gal_html = got
@@ -326,7 +326,7 @@ class PageScan:
     def _pages_to_open(self, ranked, links, budget) -> list:
         """Step 2: the pages to open now - score >= OPEN_MIN_RELEVANCE, sites that keep refusing
         skipped, within the page budget (budget['pages'] counts across calls)."""
-        min_rel = getattr(config, "OPEN_MIN_RELEVANCE", 0.0)
+        min_rel = config.OPEN_MIN_RELEVANCE
         openable = []
         for r in ranked:
             if r["relevance"] <= 0 or r["relevance"] < min_rel:
@@ -389,7 +389,7 @@ class PageScan:
                 "page reader says this image is not the product"
                 if reader_picked and cand["url"] not in reader["picked"] else
                 "listing page image not proven by its name/text (no AI check)"
-                if res.get("is_listing") and getattr(config, "NO_AI_ON_LISTING_PAGES", True)
+                if res.get("is_listing") and config.NO_AI_ON_LISTING_PAGES
                 and not reader_picked else
                 f'name/text does not look like this product (rank {cand.get("rank", 0)}, no AI)'
                 if cand.get("rank", 1) < 1 and not reader_picked else
@@ -515,10 +515,10 @@ class PageScan:
                                  strict=strict, require_match=require_match):
             if prefix and not urlparse(g["url"]).path.rsplit("/", 1)[-1].upper().startswith(prefix + "_"):
                 continue
-            if time.time() - t_gal > getattr(config, "GALLERY_MAX_SECONDS", 90):
+            if time.time() - t_gal > config.GALLERY_MAX_SECONDS:
                 # a slow site: keep what we have (the main photo is always saved) and move on
                 log.info("  gallery time limit reached (%ds) - %d photo(s) kept, the rest skipped",
-                         getattr(config, "GALLERY_MAX_SECONDS", 90), len(out))
+                         config.GALLERY_MAX_SECONDS, len(out))
                 if main_img["sha256"] not in seen:
                     seen.add(main_img["sha256"])
                     out.insert(0, main_img)
@@ -536,10 +536,10 @@ class PageScan:
             if im["sha256"] in seen:
                 continue
             w, h = im["width"], im["height"]
-            if max(w, h) > getattr(config, "GALLERY_MAX_ASPECT", 2.2) * min(w, h):
+            if max(w, h) > config.GALLERY_MAX_ASPECT * min(w, h):
                 log.info("  gallery skip %s: wide banner (%dx%d)", g["url"][:100], w, h)
                 continue
-            if min(w, h) < getattr(config, "GALLERY_MIN_SIDE", 500):
+            if min(w, h) < config.GALLERY_MIN_SIDE:
                 log.info("  gallery skip %s: small (%dx%d)", g["url"][:100], w, h)
                 continue
             # the same photo under another file name / size: keep only the larger copy

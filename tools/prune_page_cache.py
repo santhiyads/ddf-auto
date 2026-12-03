@@ -16,7 +16,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT), str(ROOT / "src")]
 import config  # noqa: E402
-from cache_manager import Cache  # noqa: E402
+from storage.cache import Cache  # noqa: E402
 
 
 def _names(url):

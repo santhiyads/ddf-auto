@@ -38,7 +38,7 @@ class BrowserSession:
         challenges - robot checks are still detected and rested by BaseSearch."""
         config.CHROME_PROFILE_DIR.mkdir(parents=True, exist_ok=True)
         self._close_leftovers()
-        if getattr(config, "USE_UNDETECTED_CHROME", False):
+        if config.USE_UNDETECTED_CHROME:
             try:
                 self._start_uc()
                 kind = "undetected-chromedriver"
@@ -101,8 +101,8 @@ class BrowserSession:
         self.driver = uc.Chrome(
             options=opts, user_data_dir=str(config.CHROME_PROFILE_DIR),
             driver_executable_path=driver_path,
-            browser_executable_path=getattr(config, "CHROME_BINARY_PATH", None),
-            version_main=getattr(config, "CHROME_VERSION_MAIN", None),
+            browser_executable_path=config.CHROME_BINARY_PATH,
+            version_main=config.CHROME_VERSION_MAIN,
             headless=False, use_subprocess=True)
 
     def _start_selenium(self):
@@ -112,7 +112,7 @@ class BrowserSession:
         for a in self._ARGS:
             opts.add_argument(a)
         # Tell Selenium where Chrome is, so it does not call the blocked selenium-manager.exe
-        if getattr(config, "CHROME_BINARY_PATH", None):
+        if config.CHROME_BINARY_PATH:
             opts.binary_location = str(config.CHROME_BINARY_PATH)
         service = Service(str(config.CHROMEDRIVER_PATH)) if config.CHROMEDRIVER_PATH else Service()
         self.driver = webdriver.Chrome(service=service, options=opts)  # visible, not headless

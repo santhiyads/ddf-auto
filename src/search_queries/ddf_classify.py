@@ -199,7 +199,7 @@ def llm_category(desc, template, llm, cache=None):
             return None
         try:
             ans = llm.text(_category_prompt(desc, template),
-                           timeout=getattr(config, "DDF_LLM_TIMEOUT", 90))
+                           timeout=config.DDF_LLM_TIMEOUT)
         except Exception as e:                   # Ollama down / resting: not cached, asked again later
             log.warning("  DDF category LLM failed: %s", e)
             return None
@@ -213,7 +213,7 @@ def llm_category(desc, template, llm, cache=None):
     names = {c.casefold(): c for c in all_names()}
     if cat.casefold() not in names:
         cat = from_template(cat)[0] or ""      # a small model often answers 'Watches' (a template name)
-    if cat.casefold() not in names or conf < getattr(config, "DDF_LLM_MIN_CONF", 60):
+    if cat.casefold() not in names or conf < config.DDF_LLM_MIN_CONF:
         return None
     return names[cat.casefold()]
 
@@ -227,7 +227,7 @@ def classify(template, desc, llm=None, cache=None):
     cat = from_description(desc)
     if cat:
         return cat, "rule"
-    if getattr(config, "DDF_LLM_CLASSIFY", True) and (desc or template):
+    if config.DDF_LLM_CLASSIFY and (desc or template):
         cat = llm_category(desc, template, llm, cache)
         if cat:
             return cat, "llm"
@@ -237,7 +237,7 @@ def classify(template, desc, llm=None, cache=None):
 @lru_cache(maxsize=1)
 def _template_files() -> dict:
     """{normalised label: template file name} for data/DDF_Templates/*.xlsx + TEMPLATE_FILE_ALIASES."""
-    folder = Path(getattr(config, "DDF_TEMPLATES_DIR", ""))
+    folder = Path(config.DDF_TEMPLATES_DIR)
     files = {p.stem for p in folder.glob("*.xlsx") if not p.name.startswith("~$")} if folder.is_dir() else set()
     out = {normalise_label(f): f for f in files}
     for lab, name in temporary_rules.TEMPLATE_FILE_ALIASES.items():
@@ -295,7 +295,7 @@ def annotate(df, llm=None, cache=None):
     tmpl = list(df["Template"]) if "Template" in df.columns else [""] * len(df)
     pairs = [classify(t, d, llm, cache) for t, d in zip(tmpl, df["ITEM_DESC"])]
     files = [template_of(t) for t in tmpl]
-    if getattr(config, "TEMPLATE_FROM_DESCRIPTION", True):
+    if config.TEMPLATE_FROM_DESCRIPTION:
         for i, (t, d) in enumerate(zip(tmpl, df["ITEM_DESC"])):
             if files[i] or str(t or "").strip() not in ("", "nan", "None"):
                 continue                         # a Template label is the shop's own word: it wins

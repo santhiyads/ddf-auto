@@ -7,8 +7,8 @@ import time
 import config
 from nopecha_client import NoPechaClient
 from image_search.brand_sites import BrandSiteResting, BrandSites
-from cache_manager import Cache
-from excel_writer import empty_record
+from storage.cache import Cache
+from storage.report import empty_record
 from image_search.verify_image import STATUS_RANK, OllamaVerifier
 from image_search.ollama import OllamaVision
 from search_queries.item_shorthand import category_of
@@ -169,7 +169,7 @@ class App(PageScan):
 
     def ddf_queries(self, p, existing):
         """Queries the program writes from the product's DDF category, minus those planned."""
-        if getattr(config, "CATEGORY_QUERIES_MODE", "primary") == "off":
+        if config.CATEGORY_QUERIES_MODE == "off":
             return []
         self.ddf_category(p)
         out = category_search.category_queries(p, existing)
@@ -206,7 +206,7 @@ class App(PageScan):
 
         # ---- 2) Ecosia: full pass (search -> pages -> images -> verification)
         all_queries = build_queries(p["BARCODE"], p["ITEM_DESC"])
-        mode = getattr(config, "CATEGORY_QUERIES_MODE", "primary")
+        mode = config.CATEGORY_QUERIES_MODE
         if mode == "primary":
             # 1. barcode  2. the category's rule-based queries  3. older queries not yet planned
             bc = search_barcode(p["BARCODE"])
@@ -267,7 +267,7 @@ class App(PageScan):
         # kept only if better than what is already saved
         best = rec2 if rec2 and rec2["PROCESSING_STATUS"] == "DONE" else (
             rec if rec and rec["PROCESSING_STATUS"] == "DONE" else None)
-        if getattr(config, "REVIEW_RESCUE", True) and (best is None or best["VERIFICATION_STATUS"] != "VERIFIED"):
+        if config.REVIEW_RESCUE and (best is None or best["VERIFICATION_STATUS"] != "VERIFIED"):
             opened = seen | {normalize_url(r["url"]) for r in ranked2}
             rec3 = self.rescue(p, t0, all_queries, q1 + q2, opened, best, states)
             if rec3 and rec3["PROCESSING_STATUS"] == "DONE":
@@ -309,13 +309,13 @@ class App(PageScan):
         Queries not run here stay for the second-chance pass. Page, vision and judge budgets are
         shared by all steps, so one product never gets more checks than a single pass.
         Returns (queries run, ranked links, search states, best record or None)."""
-        limit = getattr(config, "ECOSIA_MAX_QUERIES", 6)
+        limit = config.ECOSIA_MAX_QUERIES
         used, found, ranked, states, links = [], [], [], {}, {}
-        total = getattr(config, "ECOSIA_MAX_PAGES", 12)
+        total = config.ECOSIA_MAX_PAGES
         rec, opened = None, set()
         # free_after_vision: when the vision budget is used up, later pages still get the free
         # checks (barcode / code in the image name) - a later query may bring the proven page
-        budget = {"total_pages": total, "step_pages": getattr(config, "ECOSIA_PAGES_PER_QUERY", 3),
+        budget = {"total_pages": total, "step_pages": config.ECOSIA_PAGES_PER_QUERY,
                   "free_after_vision": True}
         for n, q in enumerate(queries[:limit], 1):
             qx, rk, sx = self.get_ranked(p, "ecosia", [q])
@@ -358,10 +358,10 @@ class App(PageScan):
         """Extra searches for a product that is only REVIEW / LIKELY / not found: the queries
         each engine has not run yet (at most RESCUE_MAX_SEARCHES live or cached searches), then
         only pages not opened before. Returns a record (DONE only when better than `best`)."""
-        budget = getattr(config, "RESCUE_MAX_SEARCHES", 3)
+        budget = config.RESCUE_MAX_SEARCHES
         # trusted shops of this brand (site: search) - only here, only for a product still
         # without a good image; the normal flow keeps MAX_SITE_QUERIES (0 = off)
-        sites = site_queries(p["BARCODE"], p["ITEM_DESC"], getattr(config, "RESCUE_SITE_QUERIES", 1))
+        sites = site_queries(p["BARCODE"], p["ITEM_DESC"], config.RESCUE_SITE_QUERIES)
         cand = list(all_queries) + [q for q in sites if q not in all_queries]
         left = {"ecosia": [q for q in cand if q not in used],
                 "google": [q for q in cand if f"google:{q}" not in used]}

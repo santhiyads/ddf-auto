@@ -126,7 +126,7 @@ def is_sufficient(ranked) -> bool:
     results that match the barcode/model code strongly (saves searches -> fewer robot checks)."""
     # only links that show THIS product count: a trusted / official domain alone ('patchi.com/'
     # home page, gift-box pages) or a listing page must not stop the description searches
-    min_ev = getattr(config, "MIN_RESULT_EVIDENCE", 0.15)
+    min_ev = config.MIN_RESULT_EVIDENCE
     real = [r for r in ranked if r.get("evidence", 1.0) >= min_ev and not r.get("is_listing")]
     good = [r for r in real if r["relevance"] >= config.RELEVANCE_THRESHOLD]
     strong = [r for r in real if r["relevance"] >= config.STRONG_RESULT_SCORE]

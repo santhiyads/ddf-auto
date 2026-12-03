@@ -136,7 +136,7 @@ def brand_of(desc: str) -> str:
     """Brand = longest TRUSTED_DOMAINS key / known multi-word brand (temporary_rules.MULTIWORD_BRANDS)
     the description starts with, else the first word."""
     d = " ".join((desc or "").upper().split())
-    keys = sorted(list(getattr(config, "TRUSTED_DOMAINS", {}).keys())
+    keys = sorted(list(config.TRUSTED_DOMAINS.keys())
                   + list(temporary_rules.MULTIWORD_BRANDS), key=len, reverse=True)
     for k in keys:
         if d == k.upper() or d.startswith(k.upper() + " "):

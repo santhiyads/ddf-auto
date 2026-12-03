@@ -14,9 +14,9 @@ from pathlib import Path
 import config
 from nopecha_client import NoPechaClient
 from image_search.brand_sites import BrandSiteResting
-from cache_manager import Cache
-from excel_reader import read_products
-from excel_writer import empty_record, write_report
+from storage.cache import Cache
+from storage.read_input import read_products
+from storage.report import empty_record, write_report
 from image_search.download_image import product_name
 from search_queries.item_shorthand import category_of
 from search_queries import ddf_classify
@@ -32,7 +32,7 @@ def setup_logging():
     (logs/runs/run_YYYYMMDD_HHMMSS.log) holding everything the terminal shows, including
     crashes outside the per-product error handling."""
     config.LOG_DIR.mkdir(parents=True, exist_ok=True)
-    run_dir = getattr(config, "RUN_LOG_DIR", config.LOG_DIR / "runs")
+    run_dir = config.RUN_LOG_DIR
     run_dir.mkdir(parents=True, exist_ok=True)
     run_log = run_dir / f"run_{datetime.now():%Y%m%d_%H%M%S}.log"
     fmt = "%(asctime)s %(levelname)-7s %(name)s: %(message)s"
@@ -137,7 +137,7 @@ def redo_pass_start(fresh=False):
 
 def select_rows(df, args):
     rows = df[df["_VALID"] & ~df["_DUP"]]
-    if (getattr(config, "ONLY_WITH_TEMPLATE", False) and not getattr(args, "all", False)
+    if (config.ONLY_WITH_TEMPLATE and not getattr(args, "all", False)
             and not getattr(args, "item", None)            # --item: the product asked for, template or not
             and "DDF_TEMPLATE" in rows.columns):            # also inputs without a Template column
         rows = rows[rows["DDF_TEMPLATE"] != ""]   # no DDF template file: NO_TEMPLATE in the report
@@ -252,7 +252,7 @@ def main():
     ddf_classify.annotate(df, None, cache)        # rules + cached Ollama answers; new LLM calls per product
     log.info("DDF categories: %s", dict(Counter(df["CATEGORY_SOURCE"])))
     log.info("DDF templates: %d of %d products have a template file%s", int((df["DDF_TEMPLATE"] != "").sum()),
-             len(df), "" if not getattr(config, "ONLY_WITH_TEMPLATE", False) or args.all
+             len(df), "" if not config.ONLY_WITH_TEMPLATE or args.all
              else " - the others are skipped (NO_TEMPLATE; --all runs them)")
     if args.report_only:
         write_report(df, cache)
@@ -348,7 +348,7 @@ def main():
                     log.exception("BARCODE %s failed", p["_KEY"])
                     rec = empty_record("ERROR", reason=f"{type(e).__name__}: {e}"[:500])
                 rec = settle_result(p["_KEY"], rec, prior, product_name(p))
-                if (getattr(config, "INFO_COLLECT", False) and p.get("DDF_TEMPLATE") and rec.get("LINKS")
+                if (config.INFO_COLLECT and p.get("DDF_TEMPLATE") and rec.get("LINKS")
                         and not args.search_only):
                     try:                          # best information pages of this product (plain HTTP)
                         from template_filling.info_pages import collect_information_pages
@@ -360,14 +360,14 @@ def main():
                     df.loc[m, "DDF_CATEGORY"], df.loc[m, "CATEGORY_SOURCE"] = p["DDF_CATEGORY"], "llm"
                 if not rec.get("_KEPT"):          # kept earlier result: unchanged, so it is retried later
                     app.cache.put_product(p["_KEY"], rec)
-                if (getattr(config, "TEMPLATE_FILL_AFTER_RUN", True) and not args.search_only
+                if (config.TEMPLATE_FILL_AFTER_RUN and not args.search_only
                         and rec.get("PROCESSING_STATUS") == "DONE" and p.get("DDF_TEMPLATE")):
                     try:                          # template values now (model answers cached), so the
                         from template_filling import fill_product   # files written at the end are quick
-                        llm = getattr(config, "TEMPLATE_LLM", "local,groq")
+                        llm = config.TEMPLATE_LLM
                         filled[p["_KEY"]] = fill_product.fill_product_template(
                             p, app.cache, [x.strip() for x in llm.split(",") if x.strip()], rec)
-                        if getattr(config, "TEMPLATE_WRITE_EACH_PRODUCT", True):
+                        if config.TEMPLATE_WRITE_EACH_PRODUCT:
                             # the template file grows product by product (a stopped run keeps them)
                             fill_product.write_templates_so_far(filled, p["DDF_TEMPLATE"])
                     except Exception as e:
@@ -398,7 +398,7 @@ def main():
     # answers are cached, so products filled in an earlier run cost nothing again.
     # Also after Ctrl+C (the usual way a long run ends): values were filled per product above,
     # so this mostly reuses cached answers. A second Ctrl+C skips it.
-    if getattr(config, "TEMPLATE_FILL_AFTER_RUN", True) and not args.search_only and not args.brand_sites_only:
+    if config.TEMPLATE_FILL_AFTER_RUN and not args.search_only and not args.brand_sites_only:
         later = r"python src\fill_templates.py --searched-only"
         try:
             from template_filling.fill_product import fill_all_templates

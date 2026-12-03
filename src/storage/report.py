@@ -41,7 +41,7 @@ def write_report(df: pd.DataFrame, cache, path=config.OUTPUT_FILE):
         elif not row["_VALID"] and not recs.get(key):
             rec = empty_record("SKIPPED_MISSING_DATA", "NOT_FOUND", "BARCODE and ITEM_DESC missing")
         elif (not recs.get(key) and "DDF_TEMPLATE" in row and not row["DDF_TEMPLATE"]
-              and getattr(config, "ONLY_WITH_TEMPLATE", False)):
+              and config.ONLY_WITH_TEMPLATE):
             rec = empty_record("NO_TEMPLATE", "NOT_FOUND",
                                f"no DDF template file for Template '{row.get('Template', '')}'"
                                if str(row.get("Template", "") or "").strip() else
