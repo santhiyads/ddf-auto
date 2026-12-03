@@ -299,7 +299,7 @@ class PageScan:
         """Step 1: every collected link + what happened to it (report sheet "Links")."""
         links = {r["url"]: {"RANK": i, "URL": r["url"], "TITLE": r.get("title", "")[:200],
                             "ENGINE": r.get("engine", ""), "SCORE": r["relevance"],
-                            "TRUSTED": "YES" if r.get("is_trusted") else "",
+                            "TRUSTED": "BRAND SITE" if r.get("is_brand_page") else "YES" if r.get("is_trusted") else "",
                             "LLM_VERDICT": "", "OUTCOME": "not opened (lower rank)", "DETAIL": ""}
                  for i, r in enumerate(ranked, 1)}
         for r in ranked:
@@ -329,7 +329,7 @@ class PageScan:
         min_rel = config.OPEN_MIN_RELEVANCE
         openable = []
         for r in ranked:
-            if r["relevance"] <= 0 or r["relevance"] < min_rel:
+            if r["relevance"] <= 0 or (r["relevance"] < min_rel and not r.get("is_brand_page")):
                 continue
             host = urlparse(r["url"]).netloc.lower().removeprefix("www.")
             if self.cache.get_page(r["url"]) is None and self.cache.host_skipped(host):
@@ -342,7 +342,7 @@ class PageScan:
         pages = openable[:max(0, min(budget.get("step_pages", total), total - budget.get("pages", 0)))]
         budget["pages"] = budget.get("pages", 0) + len(pages)
         for r in ranked:
-            if 0 < r["relevance"] < min_rel and r["url"] in links:
+            if 0 < r["relevance"] < min_rel and not r.get("is_brand_page") and r["url"] in links:
                 links[r["url"]]["OUTCOME"] = f"not opened (score below {min_rel})"
         log.info("  %d result(s) ranked, opening %d page(s) with score >= %.2f", len(ranked),
                  len(pages), min_rel)

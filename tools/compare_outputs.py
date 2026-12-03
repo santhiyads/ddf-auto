@@ -43,6 +43,8 @@ def make_sandbox() -> Path:
     config.OUTPUT_DIR = sandbox / "output"
     config.TEMPLATE_OUTPUT_DIR = sandbox / "output" / "templates"
     config.LOG_DIR = sandbox / "output" / "logs"
+    config.BRAND_SITE_LEARN = False          # never write learned brand sites into the real data file
+    config.BRAND_SITES_PENDING_FILE = sandbox / "brand_sites_to_add.json"
     config.RUN_LOG_DIR = sandbox / "output" / "logs" / "runs"
     config.TEMPLATE_PROMPT_LOG_DIR = sandbox / "output" / "logs" / "prompts"
     return sandbox

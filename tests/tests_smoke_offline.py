@@ -1552,4 +1552,38 @@ assert _blocks == ["jamtangan.com | Men's Watch Alba", "Colour: Black", "Case: R
 _tcache.db.close()
 print("translation ok")
 
+# ---- brand site first (2026-12-04): brand-host rule, query order, brand page ranked first, learning
+from search_queries import brand_site_learning  # noqa: E402
+from image_search import rank_links as _RL  # noqa: E402
+_T = "TISSOT MQ PR 100 SILVDL 40MM BRWN LTHRSTRP T1504103639100"
+assert brand_websites.is_brand_host("https://www.tissotwatches.com/en-in/t1504103639100.html", _T)
+assert brand_websites.is_brand_host("https://www.orient-watch.com/x", "ORIENT MA MAKO WHTDL SSL 41.8MM RA-AA0825S39B")
+assert not brand_websites.is_brand_host("https://www.watchesofswitzerland.com/tissot-t150", _T)
+assert not brand_websites.is_brand_host("https://tissot-shop.ae/x", _T)        # a shop named after the brand
+assert brand_websites.registrable_domain("shop.casio.co.jp") == "casio.co.jp"
+_q = category_search.category_queries({"ITEM_DESC": _T, "DDF_CATEGORY": "Traditional watches"})
+assert _q[0] == "TISSOT T1504103639100 official site" and any('"T1504103639100"' in q for q in _q), _q
+assert "silver dial" in item_description.clean_description(_T).lower()
+_q = category_search.category_queries({"ITEM_DESC": "OMEGA UA SPEEDMASTER CHR WHTDL/GRNBEZ 38MM 32420385002001",
+                                       "DDF_CATEGORY": "Traditional watches"})
+assert _q[0] == "32420385002001 site:omegawatches.com", _q        # brand site from TRUSTED_DOMAINS
+_rk = _RL.rank_results([
+    {"url": "https://www.watchshop.com/tissot-pr100-t1504103639100.html", "title": "Tissot PR 100 T150.410.36.391.00 T1504103639100 silver dial 40mm", "snippet": "Tissot men watch silver"},
+    {"url": "https://www.tissotwatches.com/en-in/t1504103639100.html", "title": "PR 100 T1504103639100", "snippet": ""}], "", _T)
+assert _rk[0]["url"].startswith("https://www.tissotwatches.com") and _rk[0]["is_brand_page"], [r["url"] for r in _rk]
+# learning: a brand site missing from the file is added (column C 'Added'); a shop never is
+pd.DataFrame({"Brand Name": ["Casio"], "Official Website URL": ["https://www.casio.com/"]}).to_excel(tmp / "sites2.xlsx", index=False)
+config.OFFICIAL_SITES_FILE = tmp / "sites2.xlsx"; config.BRAND_SITES_PENDING_FILE = tmp / "pending.json"
+brand_websites.official_sites.cache_clear()
+_added = brand_site_learning.learn_from_results({"ITEM_DESC": _T}, _rk)
+assert [(r["brand"], r["domain"]) for r in _added] == [("Tissot", "tissotwatches.com")], _added
+assert brand_websites.official_domains(_T) == ["tissotwatches.com"]
+assert brand_site_learning.learn_from_results({"ITEM_DESC": _T}, _rk) == []        # known now: not added twice
+_sheet = pd.read_excel(tmp / "sites2.xlsx")
+assert list(_sheet.columns)[:3] == ["Brand Name", "Official Website URL", "Added"] and len(_sheet) == 2, _sheet
+assert category_search.category_queries({"ITEM_DESC": _T, "DDF_CATEGORY": "Traditional watches"})[0] == \
+    "T1504103639100 site:tissotwatches.com"
+config.OFFICIAL_SITES_FILE = None; brand_websites.official_sites.cache_clear()
+print("brand site first ok")
+
 print("SMOKE PASSED")

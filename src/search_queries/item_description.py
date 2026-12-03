@@ -345,7 +345,17 @@ _SIZE = re.compile(r"^(XXS|XS|S|M|L|XL|XXL|XXXL|\d?XL)(/(XXS|XS|S|M|L|XL|XXL|XXX
 
 COLOURS = {"BLK": "black", "BLU": "blue", "WHT": "white", "SIL": "silver", "SLV": "silver",
            "GRN": "green", "GRY": "grey", "BRN": "brown", "RED": "red", "GLD": "gold",
-           "PNK": "pink", "YLW": "yellow", "CAPCNO": "cappuccino", "DIA": "diamond", "2T": "two tone"}
+           "PNK": "pink", "YLW": "yellow", "CAPCNO": "cappuccino", "DIA": "diamond", "2T": "two tone",
+           # more watch dial / strap spellings of the input (2026-12-04: 'SILVDL', 'MOPDL', 'NVYDL' ...)
+           "SILV": "silver", "BLUE": "blue", "NVY": "navy", "NAVY": "navy", "LBLU": "light blue",
+           "MOP": "mother of pearl", "WHMOP": "white mother of pearl", "WHTMOP": "white mother of pearl",
+           "GRNMOP": "green mother of pearl", "MOPBLK": "black mother of pearl", "GUN": "gunmetal",
+           "BRWN": "brown", "SILWH": "silver white", "MULTI": "multicolour", "BEIG": "beige", "BEG": "beige",
+           "GLDN": "golden", "GLDTONE": "gold tone", "TURQ": "turquoise", "BLSH": "blush", "IVORY": "ivory",
+           "IVRY": "ivory", "BURG": "burgundy", "BURGN": "burgundy", "BRGY": "burgundy", "SALMN": "salmon",
+           "CHAM": "champagne", "CHMPNE": "champagne", "PURP": "purple", "PURPL": "purple", "ORG": "orange",
+           "YLLW": "yellow", "YLWBLK": "yellow black", "LVNDR": "lavender", "ROS": "rose", "OFWH": "off white",
+           "BRNZ": "bronze", "TEAL": "teal"}
 
 
 def _colour_part(t):

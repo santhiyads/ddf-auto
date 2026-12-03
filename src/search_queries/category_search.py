@@ -186,8 +186,16 @@ def category_queries(p, existing=()) -> list:
         _join(head, " ".join(attrs[:4]), variant, sz(head + " " + " ".join(attrs[:4])), code)
         if (attrs or variant or size) else "",
     ]
-    domains = brand_websites.trusted_domains(desc)[:1]                 # 3. official website
-    qs.append(_join(code or short, f"site:{domains[0]}") if domains else _join(head, code, "official"))
+    if config.BRAND_SITE_FIRST:
+        # the brand's own site first (the first trusted source): '<code> site:<brand site>' when the
+        # site is known, else '<brand> <line> <code> official site' (the brand site it finds is
+        # learned - brand_site_learning)
+        domains = (brand_websites.official_domains(desc)
+                   or [d for d in brand_websites.trusted_domains(desc) if brand_websites.named_after_brand(d, desc)])[:1]
+        qs.insert(0, _join(code or short, f"site:{domains[0]}") if domains else _join(brand, code or short, "official site"))
+    else:
+        domains = brand_websites.trusted_domains(desc)[:1]             # 3. official website
+        qs.append(_join(code or short, f"site:{domains[0]}") if domains else _join(head, code, "official"))
     qs.append(_join(head, code, variant, tw, image_word))  # 4. product image
     qs.append(_join(brand, name, tw, sz(name)))           # 5. fallback: whole description + type
     have = [_word_set(q) for q in existing]
