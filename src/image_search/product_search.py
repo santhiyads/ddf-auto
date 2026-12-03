@@ -25,6 +25,17 @@ from image_search.results import StopRun, log_timing
 log = logging.getLogger("main")
 
 
+
+def good_enough(rec) -> bool:
+    """The answer stops the search: a saved photo (DONE) with a GOOD_ENOUGH_STATUSES verdict. Links
+    only (LINK_ONLY: proven, but no HD photo) keep searching for an HD one."""
+    return bool(rec) and rec["PROCESSING_STATUS"] == "DONE" and rec["VERIFICATION_STATUS"] in config.GOOD_ENOUGH_STATUSES
+
+
+def _answer_rank(rec) -> int:
+    return {"DONE": 2, "LINK_ONLY": 1}.get(rec.get("PROCESSING_STATUS"), 0)
+
+
 class App(PageScan):
     def __init__(self, need_browser=True, need_llm=True):
         self.nopecha = NoPechaClient()
@@ -228,7 +239,7 @@ class App(PageScan):
                  (f'{si["count"]} x ' if si and si.get("count") else "") + size_label(si) if si else "-",
                  "/".join(vi["required"]) if vi else "-", all_queries)
         q1, ranked1, states1, rec = self.ecosia_step_by_step(p, t0, all_queries)
-        if rec and rec["VERIFICATION_STATUS"] in config.GOOD_ENOUGH_STATUSES:
+        if good_enough(rec):
             rec["LINKS"] = self.join_links(brand_links, rec.get("LINKS"))
             return rec
 
@@ -250,7 +261,7 @@ class App(PageScan):
                 rec = recL
             elif recL and rec:
                 rec["LINKS"] = self.join_links(rec.get("LINKS"), recL.get("LINKS"))
-            if rec and rec["VERIFICATION_STATUS"] in config.GOOD_ENOUGH_STATUSES:
+            if good_enough(rec):
                 rec["LINKS"] = self.join_links(brand_links, rec.get("LINKS"))
                 return rec
 
@@ -293,7 +304,10 @@ class App(PageScan):
         if not ranked1 and not ranked2 and self.engines_all_resting():
             raise StopRun("Both Ecosia and Google show CAPTCHA/access restrictions.")
         search_incomplete = any(s in ("blocked", "error", "empty") for s in states.values())
-        if search_incomplete:
+        link_only = next((r for r in (rec, rec2) if r and r["PROCESSING_STATUS"] == "LINK_ONLY"), None)
+        if link_only:                                  # proven photo, but no HD one: its links
+            out = link_only
+        elif search_incomplete:
             out = empty_record("SEARCH_FAILED", reason=f"no good image yet; search states: {states}")
         elif rec:
             out = rec                                  # NO_MATCH / NO_IMAGE_CANDIDATES from Ecosia
@@ -334,10 +348,10 @@ class App(PageScan):
                     links[lk["URL"]] = lk
                     if not str(lk.get("OUTCOME", "")).startswith("not opened"):
                         opened.add(normalize_url(lk["URL"]))
-                if r["PROCESSING_STATUS"] == "DONE" or rec is None or rec["PROCESSING_STATUS"] != "DONE":
-                    if r["PROCESSING_STATUS"] != "NOT_BETTER":
-                        rec = r
-            if rec and rec["VERIFICATION_STATUS"] in config.GOOD_ENOUGH_STATUSES:
+                # an image saved beats links only (LINK_ONLY: no HD photo), which beat nothing found
+                if r["PROCESSING_STATUS"] != "NOT_BETTER" and (rec is None or _answer_rank(r) >= _answer_rank(rec)):
+                    rec = r
+            if good_enough(rec):
                 left = len(queries) - n
                 if left:
                     log.info("  [ecosia] %s after query %d - skipping %d remaining search(es)",

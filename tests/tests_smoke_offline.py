@@ -1586,4 +1586,35 @@ assert category_search.category_queries({"ITEM_DESC": _T, "DDF_CATEGORY": "Tradi
 config.OFFICIAL_SITES_FILE = None; brand_websites.official_sites.cache_clear()
 print("brand site first ok")
 
+# ---- more photos, HD only (2026-12-04): HD filter, link-only record, extra proven pages
+import types as _types2  # noqa: E402
+from image_search.page_scan import PageScan as _PScan  # noqa: E402
+from image_search import product_search as _PSR  # noqa: E402
+_big = lambda n, w=1000: {"url": f"https://shop{n}.com/img{n}.jpg", "sha256": f"s{n}", "dhash": n * 1000003, "width": w, "height": w}
+_m, _h, _l = _PScan._hd_photos(_big(1, 500), [_big(1, 500), _big(2)])
+assert _m["sha256"] == "s2" and [g["sha256"] for g in _h] == ["s2"] and [g["sha256"] for g in _l] == ["s1"]
+_m, _h, _l = _PScan._hd_photos(_big(1, 500), [_big(1, 500)])
+assert _m is None and _h == [] and len(_l) == 1
+_lo = _PScan._link_only_record({"ITEM": "9"}, ["q"], _types2.SimpleNamespace(status="VERIFIED", score=50, reason="r"),
+                               {"url": "https://a.com/p", "engine": "ecosia"}, [_big(1, 500)])
+assert _lo["PROCESSING_STATUS"] == "LINK_ONLY" and _lo["VERIFICATION_STATUS"] == "VERIFIED" and _lo["LOW_RES_LINKS"]
+assert not _PSR.good_enough(_lo) and _PSR.good_enough({"PROCESSING_STATUS": "DONE", "VERIFICATION_STATUS": "VERIFIED"})
+_pages = {"https://b.com/T150": "<html>B</html>", "https://c.com/T150": "<html>C</html>", "https://d.com/T150": "<html>D</html>"}
+_saved_fp, _saved_pe = _PS.fetch_page, _PS.page_evidence
+_PS.fetch_page = lambda url, cache: _pages.get(url)
+_PS.page_evidence = lambda html, bc, desc, url: {"barcode_match": False, "model_match": html != "<html>C</html>",
+                                                 "variant_conflict": [], "size_conflict": False, "foreign_gtin": False}
+_fake = _types2.SimpleNamespace(cache=_types2.SimpleNamespace(get_page=lambda u: "x", host_skipped=lambda h: False),
+                                collect_gallery=lambda p, url, img, require_match=False, html=None:
+                                    [_big(1), _big(3)] if "b.com" in url else [_big(4), _big(5), _big(6)])
+_rk = [{"url": u, "relevance": 0.5, "shows_code": True} for u in _pages] + \
+      [{"url": "https://e.com/x", "relevance": 0.5, "shows_code": False}]
+_links = {u: {} for u in list(_pages) + ["https://e.com/x"]}
+_ph = _PScan._photos_from_more_pages(_fake, {"BARCODE": "", "ITEM_DESC": "TISSOT T150"}, _rk, _links, _big(1), [_big(1)], set())
+assert [g["sha256"] for g in _ph] == ["s1", "s3", "s4", "s5", "s6"], [g["sha256"] for g in _ph]   # dup s1 dropped
+assert _links["https://c.com/T150"]["OUTCOME"] == "extra photos: page does not prove this product"
+assert "OUTCOME" not in _links["https://e.com/x"]          # no code in its link: never opened
+_PS.fetch_page, _PS.page_evidence = _saved_fp, _saved_pe
+print("more photos ok")
+
 print("SMOKE PASSED")
