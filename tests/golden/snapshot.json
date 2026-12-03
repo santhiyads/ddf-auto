@@ -37,68 +37,6 @@
    ],
    "prompt_start": "Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value \"\".\nline = the number [n] of the source line that states the value. 'one of' -> that exact value.\nNumber",
    "provider": "local"
-  },
-  {
-   "columns": [
-    "country of origin",
-    "Product Marketing",
-    "Flavour",
-    "Product Description",
-    "Quantity Per Pack",
-    "Ingredients",
-    "From Concentrate",
-    "Nutrient Portion size",
-    "Nutrient Energy (kcal)",
-    "Nutrient Fat (g)",
-    "Nutrient Energy (kJ)",
-    "Nutrient of which sugars (g)",
-    "Nutrient Salt Equivalent (g)",
-    "Nutrient Protein",
-    "Nutrient Carbohydrates",
-    "Nutrient Sodium",
-    "Nutrient Salt",
-    "Nutritional Claims",
-    "Allergy Advise (Cereals Containing Gluten)",
-    "Allergy Advise (Pod Fruits)",
-    "Preparation",
-    "Net Content Value",
-    "Base",
-    "Label - loose",
-    "Label - glued"
-   ],
-   "prompt_start": "Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value \"\".\nline = the number [n] of the source line that states the value. 'one of' -> that exact value.\nNumber",
-   "provider": "groq"
-  },
-  {
-   "columns": [
-    "country of origin",
-    "Product Marketing",
-    "Flavour",
-    "Product Description",
-    "Quantity Per Pack",
-    "Ingredients",
-    "From Concentrate",
-    "Nutrient Portion size",
-    "Nutrient Energy (kcal)",
-    "Nutrient Fat (g)",
-    "Nutrient Energy (kJ)",
-    "Nutrient of which sugars (g)",
-    "Nutrient Salt Equivalent (g)",
-    "Nutrient Protein",
-    "Nutrient Carbohydrates",
-    "Nutrient Sodium",
-    "Nutrient Salt",
-    "Nutritional Claims",
-    "Allergy Advise (Cereals Containing Gluten)",
-    "Allergy Advise (Pod Fruits)",
-    "Preparation",
-    "Net Content Value",
-    "Base",
-    "Label - loose",
-    "Label - glued"
-   ],
-   "prompt_start": "Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value \"\".\nline = the number [n] of the source line that states the value. 'one of' -> that exact value.\nNumber",
-   "provider": "gemini"
   }
  ],
  "prompts": [
@@ -8497,6 +8435,140 @@
    "template": "Candy & Chocolate"
   },
   {
+   "by": "groq (saved answer)",
+   "checks": [
+    [
+     "country of origin",
+     "{\"line\": 0, \"value\": \"\"}",
+     "empty (not stated)"
+    ],
+    [
+     "Product Marketing",
+     "{\"line\": 2, \"value\": \"Concediti il ​​compagno di viaggio perfetto con questi Twix Salted Caramel Minis! Questa speciale confezione da viaggio contiene circa 22 pezzi di deliziosi dolcetti in formato boccone che combinano i classici elementi Twix con un tocco irresistibile. Ogni mini barretta presenta una base di biscotto croccante con strati di caramello salato, il tutto ricoperto di morbido cioccolato al latte.\"}",
+     "NOT USED: marketing text not taken from a source"
+    ],
+    [
+     "Flavour",
+     "{\"line\": 1, \"value\": \"Salted Caramel\"}",
+     "USED"
+    ],
+    [
+     "Product Description",
+     "{\"line\": 0, \"value\": \"\"}",
+     "empty (not stated)"
+    ],
+    [
+     "Quantity Per Pack",
+     "{\"line\": 16, \"value\": \"440g\"}",
+     "USED"
+    ],
+    [
+     "Ingredients",
+     "{\"line\": 0, \"value\": \"\"}",
+     "empty (not stated)"
+    ],
+    [
+     "From Concentrate",
+     "{\"line\": 0, \"value\": \"\"}",
+     "empty (not stated)"
+    ],
+    [
+     "Nutrient Portion size",
+     "{\"line\": 17, \"value\": \"100 g\"}",
+     "USED"
+    ],
+    [
+     "Nutrient Energy (kcal)",
+     "{\"line\": 7, \"value\": \"490 kcal\"}",
+     "USED"
+    ],
+    [
+     "Nutrient Fat (g)",
+     "{\"line\": 8, \"value\": \"24 g\"}",
+     "USED"
+    ],
+    [
+     "Nutrient Energy (kJ)",
+     "{\"line\": 7, \"value\": \"2,025.94 kJ\"}",
+     "USED"
+    ],
+    [
+     "Nutrient of which sugars (g)",
+     "{\"line\": 11, \"value\": \"48 g\"}",
+     "USED"
+    ],
+    [
+     "Nutrient Salt Equivalent (g)",
+     "{\"line\": 13, \"value\": \"0.33 g\"}",
+     "USED"
+    ],
+    [
+     "Nutrient Protein",
+     "{\"line\": 12, \"value\": \"0.82 g\"}",
+     "NOT USED: the line is about 'Proteins', not Nutrient Protein"
+    ],
+    [
+     "Nutrient Carbohydrates",
+     "{\"line\": 10, \"value\": \"64 g\"}",
+     "USED"
+    ],
+    [
+     "Nutrient Sodium",
+     "{\"line\": 14, \"value\": \"0.132 g\"}",
+     "USED"
+    ],
+    [
+     "Nutrient Salt",
+     "{\"line\": 13, \"value\": \"0.33 g\"}",
+     "USED"
+    ],
+    [
+     "Nutritional Claims",
+     "{\"line\": 0, \"value\": \"\"}",
+     "empty (not stated)"
+    ],
+    [
+     "Allergy Advise (Cereals Containing Gluten)",
+     "{\"line\": 0, \"value\": \"\"}",
+     "empty (not stated)"
+    ],
+    [
+     "Allergy Advise (Pod Fruits)",
+     "{\"line\": 0, \"value\": \"\"}",
+     "empty (not stated)"
+    ],
+    [
+     "Preparation",
+     "{\"line\": 0, \"value\": \"\"}",
+     "empty (not stated)"
+    ],
+    [
+     "Net Content Value",
+     "{\"line\": 16, \"value\": \"440g\"}",
+     "NOT USED: the line is about 'Quantity', not Net Content Value"
+    ],
+    [
+     "Base",
+     "{\"line\": 0, \"value\": \"\"}",
+     "empty (not stated)"
+    ],
+    [
+     "Label - loose",
+     "{\"line\": 0, \"value\": \"\"}",
+     "empty (not stated)"
+    ],
+    [
+     "Label - glued",
+     "{\"line\": 0, \"value\": \"\"}",
+     "empty (not stated)"
+    ]
+   ],
+   "key": "5000159559379",
+   "prompt": "Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value \"\".\nline = the number [n] of the source line that states the value. 'one of' -> that exact value.\nNumbers with their unit as written (42 mm, 100 ml).\nPRODUCT: TWIX MINI SALT CARAMEL POUCH 15X440GMS 409705\nFIELDS:\n- country of origin (only if a source states where it is made ('Made in ...', 'Swiss Made'))\n- Product Marketing (copy 2-4 sentences of the source's own product description; never write new text)\n- Flavour (the flavour as stated)\n- Product Description\n- Quantity Per Pack\n- Ingredients (copy the ingredient list exactly)\n- From Concentrate one of: No|Not Applicable|Unspecified|Yes\n- Nutrient Portion size\n- Nutrient Energy (kcal)\n- Nutrient Fat (g)\n- Nutrient Energy (kJ)\n- Nutrient of which sugars (g)\n- Nutrient Salt Equivalent (g)\n- Nutrient Protein\n- Nutrient Carbohydrates\n- Nutrient Sodium\n- Nutrient Salt\n- Nutritional Claims\n- Allergy Advise (Cereals Containing Gluten)\n- Allergy Advise (Pod Fruits)\n- Preparation\n- Net Content Value\n- Base one of: Card - Check Local Recycling|Card - Not Currently Recycled|Card - Widely Recycled|Degradable  compostable - Check Local Recycling|Degradable  compostable - Not Currently Recycled|Degradable  compostable - Widely Recycled|Glass - Check Local Recycling|Glass - Not Currently Recycled|Glass - Widely Recycled|Metal - Check Local Recycling|Metal - Not Currently Recycled|Metal - Widely Recycled|Mixed Material - Check Local Recycling|Mixed Material - Not Currently Recycled|Mixed Material - Widely Recycled|Not Recyclable|Paper - Check Local Recycling|Paper - Not Currently Recycled|Paper - Widely Recycled|Plastic - Check Local Recycling|Plastic - Not Currently Recycled|Plastic - Recycle with carrier bags at larger stores - Not at Kerbside|Plastic - Widely Recycled|Recyclable|Recycle with carrier bags at larger stores - Not at Kerbside|Widely Recycled at recycling points - check locally for Kerbside\n- Label - loose one of: Card - Check Local Recycling|Card - Not Currently Recycled|Card - Widely Recycled|Degradable  compostable - Check Local Recycling|Degradable  compostable - Not Currently Recycled|Degradable  compostable - Widely Recycled|Glass - Check Local Recycling|Glass - Not Currently Recycled|Glass - Widely Recycled|Metal - Check Local Recycling|Metal - Not Currently Recycled|Metal - Widely Recycled|Mixed Material - Check Local Recycling|Mixed Material - Not Currently Recycled|Mixed Material - Widely Recycled|Not Recyclable|Paper - Check Local Recycling|Paper - Not Currently Recycled|Paper - Widely Recycled|Plastic - Check Local Recycling|Plastic - Not Currently Recycled|Plastic - Recycle with carrier bags at larger stores - Not at Kerbside|Plastic - Widely Recycled|Recyclable|Recycle with carrier bags at larger stores - Not at Kerbside|Widely Recycled at recycling points - check locally for Kerbside\n- Label - glued one of: Card - Check Local Recycling|Card - Not Currently Recycled|Card - Widely Recycled|Degradable  compostable - Check Local Recycling|Degradable  compostable - Not Currently Recycled|Degradable  compostable - Widely Recycled|Glass - Check Local Recycling|Glass - Not Currently Recycled|Glass - Widely Recycled|Metal - Check Local Recycling|Metal - Not Currently Recycled|Metal - Widely Recycled|Mixed Material - Check Local Recycling|Mixed Material - Not Currently Recycled|Mixed Material - Widely Recycled|Not Recyclable|Paper - Check Local Recycling|Paper - Not Currently Recycled|Paper - Widely Recycled|Plastic - Check Local Recycling|Plastic - Not Currently Recycled|Plastic - Recycle with carrier bags at larger stores - Not at Kerbside|Plastic - Widely Recycled|Recyclable|Recycle with carrier bags at larger stores - Not at Kerbside|Widely Recycled at recycling points - check locally for Kerbside\nEXAMPLES (other products):\n- line \"Bateel Dubai Chocolate Bar | Matcha Strawberry Kunafa | 120g : Amazon.ae: Grocery\" -> Flavour: Matcha Strawberry\n- line \"Quantity: 440g\" -> Quantity Per Pack: 440g\n- line \"Serving size: 100 g\" -> Nutrient Portion size: 100 g\n- line \"Energy: ~ 2,025.94 kJ (490 kcal)\" -> Nutrient Energy (kcal): 490 kcal\nSOURCES:\n[1] caiyadelicious.it | Twix Salted Caramel Minis Travel Edition 440g | Caiya Delicious\n[2] Concediti il ​​compagno di viaggio perfetto con questi Twix Salted Caramel Minis!\n[3] Questa speciale confezione da viaggio contiene circa 22 pezzi di deliziosi dolcetti in formato boccone che combinano i classici elementi Twix con un tocco irresistibile.\n[4] Ogni mini barretta presenta una base di biscotto croccante con strati di caramello salato, il tutto ricoperto di morbido cioccolato al latte.\n[5] world.openfoodfacts.org | Twix Salted Caramel minis – 440g\n[6] Nutrition facts: As sold for 100 g / 100 ml\n[7] Energy: ~ 2,025.94 kJ (490 kcal)\n[8] Fat: 24 g\n[9] Saturated fat: 14 g\n[10] Carbohydrates: 64 g\n[11] Sugars: 48 g\n[12] Proteins: 0.82 g\n[13] Salt: 0.33 g\n[14] Sodium: ~ 0.132 g\n[15] Fruits, vegetables, legumes: ?\n[16] Quantity: 440g\n[17] Serving size: 100 g\n[18] Ingredients, allergens, additives, nutrition facts, labels, origins, CO2 impact and information on product Twix Salted Caramel minis – 440g\n[19] fiksuruoka.fi | 22kpl - Twix Mini Salted Caramel suklaapatukka 440g\n[20] Alkuperämaa/Valmistusmaa: Alankomaat\n[21] Tuttu Twix-suklaapatukka nyt suolaisen karamellin makuisena ja minikokoisena patukkana!\nJSON: {\"fields\":{\"<field>\":{\"value\":\"\",\"line\":0}}}",
+   "provider": "groq",
+   "template": "Candy & Chocolate"
+  },
+  {
    "by": "local (saved answer)",
    "checks": [
     [
@@ -16648,7 +16720,7 @@
     ]
    ],
    "key": "6295156002747",
-   "prompt": "Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value \"\".\nline = the number [n] of the source line that states the value. 'one of' -> that exact value.\nNumbers with their unit as written (42 mm, 100 ml).\nPRODUCT: BATEEL MATCHA STRAWBERRY KUNAFA BAR 12X120GMS\nFIELDS:\n- country of origin (only if a source states where it is made ('Made in ...', 'Swiss Made'))\n- Product Marketing (copy 2-4 sentences of the source's own product description; never write new text)\n- Quantity Per Pack\n- Allergy Advise (Barley)\nSOURCES:\n[1] amazon.ae | Bateel Dubai Chocolate Bar | Matcha Strawberry Kunafa | 120g : Amazon.ae: Grocery\n[2] Quantity: 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 Quantity: 1\n[3] Quantity: 1\n[4] Bateel Dubai Chocolate Bar | Matcha Strawberry Kunafa | 120g : Amazon.ae: Grocery\nJSON: {\"fields\":{\"<field>\":{\"value\":\"\",\"line\":0}}}",
+   "prompt": "Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value \"\".\nline = the number [n] of the source line that states the value. 'one of' -> that exact value.\nNumbers with their unit as written (42 mm, 100 ml).\nPRODUCT: BATEEL MATCHA STRAWBERRY KUNAFA BAR 12X120GMS\nFIELDS:\n- country of origin (only if a source states where it is made ('Made in ...', 'Swiss Made'))\n- Product Marketing (copy 2-4 sentences of the source's own product description; never write new text)\n- Quantity Per Pack\n- Allergy Advise (Barley)\nEXAMPLES (other products):\n- line \"Quantity: 440g\" -> Quantity Per Pack: 440g\nSOURCES:\n[1] amazon.ae | Bateel Dubai Chocolate Bar | Matcha Strawberry Kunafa | 120g : Amazon.ae: Grocery\n[2] Quantity: 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 Quantity: 1\n[3] Quantity: 1\n[4] Bateel Dubai Chocolate Bar | Matcha Strawberry Kunafa | 120g : Amazon.ae: Grocery\nJSON: {\"fields\":{\"<field>\":{\"value\":\"\",\"line\":0}}}",
    "provider": "groq",
    "template": "Candy & Chocolate"
   },
@@ -42272,6 +42344,7 @@
    "A3": "Please provide the product ID only if you intend to update the existing product",
    "AA2": "[Product Features] Servings (46 330)",
    "AB2": "[Product Features] Quantity Per Pack (46 331)",
+   "AB4": "440g",
    "AC2": "[Product Features] 1 portion = (46 332)",
    "AD2": "[Product Features] Portion per Pack (46 333)",
    "AE2": "[Media] Mobile Hero Image (45 325 0 f)",
@@ -42313,24 +42386,29 @@
    "AW3": "Please enter comma-separated list of values' IDs, e.g. 1,3,5\nList of available choices can be found in \"Others\" sheet.",
    "AX2": "[Nutritional Information] Nutrient Portion size (38 284 p)",
    "AX3": "Size of one portion, expressed in mililiters for beverages and in grams for solid food.",
+   "AX4": "100 g",
    "AY2": "[Nutritional Information] Nutrient Type (38 284 f)",
    "AY3": "Allowed values:\nb - Beverage\ns - Solid food",
    "AZ2": "[Nutritional Information] Nutrient Energy (kcal) (38 284 45)",
    "AZ3": "Content per 100 ml/g, expressed in grams\nOptionally, inequality can be indicated using < or > before the value, e.g. <100",
+   "AZ4": "490 kcal",
    "B2": "category",
    "B3": "ID of product category. Must be 6072 for every product.",
    "B4": "6072",
    "B5": "6072",
    "BA2": "[Nutritional Information] Nutrient Fat (g) (38 284 46)",
    "BA3": "Content per 100 ml/g, expressed in grams\nOptionally, inequality can be indicated using < or > before the value, e.g. <100",
+   "BA4": "24 g",
    "BB2": "[Nutritional Information] Nutrient of which cholesterol (mg) (38 284 2)",
    "BB3": "Content per 100 ml/g, expressed in grams\nOptionally, inequality can be indicated using < or > before the value, e.g. <100",
    "BC2": "[Nutritional Information] Nutrient Energy (kJ) (38 284 44)",
    "BC3": "Content per 100 ml/g, expressed in grams\nOptionally, inequality can be indicated using < or > before the value, e.g. <100",
+   "BC4": "2,025.94 kJ",
    "BD2": "[Nutritional Information] Nutrient of which polyols (g) (38 284 8)",
    "BD3": "Content per 100 ml/g, expressed in grams\nOptionally, inequality can be indicated using < or > before the value, e.g. <100",
    "BE2": "[Nutritional Information] Nutrient of which sugars (g) (38 284 9)",
    "BE3": "Content per 100 ml/g, expressed in grams\nOptionally, inequality can be indicated using < or > before the value, e.g. <100",
+   "BE4": "48 g",
    "BF2": "[Nutritional Information] Nutrient of which starch (g) (38 284 7)",
    "BF3": "Content per 100 ml/g, expressed in grams\nOptionally, inequality can be indicated using < or > before the value, e.g. <100",
    "BG2": "[Nutritional Information] Nutrient of which saturates (g) (38 284 6)",
@@ -42363,10 +42441,12 @@
    "BT3": "Content per 100 ml/g, expressed in grams\nOptionally, inequality can be indicated using < or > before the value, e.g. <100",
    "BU2": "[Nutritional Information] Nutrient Salt Equivalent (g) (38 284 10)",
    "BU3": "Content per 100 ml/g, expressed in grams\nOptionally, inequality can be indicated using < or > before the value, e.g. <100",
+   "BU4": "0.33 g",
    "BV2": "[Nutritional Information] Nutrient Protein (38 284 42)",
    "BV3": "Content per 100 ml/g, expressed in grams\nOptionally, inequality can be indicated using < or > before the value, e.g. <100",
    "BW2": "[Nutritional Information] Nutrient Carbohydrates (38 284 41)",
    "BW3": "Content per 100 ml/g, expressed in grams\nOptionally, inequality can be indicated using < or > before the value, e.g. <100",
+   "BW4": "64 g",
    "BX2": "[Nutritional Information] Nutrient Fibre (38 284 40)",
    "BX3": "Content per 100 ml/g, expressed in grams\nOptionally, inequality can be indicated using < or > before the value, e.g. <100",
    "BY2": "[Nutritional Information] Nutrient Vitamin A (µg) (38 284 38)",
@@ -42400,6 +42480,7 @@
    "CK3": "Content per 100 ml/g, expressed in grams\nOptionally, inequality can be indicated using < or > before the value, e.g. <100",
    "CL2": "[Nutritional Information] Nutrient Sodium (38 284 39)",
    "CL3": "Content per 100 ml/g, expressed in grams\nOptionally, inequality can be indicated using < or > before the value, e.g. <100",
+   "CL4": "0.132 g",
    "CM2": "[Nutritional Information] Nutrient Vitamin E (mg) (38 284 36)",
    "CM3": "Content per 100 ml/g, expressed in grams\nOptionally, inequality can be indicated using < or > before the value, e.g. <100",
    "CN2": "[Nutritional Information] Nutrient Biotin (µg) (38 284 27)",
@@ -42412,6 +42493,7 @@
    "CQ3": "Content per 100 ml/g, expressed in grams\nOptionally, inequality can be indicated using < or > before the value, e.g. <100",
    "CR2": "[Nutritional Information] Nutrient Salt (38 284 43)",
    "CR3": "Content per 100 ml/g, expressed in grams\nOptionally, inequality can be indicated using < or > before the value, e.g. <100",
+   "CR4": "0.33 g",
    "CS2": "[Nutritional Information] Nutritional Claims (38 317)",
    "CT2": "[Allergens and Lifestyle] Allergy Advise (Almonds) (39 141 15)",
    "CT3": "One of the following:\nm: may contain\nc: contains\nd: does not contain",
@@ -42708,6 +42790,7 @@
    "X2": "[Marketing Information] Enhanced Product Marketing (15 349)",
    "Y2": "[Product Features] Features (46 385)",
    "Z2": "[Product Features] Flavour (46 329)",
+   "Z4": "Salted Caramel",
    "Z5": "Matcha Strawberry"
   },
   "Candy & Chocolate.xlsx!Sleeve": {
@@ -84873,13 +84956,13 @@
    "missing": [
     "country of origin",
     "front face image",
-    "Product Marketing",
-    "Flavour"
+    "Product Marketing"
    ],
    "notes": [
     "local Flavour: not used (value is not in its quote)",
-    "groq: groq: no saved answer (snapshot never calls a model)",
-    "gemini: gemini: no saved answer (snapshot never calls a model)"
+    "groq Product Marketing: not used (marketing text not taken from a source)",
+    "groq Nutrient Protein: not used (the line is about 'Proteins', not Nutrient Protein)",
+    "groq Net Content Value: not used (the line is about 'Quantity', not Net Content Value)"
    ],
    "pages": 3,
    "rules_filled": 9,
@@ -84920,6 +85003,22 @@
      "source": "template",
      "value": "6072"
     },
+    "26": {
+     "by": "groq (saved answer)",
+     "code": "Salted Caramel",
+     "method": "llm-groq",
+     "note": "caiyadelicious.it | Twix Salted Caramel Minis Travel Edition 440g | Caiya Delicious",
+     "source": "https://www.caiyadelicious.it/shop/dolce/cioccolata/barrette-cioccolata/twix-salted-caramel-minis-travel-edition-440g/",
+     "value": "Salted Caramel"
+    },
+    "28": {
+     "by": "groq (saved answer)",
+     "code": "440g",
+     "method": "llm-groq",
+     "note": "Quantity: 440g",
+     "source": "https://world.openfoodfacts.org/product/5000159559379/twix-salted-caramel-minis",
+     "value": "440g"
+    },
     "3": {
      "code": "5000159559379",
      "method": "auto",
@@ -84941,6 +85040,46 @@
      "source": "input",
      "value": "Twix"
     },
+    "50": {
+     "by": "groq (saved answer)",
+     "code": "100 g",
+     "method": "llm-groq",
+     "note": "Serving size: 100 g",
+     "source": "https://world.openfoodfacts.org/product/5000159559379/twix-salted-caramel-minis",
+     "value": "100 g"
+    },
+    "52": {
+     "by": "groq (saved answer)",
+     "code": "490 kcal",
+     "method": "llm-groq",
+     "note": "Energy: ~ 2,025.94 kJ (490 kcal)",
+     "source": "https://world.openfoodfacts.org/product/5000159559379/twix-salted-caramel-minis",
+     "value": "490 kcal"
+    },
+    "53": {
+     "by": "groq (saved answer)",
+     "code": "24 g",
+     "method": "llm-groq",
+     "note": "Fat: 24 g",
+     "source": "https://world.openfoodfacts.org/product/5000159559379/twix-salted-caramel-minis",
+     "value": "24 g"
+    },
+    "55": {
+     "by": "groq (saved answer)",
+     "code": "2,025.94 kJ",
+     "method": "llm-groq",
+     "note": "Energy: ~ 2,025.94 kJ (490 kcal)",
+     "source": "https://world.openfoodfacts.org/product/5000159559379/twix-salted-caramel-minis",
+     "value": "2,025.94 kJ"
+    },
+    "57": {
+     "by": "groq (saved answer)",
+     "code": "48 g",
+     "method": "llm-groq",
+     "note": "Sugars: 48 g",
+     "source": "https://world.openfoodfacts.org/product/5000159559379/twix-salted-caramel-minis",
+     "value": "48 g"
+    },
     "6": {
      "code": "Twix Mini Salt Caramel Pouch 440g 409705",
      "method": "title",
@@ -84955,12 +85094,44 @@
      "source": "config",
      "value": "World"
     },
+    "73": {
+     "by": "groq (saved answer)",
+     "code": "0.33 g",
+     "method": "llm-groq",
+     "note": "Salt: 0.33 g",
+     "source": "https://world.openfoodfacts.org/product/5000159559379/twix-salted-caramel-minis",
+     "value": "0.33 g"
+    },
+    "75": {
+     "by": "groq (saved answer)",
+     "code": "64 g",
+     "method": "llm-groq",
+     "note": "Carbohydrates: 64 g",
+     "source": "https://world.openfoodfacts.org/product/5000159559379/twix-salted-caramel-minis",
+     "value": "64 g"
+    },
     "8": {
      "code": "b",
      "method": "auto",
      "note": "",
      "source": "input",
      "value": "EAN-13"
+    },
+    "90": {
+     "by": "groq (saved answer)",
+     "code": "0.132 g",
+     "method": "llm-groq",
+     "note": "Sodium: ~ 0.132 g",
+     "source": "https://world.openfoodfacts.org/product/5000159559379/twix-salted-caramel-minis",
+     "value": "0.132 g"
+    },
+    "96": {
+     "by": "groq (saved answer)",
+     "code": "0.33 g",
+     "method": "llm-groq",
+     "note": "Salt: 0.33 g",
+     "source": "https://world.openfoodfacts.org/product/5000159559379/twix-salted-caramel-minis",
+     "value": "0.33 g"
     }
    }
   },
