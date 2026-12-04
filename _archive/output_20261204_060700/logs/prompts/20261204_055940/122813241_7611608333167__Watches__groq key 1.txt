@@ -1,0 +1,184 @@
+===== PRODUCT  122813241 | 7611608333167 | TISSOT LA BALLADE SILDL 30MM TT SSBRCLT T1562082203301 | template Watches
+===== MODEL    groq key 1 (openai/gpt-oss-120b) | 2026-12-04 06:01:14 | 1639 in + 540 out tokens
+===== PROMPT FILE data/template_prompts/Watches.py (PROMPT_VERSION 1)
+===== SYSTEM   You extract catalogue data and answer in JSON only.
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: TISSOT LA BALLADE SILDL 30MM TT SSBRCLT T1562082203301
+FIELDS:
+- Dial Finish (dial texture/treatment (Sunray, Brushed, Mother-Of-Pearl, Textured) only if a source names it; hour markers and hands are not a finish)
+- Top Ring Material (material of the top ring as stated)
+- Top Ring Color (colour of the top ring as stated (not of another part))
+- Buckle Type one of: Ardillon Buckle|Deployment Buckle|Tang Buckle
+- Strap Size Value
+- Strap Finish
+- Strap Type one of: Aviator|Bund|Contrast Stitching|Double Ridge|Engineer|Jubilee|Link|Milanese|NASA|NATO|Oyster|Perlon|President|Rally|Shark Mesh|Tropic|Tropic/Rubber|Waffle|Zulu
+- Clasp Type one of: Deployment Clasp|Deployment Clasp with Safety|Hidden (Butterfly) Clasp|Jewelry Clasp|Push Button Deployment Clasp
+- Model Year
+- Water Resistant (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Water Resistance Value
+- Water Proof (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Date Display one of: Annual Calendar|Big Date|Date Window|Day-Date|Equation of Time|None|Perpetual Calendar|Pointer Date|Subsidiary Dial|Triple Calendar
+- Other Complications one of: Alarm (Reveil)|Jump Hour|Minute Repeater|Moonphase|None|Power Reverse Indicator|The Tourbillon
+- Dial Function one of: Analog|Chronograph|Digital
+- Time Zone one of: Dual Movement|Dual Time|GMT|World Time Zone
+EXAMPLES (other products):
+- line "Case material finish: Brushed, Polished" -> Dial Finish: Brushed
+- line "Strap width: 22 mm" -> Strap Size Value: 22
+- line "Watch Band Finish: Embossed" -> Strap Finish: Embossed
+- line "Strap Type: Solid link bracelet" -> Strap Type: Link
+SOURCES:
+[1] ethoswatches.com | Tissot T-Classic Automatic Watch | T156.208.22.033.01
+[2] material: Steel
+[3] model: T156.208.22.033.01
+[4] Features: Date
+[5] Case Size: 30 mm
+[6] Case Material: Steel
+[7] Glass Material: Sapphire Crystal
+[8] Strap Material: Steel, Yellow Gold PVD
+[9] Strap Colour: Silver & Yellow Gold
+[10] Interchangeable Strap: Yes
+[11] Clasp Type: Butterfly Clasp With Push Buttons
+[12] Buckle/Clasp Material: Steel
+[13] Water Resistance (M): 100
+[14] Display: Analog
+[15] Tissot Tissot Ballade 30mm - Buy Switzerland made watch in Round shape with Date feature online/in-store at great price in India.
+[16] | T156.208.22.033.01
+[17] abt.com | Tissot Ballade 30 Watch with Silver Dial - T1562082203301
+[18] color: Two-Tone
+[19] model: T1562082203301
+[20] Color: Gold | Silver
+[21] Date: True
+[22] Dial Type: Analog
+[23] Dust Resistant: True
+[24] Shock Resistance: True
+[25] Magnetic Resistance: True
+[26] Water Resistance: True
+[27] Water Resistance Depth: 10 Bar (100m)
+[28] Bezel Color: Gold-Tone
+[29] Bezel Finish: PVD Coating
+[30] Bezel Material: 316L Stainless Steel
+[31] Case Color: Silver-Tone
+[32] Case Finish: PVD Coating
+[33] Case Material: 316L Stainless Steel
+[34] Case Size: 30
+[35] Crystal Type: Scratch-Resistant Sapphire Crystal w/ Anti-Reflective Coating (Double-Sided)
+[36] Dial Color: Silver
+[37] Illumination Type: Super-LumiNova&#xAE;
+[38] Illumination Color: White
+[39] Subdial: 
+[40] Watch Band Color: Two-Tone (Silver/Gold)
+[41] Watch Band Color Details: Silver-Tone, Gold-Tone
+[42] Watch Band Finish: PVD
+[43] Watch Band Material: Stainless Steel
+[44] Watch Band Material Details: 316L Stainless Steel
+[45] Watch Band Closure Type: Butterfly Clasp with push-buttons, Interchangeable quick release bracelet
+[46] Functions: Hour, Minute, Second, Date, Patented Nivachron balance spring
+[47] Date: Yes
+[48] Dust Resistant: Yes
+[49] Shock Resistance: Yes
+[50] Magnetic Resistance: Yes
+[51] Water Resistance: Yes
+[52] Case Size (mm): 30
+[53] Illumination Type: Super-LumiNova®
+[54] Subdial: No
+[55] Model: T1372071111100
+[56] Model: T1372071135100
+[57] Model: T1400096302600
+[58] The Tissot Ballade 30mm is a refined Swiss-made dress watch that blends timeless design with modern chronometer-certified performance.
+[59] Reintroduced in 2024, this model carries the elegant character of the Ballade collection while adding the precision of the Powermatic 48 movement and COSC certification.
+[60] Its 30 mm case size offers a balanced, versat
+[61] rivolishop.com | Tissot Ballade  | RivoliShop.com
+[62] The Ballade COSC is an evolution of a model with deep roots in the Tissot collection — reintroduced in 2024 and now elevated with chronometer-certified performance.
+[63] At its core is the Powermatic 48 movement, officially recognized for its accuracy and reliability.
+[64] Super-LumiNova®️-coated indices ensure visibility in all conditions.
+[65] Its fluted bezel
+[66] search.kakaku.com | "Tiso Barado" popular product list | Find cheap products from online shopping sites - Kakaku.com
+[67] Introducing popular products of "Tiso Barado". On Kakaku.com you can search for currently selling and bargain products from nationwide online shops. It provides abundant information such as price data, popularity rankings, and recommended reviews. If you want to compare and consider "Tiso Barado", go to Kakaku.com.
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "Dial Finish": {
+  "value": "",
+  "line": 0
+ },
+ "Top Ring Material": {
+  "value": "",
+  "line": 0
+ },
+ "Top Ring Color": {
+  "value": "",
+  "line": 0
+ },
+ "Buckle Type": {
+  "value": "",
+  "line": 0
+ },
+ "Strap Size Value": {
+  "value": "",
+  "line": 0
+ },
+ "Strap Finish": {
+  "value": "PVD",
+  "line": 42
+ },
+ "Strap Type": {
+  "value": "",
+  "line": 0
+ },
+ "Clasp Type": {
+  "value": "Hidden (Butterfly) Clasp",
+  "line": 11
+ },
+ "Model Year": {
+  "value": "",
+  "line": 0
+ },
+ "Water Resistant": {
+  "value": "Yes",
+  "line": 13
+ },
+ "Water Resistance Value": {
+  "value": "100",
+  "line": 13
+ },
+ "Water Proof": {
+  "value": "",
+  "line": 0
+ },
+ "Date Display": {
+  "value": "Date Window",
+  "line": 4
+ },
+ "Other Complications": {
+  "value": "None",
+  "line": 0
+ },
+ "Dial Function": {
+  "value": "Analog",
+  "line": 14
+ },
+ "Time Zone": {
+  "value": "",
+  "line": 0
+ }
+}
+===== CHECKED  0 of 16 field(s) used
+  Dial Finish = 'None' (line -) -> empty (not stated)
+  Top Ring Material = 'None' (line -) -> empty (not stated)
+  Top Ring Color = 'None' (line -) -> empty (not stated)
+  Buckle Type = 'None' (line -) -> empty (not stated)
+  Strap Size Value = 'None' (line -) -> empty (not stated)
+  Strap Finish = 'None' (line -) -> empty (not stated)
+  Strap Type = 'None' (line -) -> empty (not stated)
+  Clasp Type = 'None' (line -) -> empty (not stated)
+  Model Year = 'None' (line -) -> empty (not stated)
+  Water Resistant = 'None' (line -) -> empty (not stated)
+  Water Resistance Value = 'None' (line -) -> empty (not stated)
+  Water Proof = 'None' (line -) -> empty (not stated)
+  Date Display = 'None' (line -) -> empty (not stated)
+  Other Complications = 'None' (line -) -> empty (not stated)
+  Dial Function = 'None' (line -) -> empty (not stated)
+  Time Zone = 'None' (line -) -> empty (not stated)

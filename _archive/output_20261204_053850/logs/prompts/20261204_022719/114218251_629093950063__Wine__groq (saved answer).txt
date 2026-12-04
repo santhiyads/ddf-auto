@@ -1,0 +1,113 @@
+===== PRODUCT  114218251 | 629093950063 | SCARECROW CABERNET SAUVIGNON NAPA 2013 750ML | template Wine
+===== MODEL    groq (saved answer) (openai/gpt-oss-120b) | 2026-12-04 02:27:43 | saved answer - no tokens
+===== PROMPT FILE data/template_prompts/Wine.py (PROMPT_VERSION 1)
+===== SYSTEM   You extract catalogue data and answer in JSON only.
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: SCARECROW CABERNET SAUVIGNON NAPA 2013 750ML
+FIELDS:
+- Product Marketing (copy 2-4 sentences of the source's own product description; never write new text)
+- Alcohol by Volume Value
+- Style one of: Dry|Medium|Sweet (the wine's sweetness: Dry, Medium (off-dry / medium-sweet) or Sweet; 'medium-bodied' is the body, not the style)
+- Tasting Notes (copy the source's sentences about aromas, palate and finish; never write new text)
+- Ingredients (copy the ingredient list exactly)
+- Allergens one of: Casein|Chitosan|Egg Whites|Gelatin|Gluten|Isinglass|Lipid Transfer Proteins|Sulfites
+- Width Value
+- Height Value
+- Depth Value
+- Product Color (colour of the product as stated (not of another part))
+- Wine Type one of: Dessert Wine|Fortified Wine|Light-Bodied Red Wine|Light-Bodied White|Medium-Bodied Red Wine|Red Wine|Rose Wine|Sparkling Wine|White Wine (the colour/kind the source states (red, white, rose, sparkling, fortified, dessert))
+- Awards
+EXAMPLES (other products):
+- line "Alcohol Percentage: 12.5 Percent" -> Alcohol by Volume Value: 12.5
+- line "heinemann-shop.com | Buy Baron Philippe de Rothschild, Mouton Cadet, Héritage, Bordeaux, A" -> Style: Dry
+- line "Amuse Bouche Winery Vin Perdu 2021 is a 64% Merlot, 32% Petit Verdot, 4% Petite Sirah wine" -> Ingredients: 64% Merlot, 32% Petit Verdot, 4% Petite 
+- line "Allergenkennzeichnung: enthält Sulfite" -> Allergens: Sulfites
+SOURCES:
+[1] flaskfinewines.com | Scarecrow Cabernet Sauvignon Napa Valley 2013 | Californian Red Wine | Rutherford | California Red W
+[2] category: Wine-Red - Cabernet Sauvignon
+[3] Scarecrow Cabernet Sauvignon Napa Valley 2013 Savouring the 2013 Scarecrow serves as a journey through a dreamscape of succulent dark fruits dancing alongside bittersweet chocolate, anise, graphite, and a multifaceted terroir expression.
+[4] A wine retains its essence not just in taste but how it unfolds on the tongue, and recognized here is a harmonious correlation between firm yet fine-grained tannins and vibrant acidity – bestowing longevity that fits hand-in-glove with graceful aging potential.
+[5] An investment in 2013 Scarecrow is an investment in a sublime representation of Napa Valley's viticulture.
+[6] For those seeking a gem in their fine wines from the USA portfolio, Scarecrow is an essential notch on the collector's belt.
+[7] Critical Acclaim 100 Wine Advocate The prodigious 2013 Cabernet Sauvignon Estate is 100% Cabernet Sauvignon, including fruit from some of the oldest Cabernet vines stil
+[8] worldclasswine.us | Scarecrow 2013 750ml | WA 100 | World Class Wine
+[9] category: Wine
+[10] "The prodigious 2013 Cabernet Sauvignon Estate is 100% Cabernet Sauvignon, including fruit from some of the oldest Cabernet vines still in existence in Napa.
+[11] This full-bodied classic displays notes of forest floor, earth, crème de cassis, blackberry liqueur, licorice and some pen ink.
+[12] It is dense, full-bodied, prodigiously rich, massive in intensity, yet relatively light on its feet.
+[13] This great ballerina of a wine has extraordinary ripeness but pulls back from the edge before going over the top.
+[14] There are 1,000 cases of this classic, which should age effortlessly for 30+ years." RP 100
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "Product Marketing": {
+  "value": "Scouring the 2013 Scarecrow serves as a journey through a dreamscape of succulent dark fruits dancing alongside bittersweet chocolate, anise, graphite, and a multifaceted terroir expression. A wine retains its essence not just in taste but how it unfolds on the tongue, and recognized here is a harmonious correlation between firm yet fine-grained tannins and vibrant acidity – bestowing longevity that fits hand‑in‑glove with graceful aging potential.",
+  "line": [
+   3,
+   4
+  ]
+ },
+ "Alcohol by Volume Value": {
+  "value": "",
+  "line": 0
+ },
+ "Style": {
+  "value": "",
+  "line": 0
+ },
+ "Tasting Notes": {
+  "value": "This full-bodied classic displays notes of forest floor, earth, crème de cassis, blackberry liqueur, licorice and some pen ink.",
+  "line": 11
+ },
+ "Ingredients": {
+  "value": "",
+  "line": 0
+ },
+ "Allergens": {
+  "value": "",
+  "line": 0
+ },
+ "Width Value": {
+  "value": "",
+  "line": 0
+ },
+ "Height Value": {
+  "value": "",
+  "line": 0
+ },
+ "Depth Value": {
+  "value": "",
+  "line": 0
+ },
+ "Product Color": {
+  "value": "Red Wine",
+  "line": 1
+ },
+ "Wine Type": {
+  "value": "Red Wine",
+  "line": 1
+ },
+ "Awards": {
+  "value": "Wine Advocate 100; RP 100",
+  "line": [
+   7,
+   14
+  ]
+ }
+}
+===== CHECKED  0 of 12 field(s) used
+  Product Marketing = 'None' (line -) -> empty (not stated)
+  Alcohol by Volume Value = 'None' (line -) -> empty (not stated)
+  Style = 'None' (line -) -> empty (not stated)
+  Tasting Notes = 'None' (line -) -> empty (not stated)
+  Ingredients = 'None' (line -) -> empty (not stated)
+  Allergens = 'None' (line -) -> empty (not stated)
+  Width Value = 'None' (line -) -> empty (not stated)
+  Height Value = 'None' (line -) -> empty (not stated)
+  Depth Value = 'None' (line -) -> empty (not stated)
+  Product Color = 'None' (line -) -> empty (not stated)
+  Wine Type = 'None' (line -) -> empty (not stated)
+  Awards = 'None' (line -) -> empty (not stated)

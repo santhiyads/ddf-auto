@@ -1,0 +1,186 @@
+===== PRODUCT  118268745 | 4974374346988 | CITIZEN MA MECH 40MM NK0024-54X | template Watches
+===== MODEL    groq (saved answer) (openai/gpt-oss-120b) | 2026-12-04 07:19:33 | saved answer - no tokens
+===== PROMPT FILE data/template_prompts/Watches.py (PROMPT_VERSION 1)
+===== SYSTEM   You extract catalogue data and answer in JSON only.
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: CITIZEN MA MECH 40MM NK0024-54X
+FIELDS:
+- country of origin (only if a source states where it is made ('Made in ...', 'Swiss Made'))
+- Watch Case one of: Asymmetrical|Carage|Oval|Rectangle|Round|Square|Tank|Tonneau (the case outline (Round, Rectangle, Square, Tonneau ...), only if a source names it)
+- Dial Finish (dial texture/treatment (Sunray, Brushed, Mother-Of-Pearl, Textured) only if a source names it; hour markers and hands are not a finish)
+- Strap Color (colour of the strap as stated (not of another part))
+- Case Color (colour of the case as stated (not of another part))
+- Case Thickness Value
+- Case Finish
+- Top Ring Material (material of the top ring as stated)
+- Top Ring Color (colour of the top ring as stated (not of another part))
+- Lug Width Value
+- Strap Size Value
+- Strap Finish
+- Strap Type one of: Aviator|Bund|Contrast Stitching|Double Ridge|Engineer|Jubilee|Link|Milanese|NASA|NATO|Oyster|Perlon|President|Rally|Shark Mesh|Tropic|Tropic/Rubber|Waffle|Zulu
+- Clasp Type one of: Deployment Clasp|Deployment Clasp with Safety|Hidden (Butterfly) Clasp|Jewelry Clasp|Push Button Deployment Clasp
+- Model Year
+- Shock Resistance (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Water Resistant (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Water Resistance Value
+- Water Proof (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Other Complications one of: Alarm (Reveil)|Jump Hour|Minute Repeater|Moonphase|None|Power Reverse Indicator|The Tourbillon
+- Dial Function one of: Analog|Chronograph|Digital
+EXAMPLES (other products):
+- line "Country of Origin: Japan" -> country of origin: Japan
+- line "Case Shape: Round" -> Watch Case: Round
+- line "Strap Colour: Silver" -> Strap Color: Silver
+- line "Executed in a versatile 40mm footprint, the sophisticated design of the watch makes a stro" -> Case Color: Silver and Gold-tone
+SOURCES:
+[1] citizenwatch.com | TSUYOSA 60 Green Dial Stainless Steel Bracelet NK0024-54X | CITIZEN
+[2] Model: NK0024-54X
+[3] Band Type: Stainless Steel Bracelet
+[4] Clasp: Deployant Clasp with Push Buttons
+[5] Case Width: 40mm
+[6] Case Material: Two-Tone Stainless Steel
+[7] Water Resistance: WR50/5Bar/166ft [Still Water Swimming]
+[8] Material: Sapphire Crystal
+[9] Dial: Green
+[10] The latest TSUYOSA 60, brings ultramodern sports styling right to your wrist.
+[11] Executed in a versatile 40mm footprint, the sophisticated design of the watch makes a strong impression via a two-tone silver- and gold-tone stainless steel case and a seamlessly integrated, five-link bracelet.
+[12] Underneath an anti-reflective sapphire crystal, the sporty ti
+[13] rogersandhollands.com | Citizen TSUYOSA 60 Automatic Green Dial Two Tone NK0024-54X
+[14] Dial Color: GREEN
+[15] Watch Band Material: Bracelet
+[16] Watch Technology: Automatic
+[17] Metal Type: Stainless Steel
+[18] Jewelry Type: Watches
+[19] citizen.com.ph | NK0024-54X | CITIZEN WATCH
+[20] Strap: Stainless Steel
+[21] Water Resistant: Water Resistant to 5 bar
+[22] Thickness: 11.7mm
+[23] Case Size: 40mm
+[24] Case: Stainless Steel
+[25] Watch Lineup: Watch Search
+[26] CITIZEN WATCH is a true manufacture d'horlogerie with a comprehensive manufacturing process that extends from creating a watch's individual components to its final assembly.
+[27] The company operates in more than 140 countries and regions around the world.
+[28] Since its founding in 1918, CITIZEN have held the belief of “Better Starts Now” — that is, no matt
+[29] citizenwatch.eu | NK0024-54X Male Stainless steel | green Citizen Onlineshop
+[30] Two-tone coloured stainless steel case with a diameter of approx.
+[31] 40 mm and a height of 11.7 mm.
+[32] The green dial with clear line indices is protected by scratch-resistant sapphire glass.
+[33] Powered by the mechanical calibre 8310, the watch offers a power reserve of 60 hours with a rate accuracy of -20/+40 seconds per day.
+[34] The solid stainless steel brac
+[35] ubuy.co.in | Citizen Tsuyosa 60 NK0024-54X Unisex Steel India | Ubuy
+[36] Shop Citizen Tsuyosa 60 NK0024-54X Unisex Steel Mechanical Watch Two Tone Gold Dial Sapphire Green 40mm online at a best price in India.
+[37] B0FS2BXLHJ
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "fields": {
+  "country of origin": {
+   "value": "",
+   "line": 0
+  },
+  "Watch Case": {
+   "value": "",
+   "line": 0
+  },
+  "Dial Finish": {
+   "value": "",
+   "line": 0
+  },
+  "Strap Color": {
+   "value": "",
+   "line": 0
+  },
+  "Case Color": {
+   "value": "silver- and gold-tone",
+   "line": 11
+  },
+  "Case Thickness Value": {
+   "value": "11.7mm",
+   "line": 22
+  },
+  "Case Finish": {
+   "value": "",
+   "line": 0
+  },
+  "Top Ring Material": {
+   "value": "",
+   "line": 0
+  },
+  "Top Ring Color": {
+   "value": "",
+   "line": 0
+  },
+  "Lug Width Value": {
+   "value": "",
+   "line": 0
+  },
+  "Strap Size Value": {
+   "value": "",
+   "line": 0
+  },
+  "Strap Finish": {
+   "value": "",
+   "line": 0
+  },
+  "Strap Type": {
+   "value": "",
+   "line": 0
+  },
+  "Clasp Type": {
+   "value": "Push Button Deployment Clasp",
+   "line": 4
+  },
+  "Model Year": {
+   "value": "",
+   "line": 0
+  },
+  "Shock Resistance": {
+   "value": "",
+   "line": 0
+  },
+  "Water Resistant": {
+   "value": "Yes",
+   "line": 7
+  },
+  "Water Resistance Value": {
+   "value": "WR50/5Bar/166ft",
+   "line": 7
+  },
+  "Water Proof": {
+   "value": "",
+   "line": 0
+  },
+  "Other Complications": {
+   "value": "",
+   "line": 0
+  },
+  "Dial Function": {
+   "value": "",
+   "line": 0
+  }
+ }
+}
+===== CHECKED  3 of 21 field(s) used
+  country of origin = '' (line 0) -> empty (not stated)
+  Watch Case = '' (line 0) -> empty (not stated)
+  Dial Finish = '' (line 0) -> empty (not stated)
+  Strap Color = '' (line 0) -> empty (not stated)
+  Case Color = 'silver- and gold-tone' (line 11) -> USED
+  Case Thickness Value = '11.7mm' (line 22) -> USED
+  Case Finish = '' (line 0) -> empty (not stated)
+  Top Ring Material = '' (line 0) -> empty (not stated)
+  Top Ring Color = '' (line 0) -> empty (not stated)
+  Lug Width Value = '' (line 0) -> empty (not stated)
+  Strap Size Value = '' (line 0) -> empty (not stated)
+  Strap Finish = '' (line 0) -> empty (not stated)
+  Strap Type = '' (line 0) -> empty (not stated)
+  Clasp Type = 'Push Button Deployment Clasp' (line 4) -> NOT USED: the quote does not say 'Push Button Deployment Clasp'
+  Model Year = '' (line 0) -> empty (not stated)
+  Shock Resistance = '' (line 0) -> empty (not stated)
+  Water Resistant = 'Yes' (line 7) -> USED
+  Water Resistance Value = 'WR50/5Bar/166ft' (line 7) -> NOT USED: 'WR50/5Bar/166ft' has no number with an allowed unit
+  Water Proof = '' (line 0) -> empty (not stated)
+  Other Complications = '' (line 0) -> empty (not stated)
+  Dial Function = '' (line 0) -> empty (not stated)

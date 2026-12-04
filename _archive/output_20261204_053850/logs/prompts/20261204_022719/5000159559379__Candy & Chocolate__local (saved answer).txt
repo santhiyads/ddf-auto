@@ -1,0 +1,40 @@
+===== PRODUCT   | 5000159559379 | TWIX MINI SALT CARAMEL POUCH 15X440GMS 409705 | template Candy & Chocolate
+===== MODEL    local (saved answer) (qwen2.5vl:3b) | 2026-12-04 02:27:58 | saved answer - no tokens
+===== PROMPT FILE data/template_prompts/Candy & Chocolate.py (PROMPT_VERSION 1)
+===== SYSTEM   -
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: TWIX MINI SALT CARAMEL POUCH 15X440GMS 409705
+FIELDS:
+- country of origin (only if a source states where it is made ('Made in ...', 'Swiss Made'))
+- Flavour
+EXAMPLES (other products):
+- line "Bateel Dubai Chocolate Bar | Matcha Strawberry Kunafa | 120g : Amazon.ae: Grocery" -> Flavour: Matcha Strawberry
+SOURCES:
+[1] caiyadelicious.it | Twix Salted Caramel Minis Travel Edition 440g | Caiya Delicious
+[2] Concediti il ​​compagno di viaggio perfetto con questi Twix Salted Caramel Minis!
+[3] Questa speciale confezione da viaggio contiene circa 22 pezzi di deliziosi dolcetti in formato boccone che combinano i classici elementi Twix con un tocco irresistibile.
+[4] Ogni mini barretta presenta una base di biscotto croccante con strati di caramello salato, il tutt
+[5] world.openfoodfacts.org | Twix Salted Caramel minis – 440g
+[6] Ingredients, allergens, additives, nutrition facts, labels, origins, CO2 impact and information on product Twix Salted Caramel minis – 440g
+[7] fiksuruoka.fi | 22kpl - Twix Mini Salted Caramel suklaapatukka 440g
+[8] Tuttu Twix-suklaapatukka nyt suolaisen karamellin makuisena ja minikokoisena patukkana!
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "fields": {
+  "country of origin": {
+   "value": "",
+   "line": 0
+  },
+  "Flavour": {
+   "value": "Salted Caramel",
+   "line": 4
+  }
+ }
+}
+===== CHECKED  0 of 2 field(s) used
+  country of origin = '' (line 0) -> empty (not stated)
+  Flavour = 'Salted Caramel' (line 4) -> NOT USED: value is not in its quote

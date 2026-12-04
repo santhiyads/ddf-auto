@@ -1,0 +1,183 @@
+===== PRODUCT  119828185 | 7630615185620 | VERSACE LQ GRECA BLKDL 35.8MM SSBRC VE5H00626 | template Watches
+===== MODEL    groq key 2 (openai/gpt-oss-120b) | 2026-12-04 08:12:22 | 1600 in + 721 out tokens
+===== PROMPT FILE data/template_prompts/Watches.py (PROMPT_VERSION 1)
+===== SYSTEM   You extract catalogue data and answer in JSON only.
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: VERSACE LQ GRECA BLKDL 35.8MM SSBRC VE5H00626
+FIELDS:
+- Product Marketing (copy 2-4 sentences of the source's own product description; never write new text)
+- Watch Case one of: Asymmetrical|Carage|Oval|Rectangle|Round|Square|Tank|Tonneau (the case outline (Round, Rectangle, Square, Tonneau ...), only if a source names it)
+- Dial Finish (dial texture/treatment (Sunray, Brushed, Mother-Of-Pearl, Textured) only if a source names it; hour markers and hands are not a finish)
+- Case Thickness Value
+- Case Finish
+- Top Ring Material (material of the top ring as stated)
+- Top Ring Color (colour of the top ring as stated (not of another part))
+- Strap Size Value
+- Strap Finish
+- Strap Type one of: Aviator|Bund|Contrast Stitching|Double Ridge|Engineer|Jubilee|Link|Milanese|NASA|NATO|Oyster|Perlon|President|Rally|Shark Mesh|Tropic|Tropic/Rubber|Waffle|Zulu
+- Model Year
+- Shock Resistance (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Water Resistant (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Water Proof (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Date Display one of: Annual Calendar|Big Date|Date Window|Day-Date|Equation of Time|None|Perpetual Calendar|Pointer Date|Subsidiary Dial|Triple Calendar
+- Other Complications one of: Alarm (Reveil)|Jump Hour|Minute Repeater|Moonphase|None|Power Reverse Indicator|The Tourbillon
+- Dial Function one of: Analog|Chronograph|Digital
+- Time Zone one of: Dual Movement|Dual Time|GMT|World Time Zone
+EXAMPLES (other products):
+- line "Case Shape: Round" -> Watch Case: Round
+- line "With a compact design, a sparkling mother-of-pearl dial and delicately set Crystal stones," -> Dial Finish: Mother-Of-Pearl
+- line "Case Thickness: 9.1 mm" -> Case Thickness Value: 9.1
+- line "The case is made of 316L stainless steel with a satin finish, giving a strong, masculine l" -> Case Finish: satin
+SOURCES:
+[1] watchxl.com | Versace VE5H00626 Greca Pulse ladies’ watch, 35.8 mm
+[2] Case material: Stainless steel
+[3] Dial colour: White
+[4] Date: Yes
+[5] Type of movement: Quartz
+[6] Watch strap material: Stainless steel
+[7] Strap colour: Silver
+[8] Case size: 35.8 mm with a gold-coloured stainless steel case
+[9] Movement and functions: movement, with an analogue time display
+[10] classicwatches.bg | Women's watch Versace Greca Pulse VE5H00626
+[11] Type :: Women's watch
+[12] Water resistance :: 5 ATM
+[13] Case size :: 32–36 mm
+[14] Strap material :: Stainless steel
+[15] Dial colour :: Black
+[16] Strap colour :: Gold
+[17] Case colour :: Gold
+[18] Product ID: VE5H00626
+[19] Product Number: VELS006 19
+[20] Product Number: VQE03 0015
+[21] Product Number: VQE02 0015
+[22] Product Number: VQE01 0015
+[23] Product Number: VQG04 0015
+[24] Product Number: VQG03 0015
+[25] Product Number: VQM02 0015
+[26] Product Number: VQM01 0015
+[27] Product Number: VFF02 0013
+[28] Product Number: VEVH00520
+[29] Product Number: VEDV007 19
+[30] Product Number: VEDV00119
+[31] Product Number: VCO04 0017
+[32] Product Number: 29G98D535 S009
+[33] Product Number: VE3I00422
+[34] Product Number: VE3I00622
+[35] Product Number: VE9D00324
+[36] Product Number: VE9F00124
+[37] Product Number: VE0K00525
+[38] Product Number: VE0C00325
+[39] Versace Greca Pulse VE5H00626 - women's watch.
+[40] Official warranty and delivery across Bulgaria from Classic Watches and Jewellery.
+[41] watchxl.nl | Versace VE5H00626 Greca Pulse dameshorloge 35,8 mm
+[42] Uitvoering: zwarte wijzerplaat met een roestvrijstalen schakelband
+[43] Dit horloge wordt geleverd met Versace echtheidskaart en CLG-verificatiecode.
+[44] With the Versace Greca Pulse VE5H00626 you choose a distinctive version of a classic wristwatch.
+[45] De zwarte wijzerplaat geeft deze variant zijn karakter, terwijl de goudkleurige roestvrijstalen kast de lijnen van het ontwerp benadrukt.
+[46] De afmeting van 35,8 mm zorgt ervoor dat het horloge als accessoire goed tot zijn recht komt.
+[47] Zo combineert het horloge stijl en functie.
+[48] Kastmaat: 35,8 mm met een goudkleurige roestvrijstalen kast Uurwerk en functies: uurwerk, met een analoge tijdweergave Uitvoering: zwarte wijzerplaat met een roestvrijstalen schakelband Uurwerk en functies van de Greca Pulse Onder de wijzerplaat werkt het uurwerk.
+[49] Dit model biedt een analoge tijdweergave.
+[50] De wijzers geven de tijd op klassieke wijze weer.
+[51] Daardoor blijft de aandacht vooral bij het uitgesproken ontwerp van de kast en wi
+[52] luxuryuhren.ch | Versace Greca Pulse VE5H00626 Damenuhr - Luxuryuhren.ch
+[53] Versace Greca Pulse VE5H00626: women's watch with Swiss quartz movement, 35,8 mm, black dial, water-resistant up to 5 ATM.
+[54] 100 % Original, 2 Jahre Garantie.
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "Product Marketing": {
+  "value": "With the Versace Greca Pulse VE5H00626 you choose a distinctive version of a classic wristwatch. De zwarte wijzerplaat geeft deze variant zijn karakter, terwijl de goudkleurige roestvrijstalen kast de lijnen van het ontwerp benadrukt. De afmeting van 35,8 mm zorgt ervoor dat het horloge als accessoire goed tot zijn recht komt.",
+  "line": 44
+ },
+ "Watch Case": {
+  "value": "",
+  "line": 0
+ },
+ "Dial Finish": {
+  "value": "",
+  "line": 0
+ },
+ "Case Thickness Value": {
+  "value": "",
+  "line": 0
+ },
+ "Case Finish": {
+  "value": "",
+  "line": 0
+ },
+ "Top Ring Material": {
+  "value": "",
+  "line": 0
+ },
+ "Top Ring Color": {
+  "value": "",
+  "line": 0
+ },
+ "Strap Size Value": {
+  "value": "",
+  "line": 0
+ },
+ "Strap Finish": {
+  "value": "",
+  "line": 0
+ },
+ "Strap Type": {
+  "value": "Link",
+  "line": 42
+ },
+ "Model Year": {
+  "value": "",
+  "line": 0
+ },
+ "Shock Resistance": {
+  "value": "",
+  "line": 0
+ },
+ "Water Resistant": {
+  "value": "Yes",
+  "line": 12
+ },
+ "Water Proof": {
+  "value": "",
+  "line": 0
+ },
+ "Date Display": {
+  "value": "Date Window",
+  "line": 4
+ },
+ "Other Complications": {
+  "value": "",
+  "line": 0
+ },
+ "Dial Function": {
+  "value": "Analog",
+  "line": 9
+ },
+ "Time Zone": {
+  "value": "",
+  "line": 0
+ }
+}
+===== CHECKED  0 of 18 field(s) used
+  Product Marketing = 'None' (line -) -> empty (not stated)
+  Watch Case = 'None' (line -) -> empty (not stated)
+  Dial Finish = 'None' (line -) -> empty (not stated)
+  Case Thickness Value = 'None' (line -) -> empty (not stated)
+  Case Finish = 'None' (line -) -> empty (not stated)
+  Top Ring Material = 'None' (line -) -> empty (not stated)
+  Top Ring Color = 'None' (line -) -> empty (not stated)
+  Strap Size Value = 'None' (line -) -> empty (not stated)
+  Strap Finish = 'None' (line -) -> empty (not stated)
+  Strap Type = 'None' (line -) -> empty (not stated)
+  Model Year = 'None' (line -) -> empty (not stated)
+  Shock Resistance = 'None' (line -) -> empty (not stated)
+  Water Resistant = 'None' (line -) -> empty (not stated)
+  Water Proof = 'None' (line -) -> empty (not stated)
+  Date Display = 'None' (line -) -> empty (not stated)
+  Other Complications = 'None' (line -) -> empty (not stated)
+  Dial Function = 'None' (line -) -> empty (not stated)
+  Time Zone = 'None' (line -) -> empty (not stated)

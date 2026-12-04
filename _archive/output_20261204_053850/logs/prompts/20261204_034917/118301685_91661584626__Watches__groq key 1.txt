@@ -1,0 +1,146 @@
+===== PRODUCT  118301685 | 91661584626 | GC LQ FLAIR COUSSIN PURPDL 34MM SSBRC Z44005L3 | template Watches
+===== MODEL    groq key 1 (openai/gpt-oss-120b) | 2026-12-04 03:50:06 | 1080 in + 513 out tokens
+===== PROMPT FILE data/template_prompts/Watches.py (PROMPT_VERSION 1)
+===== SYSTEM   You extract catalogue data and answer in JSON only.
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: GC LQ FLAIR COUSSIN PURPDL 34MM SSBRC Z44005L3
+FIELDS:
+- country of origin (only if a source states where it is made ('Made in ...', 'Swiss Made'))
+- Dial Finish (dial texture/treatment (Sunray, Brushed, Mother-Of-Pearl, Textured) only if a source names it; hour markers and hands are not a finish)
+- Case Thickness Value
+- Top Ring Material (material of the top ring as stated)
+- Top Ring Color (colour of the top ring as stated (not of another part))
+- Strap Size Value
+- Strap Finish
+- Strap Type one of: Aviator|Bund|Contrast Stitching|Double Ridge|Engineer|Jubilee|Link|Milanese|NASA|NATO|Oyster|Perlon|President|Rally|Shark Mesh|Tropic|Tropic/Rubber|Waffle|Zulu
+- Model Year
+- Shock Resistance (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Water Resistant (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Water Proof (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Other Complications one of: Alarm (Reveil)|Jump Hour|Minute Repeater|Moonphase|None|Power Reverse Indicator|The Tourbillon
+- Dial Function one of: Analog|Chronograph|Digital
+- Time Zone one of: Dual Movement|Dual Time|GMT|World Time Zone
+EXAMPLES (other products):
+- line "Country of Origin:: Switzerland" -> country of origin: Switzerland
+- line "Case material finish: Brushed, Polished" -> Dial Finish: Brushed
+- line "Case Thickness:: 10.98 mm" -> Case Thickness Value: 10.98
+- line "Strap width: 22 mm" -> Strap Size Value: 22
+SOURCES:
+[1] watches.ae | GC Women's Watch Silver Tone Case Purple Dial Quartz Z44005L3
+ – The Watch House
+[2] color: Purple
+[3] material: Stainless Steel
+[4] model: Z44005L3
+[5] Case material: Stainless Steel
+[6] Dial color: Purple
+[7] Strap material: Stainless Steel
+[8] Band color: Silver Tone
+[9] Case size: 34 mm
+[10] Water resistance: 10 ATM
+[11] Dial Shape: Round
+[12] Bracelet / Strap: Strap
+[13] Case Shape: Round
+[14] A purple dial within a 34 mm round case and silver tone stainless steel strap gives the GC Women's Watch Silver Tone Case Purple Dial Quartz a vibrant twist on elegance.
+[15] Quartz powered and water resistant to 10 ATM.
+[16] guesswatches.com | Gc Flair Coussin Lady Mid Size Metal
+       - Z44005L3
+      |
+      GUESS Watches
+       US
+[17] Case Diameter: 34 mm
+[18] Case Height: 9.2 mm
+[19] Case Color: Silver-Tone
+[20] Case Shape: Pillowcase
+[21] Case Finish: Polished
+[22] Dial Markings: N/A
+[23] Uniting Sculptural Form with Feminine Radiance The Gc Flair Coussin Lady reimagines elegance with bold architectural character and a refined sense of sparkle.
+[24] Its 34mm coussin-shaped case, crafted in polished silver 316L stainless steel, delivers a confident silhouette with soft curves and structured presence.
+[25] The sapp
+[26] justintime.in | GC Gc Dress Women Purple Stainless Steel Watch Z44005L3
+ – Just In Time Trading Private Limited
+[27] Uniting Sculptural Form with Feminine Radiance The Gc Flair Coussin Lady reimagines elegance with bold architectural character and a refined sense of sparkle.
+[28] Its 34mm coussin-shaped case, crafted in polished silver 316L stainless steel, delivers a confident silhouette with soft curves and structured presence.
+[29] The sapphire crystal spans edge-to-edg
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "country of origin": {
+  "value": "",
+  "line": 0
+ },
+ "Dial Finish": {
+  "value": "",
+  "line": 0
+ },
+ "Case Thickness Value": {
+  "value": "9.2",
+  "line": 18
+ },
+ "Top Ring Material": {
+  "value": "",
+  "line": 0
+ },
+ "Top Ring Color": {
+  "value": "",
+  "line": 0
+ },
+ "Strap Size Value": {
+  "value": "",
+  "line": 0
+ },
+ "Strap Finish": {
+  "value": "",
+  "line": 0
+ },
+ "Strap Type": {
+  "value": "",
+  "line": 0
+ },
+ "Model Year": {
+  "value": "",
+  "line": 0
+ },
+ "Shock Resistance": {
+  "value": "",
+  "line": 0
+ },
+ "Water Resistant": {
+  "value": "Yes",
+  "line": 10
+ },
+ "Water Proof": {
+  "value": "",
+  "line": 0
+ },
+ "Other Complications": {
+  "value": "",
+  "line": 0
+ },
+ "Dial Function": {
+  "value": "Analog",
+  "line": 15
+ },
+ "Time Zone": {
+  "value": "",
+  "line": 0
+ }
+}
+===== CHECKED  0 of 15 field(s) used
+  country of origin = 'None' (line -) -> empty (not stated)
+  Dial Finish = 'None' (line -) -> empty (not stated)
+  Case Thickness Value = 'None' (line -) -> empty (not stated)
+  Top Ring Material = 'None' (line -) -> empty (not stated)
+  Top Ring Color = 'None' (line -) -> empty (not stated)
+  Strap Size Value = 'None' (line -) -> empty (not stated)
+  Strap Finish = 'None' (line -) -> empty (not stated)
+  Strap Type = 'None' (line -) -> empty (not stated)
+  Model Year = 'None' (line -) -> empty (not stated)
+  Shock Resistance = 'None' (line -) -> empty (not stated)
+  Water Resistant = 'None' (line -) -> empty (not stated)
+  Water Proof = 'None' (line -) -> empty (not stated)
+  Other Complications = 'None' (line -) -> empty (not stated)
+  Dial Function = 'None' (line -) -> empty (not stated)
+  Time Zone = 'None' (line -) -> empty (not stated)

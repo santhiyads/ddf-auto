@@ -1,0 +1,101 @@
+===== PRODUCT   | 3666140031808 | CHATEAU D ESCLANS GARRUS 1.5L MAGNUM | template Wine
+===== MODEL    groq key 1 (openai/gpt-oss-120b) | 2026-12-04 03:49:23 | 1081 in + 380 out tokens
+===== PROMPT FILE data/template_prompts/Wine.py (PROMPT_VERSION 1)
+===== SYSTEM   You extract catalogue data and answer in JSON only.
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: CHATEAU D ESCLANS GARRUS 1.5L MAGNUM
+FIELDS:
+- Alcohol by Volume Value
+- Style one of: Dry|Medium|Sweet (the wine's sweetness: Dry, Medium (off-dry / medium-sweet) or Sweet; 'medium-bodied' is the body, not the style)
+- Grape Variety (every grape the source names, comma-separated)
+- Sub region
+- Ingredients (copy the ingredient list exactly)
+- Wine Type one of: Dessert Wine|Fortified Wine|Light-Bodied Red Wine|Light-Bodied White|Medium-Bodied Red Wine|Red Wine|Rose Wine|Sparkling Wine|White Wine (the colour/kind the source states (red, white, rose, sparkling, fortified, dessert))
+- Vintage Year
+EXAMPLES (other products):
+- line "Alcohol Percentage: 12.5 Percent" -> Alcohol by Volume Value: 12.5
+- line "heinemann-shop.com | Buy Baron Philippe de Rothschild, Mouton Cadet, Héritage, Bordeaux, A" -> Style: Dry
+- line "This iconic wine blends Sauvignon Blanc, Sémillon and Muscadelle and is aged in stainless " -> Grape Variety: Sauvignon Blanc, Sémillon, Muscadelle
+- line "Wine region: Bordeaux" -> Sub region: Bordeaux
+SOURCES:
+[1] canawineco.com | 2019 Chateau d'Esclans Garrus Rose 1.5L - Cana Wine Company
+[2] ABV: ABV varies
+[3] Vintage: 2019
+[4] Winery: Chateau d'Esclans
+[5] Grape/Blend: Old-vine Grenache with Rolle
+[6] 2019 Chateau d'Esclans Garrus Rose magnum, 1.5 liters.
+[7] The pinnacle old-vine Grenache and Rolle rosé, fully fermented in new French demi-muids.
+[8] Opulent.
+[9] bovino.de | Château d’Esclans Garrus 0,75 Liter Flasche | Bovino
+[10] category: Château d’Esclans
+[11] Wine type: Still
+[12] Region: Provence
+[13] Wine region: Côtes de Provence
+[14] Content: 750
+[15] Alcohol percentage: 14
+[16] Grape: Grenache Noir, Vermentino
+[17] Vintage: 2023
+[18] Wine colour: Rosé
+[19] Wine type: Still
+[20] Wine region: Côtes de Provence
+[21] Alcohol content: 14
+[22] Grape variety: Grenache Noir Vermentino
+[23] Vintage: 2023
+[24] More information about Château d’Esclans Garrus 0,75 Liter Flasche This wine is made from grapes of the oldest and highest vineyards of Château d’Esclans.
+[25] It is a powerful and concentrated rosé that can compete with the best white wines and prestige cuvée champagnes.
+[26] Klima & Terroir Stammt von über 9
+[27] amazon.de | Château d'Esclans Garrus Rose 2019 Magnum Bottle 1.5 L 14.5% Vol : Amazon.de: Grocery
+[28] Alcohol content: 14.5 Percent by Volume
+[29] Region of origin: Provence
+[30] Liquid Volume: 1.5 Litres
+[31] Contains: Sulphites
+[32] Château d'Esclans Garrus Rose 2019 Magnum Bottle 1.5 L 14.5% Vol : Amazon.de: Grocery
+[33] millesima.com | Château d'Esclans : Garrus 2021
+[34] Buy Château d'Esclans : Garrus 2021 Wines at Millesima ✅ Careful and fast delivery ✓ Guaranteed provenance
+[35] leclos.net | Buy CHATEAU D'ESCLANS 'GARRUS' in Dubai, UAE
+[36] Le Clos is the retailer for worlds finest wines and spirits offer you to buy CHATEAU D'ESCLANS 'GARRUS' in Dubai, UAE at unbeatable price.
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "fields": {
+  "Alcohol by Volume Value": {
+   "value": 14.5,
+   "line": 28
+  },
+  "Style": {
+   "value": "",
+   "line": 0
+  },
+  "Grape Variety": {
+   "value": "Grenache, Rolle, Grenache Noir, Vermentino",
+   "line": 5
+  },
+  "Sub region": {
+   "value": "Côtes de Provence",
+   "line": 13
+  },
+  "Ingredients": {
+   "value": "",
+   "line": 0
+  },
+  "Wine Type": {
+   "value": "Rose Wine",
+   "line": 18
+  },
+  "Vintage Year": {
+   "value": 2019,
+   "line": 3
+  }
+ }
+}
+===== CHECKED  2 of 7 field(s) used
+  Alcohol by Volume Value = '14.5' (line 28) -> NOT USED: '14.5' has no number with an allowed unit
+  Style = '' (line 0) -> empty (not stated)
+  Grape Variety = 'Grenache, Rolle, Grenache Noir, Vermentino' (line 5) -> NOT USED: 'Grenache, Rolle, Grenache Noir, Vermentino' is not an allowed value
+  Sub region = 'Côtes de Provence' (line 13) -> USED
+  Ingredients = '' (line 0) -> empty (not stated)
+  Wine Type = 'Rose Wine' (line 18) -> USED
+  Vintage Year = '2019' (line 3) -> NOT USED: '2019' is not an allowed value

@@ -1,0 +1,204 @@
+===== PRODUCT  118668206 | 7612533185692 | TAG HEUER MA MONACO TITN 39MM BLKCLF CDW2181.FC8360 | template Watches
+===== MODEL    groq (saved answer) (openai/gpt-oss-120b) | 2026-12-04 04:43:01 | saved answer - no tokens
+===== PROMPT FILE data/template_prompts/Watches.py (PROMPT_VERSION 1)
+===== SYSTEM   You extract catalogue data and answer in JSON only.
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: TAG HEUER MA MONACO TITN 39MM BLKCLF CDW2181.FC8360
+FIELDS:
+- country of origin (only if a source states where it is made ('Made in ...', 'Swiss Made'))
+- Watch Case one of: Asymmetrical|Carage|Oval|Rectangle|Round|Square|Tank|Tonneau (the case outline (Round, Rectangle, Square, Tonneau ...), only if a source names it)
+- Dial Finish (dial texture/treatment (Sunray, Brushed, Mother-Of-Pearl, Textured) only if a source names it; hour markers and hands are not a finish)
+- Case Color (colour of the case as stated (not of another part))
+- Case Thickness Value
+- Case Finish
+- Top Ring Material (material of the top ring as stated)
+- Top Ring Color (colour of the top ring as stated (not of another part))
+- Lifestyle one of: Activity Tracker|Casual|Dive|Dress|Fashion|Hybrid|Luxury|Smartwatch|Sports
+- Family / Platform
+- Lug Width Value
+- Buckle Type one of: Ardillon Buckle|Deployment Buckle|Tang Buckle
+- Strap Size Value
+- Strap Finish
+- Strap Type one of: Aviator|Bund|Contrast Stitching|Double Ridge|Engineer|Jubilee|Link|Milanese|NASA|NATO|Oyster|Perlon|President|Rally|Shark Mesh|Tropic|Tropic/Rubber|Waffle|Zulu
+- Clasp Type one of: Deployment Clasp|Deployment Clasp with Safety|Hidden (Butterfly) Clasp|Jewelry Clasp|Push Button Deployment Clasp
+- Model Year
+- Shock Resistance (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Water Resistant (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Water Proof (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Alarm (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Date Display one of: Annual Calendar|Big Date|Date Window|Day-Date|Equation of Time|None|Perpetual Calendar|Pointer Date|Subsidiary Dial|Triple Calendar
+- Other Complications one of: Alarm (Reveil)|Jump Hour|Minute Repeater|Moonphase|None|Power Reverse Indicator|The Tourbillon
+- Dial Function one of: Analog|Chronograph|Digital
+- Time Zone one of: Dual Movement|Dual Time|GMT|World Time Zone
+- Other Feature
+EXAMPLES (other products):
+- line "Country of Origin:: Switzerland" -> country of origin: Switzerland
+- line "Watch Shape:: Round" -> Watch Case: Round
+- line "Case material finish: Brushed, Polished" -> Dial Finish: Brushed
+- line "Case color: Silver" -> Case Color: Silver
+SOURCES:
+[1] watchanchor.com | TAG Heuer Monaco Chronograph 39 CDW2181.FC8360 | Watch Anchor
+[2] model: Monaco Chronograph 39
+[3] Case diameter: 39 mm
+[4] Case material: Titanium
+[5] Case back: Exhibition
+[6] Strap/bracelet material: Leather
+[7] Strap/bracelet colour: Black
+[8] Dial colour: Blue
+[9] Water resistance: 100 m
+[10] Movement type: Mechanical Automatic
+[11] Complications: Hours, minutes, small seconds, chronograph, date
+[12] Case size: 39 mm
+[13] Type: Automatic
+[14] Bracelet material: Leather
+[15] Bracelet colour: Black
+[16] How water resistant is the TAG Heuer Monaco Chronograph 39?: It is rated to 100 m.
+[17] The TAG Heuer Monaco Chronograph 39, reference CDW2181.FC8360, is a 39 mm watch in titanium with a blue dial.
+[18] Inside is the calibre TH20-11, an automatic movement with an 80-hour power reserve, visible through an exhibition case back.
+[19] It shows the chronograph and date and comes on a black leather strap.
+[20] harveystore.com | TAG Heuer CDW2181.FC8360 Monaco Automatic Men's Watch
+[21] Switzerland: for orders delivered in Switzerland, we do not accept returns of products over 1000 CHF. The limit applies to each singl
+[22] The TAG Heuer Monaco Chronograph CDW2181.FC8360 features a 39mm Grade 5 titanium case, combining lightness and durability.
+[23] It houses the in-house automatic Calibre TH20-11 movement, offering an 80-hour power reserve.
+[24] The blue opaline dial includes silver counters, red accents, and luminous rhodium-plated hands for clear legibility.
+[25] A black perforat
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "fields": {
+  "country of origin": {
+   "value": "",
+   "line": 0
+  },
+  "Watch Case": {
+   "value": "",
+   "line": 0
+  },
+  "Dial Finish": {
+   "value": "",
+   "line": 0
+  },
+  "Case Color": {
+   "value": "",
+   "line": 0
+  },
+  "Case Thickness Value": {
+   "value": "",
+   "line": 0
+  },
+  "Case Finish": {
+   "value": "",
+   "line": 0
+  },
+  "Top Ring Material": {
+   "value": "",
+   "line": 0
+  },
+  "Top Ring Color": {
+   "value": "",
+   "line": 0
+  },
+  "Lifestyle": {
+   "value": "",
+   "line": 0
+  },
+  "Family / Platform": {
+   "value": "",
+   "line": 0
+  },
+  "Lug Width Value": {
+   "value": "",
+   "line": 0
+  },
+  "Buckle Type": {
+   "value": "",
+   "line": 0
+  },
+  "Strap Size Value": {
+   "value": "",
+   "line": 0
+  },
+  "Strap Finish": {
+   "value": "",
+   "line": 0
+  },
+  "Strap Type": {
+   "value": "",
+   "line": 0
+  },
+  "Clasp Type": {
+   "value": "",
+   "line": 0
+  },
+  "Model Year": {
+   "value": "",
+   "line": 0
+  },
+  "Shock Resistance": {
+   "value": "",
+   "line": 0
+  },
+  "Water Resistant": {
+   "value": "Yes",
+   "line": 9
+  },
+  "Water Proof": {
+   "value": "",
+   "line": 0
+  },
+  "Alarm": {
+   "value": "",
+   "line": 0
+  },
+  "Date Display": {
+   "value": "Date Window",
+   "line": 11
+  },
+  "Other Complications": {
+   "value": "None",
+   "line": 11
+  },
+  "Dial Function": {
+   "value": "Chronograph",
+   "line": 11
+  },
+  "Time Zone": {
+   "value": "",
+   "line": 0
+  },
+  "Other Feature": {
+   "value": "",
+   "line": 0
+  }
+ }
+}
+===== CHECKED  1 of 26 field(s) used
+  country of origin = '' (line 0) -> empty (not stated)
+  Watch Case = '' (line 0) -> empty (not stated)
+  Dial Finish = '' (line 0) -> empty (not stated)
+  Case Color = '' (line 0) -> empty (not stated)
+  Case Thickness Value = '' (line 0) -> empty (not stated)
+  Case Finish = '' (line 0) -> empty (not stated)
+  Top Ring Material = '' (line 0) -> empty (not stated)
+  Top Ring Color = '' (line 0) -> empty (not stated)
+  Lifestyle = '' (line 0) -> empty (not stated)
+  Family / Platform = '' (line 0) -> empty (not stated)
+  Lug Width Value = '' (line 0) -> empty (not stated)
+  Buckle Type = '' (line 0) -> empty (not stated)
+  Strap Size Value = '' (line 0) -> empty (not stated)
+  Strap Finish = '' (line 0) -> empty (not stated)
+  Strap Type = '' (line 0) -> empty (not stated)
+  Clasp Type = '' (line 0) -> empty (not stated)
+  Model Year = '' (line 0) -> empty (not stated)
+  Shock Resistance = '' (line 0) -> empty (not stated)
+  Water Resistant = 'Yes' (line 9) -> USED
+  Water Proof = '' (line 0) -> empty (not stated)
+  Alarm = '' (line 0) -> empty (not stated)
+  Date Display = 'Date Window' (line 11) -> NOT USED: the line is about 'Complications', not Date Display
+  Other Complications = 'None' (line 11) -> NOT USED: the quote does not say 'None'
+  Dial Function = 'Chronograph' (line 11) -> NOT USED: the line is about 'Complications', not Dial Function
+  Time Zone = '' (line 0) -> empty (not stated)
+  Other Feature = '' (line 0) -> empty (not stated)

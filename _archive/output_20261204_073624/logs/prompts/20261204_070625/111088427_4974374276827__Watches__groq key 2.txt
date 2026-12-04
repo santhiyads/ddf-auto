@@ -1,0 +1,136 @@
+===== PRODUCT  111088427 | 4974374276827 | CITIZEN MQ AQ MID BI5000-87E | template Watches
+===== MODEL    groq key 2 (openai/gpt-oss-120b) | 2026-12-04 07:07:39 | 946 in + 425 out tokens
+===== PROMPT FILE data/template_prompts/Watches.py (PROMPT_VERSION 1)
+===== SYSTEM   You extract catalogue data and answer in JSON only.
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: CITIZEN MQ AQ MID BI5000-87E
+FIELDS:
+- country of origin (only if a source states where it is made ('Made in ...', 'Swiss Made'))
+- Dial Finish (dial texture/treatment (Sunray, Brushed, Mother-Of-Pearl, Textured) only if a source names it; hour markers and hands are not a finish)
+- Case Color (colour of the case as stated (not of another part))
+- Case Finish
+- Top Ring Material (material of the top ring as stated)
+- Top Ring Color (colour of the top ring as stated (not of another part))
+- Strap Size Value
+- Clasp Type one of: Deployment Clasp|Deployment Clasp with Safety|Hidden (Butterfly) Clasp|Jewelry Clasp|Push Button Deployment Clasp
+- Model Year
+- Shock Resistance (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Water Resistant (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Water Proof (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Date Display one of: Annual Calendar|Big Date|Date Window|Day-Date|Equation of Time|None|Perpetual Calendar|Pointer Date|Subsidiary Dial|Triple Calendar
+- Other Complications one of: Alarm (Reveil)|Jump Hour|Minute Repeater|Moonphase|None|Power Reverse Indicator|The Tourbillon
+- Dial Function one of: Analog|Chronograph|Digital
+EXAMPLES (other products):
+- line "Country of Origin: Japan" -> country of origin: Japan
+- line "Executed in a versatile 40mm footprint, the sophisticated design of the watch makes a stro" -> Case Color: Silver and Gold-tone
+- line "Strap Width: 18.5 mm" -> Strap Size Value: 18.5
+- line "Clasp: Deployment Clasp" -> Clasp Type: Deployment Clasp
+SOURCES:
+[1] zetawatches.com | Citizen Quartz Black Dial BI5000-87E Watch
+[2] Model: BI5000-87E
+[3] Case Size: 38-39mm
+[4] Case Thickness: 8-9.9mm
+[5] Case Material: Stainless Steel
+[6] Case Shape: Round
+[7] Case Back: Solid Case Back
+[8] Dial Type: Analog
+[9] Dial Color: Black
+[10] Dial Markers: Index
+[11] Water Resistance: 50M
+[12] Functions: Date, Hour, Minute, Second
+[13] Features: Analog Display, 50M Water Resistance
+[14] Clasp: Deployment Clasp
+[15] Band Color: Silver
+[16] Band Type: Bracelet
+[17] Band Material: Stainless Steel
+[18] Buy the Citizen BI5000-87E quartz casual men's watch with black dial, stainless steel bracelet and 50M water resistance at Zeta Watches.
+[19] hoskings.com.au | Citizen Watch BI5000-87E
+[20] Spoil him with this Citizen stainless steel watch showcasing a round black dial with the date at 3 and silver hands and batons.
+[21] A classic watch made for every man.5 Year Warranty.50 metre water resistant.*** 50 metre water resistant.
+[22] Suitable for light poolside swimming, but not snorkelling or diving.
+[23] You should not wear your watch in a hot shower.
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "fields": {
+  "country of origin": {
+   "value": "",
+   "line": 0
+  },
+  "Dial Finish": {
+   "value": "",
+   "line": 0
+  },
+  "Case Color": {
+   "value": "",
+   "line": 0
+  },
+  "Case Finish": {
+   "value": "",
+   "line": 0
+  },
+  "Top Ring Material": {
+   "value": "",
+   "line": 0
+  },
+  "Top Ring Color": {
+   "value": "",
+   "line": 0
+  },
+  "Strap Size Value": {
+   "value": "",
+   "line": 0
+  },
+  "Clasp Type": {
+   "value": "Deployment Clasp",
+   "line": 14
+  },
+  "Model Year": {
+   "value": "",
+   "line": 0
+  },
+  "Shock Resistance": {
+   "value": "",
+   "line": 0
+  },
+  "Water Resistant": {
+   "value": "Yes",
+   "line": 11
+  },
+  "Water Proof": {
+   "value": "",
+   "line": 0
+  },
+  "Date Display": {
+   "value": "Date Window",
+   "line": 12
+  },
+  "Other Complications": {
+   "value": "None",
+   "line": 0
+  },
+  "Dial Function": {
+   "value": "Analog",
+   "line": 8
+  }
+ }
+}
+===== CHECKED  3 of 15 field(s) used
+  country of origin = '' (line 0) -> empty (not stated)
+  Dial Finish = '' (line 0) -> empty (not stated)
+  Case Color = '' (line 0) -> empty (not stated)
+  Case Finish = '' (line 0) -> empty (not stated)
+  Top Ring Material = '' (line 0) -> empty (not stated)
+  Top Ring Color = '' (line 0) -> empty (not stated)
+  Strap Size Value = '' (line 0) -> empty (not stated)
+  Clasp Type = 'Deployment Clasp' (line 14) -> USED
+  Model Year = '' (line 0) -> empty (not stated)
+  Shock Resistance = '' (line 0) -> empty (not stated)
+  Water Resistant = 'Yes' (line 11) -> USED
+  Water Proof = '' (line 0) -> empty (not stated)
+  Date Display = 'Date Window' (line 12) -> NOT USED: the line is about 'Functions', not Date Display
+  Other Complications = 'None' (line 0) -> NOT USED: quote not found in the sources
+  Dial Function = 'Analog' (line 8) -> USED

@@ -1,0 +1,141 @@
+===== PRODUCT  114589802 | 716170324593 | BOBBI BROWN DOUBLE THE DRAMA MACARA SET H7L501 | template Mascara
+===== MODEL    groq (saved answer) (openai/gpt-oss-120b) | 2026-12-04 02:27:52 | saved answer - no tokens
+===== PROMPT FILE data/template_prompts/Mascara.py (PROMPT_VERSION 1)
+===== SYSTEM   You extract catalogue data and answer in JSON only.
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: BOBBI BROWN DOUBLE THE DRAMA MACARA SET H7L501
+FIELDS:
+- country of origin (only if a source states where it is made ('Made in ...', 'Swiss Made'))
+- Color (the product's colour as stated)
+- Size Value (net size number (unit separately))
+- Solution for Concern
+- Skin Type one of: Combination|Dry|Normal|Oily|Sensitive (skin types the page names)
+- Gender one of: Men|Unisex|Women (who it is for, as stated (men / women / unisex / children))
+- Waterproof one of: no|yes (Yes only if the page says waterproof; No only if it says not)
+- Free From one of: Parabens|Phthalates|Sulfates
+- Best with
+- SPF (SPF only if stated)
+- Product Series
+- Ingredients (copy the ingredient list exactly)
+- Results
+- Effect
+- Features (features the page lists, comma-separated)
+- Width Value
+- Length Value
+- Height Value
+EXAMPLES (other products):
+- line "briciolaprofumi.it | PUPA VAMP LASH EXT +SKINNY LINER +POUCH VIOLA Profumerie Briciola Nap" -> Color: VIOLA
+- line "epharmadora.com | Pupa Vamp Lash Extender14ml + Skinny Liner 1ml Pouch | Epharmadora" -> Size Value: 14
+SOURCES:
+[1] en.parfumdreams.de | Eyes Double the Drama Mascara Duo by Bobbi Brown ❤️ Buy online
+[2] size: 1 Stk.
+[3] Bobbi Brown presents the Double the Drama Mascara Duo, a set that includes two full sizes of the tried-and-tested Smokey Eye Mascara.
+[4] This practical combination is ideal for topping up your own stock or for keeping a copy handy in your handbag.
+[5] At the heart of the special formulation are intensely charcoal-pigmented ingredients that bring a deep bl
+[6] lyko.com | Bobbi Brown Double The Drama Mascara Gift Set | lyko.com
+[7] Limited-edition, holiday-ready set featuring 2 full-size Smokey Eye Mascaras plus a mini Instant ...
+[8] lookfantastic.it | Bobbi Brown Double the Drama Mascara Set | LOOKFANTASTIC
+[9] suggestedGender: Unisex
+[10] Starring two full-size Smokey Eye Mascaras to intensify lashes instantly and resist flaking, smudging, sweat, and humidityâcreating the perfect finish to any festive eye look.
+[11] The mini Instant Long-Wear Makeup Remover removes even stubborn long-wear formulas for effortless post-party cleansing.
+[12] Set Contents: Full-Size Smokey Eye Mascara 6ml x 2 M
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "fields": {
+  "country of origin": {
+   "value": "",
+   "line": 0
+  },
+  "Color": {
+   "value": "",
+   "line": 0
+  },
+  "Size Value": {
+   "value": "6ml",
+   "line": 10
+  },
+  "Solution for Concern": {
+   "value": "",
+   "line": 0
+  },
+  "Skin Type": {
+   "value": "",
+   "line": 0
+  },
+  "Gender": {
+   "value": "Unisex",
+   "line": 9
+  },
+  "Waterproof": {
+   "value": "",
+   "line": 0
+  },
+  "Free From": {
+   "value": "",
+   "line": 0
+  },
+  "Best with": {
+   "value": "",
+   "line": 0
+  },
+  "SPF": {
+   "value": "",
+   "line": 0
+  },
+  "Product Series": {
+   "value": "",
+   "line": 0
+  },
+  "Ingredients": {
+   "value": "",
+   "line": 0
+  },
+  "Results": {
+   "value": "",
+   "line": 0
+  },
+  "Effect": {
+   "value": "",
+   "line": 0
+  },
+  "Features": {
+   "value": "",
+   "line": 0
+  },
+  "Width Value": {
+   "value": "",
+   "line": 0
+  },
+  "Length Value": {
+   "value": "",
+   "line": 0
+  },
+  "Height Value": {
+   "value": "",
+   "line": 0
+  }
+ }
+}
+===== CHECKED  0 of 18 field(s) used
+  country of origin = '' (line 0) -> empty (not stated)
+  Color = '' (line 0) -> empty (not stated)
+  Size Value = '6ml' (line 10) -> NOT USED: the number '6ml' is not in its quote
+  Solution for Concern = '' (line 0) -> empty (not stated)
+  Skin Type = '' (line 0) -> empty (not stated)
+  Gender = 'Unisex' (line 9) -> NOT USED: the line is about 'suggestedGender', not Gender
+  Waterproof = '' (line 0) -> empty (not stated)
+  Free From = '' (line 0) -> empty (not stated)
+  Best with = '' (line 0) -> empty (not stated)
+  SPF = '' (line 0) -> empty (not stated)
+  Product Series = '' (line 0) -> empty (not stated)
+  Ingredients = '' (line 0) -> empty (not stated)
+  Results = '' (line 0) -> empty (not stated)
+  Effect = '' (line 0) -> empty (not stated)
+  Features = '' (line 0) -> empty (not stated)
+  Width Value = '' (line 0) -> empty (not stated)
+  Length Value = '' (line 0) -> empty (not stated)
+  Height Value = '' (line 0) -> empty (not stated)

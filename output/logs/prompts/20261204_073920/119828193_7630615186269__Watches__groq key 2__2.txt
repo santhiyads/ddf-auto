@@ -1,0 +1,135 @@
+===== PRODUCT  119828193 | 7630615186269 | VERSACE MQ MILLENYUM WHTDL 40 MM SSBRC VE5M00326 | template Watches
+===== MODEL    groq key 2 (openai/gpt-oss-120b) | 2026-12-04 08:25:16 | 1070 in + 558 out tokens
+===== PROMPT FILE data/template_prompts/Watches.py (PROMPT_VERSION 1)
+===== SYSTEM   You extract catalogue data and answer in JSON only.
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: VERSACE MQ MILLENYUM WHTDL 40 MM SSBRC VE5M00326
+FIELDS:
+- Watch Case one of: Asymmetrical|Carage|Oval|Rectangle|Round|Square|Tank|Tonneau (the case outline (Round, Rectangle, Square, Tonneau ...), only if a source names it)
+- Dial Finish (dial texture/treatment (Sunray, Brushed, Mother-Of-Pearl, Textured) only if a source names it; hour markers and hands are not a finish)
+- Case Thickness Value
+- Case Finish
+- Top Ring Material (material of the top ring as stated)
+- Top Ring Color (colour of the top ring as stated (not of another part))
+- Strap Size Value
+- Strap Finish
+- Strap Type one of: Aviator|Bund|Contrast Stitching|Double Ridge|Engineer|Jubilee|Link|Milanese|NASA|NATO|Oyster|Perlon|President|Rally|Shark Mesh|Tropic|Tropic/Rubber|Waffle|Zulu
+- Shock Resistance (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Water Resistant (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Water Proof (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Date Display one of: Annual Calendar|Big Date|Date Window|Day-Date|Equation of Time|None|Perpetual Calendar|Pointer Date|Subsidiary Dial|Triple Calendar
+- Other Complications one of: Alarm (Reveil)|Jump Hour|Minute Repeater|Moonphase|None|Power Reverse Indicator|The Tourbillon
+- Dial Function one of: Analog|Chronograph|Digital
+- Time Zone one of: Dual Movement|Dual Time|GMT|World Time Zone
+EXAMPLES (other products):
+- line "Case Shape: Round" -> Watch Case: Round
+- line "With a compact design, a sparkling mother-of-pearl dial and delicately set Crystal stones," -> Dial Finish: Mother-Of-Pearl
+- line "Case Thickness: 9.1 mm" -> Case Thickness Value: 9.1
+- line "The case is made of 316L stainless steel with a satin finish, giving a strong, masculine l" -> Case Finish: satin
+SOURCES:
+[1] classicwatches.bg | Men's watch Versace Millenyium VE5M00326
+[2] Type :: Men's watch
+[3] Water resistance :: 5 ATM
+[4] Case size :: 40–44 mm
+[5] Strap material :: Stainless steel
+[6] Dial colour :: Silver
+[7] Strap colour :: Two-tone
+[8] Case colour :: Two-tone
+[9] Versace Millenyium VE5M00326 - men's watch.
+[10] Official warranty and delivery across Bulgaria from Classic Watches and Jewellery.
+[11] rivolishop.com | Versace Millenyium Gent  | RivoliShop.com
+[12] Step into the realm of timeless sophistication with the "versace millennium gent" watch, boasting a refined 40mm case that exudes understated elegance.
+[13] At the pinnacle of its dial stands the commanding presence of the medusa head at 12 o'clock, symbolizing strength and confidence.
+[14] The versace logo and greca motif adorns key elements such as the inn
+[15] saatvanak.com | Versace watch men's VE5M00326 | Vintage watch
+[16] 📝 Versace VE5M00326 Millenyium Gent is a men's Swiss Made watch with a Ronda 515.2 quartz movement, 40 mm two-tone steel case, silver white dial, blue sapphire crystal, silver and gold steel strap, date display and 5ATM water resistance.
+[17] guldeko.com.tr | Versace Vrscve5m00326 Erkek Kol Saati - ALTIN-GUMUS - Güldeko
+[18] Versace Vrscve5m00326 Erkek Kol Saati - ALTIN-GUMUS
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "Watch Case": {
+  "value": "",
+  "line": 0
+ },
+ "Dial Finish": {
+  "value": "",
+  "line": 0
+ },
+ "Case Thickness Value": {
+  "value": "",
+  "line": 0
+ },
+ "Case Finish": {
+  "value": "",
+  "line": 0
+ },
+ "Top Ring Material": {
+  "value": "",
+  "line": 0
+ },
+ "Top Ring Color": {
+  "value": "",
+  "line": 0
+ },
+ "Strap Size Value": {
+  "value": "",
+  "line": 0
+ },
+ "Strap Finish": {
+  "value": "",
+  "line": 0
+ },
+ "Strap Type": {
+  "value": "",
+  "line": 0
+ },
+ "Shock Resistance": {
+  "value": "",
+  "line": 0
+ },
+ "Water Resistant": {
+  "value": "Yes",
+  "line": 3
+ },
+ "Water Proof": {
+  "value": "",
+  "line": 0
+ },
+ "Date Display": {
+  "value": "Date Window",
+  "line": 16
+ },
+ "Other Complications": {
+  "value": "",
+  "line": 0
+ },
+ "Dial Function": {
+  "value": "",
+  "line": 0
+ },
+ "Time Zone": {
+  "value": "",
+  "line": 0
+ }
+}
+===== CHECKED  0 of 16 field(s) used
+  Watch Case = 'None' (line -) -> empty (not stated)
+  Dial Finish = 'None' (line -) -> empty (not stated)
+  Case Thickness Value = 'None' (line -) -> empty (not stated)
+  Case Finish = 'None' (line -) -> empty (not stated)
+  Top Ring Material = 'None' (line -) -> empty (not stated)
+  Top Ring Color = 'None' (line -) -> empty (not stated)
+  Strap Size Value = 'None' (line -) -> empty (not stated)
+  Strap Finish = 'None' (line -) -> empty (not stated)
+  Strap Type = 'None' (line -) -> empty (not stated)
+  Shock Resistance = 'None' (line -) -> empty (not stated)
+  Water Resistant = 'None' (line -) -> empty (not stated)
+  Water Proof = 'None' (line -) -> empty (not stated)
+  Date Display = 'None' (line -) -> empty (not stated)
+  Other Complications = 'None' (line -) -> empty (not stated)
+  Dial Function = 'None' (line -) -> empty (not stated)
+  Time Zone = 'None' (line -) -> empty (not stated)

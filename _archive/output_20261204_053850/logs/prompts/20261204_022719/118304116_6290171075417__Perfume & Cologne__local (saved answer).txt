@@ -1,0 +1,75 @@
+===== PRODUCT  118304116 | 6290171075417 | AFNAN AL MAHA SILVER OIL 20ML | template Perfume & Cologne
+===== MODEL    local (saved answer) (qwen2.5vl:3b) | 2026-12-04 02:27:49 | saved answer - no tokens
+===== PROMPT FILE data/template_prompts/Perfume & Cologne.py (PROMPT_VERSION 1)
+===== SYSTEM   -
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: AFNAN AL MAHA SILVER OIL 20ML
+FIELDS:
+- country of origin (only if a source states where it is made ('Made in ...', 'Swiss Made'))
+- Fragrance Family one of: Floral|Fresh|Fruity|Gourmand|Spicy|Warm|Warm & Spicy|Woody
+- Fragrance Type one of: After-Shave Balm|After-Shave Lotion|Body Lotion|Body Spray|Dehn el Oud|Deodorant|Diffuser|Eau Fraiche|Eau de Cologne|Eau de Parfum|Eau de Parfum Intense|Eau de Splash|Eau de Toilette|Esprit de Parfum|Extrait de Parfum|Hair Mist|Hair Perfume|Musk|Oud|Parfum|Pefume Oil|Perfume Mist|Perfume Set|Shower Gel
+- Fragrance Top Note
+- Fragrance Middle Note
+- Fragrance Base Note
+EXAMPLES (other products):
+- line "Eden Juicy Apple 01 Perfume from Kayali resembles a fresh red fruit nestled among vibrant " -> Fragrance Family: Fruity
+- line "A blend of apple juice, berries, and refreshing fruity notes that awakens your senses and " -> Fragrance Top Note: Apple
+- line "A blend of apple juice, berries, and refreshing fruity notes that awakens your senses and " -> Fragrance Middle Note: Berries
+- line "Base Notes: Tobacco, Tonka Bean And Cedar." -> Fragrance Base Note: Tobacco, Tonka Bean And Cedar
+SOURCES:
+[1] bjutip.com | Zimaya Al Maha Silver CPO U 20 ml
+[2] Type: Perfume Oil
+[3] Top Notes: Musk, White Flowers
+[4] Middle Notes: Saffron, Amber
+[5] Base Notes: Powdery Notes, Musk
+[6] Top Notes: White Flowers, Musk
+[7] Base Notes: Musk
+[8] Zimaya Al Maha Silver is a unisex Floral Musky perfume oil with notes of white flowers, musk, saffron, and amber.
+[9] It offers a soft, elegant, and long-lasting fragrance suitable for any occasion.
+[10] perfumepalace.in | Zimaya Al Maha Silver Concentrated Perfume Oil 20ml For Man & Woman | Perfume Palace
+[11] Note: With every order, you will receive an email containing the details of the order placed by you. Once we ship the item(s),
+[12] Zimaya Al Maha Silver Concentrated Perfume Oil 20ml For Man & WomanCapture the essence of pure luxury with Al Maha Silver, a concentrated perfume oil designed for those who command attention without saying a word.
+[13] This unisex masterpiece opens with a shimmering brilliance, blending metallic freshness with deep, earthy undertones.
+[14] Velvety, long-last
+[15] jomashop.com | Zimaya Unisex Al Maha Silver Perfume Oil 0.67 oz Fragrances 6290171075417
+[16] Shop for Unisex Al Maha Silver Perfume Oil 0.67 oz Fragrances 6290171075417 by Zimaya at JOMASHOP.
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "fields": {
+  "country of origin": {
+   "value": "",
+   "line": 1
+  },
+  "Fragrance Family": {
+   "value": "Floral",
+   "line": 8
+  },
+  "Fragrance Type": {
+   "value": "Perfume Mist",
+   "line": 10
+  },
+  "Fragrance Top Note": {
+   "value": "Musk, White Flowers",
+   "line": 4
+  },
+  "Fragrance Middle Note": {
+   "value": "Saffron, Amber",
+   "line": 4
+  },
+  "Fragrance Base Note": {
+   "value": "Powdery Notes, Musk",
+   "line": 4
+  }
+ }
+}
+===== CHECKED  2 of 6 field(s) used
+  country of origin = '' (line 1) -> empty (not stated)
+  Fragrance Family = 'Floral' (line 8) -> USED
+  Fragrance Type = 'Perfume Mist' (line 10) -> NOT USED: the quote does not say 'Perfume Mist'
+  Fragrance Top Note = 'Musk, White Flowers' (line 4) -> NOT USED: the line is about 'Middle Notes', not Fragrance Top Note
+  Fragrance Middle Note = 'Saffron, Amber' (line 4) -> USED
+  Fragrance Base Note = 'Powdery Notes, Musk' (line 4) -> NOT USED: the line is about 'Middle Notes', not Fragrance Base Note

@@ -1,0 +1,59 @@
+===== PRODUCT   | 3616303427436 | BURBERRY BW MATTE FL FNDT 40 LIGHT NEUTRAL 99350144434 | template Foundations & Concealers
+===== MODEL    local (saved answer) (qwen2.5vl:3b) | 2026-12-04 02:27:54 | saved answer - no tokens
+===== PROMPT FILE data/template_prompts/Foundations & Concealers.py (PROMPT_VERSION 1)
+===== SYSTEM   -
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: BURBERRY BW MATTE FL FNDT 40 LIGHT NEUTRAL 99350144434
+FIELDS:
+- country of origin (only if a source states where it is made ('Made in ...', 'Swiss Made'))
+- Color
+- Size Value
+- Gender one of: Men|Unisex|Women
+- Skin Type one of: Combination|Dry|Normal|Oily|Sensitive
+- How to Apply
+EXAMPLES (other products):
+- line "Colour: Warm Sand" -> Color: Warm Sand
+- line "Burberry Beautyのリキッドファンデーション, ベースメイク「バーバリー ビヨンド ウェア パーフェクティング マット / 40 LIGHT NEUTRAL / 30m" -> Size Value: 30
+SOURCES:
+[1] cosme.com | バーバリー ビヨンド ウェア パーフェクティング マット / Burberry Beauty(リキッドファンデーション, ベースメイク)の通販 - アットコスメ公式通販【アットコスメショッピング】
+[2] Burberry Beautyのリキッドファンデーション, ベースメイク「バーバリー ビヨンド ウェア パーフェクティング マット / 40 LIGHT NEUTRAL / 30mL / さらりとした快適な付け心地」を購入できる@cosme公式通販サイト@cosme SHOPPINGです。@cosme（アットコスメ）の人気やクチコミを参考に、安心してお買い物して頂けます。
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "fields": {
+  "country of origin": {
+   "value": "",
+   "line": 0
+  },
+  "Color": {
+   "value": "Light Neutral",
+   "line": 1
+  },
+  "Size Value": {
+   "value": "30 mL",
+   "line": 2
+  },
+  "Gender": {
+   "value": "Women",
+   "line": 3
+  },
+  "Skin Type": {
+   "value": "",
+   "line": 4
+  },
+  "How to Apply": {
+   "value": "Apply with a brush or sponge applicator.",
+   "line": 5
+  }
+ }
+}
+===== CHECKED  1 of 6 field(s) used
+  country of origin = '' (line 0) -> empty (not stated)
+  Color = 'Light Neutral' (line 1) -> NOT USED: value is not in its quote
+  Size Value = '30 mL' (line 2) -> USED
+  Gender = 'Women' (line 3) -> NOT USED: quote not found in the sources
+  Skin Type = '' (line 4) -> empty (not stated)
+  How to Apply = 'Apply with a brush or sponge applicator.' (line 5) -> NOT USED: quote not found in the sources

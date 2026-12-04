@@ -1,0 +1,64 @@
+===== PRODUCT  118621999 | 4064092374261 | DIESEL MQ STINGER CHRONO GNDL 46MM SSBRC DZ4708 | template Watches
+===== MODEL    local (saved answer) (qwen2.5vl:3b) | 2026-12-04 02:27:45 | saved answer - no tokens
+===== PROMPT FILE data/template_prompts/Watches.py (PROMPT_VERSION 1)
+===== SYSTEM   -
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: DIESEL MQ STINGER CHRONO GNDL 46MM SSBRC DZ4708
+FIELDS:
+- Watch Case one of: Asymmetrical|Carage|Oval|Rectangle|Round|Square|Tank|Tonneau (the case outline (Round, Rectangle, Square, Tonneau ...), only if a source names it)
+- Dial Finish (dial texture/treatment (Sunray, Brushed, Mother-Of-Pearl, Textured) only if a source names it; hour markers and hands are not a finish)
+- Clasp Type one of: Deployment Clasp|Deployment Clasp with Safety|Hidden (Butterfly) Clasp|Jewelry Clasp|Push Button Deployment Clasp
+- Strap Type one of: Aviator|Bund|Contrast Stitching|Double Ridge|Engineer|Jubilee|Link|Milanese|NASA|NATO|Oyster|Perlon|President|Rally|Shark Mesh|Tropic|Tropic/Rubber|Waffle|Zulu
+EXAMPLES (other products):
+- line "Watch Shape:: Round" -> Watch Case: Round
+- line "Case material finish: Brushed, Polished" -> Dial Finish: Brushed
+- line "Clasp Type: Deployment clasp with push buttons" -> Clasp Type: Deployment Clasp
+- line "Strap Type: Solid link bracelet" -> Strap Type: Link
+SOURCES:
+[1] amazon.es | Diesel Stinger Hombre Reloj de 46MM de Acero Inoxidable Color Gris Oscuro, DZ4708 : Amazon.es: Fashi
+[2] Watch Movement Type: Cuarzo
+[3] Strap Type: Metal Strap
+[4] Sport Type: Natación
+[5] Clasp Type: Double Press Deployant Buckle
+[6] Item Shape: Redondo
+[7] Dial Color: Gray
+[8] Item Type Name: Watch
+[9] Band Material Type: Acero inoxidable
+[10] Case Material Type: Acero inoxidable
+[11] Case Diameter: 46 Millimetres
+[12] Case Thickness: 11 Millimetres
+[13] Warranty Type: Limited
+[14] Diesel Stinger Hombre Reloj de 46MM de Acero Inoxidable Color Gris Oscuro, DZ4708 : Amazon.es: Fashion
+[15] myer.com.au | Diesel Stinger Chronograph Watch DZ4708 in Grey | MYER
+[16] Diesels 46mm Stinger Watch features a gray sunray dial, chronograph movement, and a gunmetal stainless steel bracelet.
+[17] Features: Strap Colour: Gun-Metal Dial Colour : Gray Water Resistant: 5 ATM
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "fields": {
+  "Watch Case": {
+   "value": "Tank",
+   "line": 1
+  },
+  "Dial Finish": {
+   "value": "Sunray",
+   "line": 16
+  },
+  "Clasp Type": {
+   "value": "Push Button Deployment Clasp",
+   "line": 5
+  },
+  "Strap Type": {
+   "value": "Milanese",
+   "line": 4
+  }
+ }
+}
+===== CHECKED  1 of 4 field(s) used
+  Watch Case = 'Tank' (line 1) -> NOT USED: the quote does not say 'Tank'
+  Dial Finish = 'Sunray' (line 16) -> USED
+  Clasp Type = 'Push Button Deployment Clasp' (line 5) -> NOT USED: the quote does not say 'Push Button Deployment Clasp'
+  Strap Type = 'Milanese' (line 4) -> NOT USED: the line is about 'Sport Type', not Strap Type

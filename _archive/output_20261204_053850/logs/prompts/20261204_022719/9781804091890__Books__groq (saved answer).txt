@@ -1,0 +1,140 @@
+===== PRODUCT   | 9781804091890 | MORGAN HOUSEL THE ART OF SPENDING MONEY 97 | template Books
+===== MODEL    groq (saved answer) (openai/gpt-oss-120b) | 2026-12-04 02:27:48 | saved answer - no tokens
+===== PROMPT FILE data/template_prompts/Books.py (PROMPT_VERSION 1)
+===== SYSTEM   You extract catalogue data and answer in JSON only.
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: MORGAN HOUSEL THE ART OF SPENDING MONEY 97
+FIELDS:
+- country of origin (only if a source states where it is made ('Made in ...', 'Swiss Made'))
+- Type of Book one of: Arts & Photography|Biographies & Memoirs|Business & Money|Calendars|Children's Books|Christian Books & Bibles|Comics & Graphic Novels|Computers & Technology|Contemporary Literature & Fiction|Cookbooks, Food & Wine|Crafts, Hobbies & Home|Education & Teaching|Engineering & Transportation|Health, Fitness & Dieting|History|Humor & Entertainment|Law|Lesbian, Gay, Bisexual & Transgender Books|Literature & Fiction|Medical Books|Mystery, Thriller & Suspense|Parenting & Relationships|Politics & Social Sciences|Reference|Religion & Spirituality|Romance|Science & Math|Science Fiction & Fantasy|Self-Help|Sports & Outdoors|Teen & Young Adult|Teen & Young Adult Literature & Fiction|Test Preparation|Travel
+- Book Format one of: Audible Audiobook|Audio CD|Board Book|Hardcover|Kindle Edition|Large Print|Paperback
+- Book Language
+- Condition one of: Collectible|New|Used
+- Paperback Value
+- Book Series
+- Publisher
+- Award Winning
+- Children's Books Age Range one of: Ages 3 to 5|Ages 6 to 8|Ages 9 to 12|Baby to 2
+- Children's Book Type one of: Bath Books|Beginning Readers|Board Books|Chapter Books|Cloth Books|Coloring Books|Magnetic Books|Picture Books|Pop-Up & Lift-the-Flap|Sound Books|Sticker Books|Touch & Feel Books
+- Net/Drained Weight Value
+- Gross Weight Value
+- Width Value
+- Height Value
+- Depth Value
+- Size Value (net size number (unit separately))
+- Net Content Value
+EXAMPLES (other products):
+- line "Country of Origin: UK" -> country of origin: United Kingdom of Great Britain and Nort
+- line "Format: Hardcover" -> Book Format: Hardcover
+- line "Language: English" -> Book Language: English
+- line "Condition: Used: Good" -> Condition: Used
+SOURCES:
+[1] mphonline.com | The Art of Spending Money: Simple Choices for a Richer Life (UK Edition) | MPHOnline.com
+[2] From the bestselling author of The Psychology of Money and Same as Ever – lessons on harnessing the power of money to live a happier life.
+[3] Can money buy happiness?
+[4] Yes.
+[5] Can spending it make you happier?
+[6] Absolutely.
+[7] Yet, many of us struggle to unlock its full potential – either by spending on things that don't bring as much joy as they should, or by
+[8] panmacmillan.com | The Art of Spending Money by Morgan Housel - Pan Macmillan
+[9] 'Essential reading' – Mark Manson, bestselling author of The Subtle Art of Not Giving a F*ck The instant Sunday Times #1 bestseller and New York Times…
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "fields": {
+  "country of origin": {
+   "value": "",
+   "line": 0
+  },
+  "Type of Book": {
+   "value": "",
+   "line": 0
+  },
+  "Book Format": {
+   "value": "",
+   "line": 0
+  },
+  "Book Language": {
+   "value": "",
+   "line": 0
+  },
+  "Condition": {
+   "value": "",
+   "line": 0
+  },
+  "Paperback Value": {
+   "value": "",
+   "line": 0
+  },
+  "Book Series": {
+   "value": "",
+   "line": 0
+  },
+  "Publisher": {
+   "value": "",
+   "line": 0
+  },
+  "Award Winning": {
+   "value": "",
+   "line": 0
+  },
+  "Children's Books Age Range": {
+   "value": "",
+   "line": 0
+  },
+  "Children's Book Type": {
+   "value": "",
+   "line": 0
+  },
+  "Net/Drained Weight Value": {
+   "value": "",
+   "line": 0
+  },
+  "Gross Weight Value": {
+   "value": "",
+   "line": 0
+  },
+  "Width Value": {
+   "value": "",
+   "line": 0
+  },
+  "Height Value": {
+   "value": "",
+   "line": 0
+  },
+  "Depth Value": {
+   "value": "",
+   "line": 0
+  },
+  "Size Value": {
+   "value": "",
+   "line": 0
+  },
+  "Net Content Value": {
+   "value": "",
+   "line": 0
+  }
+ }
+}
+===== CHECKED  0 of 18 field(s) used
+  country of origin = '' (line 0) -> empty (not stated)
+  Type of Book = '' (line 0) -> empty (not stated)
+  Book Format = '' (line 0) -> empty (not stated)
+  Book Language = '' (line 0) -> empty (not stated)
+  Condition = '' (line 0) -> empty (not stated)
+  Paperback Value = '' (line 0) -> empty (not stated)
+  Book Series = '' (line 0) -> empty (not stated)
+  Publisher = '' (line 0) -> empty (not stated)
+  Award Winning = '' (line 0) -> empty (not stated)
+  Children's Books Age Range = '' (line 0) -> empty (not stated)
+  Children's Book Type = '' (line 0) -> empty (not stated)
+  Net/Drained Weight Value = '' (line 0) -> empty (not stated)
+  Gross Weight Value = '' (line 0) -> empty (not stated)
+  Width Value = '' (line 0) -> empty (not stated)
+  Height Value = '' (line 0) -> empty (not stated)
+  Depth Value = '' (line 0) -> empty (not stated)
+  Size Value = '' (line 0) -> empty (not stated)
+  Net Content Value = '' (line 0) -> empty (not stated)

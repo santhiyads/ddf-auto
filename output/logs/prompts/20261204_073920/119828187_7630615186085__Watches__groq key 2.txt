@@ -1,0 +1,143 @@
+===== PRODUCT  119828187 | 7630615186085 | VERSACE MQ GRECA BLKDL 42 MM SSBRC VE5J00326 | template Watches
+===== MODEL    groq key 2 (openai/gpt-oss-120b) | 2026-12-04 08:16:08 | 976 in + 301 out tokens
+===== PROMPT FILE data/template_prompts/Watches.py (PROMPT_VERSION 1)
+===== SYSTEM   You extract catalogue data and answer in JSON only.
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: VERSACE MQ GRECA BLKDL 42 MM SSBRC VE5J00326
+FIELDS:
+- country of origin (only if a source states where it is made ('Made in ...', 'Swiss Made'))
+- Product Marketing (copy 2-4 sentences of the source's own product description; never write new text)
+- Dial Finish (dial texture/treatment (Sunray, Brushed, Mother-Of-Pearl, Textured) only if a source names it; hour markers and hands are not a finish)
+- Strap Color (colour of the strap as stated (not of another part))
+- Case Color (colour of the case as stated (not of another part))
+- Case Thickness Value
+- Case Finish
+- Top Ring Material (material of the top ring as stated)
+- Top Ring Color (colour of the top ring as stated (not of another part))
+- Strap Size Value
+- Strap Finish
+- Strap Type one of: Aviator|Bund|Contrast Stitching|Double Ridge|Engineer|Jubilee|Link|Milanese|NASA|NATO|Oyster|Perlon|President|Rally|Shark Mesh|Tropic|Tropic/Rubber|Waffle|Zulu
+- Shock Resistance (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Water Resistant (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Water Proof (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Other Complications one of: Alarm (Reveil)|Jump Hour|Minute Repeater|Moonphase|None|Power Reverse Indicator|The Tourbillon
+- Dial Function one of: Analog|Chronograph|Digital
+EXAMPLES (other products):
+- line "Country of Origin: Japan" -> country of origin: Japan
+- line "With a compact design, a sparkling mother-of-pearl dial and delicately set Crystal stones," -> Dial Finish: Mother-Of-Pearl
+- line "Strap Colour: Silver" -> Strap Color: Silver
+- line "CASE COLOR: Silver" -> Case Color: Silver
+SOURCES:
+[1] itsluxury.com | Shop Versace Greca Force Watch | It's Luxury Kuwait
+[2] Product Type: Watches
+[3] Dial Size: 42mm
+[4] Case Shape: Round
+[5] Water Resistance: 50m
+[6] Material: Stainless Steel
+[7] Color: Black, Blue, Green, Multicolour
+[8] Dial: 42 Mm
+[9] Water Resistance: 50 M
+[10] Dial: 42 Mm Stainless Steel Bracelet Movement: Quartz Water Resistance: 50 M Collection: Greca Force Men
+[11] Dial: 42 Mm, Stainless Steel Bracelet, Movement: Quartz, Water Resistance: 50 M, Collection: Greca Force, Men
+[12] Dial: 42 Mm, Stainless Steel Bracelet, Movement: Quartz, Water Resistance: 50 M, Collection: Greca Force, Men
+[13] myntra.com | Buy Versace Men Brass Dial & Stainless Steel Straps Analogue Watch VE5J00326  - Watches for Men 4125
+[14] Buy Versace Men Brass Dial & Stainless Steel Straps Analogue Watch VE5J00326 - Watches for Men from Versace at Rs.
+[15] 60017.
+[16] Style ID: 41259021
+[17] liverpool.com.mx | Greca Force watch for men VE5J00326 | Liverpool
+[18] Buy Greca Force watch for men VE5J00326 at Liverpool and take advantage of free shipping on all your purchases.
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "fields": {
+  "country of origin": {
+   "value": "",
+   "line": 0
+  },
+  "Product Marketing": {
+   "value": "",
+   "line": 0
+  },
+  "Dial Finish": {
+   "value": "",
+   "line": 0
+  },
+  "Strap Color": {
+   "value": "",
+   "line": 0
+  },
+  "Case Color": {
+   "value": "",
+   "line": 0
+  },
+  "Case Thickness Value": {
+   "value": "",
+   "line": 0
+  },
+  "Case Finish": {
+   "value": "",
+   "line": 0
+  },
+  "Top Ring Material": {
+   "value": "",
+   "line": 0
+  },
+  "Top Ring Color": {
+   "value": "",
+   "line": 0
+  },
+  "Strap Size Value": {
+   "value": "",
+   "line": 0
+  },
+  "Strap Finish": {
+   "value": "",
+   "line": 0
+  },
+  "Strap Type": {
+   "value": "",
+   "line": 0
+  },
+  "Shock Resistance": {
+   "value": "",
+   "line": 0
+  },
+  "Water Resistant": {
+   "value": "",
+   "line": 0
+  },
+  "Water Proof": {
+   "value": "",
+   "line": 0
+  },
+  "Other Complications": {
+   "value": "",
+   "line": 0
+  },
+  "Dial Function": {
+   "value": "",
+   "line": 0
+  }
+ }
+}
+===== CHECKED  0 of 17 field(s) used
+  country of origin = '' (line 0) -> empty (not stated)
+  Product Marketing = '' (line 0) -> empty (not stated)
+  Dial Finish = '' (line 0) -> empty (not stated)
+  Strap Color = '' (line 0) -> empty (not stated)
+  Case Color = '' (line 0) -> empty (not stated)
+  Case Thickness Value = '' (line 0) -> empty (not stated)
+  Case Finish = '' (line 0) -> empty (not stated)
+  Top Ring Material = '' (line 0) -> empty (not stated)
+  Top Ring Color = '' (line 0) -> empty (not stated)
+  Strap Size Value = '' (line 0) -> empty (not stated)
+  Strap Finish = '' (line 0) -> empty (not stated)
+  Strap Type = '' (line 0) -> empty (not stated)
+  Shock Resistance = '' (line 0) -> empty (not stated)
+  Water Resistant = '' (line 0) -> empty (not stated)
+  Water Proof = '' (line 0) -> empty (not stated)
+  Other Complications = '' (line 0) -> empty (not stated)
+  Dial Function = '' (line 0) -> empty (not stated)

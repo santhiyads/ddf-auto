@@ -1,0 +1,164 @@
+===== PRODUCT  119828190 | 7630615187914 | VERSACE LQ MILLENYUM BLKDL 32 MM SSBRC VE5K00626 | template Watches
+===== MODEL    groq key 2 (openai/gpt-oss-120b) | 2026-12-04 08:21:34 | 1332 in + 446 out tokens
+===== PROMPT FILE data/template_prompts/Watches.py (PROMPT_VERSION 1)
+===== SYSTEM   You extract catalogue data and answer in JSON only.
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: VERSACE LQ MILLENYUM BLKDL 32 MM SSBRC VE5K00626
+FIELDS:
+- country of origin (only if a source states where it is made ('Made in ...', 'Swiss Made'))
+- Product Marketing (copy 2-4 sentences of the source's own product description; never write new text)
+- Watch Case one of: Asymmetrical|Carage|Oval|Rectangle|Round|Square|Tank|Tonneau (the case outline (Round, Rectangle, Square, Tonneau ...), only if a source names it)
+- Dial Finish (dial texture/treatment (Sunray, Brushed, Mother-Of-Pearl, Textured) only if a source names it; hour markers and hands are not a finish)
+- Case Thickness Value
+- Case Finish
+- Top Ring Material (material of the top ring as stated)
+- Top Ring Color (colour of the top ring as stated (not of another part))
+- Strap Size Value
+- Strap Finish
+- Strap Type one of: Aviator|Bund|Contrast Stitching|Double Ridge|Engineer|Jubilee|Link|Milanese|NASA|NATO|Oyster|Perlon|President|Rally|Shark Mesh|Tropic|Tropic/Rubber|Waffle|Zulu
+- Model Year
+- Shock Resistance (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Water Resistant (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Water Proof (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Dial Function one of: Analog|Chronograph|Digital
+- Time Zone one of: Dual Movement|Dual Time|GMT|World Time Zone
+EXAMPLES (other products):
+- line "Country of Origin: Japan" -> country of origin: Japan
+- line "Case Shape: Round" -> Watch Case: Round
+- line "With a compact design, a sparkling mother-of-pearl dial and delicately set Crystal stones," -> Dial Finish: Mother-Of-Pearl
+- line "Case Thickness: 9.1 mm" -> Case Thickness Value: 9.1
+SOURCES:
+[1] classicwatches.bg | Women's watch Versace Millenyium VE5K00626
+[2] Type :: Women's watch
+[3] Water resistance :: 3 ATM
+[4] Case size :: 32–36 mm
+[5] Strap material :: Stainless steel
+[6] Dial colour :: Mother of pearl
+[7] Strap colour :: Silver
+[8] Case colour :: Gold
+[9] Product ID: VE5K00626
+[10] Product Number: VQE03 0015
+[11] Product Number: 29G98D535 S009
+[12] Product Number: VEBV00419
+[13] Product Number: VE0B00625
+[14] Product Number: VE0B00525
+[15] Product Number: VE5F00226
+[16] Product Number: VE5F00326
+[17] Product Number: VE5N00626
+[18] Product Number: VE5K00526
+[19] Product Number: VE7Y00526
+[20] Product Number: VE7Y00226
+[21] Product Number: VE7Y00326
+[22] Product Number: VE8Y00526
+[23] Product Number: VEYX00426
+[24] Product Number: VEY800526
+[25] Product Number: AS-LA-WIN-3
+[26] Product Number: AS.LA-WIN-2
+[27] Product Number: AS.LA-DUB-4-DD
+[28] Product Number: AS.LA-DUB-2-DD
+[29] Product Number: AS.LA01-15
+[30] Versace Millenyium VE5K00626 - women's watch.
+[31] Official warranty and delivery across Bulgaria from Classic Watches and Jewellery.
+[32] mybestbrands.de | Versace watches women » Buy + 63 products online – MyBestBrands
+[33] This Versace Medusa Eclipse analog watch for women is the perfect accessory to wear or give as a gift.
+[34] Your silver 28 mm round case combined with the comfortable silver stainless steel bracelet guarantees that you will enjoy this breathtaking watch uncompromisingly.
+[35] Powered by a high-quality quartz movement and water‑resistant up to 3 bars, your watch will always keep running.
+[36] MEDUSA ECLIPSE: Timeless Versace mythology in a silver‑colored 28‑mm case — the 3D Medusa head adorns the dial while the Greca pattern defines the bangle bracelet SILVER DIAL WITH MEDUSA: Iconic Medusa head in the center of the dial with a Greca‑engraved bezel — distinctive Versace identity in a feminine petite format SAPPHIRE GLASS PROTECTION: Scratch‑resistant sapphire glass protects the mythological dial for lasting clarity in everyday life and at glamorous evening events
+[37] bijutabg.eu | Watch Versace Millenyium VE5K00626 from timer.bg | Watches & Jewelry
+[38] Buy the women's watch Versace Millennium VE5K00626 at timer.bg.
+[39] Stylish and elegant model, order online at the best price.
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "fields": {
+  "country of origin": {
+   "value": "",
+   "line": 0
+  },
+  "Product Marketing": {
+   "value": "",
+   "line": 0
+  },
+  "Watch Case": {
+   "value": "",
+   "line": 0
+  },
+  "Dial Finish": {
+   "value": "Mother of pearl",
+   "line": 6
+  },
+  "Case Thickness Value": {
+   "value": "",
+   "line": 0
+  },
+  "Case Finish": {
+   "value": "",
+   "line": 0
+  },
+  "Top Ring Material": {
+   "value": "",
+   "line": 0
+  },
+  "Top Ring Color": {
+   "value": "",
+   "line": 0
+  },
+  "Strap Size Value": {
+   "value": "",
+   "line": 0
+  },
+  "Strap Finish": {
+   "value": "",
+   "line": 0
+  },
+  "Strap Type": {
+   "value": "",
+   "line": 0
+  },
+  "Model Year": {
+   "value": "",
+   "line": 0
+  },
+  "Shock Resistance": {
+   "value": "",
+   "line": 0
+  },
+  "Water Resistant": {
+   "value": "Yes",
+   "line": 3
+  },
+  "Water Proof": {
+   "value": "",
+   "line": 0
+  },
+  "Dial Function": {
+   "value": "Analog",
+   "line": 33
+  },
+  "Time Zone": {
+   "value": "",
+   "line": 0
+  }
+ }
+}
+===== CHECKED  2 of 17 field(s) used
+  country of origin = '' (line 0) -> empty (not stated)
+  Product Marketing = '' (line 0) -> empty (not stated)
+  Watch Case = '' (line 0) -> empty (not stated)
+  Dial Finish = 'Mother of pearl' (line 6) -> NOT USED: the line gives the colour, not the finish
+  Case Thickness Value = '' (line 0) -> empty (not stated)
+  Case Finish = '' (line 0) -> empty (not stated)
+  Top Ring Material = '' (line 0) -> empty (not stated)
+  Top Ring Color = '' (line 0) -> empty (not stated)
+  Strap Size Value = '' (line 0) -> empty (not stated)
+  Strap Finish = '' (line 0) -> empty (not stated)
+  Strap Type = '' (line 0) -> empty (not stated)
+  Model Year = '' (line 0) -> empty (not stated)
+  Shock Resistance = '' (line 0) -> empty (not stated)
+  Water Resistant = 'Yes' (line 3) -> USED
+  Water Proof = '' (line 0) -> empty (not stated)
+  Dial Function = 'Analog' (line 33) -> USED
+  Time Zone = '' (line 0) -> empty (not stated)

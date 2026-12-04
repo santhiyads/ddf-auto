@@ -1,0 +1,66 @@
+===== PRODUCT   | 9780241609040 | DANIEL GOLEMAN OPTIMAL 63 | template Books
+===== MODEL    local qwen2.5vl:3b (qwen2.5vl:3b) | 2026-12-03 14:06:31 | 649 in + 126 out tokens
+===== PROMPT FILE data/template_prompts/Books.py (PROMPT_VERSION 1)
+===== SYSTEM   -
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: DANIEL GOLEMAN OPTIMAL 63
+FIELDS:
+- country of origin (only if a source states where it is made ('Made in ...', 'Swiss Made'))
+- Type of Book one of: Arts & Photography|Biographies & Memoirs|Business & Money|Calendars|Children's Books|Christian Books & Bibles|Comics & Graphic Novels|Computers & Technology|Contemporary Literature & Fiction|Cookbooks, Food & Wine|Crafts, Hobbies & Home|Education & Teaching|Engineering & Transportation|Health, Fitness & Dieting|History|Humor & Entertainment|Law|Lesbian, Gay, Bisexual & Transgender Books|Literature & Fiction|Medical Books|Mystery, Thriller & Suspense|Parenting & Relationships|Politics & Social Sciences|Reference|Religion & Spirituality|Romance|Science & Math|Science Fiction & Fantasy|Self-Help|Sports & Outdoors|Teen & Young Adult|Teen & Young Adult Literature & Fiction|Test Preparation|Travel
+- Book Format one of: Audible Audiobook|Audio CD|Board Book|Hardcover|Kindle Edition|Large Print|Paperback
+- Condition one of: Collectible|New|Used
+- Paperback Value
+EXAMPLES (other products):
+- line "Country of Origin: UK" -> country of origin: United Kingdom of Great Britain and Nort
+- line "Format: Hardcover" -> Book Format: Hardcover
+- line "Condition: Used: Good" -> Condition: Used
+SOURCES:
+[1] textbookcentre.com | Optimal: How to Sustain Excellence Every Day (D.Goleman)
+[2] Book Type: Hardcopy
+[3] Binding Type: Paperback
+[4] Optimal: How to Sustain Excellence Every Day (Penguin) D.Goleman
+[5] antoineonline.com | Optimal (how To Sustain Excellence Every Day)
+[6] Country of Publication: United Kingdom
+[7] Optimal (how To Sustain Excellence Every Day) by Goleman Daniel, Paperback / Softback.
+[8] ‘Actionable tools and insights that are essential to unlocking your
+[9] kazabul.com | OPTIMAL
+                                            | Les Librairies
+[10] Aucun résumé disponible
+[11] goodreads.com | Optimal: How to Sustain Personal and Organizational Excellence Every Day ― A Look at Performance and
+[12] Read 74 reviews from the world’s largest community for readers.
+[13] In his groundbreaking #1 bestseller Emotional Intelligence, Daniel Goleman revolutionized h…
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "fields": {
+  "country of origin": {
+   "value": "United Kingdom",
+   "line": 6
+  },
+  "Type of Book": {
+   "value": "Contemporary Literature & Fiction",
+   "line": 1
+  },
+  "Book Format": {
+   "value": "Paperback",
+   "line": 3
+  },
+  "Condition": {
+   "value": "New",
+   "line": 1
+  },
+  "Paperback Value": {
+   "value": "",
+   "line": 1
+  }
+ }
+}
+===== CHECKED  1 of 5 field(s) used
+  country of origin = 'United Kingdom' (line 6) -> USED
+  Type of Book = 'Contemporary Literature & Fiction' (line 1) -> NOT USED: the quote does not say 'Contemporary Literature & Fiction'
+  Book Format = 'Paperback' (line 3) -> NOT USED: the line is about 'Binding Type', not Book Format
+  Condition = 'New' (line 1) -> NOT USED: the quote does not say 'New'
+  Paperback Value = '' (line 1) -> empty (not stated)

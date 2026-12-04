@@ -1,0 +1,117 @@
+===== PRODUCT  122853237 | 91661146831 | GUESS LQ MINI LUNA GRN DL SS CS 30MM YG SS BRCT FW26 GW1100L2 | template Watches
+===== MODEL    groq key 1 (openai/gpt-oss-120b) | 2026-12-04 05:17:38 | 817 in + 473 out tokens
+===== PROMPT FILE data/template_prompts/Watches.py (PROMPT_VERSION 1)
+===== SYSTEM   You extract catalogue data and answer in JSON only.
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: GUESS LQ MINI LUNA GRN DL SS CS 30MM YG SS BRCT FW26 GW1100L2
+FIELDS:
+- country of origin (only if a source states where it is made ('Made in ...', 'Swiss Made'))
+- Watch Case one of: Asymmetrical|Carage|Oval|Rectangle|Round|Square|Tank|Tonneau (the case outline (Round, Rectangle, Square, Tonneau ...), only if a source names it)
+- Dial Finish (dial texture/treatment (Sunray, Brushed, Mother-Of-Pearl, Textured) only if a source names it; hour markers and hands are not a finish)
+- Case Color (colour of the case as stated (not of another part))
+- Case Thickness Value
+- Case Finish
+- Top Ring Material (material of the top ring as stated)
+- Top Ring Color (colour of the top ring as stated (not of another part))
+- Strap Size Value
+- Strap Finish
+- Strap Type one of: Aviator|Bund|Contrast Stitching|Double Ridge|Engineer|Jubilee|Link|Milanese|NASA|NATO|Oyster|Perlon|President|Rally|Shark Mesh|Tropic|Tropic/Rubber|Waffle|Zulu
+- Water Resistance Value
+- Water Proof (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Dial Function one of: Analog|Chronograph|Digital
+EXAMPLES (other products):
+- line "Country of Origin:: Switzerland" -> country of origin: Switzerland
+- line "Watch Shape:: Round" -> Watch Case: Round
+- line "Case material finish: Brushed, Polished" -> Dial Finish: Brushed
+- line "Case color: Silver" -> Case Color: Silver
+SOURCES:
+[1] vitopoulos.gr | GUESS Mini Luna Yellow Gold Stainless Steel Bracelet GW1100L2
+[2] Dial colour: Gold Green
+[3] Case size: 30mm
+[4] Strap type: Stainless Steel Bracelet
+[5] Bracelet colour: Yellow Gold
+[6] Water resistant: No
+[7] The GUESS Mini Luna GW1100L2 is an elegant 30mm women’s watch featuring a gold-green dial, gold-tone stainless steel case and matching stainless steel bracelet.
+[8] Powered by a reliable quartz movement, it is finished with a hardened mineral crystal.
+[9] zalora.co.id | Sell Guess Watches Women's Watch Guess Mini Luna GW1100L2 Ladies Green Dial Gold Stainless Steel
+[10] Brand : GuessModel No : GW1100L2Series : Guess CollectionGender : WanitaBezel Material : Stainless SteelBezel Type : Fixed BezelCase Back : Snap Case BackCase Material : Stainless SteelClasp : Fold over with double push buttonWarna Produk : Gold, HijauCrown : Pull & Push CrownDial : AnalogFeature : Classical WatchGlass Material : Mineral crystalLug
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "fields": {
+  "country of origin": {
+   "value": "",
+   "line": 0
+  },
+  "Watch Case": {
+   "value": "",
+   "line": 0
+  },
+  "Dial Finish": {
+   "value": "",
+   "line": 0
+  },
+  "Case Color": {
+   "value": "gold-tone",
+   "line": 7
+  },
+  "Case Thickness Value": {
+   "value": "",
+   "line": 0
+  },
+  "Case Finish": {
+   "value": "",
+   "line": 0
+  },
+  "Top Ring Material": {
+   "value": "",
+   "line": 0
+  },
+  "Top Ring Color": {
+   "value": "",
+   "line": 0
+  },
+  "Strap Size Value": {
+   "value": "",
+   "line": 0
+  },
+  "Strap Finish": {
+   "value": "",
+   "line": 0
+  },
+  "Strap Type": {
+   "value": "",
+   "line": 0
+  },
+  "Water Resistance Value": {
+   "value": "No",
+   "line": 6
+  },
+  "Water Proof": {
+   "value": "No",
+   "line": 6
+  },
+  "Dial Function": {
+   "value": "Analog",
+   "line": 7
+  }
+ }
+}
+===== CHECKED  1 of 14 field(s) used
+  country of origin = '' (line 0) -> empty (not stated)
+  Watch Case = '' (line 0) -> empty (not stated)
+  Dial Finish = '' (line 0) -> empty (not stated)
+  Case Color = 'gold-tone' (line 7) -> USED
+  Case Thickness Value = '' (line 0) -> empty (not stated)
+  Case Finish = '' (line 0) -> empty (not stated)
+  Top Ring Material = '' (line 0) -> empty (not stated)
+  Top Ring Color = '' (line 0) -> empty (not stated)
+  Strap Size Value = '' (line 0) -> empty (not stated)
+  Strap Finish = '' (line 0) -> empty (not stated)
+  Strap Type = '' (line 0) -> empty (not stated)
+  Water Resistance Value = 'No' (line 6) -> NOT USED: the number 'No' is not in its quote
+  Water Proof = 'No' (line 6) -> NOT USED: 'No' for Water Proof needs the page to say so (silence is not 'No')
+  Dial Function = 'Analog' (line 7) -> NOT USED: the quote does not say 'Analog'

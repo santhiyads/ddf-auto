@@ -1,0 +1,61 @@
+===== PRODUCT  118773182 | 7611608325469 | TISSOT LA BALLADE BLUDL 30MM SSBRC T1562081135300 | template Watches
+===== MODEL    local (saved answer) (qwen2.5vl:3b) | 2026-12-04 02:27:50 | saved answer - no tokens
+===== PROMPT FILE data/template_prompts/Watches.py (PROMPT_VERSION 1)
+===== SYSTEM   -
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: TISSOT LA BALLADE BLUDL 30MM SSBRC T1562081135300
+FIELDS:
+- Dial Finish (dial texture/treatment (Sunray, Brushed, Mother-Of-Pearl, Textured) only if a source names it; hour markers and hands are not a finish)
+- Clasp Type one of: Deployment Clasp|Deployment Clasp with Safety|Hidden (Butterfly) Clasp|Jewelry Clasp|Push Button Deployment Clasp
+- Strap Type one of: Aviator|Bund|Contrast Stitching|Double Ridge|Engineer|Jubilee|Link|Milanese|NASA|NATO|Oyster|Perlon|President|Rally|Shark Mesh|Tropic|Tropic/Rubber|Waffle|Zulu
+EXAMPLES (other products):
+- line "Case material finish: Brushed, Polished" -> Dial Finish: Brushed
+- line "Clasp Type: Deployment clasp with push buttons" -> Clasp Type: Deployment Clasp
+- line "Strap Type: Solid link bracelet" -> Strap Type: Link
+SOURCES:
+[1] fashbrands.com | Tissot Ballade Swiss Automatic Ice Blue Dial 30mm Men`s Watch T1562081135300 | Fash Brands
+[2] Dial Color:: Ice Blue
+[3] Band/Strap:: Bracelet
+[4] Type:: Wristwatch
+[5] Dial: Ice Blue, Band: Grey / Silver, Bezel: Grey / Silver
+[6] Dial: Ice Blue, Band: Grey / Silver, Bezel: Grey / Silver. Worldwide shipping & 30-day hassle-free returns.
+[7] Shop Tissot Ballade Swiss Automatic Ice Blue Dial 30mm Men`s Watch T1562081135300 at Fash Brands.
+[8] Tissot watch - Tissot Ballade - Ballade - T1562081135300 - Dial: Ice Blue, Band: Grey / Silver, Bezel: Grey / Silver.
+[9] Worldwide shipping & 30-day hassle-free returns.
+[10] christinejewellers.com | Tissot Ballade 30mm T1562081135300
+ – Christine Jewellers
+[11] Dial color: Ice blue
+[12] Strap reference: T605050923
+[13] Strap color: Grey
+[14] The Ballade COSC is an evolution of a model with deep roots in the Tissot collection — reintroduced in 2024 and now elevated with chronometer-certified performance.
+[15] At its core is the Powermatic 80 movement, officially recognized for its accuracy and reliability.
+[16] Its fluted bezel defines the watch’s identity, with finely cut ridges that add depth a
+[17] elitekicks.in | Tissot Ballade 30Mm T1562081135300
+ – Elite Kicks Co
+[18] At Elite Kicks, we curate 100% authentic sneakers and luxury products for those who appreciate originality, quality, and exclusivity.
+[19] From hyped releases and timeless classics to premium streetwear, watches, and fragrances, every piece we sell is carefully sourced, verified, and handled with care.
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "fields": {
+  "Dial Finish": {
+   "value": "Ice Blue, Band: Grey / Silver, Bezel: Grey / Silver",
+   "line": 1
+  },
+  "Clasp Type": {
+   "value": "Deployment Clasp",
+   "line": 1
+  },
+  "Strap Type": {
+   "value": "Bund",
+   "line": 1
+  }
+ }
+}
+===== CHECKED  0 of 3 field(s) used
+  Dial Finish = 'Ice Blue, Band: Grey / Silver, Bezel: Grey / Silver' (line 1) -> NOT USED: value is not in its quote
+  Clasp Type = 'Deployment Clasp' (line 1) -> NOT USED: the quote does not say 'Deployment Clasp'
+  Strap Type = 'Bund' (line 1) -> NOT USED: the quote does not say 'Bund'

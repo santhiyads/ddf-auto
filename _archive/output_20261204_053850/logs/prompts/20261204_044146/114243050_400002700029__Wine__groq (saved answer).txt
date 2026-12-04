@@ -1,0 +1,71 @@
+===== PRODUCT  114243050 | 400002700029 | VIN PERDU CABERNET SAUVIGNON 2021 750ML | template Wine
+===== MODEL    groq (saved answer) (openai/gpt-oss-120b) | 2026-12-04 04:43:17 | saved answer - no tokens
+===== PROMPT FILE data/template_prompts/Wine.py (PROMPT_VERSION 1)
+===== SYSTEM   You extract catalogue data and answer in JSON only.
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: VIN PERDU CABERNET SAUVIGNON 2021 750ML
+FIELDS:
+- Style one of: Dry|Medium|Sweet (the wine's sweetness: Dry, Medium (off-dry / medium-sweet) or Sweet; 'medium-bodied' is the body, not the style)
+- Tasting Notes (copy the source's sentences about aromas, palate and finish; never write new text)
+- Ingredients (copy the ingredient list exactly)
+- Allergens one of: Casein|Chitosan|Egg Whites|Gelatin|Gluten|Isinglass|Lipid Transfer Proteins|Sulfites
+- Product Color (colour of the product as stated (not of another part))
+- Vintage Year
+EXAMPLES (other products):
+- line "heinemann-shop.com | Buy Baron Philippe de Rothschild, Mouton Cadet, Héritage, Bordeaux, A" -> Style: Dry
+- line "Amuse Bouche Winery Vin Perdu 2021 is a 64% Merlot, 32% Petit Verdot, 4% Petite Sirah wine" -> Ingredients: 64% Merlot, 32% Petit Verdot, 4% Petite 
+- line "Allergenkennzeichnung: enthält Sulfite" -> Allergens: Sulfites
+- line "heinemann-shop.com | Buy Baron Philippe de Rothschild, Mouton Cadet, Héritage, Bordeaux, A" -> Product Color: White
+SOURCES:
+[1] bestofwines.com | Vin Perdu Cabernet Sauvignon 2021 Amuse Bouche
+[2] Wine type: Red
+[3] Vintage: 2021
+[4] winecountryconnection.net | 2021 VIN PERDU NAPA VALLEY RED 2021 | Wine Country Connection
+[5] Winemaker: Heidi Barrett
+[6] 2021 VIN PERDU NAPA VALLEY RED The 2021 Vin Perdu Napa Valley Red Wine is a masterfully crafted blend that highlights the distinctive characteristics of premium vineyard components from Napa Valley.
+[7] This wine is designed to showcase the unique terroir of each vineyard while maximizing the vintage's potential, resulting in a wine of remarkable compl
+[8] amusebouchewine.com | Vin Perdu 2021 Napa Valley Red Wine by Heidi Barrett
+[9] The 2021 Vin Perdu Napa Valley Red Wine blend is crafted by esteemed winemaker Heidi Barrett, featuring one-of-a-kind flip lenticular label artwork.
+[10] vinous.com | Amuse Bouche Winery Vin Perdu 2021
+[11] Amuse Bouche Winery Vin Perdu 2021 is a 64% Merlot, 32% Petit Verdot, 4% Petite Sirah wine from California.
+[12] Read reviews, ratings, and tasting notes from Antonio Galloni for this wine on Vinous.
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "fields": {
+  "Style": {
+   "value": "",
+   "line": 0
+  },
+  "Tasting Notes": {
+   "value": "",
+   "line": 0
+  },
+  "Ingredients": {
+   "value": "",
+   "line": 0
+  },
+  "Allergens": {
+   "value": "",
+   "line": 0
+  },
+  "Product Color": {
+   "value": "",
+   "line": 0
+  },
+  "Vintage Year": {
+   "value": "2021",
+   "line": 3
+  }
+ }
+}
+===== CHECKED  0 of 6 field(s) used
+  Style = '' (line 0) -> empty (not stated)
+  Tasting Notes = '' (line 0) -> empty (not stated)
+  Ingredients = '' (line 0) -> empty (not stated)
+  Allergens = '' (line 0) -> empty (not stated)
+  Product Color = '' (line 0) -> empty (not stated)
+  Vintage Year = '2021' (line 3) -> NOT USED: '2021' is not an allowed value

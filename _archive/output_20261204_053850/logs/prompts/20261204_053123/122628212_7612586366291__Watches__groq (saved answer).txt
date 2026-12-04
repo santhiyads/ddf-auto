@@ -1,0 +1,142 @@
+===== PRODUCT  122628212 | 7612586366291 | OMEGA UA SPEEDMASTER CHR WHTDL/GRNBEZ 38MM 32420385002001 | template Watches
+===== MODEL    groq (saved answer) (openai/gpt-oss-120b) | 2026-12-04 05:31:23 | saved answer - no tokens
+===== PROMPT FILE data/template_prompts/Watches.py (PROMPT_VERSION 1)
+===== SYSTEM   You extract catalogue data and answer in JSON only.
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: OMEGA UA SPEEDMASTER CHR WHTDL/GRNBEZ 38MM 32420385002001
+FIELDS:
+- Dial Finish (dial texture/treatment (Sunray, Brushed, Mother-Of-Pearl, Textured) only if a source names it; hour markers and hands are not a finish)
+- Case Color (colour of the case as stated (not of another part))
+- Case Finish
+- Top Ring Material (material of the top ring as stated)
+- Top Ring Color (colour of the top ring as stated (not of another part))
+- Buckle Type one of: Ardillon Buckle|Deployment Buckle|Tang Buckle
+- Strap Size Value
+- Strap Finish
+- Strap Type one of: Aviator|Bund|Contrast Stitching|Double Ridge|Engineer|Jubilee|Link|Milanese|NASA|NATO|Oyster|Perlon|President|Rally|Shark Mesh|Tropic|Tropic/Rubber|Waffle|Zulu
+- Clasp Type one of: Deployment Clasp|Deployment Clasp with Safety|Hidden (Butterfly) Clasp|Jewelry Clasp|Push Button Deployment Clasp
+- Model Year
+- Shock Resistance (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Water Resistant (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Water Resistance Value
+- Water Proof (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Date Display one of: Annual Calendar|Big Date|Date Window|Day-Date|Equation of Time|None|Perpetual Calendar|Pointer Date|Subsidiary Dial|Triple Calendar
+- Other Complications one of: Alarm (Reveil)|Jump Hour|Minute Repeater|Moonphase|None|Power Reverse Indicator|The Tourbillon
+EXAMPLES (other products):
+- line "Case material finish: Brushed, Polished" -> Dial Finish: Brushed
+- line "Case color: Silver" -> Case Color: Silver
+- line "Case material finish: Brushed, Polished" -> Case Finish: Brushed, Polished
+- line "Strap width: 22 mm" -> Strap Size Value: 22
+SOURCES:
+[1] ethoswatches.com | Omega Speedmaster Automatic Watch | 324.20.38.50.02.001
+[2] material: Steel
+[3] model: 324.20.38.50.02.001
+[4] Features: Chronograph, Date, Small Seconds, Tachymeter
+[5] Case Size: 38 mm
+[6] Case Thickness: 14.75 mm
+[7] Case Shape: Round
+[8] Case Material: Steel
+[9] Glass Material: Sapphire Crystal
+[10] Strap Material: Steel, Moonshine Gold
+[11] Strap Colour: Silver & Yellow Gold
+[12] Clasp Type: Foldover Clasp
+[13] Buckle/Clasp Material: Steel
+[14] Water Resistance (M): 100
+[15] Display: Analog
+[16] Omega Speedmaster 38 - Buy Switzerland made watch in Round shape with Chronograph, Date, Small Seconds, Tachymeter features online/in-store at great price in India.
+[17] | 324.20.38.50.02.001
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "fields": {
+  "Dial Finish": {
+   "value": "",
+   "line": 0
+  },
+  "Case Color": {
+   "value": "",
+   "line": 0
+  },
+  "Case Finish": {
+   "value": "",
+   "line": 0
+  },
+  "Top Ring Material": {
+   "value": "",
+   "line": 0
+  },
+  "Top Ring Color": {
+   "value": "",
+   "line": 0
+  },
+  "Buckle Type": {
+   "value": "",
+   "line": 0
+  },
+  "Strap Size Value": {
+   "value": "",
+   "line": 0
+  },
+  "Strap Finish": {
+   "value": "",
+   "line": 0
+  },
+  "Strap Type": {
+   "value": "",
+   "line": 0
+  },
+  "Clasp Type": {
+   "value": "",
+   "line": 0
+  },
+  "Model Year": {
+   "value": "",
+   "line": 0
+  },
+  "Shock Resistance": {
+   "value": "",
+   "line": 0
+  },
+  "Water Resistant": {
+   "value": "Yes",
+   "line": 14
+  },
+  "Water Resistance Value": {
+   "value": "100 M",
+   "line": 14
+  },
+  "Water Proof": {
+   "value": "",
+   "line": 0
+  },
+  "Date Display": {
+   "value": "Date Window",
+   "line": 4
+  },
+  "Other Complications": {
+   "value": "None",
+   "line": 4
+  }
+ }
+}
+===== CHECKED  2 of 17 field(s) used
+  Dial Finish = '' (line 0) -> empty (not stated)
+  Case Color = '' (line 0) -> empty (not stated)
+  Case Finish = '' (line 0) -> empty (not stated)
+  Top Ring Material = '' (line 0) -> empty (not stated)
+  Top Ring Color = '' (line 0) -> empty (not stated)
+  Buckle Type = '' (line 0) -> empty (not stated)
+  Strap Size Value = '' (line 0) -> empty (not stated)
+  Strap Finish = '' (line 0) -> empty (not stated)
+  Strap Type = '' (line 0) -> empty (not stated)
+  Clasp Type = '' (line 0) -> empty (not stated)
+  Model Year = '' (line 0) -> empty (not stated)
+  Shock Resistance = '' (line 0) -> empty (not stated)
+  Water Resistant = 'Yes' (line 14) -> USED
+  Water Resistance Value = '100 M' (line 14) -> USED
+  Water Proof = '' (line 0) -> empty (not stated)
+  Date Display = 'Date Window' (line 4) -> NOT USED: the line is about 'Features', not Date Display
+  Other Complications = 'None' (line 4) -> NOT USED: the line is about 'Features', not Other Complications

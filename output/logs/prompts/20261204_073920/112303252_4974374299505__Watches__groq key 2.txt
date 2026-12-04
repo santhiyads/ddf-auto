@@ -1,0 +1,73 @@
+===== PRODUCT  112303252 | 4974374299505 | CITIZEN MQ ECO-DRIVE 30MM WHTDL SS BRC FE1220-89A | template Watches
+===== MODEL    groq key 2 (openai/gpt-oss-120b) | 2026-12-04 07:50:04 | 656 in + 153 out tokens
+===== PROMPT FILE data/template_prompts/Watches.py (PROMPT_VERSION 1)
+===== SYSTEM   You extract catalogue data and answer in JSON only.
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: CITIZEN MQ ECO-DRIVE 30MM WHTDL SS BRC FE1220-89A
+FIELDS:
+- country of origin (only if a source states where it is made ('Made in ...', 'Swiss Made'))
+- Watch Case one of: Asymmetrical|Carage|Oval|Rectangle|Round|Square|Tank|Tonneau (the case outline (Round, Rectangle, Square, Tonneau ...), only if a source names it)
+- Dial Finish (dial texture/treatment (Sunray, Brushed, Mother-Of-Pearl, Textured) only if a source names it; hour markers and hands are not a finish)
+- Strap Color (colour of the strap as stated (not of another part))
+- Model Year
+- Other Complications one of: Alarm (Reveil)|Jump Hour|Minute Repeater|Moonphase|None|Power Reverse Indicator|The Tourbillon
+- Dial Function one of: Analog|Chronograph|Digital
+EXAMPLES (other products):
+- line "Country of Origin: Japan" -> country of origin: Japan
+- line "Case Shape: Round" -> Watch Case: Round
+- line "With a compact design, a sparkling mother-of-pearl dial and delicately set Crystal stones," -> Dial Finish: Mother-Of-Pearl
+- line "Strap Colour: Silver" -> Strap Color: Silver
+SOURCES:
+[1] zegarek.net | Citizen FE1220-89A - Zegarek.net
+[2] Powyższy model został wyposażony w mechanizm typu solarnego.
+[3] To innowacyjne rozwiązanie technologiczne stosowane tylko przez wybrane marki zegarkowe.
+[4] Specjalne panele na taczy czerpią energię ze światła słonecznego lub sztucznego.
+[5] Energia ta zostaje następnie wykorzystana przez mechanizm do odmierzania czasu.
+[6] Ten model objęty jest dwuletnią gwaranc
+[7] jomashop.com | Citizen Eco-Drive White Dial Ladies Watch FE1220-89A
+[8] Shop for Eco-Drive White Dial Ladies Watch FE1220-89A by Citizen at JOMASHOP.
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "fields": {
+  "country of origin": {
+   "value": "",
+   "line": 0
+  },
+  "Watch Case": {
+   "value": "",
+   "line": 0
+  },
+  "Dial Finish": {
+   "value": "",
+   "line": 0
+  },
+  "Strap Color": {
+   "value": "",
+   "line": 0
+  },
+  "Model Year": {
+   "value": "",
+   "line": 0
+  },
+  "Other Complications": {
+   "value": "",
+   "line": 0
+  },
+  "Dial Function": {
+   "value": "",
+   "line": 0
+  }
+ }
+}
+===== CHECKED  0 of 7 field(s) used
+  country of origin = '' (line 0) -> empty (not stated)
+  Watch Case = '' (line 0) -> empty (not stated)
+  Dial Finish = '' (line 0) -> empty (not stated)
+  Strap Color = '' (line 0) -> empty (not stated)
+  Model Year = '' (line 0) -> empty (not stated)
+  Other Complications = '' (line 0) -> empty (not stated)
+  Dial Function = '' (line 0) -> empty (not stated)

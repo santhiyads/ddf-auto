@@ -1,0 +1,37 @@
+===== PRODUCT  122878197 | 4062037145914 | MONT BLANC RB GCH BRUCE LEE LE 1940 MOP 133431 | template Pens
+===== MODEL    groq key 1 (openai/gpt-oss-120b) | 2026-12-03 14:26:27 | 410 in + 129 out tokens
+===== PROMPT FILE data/template_prompts/Pens.py (PROMPT_VERSION 1)
+===== SYSTEM   You extract catalogue data and answer in JSON only.
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: MONT BLANC RB GCH BRUCE LEE LE 1940 MOP 133431
+FIELDS:
+- country of origin (only if a source states where it is made ('Made in ...', 'Swiss Made'))
+- Manufacturer Name (the maker named on the page)
+EXAMPLES (other products):
+- line "rivolishop.com | Montblanc The Origin Collection Classique Fountain Pen Green Resin  | Riv" -> Manufacturer Name: Montblanc
+SOURCES:
+[1] rivolishop.com | Montblanc Great Characters Homage to Bruce Lee Limited Edition 1940 Rollerball  | RivoliShop.com
+[2] A lean figure flies through the air, the soles of his feet pointing forwards like a drawn arrow.
+[3] It’s an image inextricably linked with the name Bruce Lee.
+[4] The actor, director, philosopher and martial arts legend set the standard which is still aspired to today.
+[5] Born in San Francisco in 1940, he grew up in Hong Kong and was from the very start the
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "fields": {
+  "country of origin": {
+   "value": "",
+   "line": 0
+  },
+  "Manufacturer Name": {
+   "value": "Montblanc",
+   "line": 1
+  }
+ }
+}
+===== CHECKED  1 of 2 field(s) used
+  country of origin = '' (line 0) -> empty (not stated)
+  Manufacturer Name = 'Montblanc' (line 1) -> USED

@@ -1,0 +1,206 @@
+===== PRODUCT  118773182 | 7611608325469 | TISSOT LA BALLADE BLUDL 30MM SSBRC T1562081135300 | template Watches
+===== MODEL    groq (saved answer) (openai/gpt-oss-120b) | 2026-12-04 02:27:50 | saved answer - no tokens
+===== PROMPT FILE data/template_prompts/Watches.py (PROMPT_VERSION 1)
+===== SYSTEM   You extract catalogue data and answer in JSON only.
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: TISSOT LA BALLADE BLUDL 30MM SSBRC T1562081135300
+FIELDS:
+- Dial Finish (dial texture/treatment (Sunray, Brushed, Mother-Of-Pearl, Textured) only if a source names it; hour markers and hands are not a finish)
+- Case Color (colour of the case as stated (not of another part))
+- Case Finish
+- Top Ring Material (material of the top ring as stated)
+- Top Ring Color (colour of the top ring as stated (not of another part))
+- Lifestyle one of: Activity Tracker|Casual|Dive|Dress|Fashion|Hybrid|Luxury|Smartwatch|Sports
+- Family / Platform
+- Buckle Type one of: Ardillon Buckle|Deployment Buckle|Tang Buckle
+- Strap Size Value
+- Strap Finish
+- Strap Type one of: Aviator|Bund|Contrast Stitching|Double Ridge|Engineer|Jubilee|Link|Milanese|NASA|NATO|Oyster|Perlon|President|Rally|Shark Mesh|Tropic|Tropic/Rubber|Waffle|Zulu
+- Clasp Type one of: Deployment Clasp|Deployment Clasp with Safety|Hidden (Butterfly) Clasp|Jewelry Clasp|Push Button Deployment Clasp
+- Model Year
+- Shock Resistance (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Water Resistant (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Water Resistance Value
+- Water Proof (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Alarm (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Date Display one of: Annual Calendar|Big Date|Date Window|Day-Date|Equation of Time|None|Perpetual Calendar|Pointer Date|Subsidiary Dial|Triple Calendar
+- Other Complications one of: Alarm (Reveil)|Jump Hour|Minute Repeater|Moonphase|None|Power Reverse Indicator|The Tourbillon
+- Dial Function one of: Analog|Chronograph|Digital
+- Time Zone one of: Dual Movement|Dual Time|GMT|World Time Zone
+- Other Feature
+EXAMPLES (other products):
+- line "Case material finish: Brushed, Polished" -> Dial Finish: Brushed
+- line "Case color: Silver" -> Case Color: Silver
+- line "Case material finish: Brushed, Polished" -> Case Finish: Brushed, Polished
+- line "Casio Edifice is a series from the Casio brand of watches designed for those who want a wa" -> Family / Platform: Edifice
+SOURCES:
+[1] fashbrands.com | Tissot Ballade Swiss Automatic Ice Blue Dial 30mm Men`s Watch T1562081135300 | Fash Brands
+[2] color: Dial: Ice Blue, Band: Grey / Silver, Bezel: Grey / Silver
+[3] model: Tissot Ballade
+[4] Bezel Color:: Grey / Silver
+[5] Band Color:: Grey / Silver
+[6] Dial Color:: Ice Blue
+[7] Case Size:: 30 mm
+[8] Band/Strap:: Bracelet
+[9] Case Thickness:: 10.98 mm
+[10] Caseback:: Exhibition
+[11] Features:: 12-Hour Dial Swiss Movement Water-Resistant interchangeable quick release bracelet butterfly clasp with push-buttons
+[12] Case Material:: 316L Stainless Steel
+[13] Water Resistance:: 10 bar (100 m / 330 ft)
+[14] Type:: Wristwatch
+[15] Band Material:: Stainless Steel
+[16] Display:: Analog
+[17] Handling time: Our handling time is 1-3 business days after the payment has been received.
+[18] Dial: Ice Blue, Band: Grey / Silver, Bezel: Grey / Silver
+[19] Dial: Ice Blue, Band: Grey / Silver, Bezel: Grey / Silver. Worldwide shipping & 30-day hassle-free returns.
+[20] Shop Tissot Ballade Swiss Automatic Ice Blue Dial 30mm Men`s Watch T1562081135300 at Fash Brands.
+[21] Tissot watch - Tissot Ballade - Ballade - T1562081135300 - Dial: Ice Blue, Band: Grey / Silver, Bezel: Grey / Silver.
+[22] Worldwide shipping & 30-day hassle-free returns.
+[23] christinejewellers.com | Tissot Ballade 30mm T1562081135300
+ – Christine Jewellers
+[24] Case length: 30.00 mm
+[25] Case width: 30.00 mm
+[26] Case thickness: 10.55 mm
+[27] Water resistance: 10 bar (100 m / 330 ft)
+[28] Case shape: Round
+[29] Case material: 316L stainless steel case
+[30] Case options: See-through caseback
+[31] Functions: Patented Nivachron balance spring
+[32] Dial color: Ice blue
+[33] Luminescent material: Super-LumiNova®
+[34] Strap reference: T605050923
+[35] Strap color: Grey
+[36] Buckle: Butterfly clasp with push-buttons, Interchangeable quick release bracelet
+[37] Buckle options: Interchangeable quick release bracelet
+[38] The Ballade COSC is an evolution of a model with deep roots in the Tissot collection — reintroduced in 2024 and now elevated with chronometer-certified performance.
+[39] At its core is the Powermatic 80 movement, officially recognized for its accuracy and reliability.
+[40] Its fluted bezel defines the watch’s identity, with finely cut ridges that add depth a
+[41] elitekicks.in | Tissot Ballade 30Mm T1562081135300
+ – Elite Kicks Co
+[42] At Elite Kicks, we curate 100% authentic sneakers and luxury products for those who appreciate originality, quality, and exclusivity.
+[43] From hyped releases and timeless classics to premium streetwear, watches, and fragrances, every piece we sell is carefully sourced, verified, and handled with care.
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "fields": {
+  "Dial Finish": {
+   "value": "",
+   "line": 0
+  },
+  "Case Color": {
+   "value": "",
+   "line": 0
+  },
+  "Case Finish": {
+   "value": "",
+   "line": 0
+  },
+  "Top Ring Material": {
+   "value": "",
+   "line": 0
+  },
+  "Top Ring Color": {
+   "value": "",
+   "line": 0
+  },
+  "Lifestyle": {
+   "value": "",
+   "line": 0
+  },
+  "Family / Platform": {
+   "value": "",
+   "line": 0
+  },
+  "Buckle Type": {
+   "value": "",
+   "line": 0
+  },
+  "Strap Size Value": {
+   "value": "",
+   "line": 0
+  },
+  "Strap Finish": {
+   "value": "",
+   "line": 0
+  },
+  "Strap Type": {
+   "value": "",
+   "line": 0
+  },
+  "Clasp Type": {
+   "value": "",
+   "line": 0
+  },
+  "Model Year": {
+   "value": "",
+   "line": 0
+  },
+  "Shock Resistance": {
+   "value": "",
+   "line": 0
+  },
+  "Water Resistant": {
+   "value": "Yes",
+   "line": 13
+  },
+  "Water Resistance Value": {
+   "value": "10 bar (100 m / 330 ft)",
+   "line": 13
+  },
+  "Water Proof": {
+   "value": "",
+   "line": 0
+  },
+  "Alarm": {
+   "value": "",
+   "line": 0
+  },
+  "Date Display": {
+   "value": "",
+   "line": 0
+  },
+  "Other Complications": {
+   "value": "",
+   "line": 0
+  },
+  "Dial Function": {
+   "value": "Analog",
+   "line": 16
+  },
+  "Time Zone": {
+   "value": "",
+   "line": 0
+  },
+  "Other Feature": {
+   "value": "Exhibition caseback",
+   "line": 10
+  }
+ }
+}
+===== CHECKED  1 of 23 field(s) used
+  Dial Finish = '' (line 0) -> empty (not stated)
+  Case Color = '' (line 0) -> empty (not stated)
+  Case Finish = '' (line 0) -> empty (not stated)
+  Top Ring Material = '' (line 0) -> empty (not stated)
+  Top Ring Color = '' (line 0) -> empty (not stated)
+  Lifestyle = '' (line 0) -> empty (not stated)
+  Family / Platform = '' (line 0) -> empty (not stated)
+  Buckle Type = '' (line 0) -> empty (not stated)
+  Strap Size Value = '' (line 0) -> empty (not stated)
+  Strap Finish = '' (line 0) -> empty (not stated)
+  Strap Type = '' (line 0) -> empty (not stated)
+  Clasp Type = '' (line 0) -> empty (not stated)
+  Model Year = '' (line 0) -> empty (not stated)
+  Shock Resistance = '' (line 0) -> empty (not stated)
+  Water Resistant = 'Yes' (line 13) -> USED
+  Water Resistance Value = '10 bar (100 m / 330 ft)' (line 13) -> NOT USED: '10 bar (100 m / 330 ft)' has no number with an allowed unit
+  Water Proof = '' (line 0) -> empty (not stated)
+  Alarm = '' (line 0) -> empty (not stated)
+  Date Display = '' (line 0) -> empty (not stated)
+  Other Complications = '' (line 0) -> empty (not stated)
+  Dial Function = 'Analog' (line 16) -> NOT USED: the line is about 'Display', not Dial Function
+  Time Zone = '' (line 0) -> empty (not stated)
+  Other Feature = 'Exhibition caseback' (line 10) -> NOT USED: the line is about 'Caseback', not Other Feature

@@ -1,0 +1,206 @@
+===== PRODUCT  118621999 | 4064092374261 | DIESEL MQ STINGER CHRONO GNDL 46MM SSBRC DZ4708 | template Watches
+===== MODEL    groq (saved answer) (openai/gpt-oss-120b) | 2026-12-04 02:27:45 | saved answer - no tokens
+===== PROMPT FILE data/template_prompts/Watches.py (PROMPT_VERSION 1)
+===== SYSTEM   You extract catalogue data and answer in JSON only.
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: DIESEL MQ STINGER CHRONO GNDL 46MM SSBRC DZ4708
+FIELDS:
+- Product Marketing (copy 2-4 sentences of the source's own product description; never write new text)
+- Watch Case one of: Asymmetrical|Carage|Oval|Rectangle|Round|Square|Tank|Tonneau (the case outline (Round, Rectangle, Square, Tonneau ...), only if a source names it)
+- Case Color (colour of the case as stated (not of another part))
+- Case Thickness Value
+- Case Finish
+- Top Ring Material (material of the top ring as stated)
+- Top Ring Color (colour of the top ring as stated (not of another part))
+- Lifestyle one of: Activity Tracker|Casual|Dive|Dress|Fashion|Hybrid|Luxury|Smartwatch|Sports
+- Family / Platform
+- Lug Width Value
+- Buckle Type one of: Ardillon Buckle|Deployment Buckle|Tang Buckle
+- Strap Size Value
+- Strap Finish
+- Strap Type one of: Aviator|Bund|Contrast Stitching|Double Ridge|Engineer|Jubilee|Link|Milanese|NASA|NATO|Oyster|Perlon|President|Rally|Shark Mesh|Tropic|Tropic/Rubber|Waffle|Zulu
+- Clasp Type one of: Deployment Clasp|Deployment Clasp with Safety|Hidden (Butterfly) Clasp|Jewelry Clasp|Push Button Deployment Clasp
+- Model Year
+- Shock Resistance (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Water Resistant (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Water Resistance Value
+- Water Proof (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Alarm (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Date Display one of: Annual Calendar|Big Date|Date Window|Day-Date|Equation of Time|None|Perpetual Calendar|Pointer Date|Subsidiary Dial|Triple Calendar
+- Other Complications one of: Alarm (Reveil)|Jump Hour|Minute Repeater|Moonphase|None|Power Reverse Indicator|The Tourbillon
+- Dial Function one of: Analog|Chronograph|Digital
+- Time Zone one of: Dual Movement|Dual Time|GMT|World Time Zone
+- Other Feature
+EXAMPLES (other products):
+- line "Watch Shape:: Round" -> Watch Case: Round
+- line "Case color: Silver" -> Case Color: Silver
+- line "Case Thickness:: 10.98 mm" -> Case Thickness Value: 10.98
+- line "Case material finish: Brushed, Polished" -> Case Finish: Brushed, Polished
+SOURCES:
+[1] amazon.es | Diesel Stinger Hombre Reloj de 46MM de Acero Inoxidable Color Gris Oscuro, DZ4708 : Amazon.es: Fashi
+[2] Display: Analógico
+[3] Watch Movement Type: Cuarzo
+[4] Special Features: Cronógrafo
+[5] Strap Type: Metal Strap
+[6] Water Resistance Depth: 50 Metres
+[7] Sport Type: Natación
+[8] Clasp Type: Double Press Deployant Buckle
+[9] Water Resistance Level: Water Resistant
+[10] Item Shape: Redondo
+[11] Band Colour: Gris
+[12] Dial Color: Gray
+[13] Model Name: Stinger
+[14] Model Number: DZ4708
+[15] Model Series: Stinger
+[16] Item Type Name: Watch
+[17] Band Material Type: Acero inoxidable
+[18] Case Material Type: Acero inoxidable
+[19] Case Diameter: 46 Millimetres
+[20] Band Width: 24 Millimetres
+[21] Case Thickness: 11 Millimetres
+[22] Warranty Type: Limited
+[23] Product warranty: For warranty information about this product, please click here
+[24] Diesel Stinger Hombre Reloj de 46MM de Acero Inoxidable Color Gris Oscuro, DZ4708 : Amazon.es: Fashion
+[25] myer.com.au | Diesel Stinger Chronograph Watch DZ4708 in Grey | MYER
+[26] color: Gun-Metal
+[27] Colour: Gun-Metal
+[28] Diesels 46mm Stinger Watch features a gray sunray dial, chronograph movement, and a gunmetal stainless steel bracelet.
+[29] Features: Strap Colour: Gun-Metal Dial Colour : Gray Water Resistant: 5 ATM
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "Product Marketing": {
+  "value": "Diesels 46mm Stinger Watch features a gray sunray dial, chronograph movement, and a gunmetal stainless steel bracelet.",
+  "line": 28
+ },
+ "Watch Case": {
+  "value": "Round",
+  "line": 10
+ },
+ "Case Color": {
+  "value": "Gun-Metal",
+  "line": 26
+ },
+ "Case Thickness Value": {
+  "value": "11 Millimetres",
+  "line": 21
+ },
+ "Case Finish": {
+  "value": "",
+  "line": 0
+ },
+ "Top Ring Material": {
+  "value": "",
+  "line": 0
+ },
+ "Top Ring Color": {
+  "value": "",
+  "line": 0
+ },
+ "Lifestyle": {
+  "value": "Dive",
+  "line": 7
+ },
+ "Family / Platform": {
+  "value": "",
+  "line": 0
+ },
+ "Lug Width Value": {
+  "value": "",
+  "line": 0
+ },
+ "Buckle Type": {
+  "value": "",
+  "line": 0
+ },
+ "Strap Size Value": {
+  "value": "24 Millimetres",
+  "line": 20
+ },
+ "Strap Finish": {
+  "value": "",
+  "line": 0
+ },
+ "Strap Type": {
+  "value": "",
+  "line": 0
+ },
+ "Clasp Type": {
+  "value": "Deployment Clasp",
+  "line": 8
+ },
+ "Model Year": {
+  "value": "",
+  "line": 0
+ },
+ "Shock Resistance": {
+  "value": "",
+  "line": 0
+ },
+ "Water Resistant": {
+  "value": "Yes",
+  "line": 9
+ },
+ "Water Resistance Value": {
+  "value": "50 Metres",
+  "line": 6
+ },
+ "Water Proof": {
+  "value": "",
+  "line": 0
+ },
+ "Alarm": {
+  "value": "",
+  "line": 0
+ },
+ "Date Display": {
+  "value": "",
+  "line": 0
+ },
+ "Other Complications": {
+  "value": "",
+  "line": 0
+ },
+ "Dial Function": {
+  "value": "Chronograph",
+  "line": 4
+ },
+ "Time Zone": {
+  "value": "",
+  "line": 0
+ },
+ "Other Feature": {
+  "value": "",
+  "line": 0
+ }
+}
+===== CHECKED  0 of 26 field(s) used
+  Product Marketing = 'None' (line -) -> empty (not stated)
+  Watch Case = 'None' (line -) -> empty (not stated)
+  Case Color = 'None' (line -) -> empty (not stated)
+  Case Thickness Value = 'None' (line -) -> empty (not stated)
+  Case Finish = 'None' (line -) -> empty (not stated)
+  Top Ring Material = 'None' (line -) -> empty (not stated)
+  Top Ring Color = 'None' (line -) -> empty (not stated)
+  Lifestyle = 'None' (line -) -> empty (not stated)
+  Family / Platform = 'None' (line -) -> empty (not stated)
+  Lug Width Value = 'None' (line -) -> empty (not stated)
+  Buckle Type = 'None' (line -) -> empty (not stated)
+  Strap Size Value = 'None' (line -) -> empty (not stated)
+  Strap Finish = 'None' (line -) -> empty (not stated)
+  Strap Type = 'None' (line -) -> empty (not stated)
+  Clasp Type = 'None' (line -) -> empty (not stated)
+  Model Year = 'None' (line -) -> empty (not stated)
+  Shock Resistance = 'None' (line -) -> empty (not stated)
+  Water Resistant = 'None' (line -) -> empty (not stated)
+  Water Resistance Value = 'None' (line -) -> empty (not stated)
+  Water Proof = 'None' (line -) -> empty (not stated)
+  Alarm = 'None' (line -) -> empty (not stated)
+  Date Display = 'None' (line -) -> empty (not stated)
+  Other Complications = 'None' (line -) -> empty (not stated)
+  Dial Function = 'None' (line -) -> empty (not stated)
+  Time Zone = 'None' (line -) -> empty (not stated)
+  Other Feature = 'None' (line -) -> empty (not stated)

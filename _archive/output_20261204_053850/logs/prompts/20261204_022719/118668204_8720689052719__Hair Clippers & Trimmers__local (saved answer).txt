@@ -1,0 +1,32 @@
+===== PRODUCT  118668204 | 8720689052719 | PHILIPS BRL138 - 6000 SERIES LADY SHAVER CORDLESS SHAVER WET & DRY | template Hair Clippers & Trimmers
+===== MODEL    local (saved answer) (qwen2.5vl:3b) | 2026-12-04 02:27:49 | saved answer - no tokens
+===== PROMPT FILE data/template_prompts/Hair Clippers & Trimmers.py (PROMPT_VERSION 1)
+===== SYSTEM   -
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: PHILIPS BRL138 - 6000 SERIES LADY SHAVER CORDLESS SHAVER WET & DRY
+FIELDS:
+- country of origin (only if a source states where it is made ('Made in ...', 'Swiss Made'))
+SOURCES:
+[1] waheteter.com | ماكينة حلاقة وتشذيب للاستخدام الرطب والجاف BRL138/00 من فيليبس - واحة عطر
+[2] ماكينة إزالة الشعر Philips BRL138/00 من فيليبس هي واحدة من الخيارات العملية والمميزة للعناية الشخصية للمرأة، وتنتمي إلى Lady Shaver Series 6000، وقد صُممت لتوفير تجربة حلاقة ناعمة ومريحة لمختلف مناطق الجسم.
+[3] تجمع الماكينة بين التصميم العملي وسهولة الاستخدام وتقنية الحلاقة اللطيفة على البشرة، مع إمكانية استخدامها على البشرة الجافة أو الرطبة وحتى أثنا
+[4] gulfelectronics.ae | Philips BRL138/00 - Series 6000 Cordless Wet & Dry Shaver
+[5] Effortless, Gentle Shaving Enjoy a quick, comfortable shave that trims hair down to just 0.2 mm.
+[6] Perfect for busy lifestyles, it delivers smooth, skin-friendly results without the hassle.
+[7] Dermatologically tested for your peace of mind.
+[8] Key Features: • Gentle & precise: removes hair as short as 0.2 mm • 3-blade system for fast, efficient shaving • D
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "fields": {
+  "country of origin": {
+   "value": "",
+   "line": 0
+  }
+ }
+}
+===== CHECKED  0 of 1 field(s) used
+  country of origin = '' (line 0) -> empty (not stated)

@@ -1,0 +1,63 @@
+===== PRODUCT  114469848 | 716170285313 | B BROWN WEIGHTLESS SKIN FOUNDATION - HONEY EW7105 | template Foundations & Concealers
+===== MODEL    local (saved answer) (qwen2.5vl:3b) | 2026-12-04 02:27:51 | saved answer - no tokens
+===== PROMPT FILE data/template_prompts/Foundations & Concealers.py (PROMPT_VERSION 1)
+===== SYSTEM   -
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: B BROWN WEIGHTLESS SKIN FOUNDATION - HONEY EW7105
+FIELDS:
+- country of origin (only if a source states where it is made ('Made in ...', 'Swiss Made'))
+- Size Value
+- Skin Type one of: Combination|Dry|Normal|Oily|Sensitive
+- How to Apply
+EXAMPLES (other products):
+- line "Burberry Beautyのリキッドファンデーション, ベースメイク「バーバリー ビヨンド ウェア パーフェクティング マット / 40 LIGHT NEUTRAL / 30m" -> Size Value: 30
+SOURCES:
+[1] bluemercury.com | Bobbi Brown Weightless Skin Foundation SPF 15
+– Bobbi Brown
+
+       – bluemercury
+[2] Shop Bobbi Brown Weightless Skin Foundation SPF 15 on Bluemercury.
+[3] Delivers 24-hour moisture and 24-hour wear, controls oil all day, and minimizes the look of pores.
+[4] Enjoy free samples with all orders.
+[5] beautyqueensupply.com | Weightless Skin Foundation Spf 15 - W-064 Honey By Bobbi Brown For Women - 1 Oz Foundation
+[6] Weightless Skin Foundation Spf 15 - W-064 Honey By Bobbi Brown For Women - 1 Oz Foundation in Foundation category at Beauty Queen Supply online store
+[7] amazon.co.uk | Weightless Skin Foundation SPF 15 - W-064 Honey by Bobbi Brown for Women - 1 oz Foundation : Amazon.
+[8] Item form: Cream
+[9] Skin type: All
+[10] Recommended uses for product: evening out skin tone, concealing blemishes or discoloration, lightweight/sheer coverage
+[11] Material Type Free: Oil Free, Fragrance Free, Silicone Free
+[12] Package information: Bottle
+[13] Skin tone: Medium
+[14] Container Type: Bottle
+[15] Finish Type: Matte
+[16] Weightless Skin Foundation SPF 15 - W-064 Honey by Bobbi Brown for Women - 1 oz Foundation : Amazon.co.uk: Beauty
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "fields": {
+  "country of origin": {
+   "value": "",
+   "line": 0
+  },
+  "Size Value": {
+   "value": "1 oz",
+   "line": 10
+  },
+  "Skin Type": {
+   "value": "Normal",
+   "line": 9
+  },
+  "How to Apply": {
+   "value": "evening out skin tone, concealing blemishes or discoloration, lightweight/sheer coverage",
+   "line": 10
+  }
+ }
+}
+===== CHECKED  0 of 4 field(s) used
+  country of origin = '' (line 0) -> empty (not stated)
+  Size Value = '1 oz' (line 10) -> NOT USED: the line is about 'Recommended uses for product', not Size Value
+  Skin Type = 'Normal' (line 9) -> NOT USED: the quote does not say 'Normal'
+  How to Apply = 'evening out skin tone, concealing blemishes or discoloration, lightweight/sheer ' (line 10) -> NOT USED: the line is about 'Recommended uses for product', not How to Apply

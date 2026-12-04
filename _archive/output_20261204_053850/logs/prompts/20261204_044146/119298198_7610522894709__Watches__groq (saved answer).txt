@@ -1,0 +1,203 @@
+===== PRODUCT  119298198 | 7610522894709 | FLIK FLAK KQ STAGE STAR FPSP077 | template Watches
+===== MODEL    groq (saved answer) (openai/gpt-oss-120b) | 2026-12-04 04:43:00 | saved answer - no tokens
+===== PROMPT FILE data/template_prompts/Watches.py (PROMPT_VERSION 1)
+===== SYSTEM   You extract catalogue data and answer in JSON only.
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: FLIK FLAK KQ STAGE STAR FPSP077
+FIELDS:
+- country of origin (only if a source states where it is made ('Made in ...', 'Swiss Made'))
+- Gender one of: Children|Men's|Unisex|Women's (who it is for, as stated (men / women / unisex / children))
+- Watch Case one of: Asymmetrical|Carage|Oval|Rectangle|Round|Square|Tank|Tonneau (the case outline (Round, Rectangle, Square, Tonneau ...), only if a source names it)
+- Dial Finish (dial texture/treatment (Sunray, Brushed, Mother-Of-Pearl, Textured) only if a source names it; hour markers and hands are not a finish)
+- Case Material one of: Ceramic|Diamond-like Carbon (DLC)|Gold|Gold Plate|PVD|Platinum|Stainless Steel|Steel|Tantalum|Titanium|Tungsten Carbide (material of the case as stated)
+- Case Thickness Value
+- Case Finish
+- Top Ring Material (material of the top ring as stated)
+- Top Ring Color (colour of the top ring as stated (not of another part))
+- Lifestyle one of: Activity Tracker|Casual|Dive|Dress|Fashion|Hybrid|Luxury|Smartwatch|Sports
+- Family / Platform
+- Lug Width Value
+- Buckle Type one of: Ardillon Buckle|Deployment Buckle|Tang Buckle
+- Strap Size Value
+- Strap Finish
+- Strap Type one of: Aviator|Bund|Contrast Stitching|Double Ridge|Engineer|Jubilee|Link|Milanese|NASA|NATO|Oyster|Perlon|President|Rally|Shark Mesh|Tropic|Tropic/Rubber|Waffle|Zulu
+- Clasp Type one of: Deployment Clasp|Deployment Clasp with Safety|Hidden (Butterfly) Clasp|Jewelry Clasp|Push Button Deployment Clasp
+- Model Year
+- Shock Resistance (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Water Resistant (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Water Proof (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Alarm (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Date Display one of: Annual Calendar|Big Date|Date Window|Day-Date|Equation of Time|None|Perpetual Calendar|Pointer Date|Subsidiary Dial|Triple Calendar
+- Other Complications one of: Alarm (Reveil)|Jump Hour|Minute Repeater|Moonphase|None|Power Reverse Indicator|The Tourbillon
+- Dial Function one of: Analog|Chronograph|Digital
+- Time Zone one of: Dual Movement|Dual Time|GMT|World Time Zone
+- Other Feature
+EXAMPLES (other products):
+- line "Country of Origin:: Switzerland" -> country of origin: Switzerland
+- line "Watch Shape:: Round" -> Watch Case: Round
+- line "Case material finish: Brushed, Polished" -> Dial Finish: Brushed
+- line "Case Material: 316L Stainless Steel & PVD Coating" -> Case Material: Stainless Steel
+SOURCES:
+[1] hollinsandhollinshead.com | Flik Flak Stage Star Kids Watch FPSP077 | H&H Jewellers Cheshire– Hollins and Hollinshead
+[2] Gender: Boys
+[3] Display: Analogue
+[4] Dial Colour: Black
+[5] Case Material: Bio-Sourced Plastic
+[6] Case Colour: Black
+[7] Case Width: 33 mm
+[8] Case Depth: 8mm
+[9] Strap Type: 2 Piece Strap
+[10] Strap Material: Fabric
+[11] Strap Colour: Black
+[12] Water Resistance: 30m
+[13] Glass Type: Acrylic
+[14] Crown Type: 1 Click Crown
+[15] Case Back Type: Sealed Case
+[16] Strap Width: 16mm
+[17] Flik Flak Stage Star Kids Watch FPSP077Rock the stage with the STAGE STAR kids' watch!
+[18] A dazzling educational gift that helps future stars learn to tell the time in style.Specifications BrandFlik FlakMPNFPSP077EAN7610522894709GenderBoys CollectionClassroom CreationsWarrantyOfficial 2 Year Flik Flak WarrantyPackagingOfficial Flik Flak Watch Packagin
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "fields": {
+  "country of origin": {
+   "value": "",
+   "line": 0
+  },
+  "Gender": {
+   "value": "Children",
+   "line": 2
+  },
+  "Watch Case": {
+   "value": "",
+   "line": 0
+  },
+  "Dial Finish": {
+   "value": "",
+   "line": 0
+  },
+  "Case Material": {
+   "value": "",
+   "line": 0
+  },
+  "Case Thickness Value": {
+   "value": "8mm",
+   "line": 8
+  },
+  "Case Finish": {
+   "value": "",
+   "line": 0
+  },
+  "Top Ring Material": {
+   "value": "",
+   "line": 0
+  },
+  "Top Ring Color": {
+   "value": "",
+   "line": 0
+  },
+  "Lifestyle": {
+   "value": "",
+   "line": 0
+  },
+  "Family / Platform": {
+   "value": "",
+   "line": 0
+  },
+  "Lug Width Value": {
+   "value": "",
+   "line": 0
+  },
+  "Buckle Type": {
+   "value": "",
+   "line": 0
+  },
+  "Strap Size Value": {
+   "value": "16mm",
+   "line": 16
+  },
+  "Strap Finish": {
+   "value": "",
+   "line": 0
+  },
+  "Strap Type": {
+   "value": "",
+   "line": 0
+  },
+  "Clasp Type": {
+   "value": "",
+   "line": 0
+  },
+  "Model Year": {
+   "value": "",
+   "line": 0
+  },
+  "Shock Resistance": {
+   "value": "",
+   "line": 0
+  },
+  "Water Resistant": {
+   "value": "Yes",
+   "line": 12
+  },
+  "Water Proof": {
+   "value": "",
+   "line": 0
+  },
+  "Alarm": {
+   "value": "",
+   "line": 0
+  },
+  "Date Display": {
+   "value": "",
+   "line": 0
+  },
+  "Other Complications": {
+   "value": "",
+   "line": 0
+  },
+  "Dial Function": {
+   "value": "Analog",
+   "line": 3
+  },
+  "Time Zone": {
+   "value": "",
+   "line": 0
+  },
+  "Other Feature": {
+   "value": "",
+   "line": 0
+  }
+ }
+}
+===== CHECKED  3 of 27 field(s) used
+  country of origin = '' (line 0) -> empty (not stated)
+  Gender = 'Children' (line 2) -> NOT USED: the quote does not say 'Children'
+  Watch Case = '' (line 0) -> empty (not stated)
+  Dial Finish = '' (line 0) -> empty (not stated)
+  Case Material = '' (line 0) -> empty (not stated)
+  Case Thickness Value = '8mm' (line 8) -> USED
+  Case Finish = '' (line 0) -> empty (not stated)
+  Top Ring Material = '' (line 0) -> empty (not stated)
+  Top Ring Color = '' (line 0) -> empty (not stated)
+  Lifestyle = '' (line 0) -> empty (not stated)
+  Family / Platform = '' (line 0) -> empty (not stated)
+  Lug Width Value = '' (line 0) -> empty (not stated)
+  Buckle Type = '' (line 0) -> empty (not stated)
+  Strap Size Value = '16mm' (line 16) -> USED
+  Strap Finish = '' (line 0) -> empty (not stated)
+  Strap Type = '' (line 0) -> empty (not stated)
+  Clasp Type = '' (line 0) -> empty (not stated)
+  Model Year = '' (line 0) -> empty (not stated)
+  Shock Resistance = '' (line 0) -> empty (not stated)
+  Water Resistant = 'Yes' (line 12) -> USED
+  Water Proof = '' (line 0) -> empty (not stated)
+  Alarm = '' (line 0) -> empty (not stated)
+  Date Display = '' (line 0) -> empty (not stated)
+  Other Complications = '' (line 0) -> empty (not stated)
+  Dial Function = 'Analog' (line 3) -> NOT USED: the line is about 'Display', not Dial Function
+  Time Zone = '' (line 0) -> empty (not stated)
+  Other Feature = '' (line 0) -> empty (not stated)

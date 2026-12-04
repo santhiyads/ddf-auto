@@ -1,0 +1,137 @@
+===== PRODUCT  110515340 | 4974374261861 | CITIZEN LQ AQ MID EU6062-50D | template Watches
+===== MODEL    groq (saved answer) (openai/gpt-oss-120b) | 2026-12-04 07:19:16 | saved answer - no tokens
+===== PROMPT FILE data/template_prompts/Watches.py (PROMPT_VERSION 1)
+===== SYSTEM   You extract catalogue data and answer in JSON only.
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: CITIZEN LQ AQ MID EU6062-50D
+FIELDS:
+- country of origin (only if a source states where it is made ('Made in ...', 'Swiss Made'))
+- Watch Case one of: Asymmetrical|Carage|Oval|Rectangle|Round|Square|Tank|Tonneau (the case outline (Round, Rectangle, Square, Tonneau ...), only if a source names it)
+- Case Size Value (case diameter in millimetres; not thickness, not lug width)
+- Dial Color (colour of the dial as stated (not of another part))
+- Dial Finish (dial texture/treatment (Sunray, Brushed, Mother-Of-Pearl, Textured) only if a source names it; hour markers and hands are not a finish)
+- Strap Color (colour of the strap as stated (not of another part))
+- Strap Material (the strap/bracelet material, e.g. Stainless Steel, Leather, Rubber, Silicone)
+- Case Color (colour of the case as stated (not of another part))
+- Case Material one of: Ceramic|Diamond-like Carbon (DLC)|Gold|Gold Plate|PVD|Platinum|Stainless Steel|Steel|Tantalum|Titanium|Tungsten Carbide (material of the case as stated)
+- Case Thickness Value
+- Case Finish
+- Strap Size Value
+- Water Resistant (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Water Resistance Value
+- Water Proof (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Other Complications one of: Alarm (Reveil)|Jump Hour|Minute Repeater|Moonphase|None|Power Reverse Indicator|The Tourbillon
+- Dial Function one of: Analog|Chronograph|Digital
+- Time Zone one of: Dual Movement|Dual Time|GMT|World Time Zone
+EXAMPLES (other products):
+- line "Country of Origin: Japan" -> country of origin: Japan
+- line "Case Shape: Round" -> Watch Case: Round
+- line "Case Size: 38-39mm" -> Case Size Value: 39
+- line "Dial Color: Silver" -> Dial Color: Silver
+SOURCES:
+[1] christies.co.nz | Citizen Watches EU6062-50D Watches NZ | Christies Jewellery & Watches
+[2] water-resist: 50 Metres
+[3] A stunning combination of Swarovski crystals and a Mother of Pearl Dial with a gold case makes this a very elegant new addition to the Citizen range Afterpay – Split your purchase into four instalments – Pay for your purchase over four instalments, due every two weeks.
+[4] You’ll pay your first instalment at the time of […]
+[5] walmart.com | Citizen, Women's Watch, Pearl Mother of Pearl, 26 mm, Gold - Walmart.com
+[6] Enjoy elegant style with this gold stainless steel Citizen women's watch featuring a mother of pearl dial and Swarovski crystal bezel, measuring 26 mm in size.
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "fields": {
+  "country of origin": {
+   "value": "",
+   "line": 0
+  },
+  "Watch Case": {
+   "value": "",
+   "line": 0
+  },
+  "Case Size Value": {
+   "value": "26",
+   "line": 5
+  },
+  "Dial Color": {
+   "value": "Mother of Pearl",
+   "line": 5
+  },
+  "Dial Finish": {
+   "value": "",
+   "line": 0
+  },
+  "Strap Color": {
+   "value": "",
+   "line": 0
+  },
+  "Strap Material": {
+   "value": "",
+   "line": 0
+  },
+  "Case Color": {
+   "value": "Gold",
+   "line": 5
+  },
+  "Case Material": {
+   "value": "Stainless Steel",
+   "line": 5
+  },
+  "Case Thickness Value": {
+   "value": "",
+   "line": 0
+  },
+  "Case Finish": {
+   "value": "",
+   "line": 0
+  },
+  "Strap Size Value": {
+   "value": "",
+   "line": 0
+  },
+  "Water Resistant": {
+   "value": "Yes",
+   "line": 2
+  },
+  "Water Resistance Value": {
+   "value": "50 Metres",
+   "line": 2
+  },
+  "Water Proof": {
+   "value": "",
+   "line": 0
+  },
+  "Other Complications": {
+   "value": "None",
+   "line": 0
+  },
+  "Dial Function": {
+   "value": "Analog",
+   "line": 0
+  },
+  "Time Zone": {
+   "value": "",
+   "line": 0
+  }
+ }
+}
+===== CHECKED  4 of 18 field(s) used
+  country of origin = '' (line 0) -> empty (not stated)
+  Watch Case = '' (line 0) -> empty (not stated)
+  Case Size Value = '26' (line 5) -> USED
+  Dial Color = 'Mother of Pearl' (line 5) -> USED
+  Dial Finish = '' (line 0) -> empty (not stated)
+  Strap Color = '' (line 0) -> empty (not stated)
+  Strap Material = '' (line 0) -> empty (not stated)
+  Case Color = 'Gold' (line 5) -> USED
+  Case Material = 'Stainless Steel' (line 5) -> NOT USED: the quote does not say 'Stainless Steel'
+  Case Thickness Value = '' (line 0) -> empty (not stated)
+  Case Finish = '' (line 0) -> empty (not stated)
+  Strap Size Value = '' (line 0) -> empty (not stated)
+  Water Resistant = 'Yes' (line 2) -> USED
+  Water Resistance Value = '50 Metres' (line 2) -> NOT USED: '50 Metres' has no number with an allowed unit
+  Water Proof = '' (line 0) -> empty (not stated)
+  Other Complications = 'None' (line 0) -> NOT USED: quote not found in the sources
+  Dial Function = 'Analog' (line 0) -> NOT USED: quote not found in the sources
+  Time Zone = '' (line 0) -> empty (not stated)

@@ -1,0 +1,71 @@
+===== PRODUCT  118244129 | 5030202226293 | BUCKLEY TWO-TONE PAVE DOUBLE HOOP EARRINGS E2365 | template Earrings
+===== MODEL    groq (saved answer) (openai/gpt-oss-120b) | 2026-12-04 04:43:23 | saved answer - no tokens
+===== PROMPT FILE data/template_prompts/Earrings.py (PROMPT_VERSION 1)
+===== SYSTEM   You extract catalogue data and answer in JSON only.
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: BUCKLEY TWO-TONE PAVE DOUBLE HOOP EARRINGS E2365
+FIELDS:
+- country of origin (only if a source states where it is made ('Made in ...', 'Swiss Made'))
+- Gender one of: Men|Unisex|Women (who it is for, as stated (men / women / unisex / children))
+- Occasions one of: Anniversary|Baptism|Bar Mitzvah|Birthday|Christening|Christmas|Engagement|Fathers Day|Graduation|Hanukkah|Holiday|Kwanzaa|Mothers Day|Promise Ring|Valentines Day|Wedding
+- Color (the product's colour as stated)
+- Regional Style one of: African Style|Asian Style|Egyptian Style|European Style|Indian Style|Native American Style|Southwestern Style
+- Stone Color (colour of the stone as stated (not of another part))
+- Pearl Minimum Color (colour of the pearl minimum as stated (not of another part))
+EXAMPLES (other products):
+- line "parigallery.com | Buckley London Two Tone Pave Double Hoop Earrings Gold + Rhodium - Paris" -> Color: Gold + Rhodium
+- line "Color:: Clear" -> Stone Color: Clear
+SOURCES:
+[1] parigallery.com | Buckley London Two Tone Pave Double Hoop Earrings Gold + Rhodium - Paris Gallery Qatar
+[2] Elevate your style with the Buckley London Two-Tone Pave Double Hoop Earrings, a sophisticated accessory that effortlessly combines modern design with sparkling elegance.
+[3] These earrings feature a smaller hoop gracefully embracing a larger one, creating a dynamic layered effect that catches the eye.
+[4] The larger hoop is adorned with dazzling cubic zir
+[5] buckleylondon.com | Two – Tone Pavé Double Hoop Earrings | Buckley London
+[6] Two – Tone Pavé Double Hoop Earrings is a versatile earrings designed for everyday wear and easy styling.
+[7] It combines rhodium and gold-tone finish.
+[8] Wear it alone or combine it with other pieces from the collection.
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "fields": {
+  "country of origin": {
+   "value": "",
+   "line": 0
+  },
+  "Gender": {
+   "value": "",
+   "line": 0
+  },
+  "Occasions": {
+   "value": "",
+   "line": 0
+  },
+  "Color": {
+   "value": "Gold + Rhodium",
+   "line": 1
+  },
+  "Regional Style": {
+   "value": "",
+   "line": 0
+  },
+  "Stone Color": {
+   "value": "",
+   "line": 0
+  },
+  "Pearl Minimum Color": {
+   "value": "",
+   "line": 0
+  }
+ }
+}
+===== CHECKED  1 of 7 field(s) used
+  country of origin = '' (line 0) -> empty (not stated)
+  Gender = '' (line 0) -> empty (not stated)
+  Occasions = '' (line 0) -> empty (not stated)
+  Color = 'Gold + Rhodium' (line 1) -> USED
+  Regional Style = '' (line 0) -> empty (not stated)
+  Stone Color = '' (line 0) -> empty (not stated)
+  Pearl Minimum Color = '' (line 0) -> empty (not stated)

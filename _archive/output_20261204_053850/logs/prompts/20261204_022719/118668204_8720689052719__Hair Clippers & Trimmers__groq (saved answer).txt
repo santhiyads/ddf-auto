@@ -1,0 +1,156 @@
+===== PRODUCT  118668204 | 8720689052719 | PHILIPS BRL138 - 6000 SERIES LADY SHAVER CORDLESS SHAVER WET & DRY | template Hair Clippers & Trimmers
+===== MODEL    groq (saved answer) (openai/gpt-oss-120b) | 2026-12-04 02:27:49 | saved answer - no tokens
+===== PROMPT FILE data/template_prompts/Hair Clippers & Trimmers.py (PROMPT_VERSION 1)
+===== SYSTEM   You extract catalogue data and answer in JSON only.
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: PHILIPS BRL138 - 6000 SERIES LADY SHAVER CORDLESS SHAVER WET & DRY
+FIELDS:
+- country of origin (only if a source states where it is made ('Made in ...', 'Swiss Made'))
+- Manufacturer Name (the maker named on the page)
+- Product Marketing (copy 2-4 sentences of the source's own product description; never write new text)
+- Shaving System
+- Contour-following
+- Finishing
+- Color (the product's colour as stated)
+- Handle
+- Automatic Voltage
+- Battery Type
+- Max Power Consumption
+- Stand-by Power
+- Display
+- Charging
+- Cleaning
+- Shaving Time Value
+- Charging Time Value
+- Width Value
+- Lenght Value
+- Height Value
+- Weight Value (product weight number as stated (not shipping weight))
+SOURCES:
+[1] waheteter.com | ماكينة حلاقة وتشذيب للاستخدام الرطب والجاف BRL138/00 من فيليبس - واحة عطر
+[2] ماكينة إزالة الشعر Philips BRL138/00 من فيليبس هي واحدة من الخيارات العملية والمميزة للعناية الشخصية للمرأة، وتنتمي إلى Lady Shaver Series 6000، وقد صُممت لتوفير تجربة حلاقة ناعمة ومريحة لمختلف مناطق الجسم.
+[3] تجمع الماكينة بين التصميم العملي وسهولة الاستخدام وتقنية الحلاقة اللطيفة على البشرة، مع إمكانية استخدامها على البشرة الجافة أو الرطبة وحتى أثناء الاستحمام، مما يمنحك حرية اختيار الطريقة الأكثر راحة لك.
+[4] وتعمل بنظام حلاقة مكوّن من 3 شفرات مع أطراف تشذيب مستديرة تساعد على التقاط الشعر وقصّه بلطف، بينما يساهم تصميم رأس الحلاقة في متابعة انحناءات الجسم للحصول على نتيجة متناسقة.
+[5] كما يمكن استخدامها للساقين والجسم ومنطقة البكيني، وتأتي مع ملحقات مخصصة للتشذيب والعناية بمنطقة البكيني.
+[6] وبفضل تشغيلها اللاسلكي وبطاريتها التي توفر ما يصل إلى 80 دقيقة من الاستخدام، تصبح BRL138/00 رفيقًا عمليًا للعناية اليومية أو أثناء السفر، خصوصًا لمن تبحث عن بديل مريح وسريع عن شفرات الحلاقة التقليدية.أبرز المميزا
+[7] gulfelectronics.ae | Philips BRL138/00 - Series 6000 Cordless Wet & Dry Shaver
+[8] Battery runtime: up to 80 minutes
+[9] Effortless, Gentle Shaving Enjoy a quick, comfortable shave that trims hair down to just 0.2 mm.
+[10] Perfect for busy lifestyles, it delivers smooth, skin-friendly results without the hassle.
+[11] Dermatologically tested for your peace of mind.
+[12] Key Features: • Gentle & precise: removes hair as short as 0.2 mm • 3-blade system for fast, efficient shaving • Dermatologically tested for sensitive skin • Portable & convenient: fits your schedule effortlessly Accessories Included: Pouch, Bikini Trimmer Head, Bikini Trimmer Comb, Trimming Comb Charging time: 8 hours | Battery runtime: up to 80 minutes
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "fields": {
+  "country of origin": {
+   "value": "",
+   "line": 0
+  },
+  "Manufacturer Name": {
+   "value": "Philips",
+   "line": 1
+  },
+  "Product Marketing": {
+   "value": "ماكينة إزالة الشعر Philips BRL138/00 من فيليبس هي واحدة من الخيارات العملية والمميزة للعناية الشخصية للمرأة، وتنتمي إلى Lady Shaver Series 6000، وقد صُممت لتوفير تجربة حلاقة ناعمة ومريحة لمختلف مناطق الجسم. تجمع الماكينة بين التصميم العملي وسهولة الاستخدام وتقنية الحلاقة اللطيفة على البشرة، مع إمكانية استخدامها على البشرة الجافة أو الرطبة وحتى أثناء الاستحمام، مما يمنحك حرية اختيار الطريقة الأكثر راحة لك.",
+   "line": 2
+  },
+  "Shaving System": {
+   "value": "3-blade system",
+   "line": 4
+  },
+  "Contour-following": {
+   "value": "head follows body contours",
+   "line": 4
+  },
+  "Finishing": {
+   "value": "",
+   "line": 0
+  },
+  "Color": {
+   "value": "",
+   "line": 0
+  },
+  "Handle": {
+   "value": "",
+   "line": 0
+  },
+  "Automatic Voltage": {
+   "value": "",
+   "line": 0
+  },
+  "Battery Type": {
+   "value": "",
+   "line": 0
+  },
+  "Max Power Consumption": {
+   "value": "",
+   "line": 0
+  },
+  "Stand-by Power": {
+   "value": "",
+   "line": 0
+  },
+  "Display": {
+   "value": "",
+   "line": 0
+  },
+  "Charging": {
+   "value": "Charging time: 8 hours",
+   "line": 12
+  },
+  "Cleaning": {
+   "value": "",
+   "line": 0
+  },
+  "Shaving Time Value": {
+   "value": "up to 80 minutes",
+   "line": 8
+  },
+  "Charging Time Value": {
+   "value": "8 hours",
+   "line": 12
+  },
+  "Width Value": {
+   "value": "",
+   "line": 0
+  },
+  "Lenght Value": {
+   "value": "",
+   "line": 0
+  },
+  "Height Value": {
+   "value": "",
+   "line": 0
+  },
+  "Weight Value": {
+   "value": "",
+   "line": 0
+  }
+ }
+}
+===== CHECKED  0 of 21 field(s) used
+  country of origin = '' (line 0) -> empty (not stated)
+  Manufacturer Name = 'Philips' (line 1) -> NOT USED: value is not in its quote
+  Product Marketing = 'ماكينة إزالة الشعر Philips BRL138/00 من فيليبس هي واحدة من الخيارات العملية والم' (line 2) -> NOT USED: marketing text not taken from a source
+  Shaving System = '3-blade system' (line 4) -> NOT USED: value is not in its quote
+  Contour-following = 'head follows body contours' (line 4) -> NOT USED: value is not in its quote
+  Finishing = '' (line 0) -> empty (not stated)
+  Color = '' (line 0) -> empty (not stated)
+  Handle = '' (line 0) -> empty (not stated)
+  Automatic Voltage = '' (line 0) -> empty (not stated)
+  Battery Type = '' (line 0) -> empty (not stated)
+  Max Power Consumption = '' (line 0) -> empty (not stated)
+  Stand-by Power = '' (line 0) -> empty (not stated)
+  Display = '' (line 0) -> empty (not stated)
+  Charging = 'Charging time: 8 hours' (line 12) -> NOT USED: the line is about 'Key Features', not Charging
+  Cleaning = '' (line 0) -> empty (not stated)
+  Shaving Time Value = 'up to 80 minutes' (line 8) -> NOT USED: the line is about 'Battery runtime', not Shaving Time Value
+  Charging Time Value = '8 hours' (line 12) -> NOT USED: the line is about 'Key Features', not Charging Time Value
+  Width Value = '' (line 0) -> empty (not stated)
+  Lenght Value = '' (line 0) -> empty (not stated)
+  Height Value = '' (line 0) -> empty (not stated)
+  Weight Value = '' (line 0) -> empty (not stated)

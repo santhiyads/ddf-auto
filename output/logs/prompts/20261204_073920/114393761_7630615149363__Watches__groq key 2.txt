@@ -1,0 +1,173 @@
+===== PRODUCT  114393761 | 7630615149363 | VERSACE LQ V-CODE BLKDL 36MM YGPSS VE8I00724 | template Watches
+===== MODEL    groq key 2 (openai/gpt-oss-120b) | 2026-12-04 08:49:49 | 1148 in + 765 out tokens
+===== PROMPT FILE data/template_prompts/Watches.py (PROMPT_VERSION 1)
+===== SYSTEM   You extract catalogue data and answer in JSON only.
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: VERSACE LQ V-CODE BLKDL 36MM YGPSS VE8I00724
+FIELDS:
+- country of origin (only if a source states where it is made ('Made in ...', 'Swiss Made'))
+- Product Marketing (copy 2-4 sentences of the source's own product description; never write new text)
+- Dial Finish (dial texture/treatment (Sunray, Brushed, Mother-Of-Pearl, Textured) only if a source names it; hour markers and hands are not a finish)
+- Case Finish
+- Top Ring Material (material of the top ring as stated)
+- Top Ring Color (colour of the top ring as stated (not of another part))
+- Buckle Type one of: Ardillon Buckle|Deployment Buckle|Tang Buckle
+- Strap Size Value
+- Strap Finish
+- Strap Type one of: Aviator|Bund|Contrast Stitching|Double Ridge|Engineer|Jubilee|Link|Milanese|NASA|NATO|Oyster|Perlon|President|Rally|Shark Mesh|Tropic|Tropic/Rubber|Waffle|Zulu
+- Clasp Type one of: Deployment Clasp|Deployment Clasp with Safety|Hidden (Butterfly) Clasp|Jewelry Clasp|Push Button Deployment Clasp
+- Model Year
+- Shock Resistance (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Water Resistant (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Water Proof (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Date Display one of: Annual Calendar|Big Date|Date Window|Day-Date|Equation of Time|None|Perpetual Calendar|Pointer Date|Subsidiary Dial|Triple Calendar
+- Other Complications one of: Alarm (Reveil)|Jump Hour|Minute Repeater|Moonphase|None|Power Reverse Indicator|The Tourbillon
+- Dial Function one of: Analog|Chronograph|Digital
+- Time Zone one of: Dual Movement|Dual Time|GMT|World Time Zone
+EXAMPLES (other products):
+- line "Country of Origin: Japan" -> country of origin: Japan
+- line "With a compact design, a sparkling mother-of-pearl dial and delicately set Crystal stones," -> Dial Finish: Mother-Of-Pearl
+- line "The case is made of 316L stainless steel with a satin finish, giving a strong, masculine l" -> Case Finish: satin
+- line "Executed in a versatile 40mm footprint, the sophisticated design of the watch makes a stro" -> Strap Type: Link
+SOURCES:
+[1] hollandwatchgroup.com | VE8I00724 • hollandwatchgroup.com
+[2] Water Resistance: 5 Bar (Shower)
+[3] Time: hours - Analogue hand
+[4] Year: 2024 Spring / Summer
+[5] Display Type: Analog
+[6] Swiss Made: Yes
+[7] Dial color: Black
+[8] Hand colors (h-m-s): Gold, Gold
+[9] Case code: C1-VE8I
+[10] Case Thickness: 8.7 mm
+[11] Case material: Stainless steel
+[12] Case Shape: Round
+[13] Case color: Gold
+[14] Back case material: Stainless steel
+[15] Back Case: Snap on
+[16] Material crystal: Single anti-reflective sapphire
+[17] Band material: Metal
+[18] Material type: Stainless steel
+[19] Strap width: 18 mm
+[20] Band color: Gold
+[21] Clasp Type: Butterfly clasp with push buttons
+[22] Clasp color: Gold
+[23] Mount type: Pushpins
+[24] Straight strap mount: Yes
+[25] Country: IN
+[26] Versace VE8I00724 V-Code Watch
+[27] viadoro.com | Versace V-Code Lady VE8I00724
+[28] Case Back: Stainless Steel bottom, pressed
+[29] Case thickness: 9 mm
+[30] Clasp Type: Deployment Buckle
+[31] Strap color: Gold
+[32] Strap material: Stainless Steel
+[33] Water Resistance: 5 ATM
+[34] Case Width: 36 mm
+[35] Functions: Minute, Hour
+[36] Versace V-Code Lady VE8I00724
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "fields": {
+  "country of origin": {
+   "value": "IN",
+   "line": 25
+  },
+  "Product Marketing": {
+   "value": "",
+   "line": 0
+  },
+  "Dial Finish": {
+   "value": "",
+   "line": 0
+  },
+  "Case Finish": {
+   "value": "",
+   "line": 0
+  },
+  "Top Ring Material": {
+   "value": "",
+   "line": 0
+  },
+  "Top Ring Color": {
+   "value": "",
+   "line": 0
+  },
+  "Buckle Type": {
+   "value": "Deployment Buckle",
+   "line": 30
+  },
+  "Strap Size Value": {
+   "value": "18 mm",
+   "line": 19
+  },
+  "Strap Finish": {
+   "value": "",
+   "line": 0
+  },
+  "Strap Type": {
+   "value": "",
+   "line": 0
+  },
+  "Clasp Type": {
+   "value": "Hidden (Butterfly) Clasp",
+   "line": 21
+  },
+  "Model Year": {
+   "value": "2024",
+   "line": 4
+  },
+  "Shock Resistance": {
+   "value": "",
+   "line": 0
+  },
+  "Water Resistant": {
+   "value": "Yes",
+   "line": 33
+  },
+  "Water Proof": {
+   "value": "",
+   "line": 0
+  },
+  "Date Display": {
+   "value": "",
+   "line": 0
+  },
+  "Other Complications": {
+   "value": "",
+   "line": 0
+  },
+  "Dial Function": {
+   "value": "Analog",
+   "line": 5
+  },
+  "Time Zone": {
+   "value": "",
+   "line": 0
+  }
+ }
+}
+===== CHECKED  3 of 19 field(s) used
+  country of origin = 'IN' (line 25) -> NOT USED: the quote does not say 'IN'
+  Product Marketing = '' (line 0) -> empty (not stated)
+  Dial Finish = '' (line 0) -> empty (not stated)
+  Case Finish = '' (line 0) -> empty (not stated)
+  Top Ring Material = '' (line 0) -> empty (not stated)
+  Top Ring Color = '' (line 0) -> empty (not stated)
+  Buckle Type = 'Deployment Buckle' (line 30) -> NOT USED: the line is about 'Clasp Type', not Buckle Type
+  Strap Size Value = '18 mm' (line 19) -> USED
+  Strap Finish = '' (line 0) -> empty (not stated)
+  Strap Type = '' (line 0) -> empty (not stated)
+  Clasp Type = 'Hidden (Butterfly) Clasp' (line 21) -> NOT USED: the quote does not say 'Hidden (Butterfly) Clasp'
+  Model Year = '2024' (line 4) -> USED
+  Shock Resistance = '' (line 0) -> empty (not stated)
+  Water Resistant = 'Yes' (line 33) -> USED
+  Water Proof = '' (line 0) -> empty (not stated)
+  Date Display = '' (line 0) -> empty (not stated)
+  Other Complications = '' (line 0) -> empty (not stated)
+  Dial Function = 'Analog' (line 5) -> NOT USED: the line is about 'Display Type', not Dial Function
+  Time Zone = '' (line 0) -> empty (not stated)

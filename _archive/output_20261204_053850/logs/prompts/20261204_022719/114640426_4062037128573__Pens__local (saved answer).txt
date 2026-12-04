@@ -1,0 +1,50 @@
+===== PRODUCT  114640426 | 4062037128573 | MONTBLANC RB SE GCH E.FERRARI 132145 | template Pens
+===== MODEL    local (saved answer) (qwen2.5vl:3b) | 2026-12-04 02:27:49 | saved answer - no tokens
+===== PROMPT FILE data/template_prompts/Pens.py (PROMPT_VERSION 1)
+===== SYSTEM   -
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: MONTBLANC RB SE GCH E.FERRARI 132145
+FIELDS:
+- country of origin (only if a source states where it is made ('Made in ...', 'Swiss Made'))
+- Type one of: Ballpoint|Fountain Pen|Roller
+- Material
+EXAMPLES (other products):
+- line "rivolishop.com | Montblanc Great Characters Enzo Ferrari Special Edition Rollerball Pen  |" -> Type: Roller
+- line "he founded the legendary Scuderia Ferrari and established a global automotive empire whose" -> Material: Red precious resin
+SOURCES:
+[1] rivolishop.com | Montblanc Great Characters Enzo Ferrari Special Edition Rollerball Pen  | RivoliShop.com
+[2] In 2021..
+[3] Montblanc pays tribute to the visionary Enzo Ferrari: both motor racing driver and entrepreneur..
+[4] he founded the legendary Scuderia Ferrari and established a global automotive empire whose name has become synonymous with superb quality and a passion for speed.Made from red precious resin..
+[5] the edition symbolizes the beginning of Enzo Ferr
+[6] montblanc-boutique-monaco.com | Rollerball Montblanc Great Characters Enzo Ferrari Special Edition
+– Boutique Montblanc Monaco
+[7] En 2021, Montblanc rend hommage au visionnaire Enzo Ferrari : à la fois pilote automobile et entrepreneur, il a fondé la légendaire Scuderia Ferrari et créé un empire automobile mondial dont le nom est devenu synonyme de qualité d’exception et de passion pour la vitesse.
+[8] Fabriquée en résine précieuse rouge, l’édition symbolise la naissance de la pa
+[9] jomashop.com | Great Characters Enzo Ferrari Special Edition Rollerball
+[10] Shop for Great Characters Enzo Ferrari Special Edition Rollerball by Montblanc at JOMASHOP.
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "fields": {
+  "country of origin": {
+   "value": "Made in Italy",
+   "line": 1
+  },
+  "Type": {
+   "value": "Roller",
+   "line": 1
+  },
+  "Material": {
+   "value": "Red precious resin",
+   "line": 4
+  }
+ }
+}
+===== CHECKED  2 of 3 field(s) used
+  country of origin = 'Made in Italy' (line 1) -> NOT USED: 'Made in Italy' is not a country in the sheet
+  Type = 'Roller' (line 1) -> USED
+  Material = 'Red precious resin' (line 4) -> USED

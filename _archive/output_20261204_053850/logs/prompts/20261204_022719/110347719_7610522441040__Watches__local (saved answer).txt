@@ -1,0 +1,93 @@
+===== PRODUCT  110347719 | 7610522441040 | SWATCH LQ SLOANE BLUDL STLBRCLT YSS288G | template Watches
+===== MODEL    local (saved answer) (qwen2.5vl:3b) | 2026-12-04 02:27:49 | saved answer - no tokens
+===== PROMPT FILE data/template_prompts/Watches.py (PROMPT_VERSION 1)
+===== SYSTEM   -
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: SWATCH LQ SLOANE BLUDL STLBRCLT YSS288G
+FIELDS:
+- country of origin (only if a source states where it is made ('Made in ...', 'Swiss Made'))
+- Case Size Value (case diameter in millimetres; not thickness, not lug width)
+- Dial Finish (dial texture/treatment (Sunray, Brushed, Mother-Of-Pearl, Textured) only if a source names it; hour markers and hands are not a finish)
+- Strap Color
+- Strap Material (the strap/bracelet material, e.g. Stainless Steel, Leather, Rubber, Silicone)
+- Case Material one of: Ceramic|Diamond-like Carbon (DLC)|Gold|Gold Plate|PVD|Platinum|Stainless Steel|Steel|Tantalum|Titanium|Tungsten Carbide
+- Clasp Type one of: Deployment Clasp|Deployment Clasp with Safety|Hidden (Butterfly) Clasp|Jewelry Clasp|Push Button Deployment Clasp
+- Strap Type one of: Aviator|Bund|Contrast Stitching|Double Ridge|Engineer|Jubilee|Link|Milanese|NASA|NATO|Oyster|Perlon|President|Rally|Shark Mesh|Tropic|Tropic/Rubber|Waffle|Zulu
+EXAMPLES (other products):
+- line "Country of Origin:: Switzerland" -> country of origin: Switzerland
+- line "Case Width: 33 mm" -> Case Size Value: 33
+- line "Case material finish: Brushed, Polished" -> Dial Finish: Brushed
+- line "Band Color:: Grey / Silver" -> Strap Color: Grey / Silver
+SOURCES:
+[1] watchnation.com | Swatch Irony Lady 'Sloane' Blue Dial Ladies Watch YSS288G
+[2] Subtle glamour.
+[3] Effortless elegance.
+[4] SLOANE (YSS288G) starts with a blue sun-brushed dial with minimal white indexes and two transparent crystals.
+[5] Clean and classic, this style is finished with polished stainless steel from bezel to case to the intricately linked adjustable strap.
+[6] luxiente.com | Swatch Ladies Watch Sloane YSS288G | Luxiente.com
+[7] Materiale Cassa: Stainless steel
+[8] Colore Cassa: Argento
+[9] Materiale cinturino: Acciaio inossidabile
+[10] Colore principale cinturino: Argento
+[11] Colore Quadrante: Blue
+[12] Swatch women's watch, in silver-colored stainless steel with dark blue dial embellished with two crystals at 6 and 12 o'clock.
+[13] Swatch women's watch in promotion online at Luxiente.com
+[14] newfashionjewels.com | Reloj Swatch Mujer Irony Lady Sloane YSS288G - Joyería de Moda
+[15] Material de la Caja: Acero Inoxidable
+[16] Color de la Caja: Acero
+[17] Color de la Esfera / Display: Azul
+[18] Material de la Correa: Acero Inoxidable
+[19] Color de la Correa: Acero
+[20] Relojes Swatch ➤ Reloj Swatch Mujer Irony Lady Sloane YSS288G...
+[21] en venta en línea en Joyería de Moda al mejor precio.
+[22] Envío Gratis.
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "fields": {
+  "country of origin": {
+   "value": "Switzerland",
+   "line": 1
+  },
+  "Case Size Value": {
+   "value": "42 mm",
+   "line": 1
+  },
+  "Dial Finish": {
+   "value": "Sunray",
+   "line": 4
+  },
+  "Strap Color": {
+   "value": "Silver",
+   "line": 10
+  },
+  "Strap Material": {
+   "value": "Stainless Steel",
+   "line": 10
+  },
+  "Case Material": {
+   "value": "Stainless Steel",
+   "line": 1
+  },
+  "Clasp Type": {
+   "value": "Deployment Clasp",
+   "line": 1
+  },
+  "Strap Type": {
+   "value": "Milanese",
+   "line": 10
+  }
+ }
+}
+===== CHECKED  0 of 8 field(s) used
+  country of origin = 'Switzerland' (line 1) -> NOT USED: the quote does not say 'Switzerland'
+  Case Size Value = '42 mm' (line 1) -> NOT USED: the number '42 mm' is not in its quote
+  Dial Finish = 'Sunray' (line 4) -> NOT USED: value is not in its quote
+  Strap Color = 'Silver' (line 10) -> NOT USED: the line is about 'Colore principale cinturino', not Strap Color
+  Strap Material = 'Stainless Steel' (line 10) -> NOT USED: the line is about 'Colore principale cinturino', not Strap Material
+  Case Material = 'Stainless Steel' (line 1) -> NOT USED: the quote does not say 'Stainless Steel'
+  Clasp Type = 'Deployment Clasp' (line 1) -> NOT USED: the quote does not say 'Deployment Clasp'
+  Strap Type = 'Milanese' (line 10) -> NOT USED: the line is about 'Colore principale cinturino', not Strap Type

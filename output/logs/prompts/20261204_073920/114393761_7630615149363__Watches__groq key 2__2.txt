@@ -1,0 +1,190 @@
+===== PRODUCT  114393761 | 7630615149363 | VERSACE LQ V-CODE BLKDL 36MM YGPSS VE8I00724 | template Watches
+===== MODEL    groq key 2 (openai/gpt-oss-120b) | 2026-12-04 08:50:04 | 1454 in + 655 out tokens
+===== PROMPT FILE data/template_prompts/Watches.py (PROMPT_VERSION 1)
+===== SYSTEM   You extract catalogue data and answer in JSON only.
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: VERSACE LQ V-CODE BLKDL 36MM YGPSS VE8I00724
+FIELDS:
+- country of origin (only if a source states where it is made ('Made in ...', 'Swiss Made'))
+- Product Marketing (copy 2-4 sentences of the source's own product description; never write new text)
+- Dial Finish (dial texture/treatment (Sunray, Brushed, Mother-Of-Pearl, Textured) only if a source names it; hour markers and hands are not a finish)
+- Case Finish
+- Top Ring Material (material of the top ring as stated)
+- Top Ring Color (colour of the top ring as stated (not of another part))
+- Buckle Type one of: Ardillon Buckle|Deployment Buckle|Tang Buckle
+- Strap Size Value
+- Strap Finish
+- Strap Type one of: Aviator|Bund|Contrast Stitching|Double Ridge|Engineer|Jubilee|Link|Milanese|NASA|NATO|Oyster|Perlon|President|Rally|Shark Mesh|Tropic|Tropic/Rubber|Waffle|Zulu
+- Clasp Type one of: Deployment Clasp|Deployment Clasp with Safety|Hidden (Butterfly) Clasp|Jewelry Clasp|Push Button Deployment Clasp
+- Model Year
+- Shock Resistance (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Water Resistant (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Water Proof (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Date Display one of: Annual Calendar|Big Date|Date Window|Day-Date|Equation of Time|None|Perpetual Calendar|Pointer Date|Subsidiary Dial|Triple Calendar
+- Other Complications one of: Alarm (Reveil)|Jump Hour|Minute Repeater|Moonphase|None|Power Reverse Indicator|The Tourbillon
+- Dial Function one of: Analog|Chronograph|Digital
+- Time Zone one of: Dual Movement|Dual Time|GMT|World Time Zone
+EXAMPLES (other products):
+- line "Country of Origin: Japan" -> country of origin: Japan
+- line "With a compact design, a sparkling mother-of-pearl dial and delicately set Crystal stones," -> Dial Finish: Mother-Of-Pearl
+- line "The case is made of 316L stainless steel with a satin finish, giving a strong, masculine l" -> Case Finish: satin
+- line "Strap width: 18 mm" -> Strap Size Value: 18
+SOURCES:
+[1] hollandwatchgroup.com | VE8I00724 • hollandwatchgroup.com
+[2] Water Resistance: 5 Bar (Shower)
+[3] Time: hours - Analogue hand
+[4] Year: 2024 Spring / Summer
+[5] Display Type: Analog
+[6] Swiss Made: Yes
+[7] Dial color: Black
+[8] Hand colors (h-m-s): Gold, Gold
+[9] Case code: C1-VE8I
+[10] Case Thickness: 8.7 mm
+[11] Case material: Stainless steel
+[12] Case Shape: Round
+[13] Case color: Gold
+[14] Back case material: Stainless steel
+[15] Back Case: Snap on
+[16] Material crystal: Single anti-reflective sapphire
+[17] Band material: Metal
+[18] Material type: Stainless steel
+[19] Strap width: 18 mm
+[20] Band color: Gold
+[21] Clasp Type: Butterfly clasp with push buttons
+[22] Clasp color: Gold
+[23] Mount type: Pushpins
+[24] Straight strap mount: Yes
+[25] Country: IN
+[26] Versace VE8I00724 V-Code Watch
+[27] viadoro.com | Versace V-Code Lady VE8I00724
+[28] Case Back: Stainless Steel bottom, pressed
+[29] Case thickness: 9 mm
+[30] Clasp Type: Deployment Buckle
+[31] Strap color: Gold
+[32] Strap material: Stainless Steel
+[33] Water Resistance: 5 ATM
+[34] Case Width: 36 mm
+[35] Functions: Minute, Hour
+[36] Versace V-Code Lady VE8I00724
+[37] watchxl.com | Versace VE8I00724 V-Code watch | Now discounted!
+[38] Case colour: Gold
+[39] Case diameter (without crown): 36 millimetres
+[40] Case height: 9 mm
+[41] Dial colour: Black
+[42] Date: Yes
+[43] Waterproof up to: 5 ATM
+[44] Type of movement: Quartz
+[45] Watch strap material: stainless steel
+[46] Strap colour: Gold
+[47] Want to buy a Versace VE8I00724 V-Code ladies' watch?
+[48] Fast shipping, 60-day return policy.
+[49] With certificate!
+[50] Versace dealer.
+[51] Now discounted!
+[52] essentime.com.ua | Versace VE8I00724 — original | ESSENTIME
+[53] VERSACE VE8I00724 Premium watch from the Italian brand case: stainless steel in gold color case diameter: 35 mm glass: sapphire, scratch‑resistant movement: quartz, Swiss This watch is still on the way.
+[54] While it is on the way it can be booked with a special discount While in stock it will be sold at a higher price You can reserve the watch for yourself with a minimum prepayment – 200 UAH.
+[55] Prepayment secures the watch from the nearest batch for you and a special price WATCH VIDEO REVIEW OF THIS MODEL Place an order on the website or write to us on Telegram
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "country of origin": {
+  "value": "India",
+  "line": 25
+ },
+ "Product Marketing": {
+  "value": "",
+  "line": 0
+ },
+ "Dial Finish": {
+  "value": "",
+  "line": 0
+ },
+ "Case Finish": {
+  "value": "",
+  "line": 0
+ },
+ "Top Ring Material": {
+  "value": "",
+  "line": 0
+ },
+ "Top Ring Color": {
+  "value": "",
+  "line": 0
+ },
+ "Buckle Type": {
+  "value": "",
+  "line": 0
+ },
+ "Strap Size Value": {
+  "value": 18,
+  "line": 19
+ },
+ "Strap Finish": {
+  "value": "",
+  "line": 0
+ },
+ "Strap Type": {
+  "value": "",
+  "line": 0
+ },
+ "Clasp Type": {
+  "value": "Hidden (Butterfly) Clasp",
+  "line": 21
+ },
+ "Model Year": {
+  "value": "2024",
+  "line": 4
+ },
+ "Shock Resistance": {
+  "value": "",
+  "line": 0
+ },
+ "Water Resistant": {
+  "value": "Yes",
+  "line": 2
+ },
+ "Water Proof": {
+  "value": "Yes",
+  "line": 43
+ },
+ "Date Display": {
+  "value": "Date Window",
+  "line": 42
+ },
+ "Other Complications": {
+  "value": "None",
+  "line": 0
+ },
+ "Dial Function": {
+  "value": "Analog",
+  "line": 5
+ },
+ "Time Zone": {
+  "value": "",
+  "line": 0
+ }
+}
+===== CHECKED  0 of 19 field(s) used
+  country of origin = 'None' (line -) -> empty (not stated)
+  Product Marketing = 'None' (line -) -> empty (not stated)
+  Dial Finish = 'None' (line -) -> empty (not stated)
+  Case Finish = 'None' (line -) -> empty (not stated)
+  Top Ring Material = 'None' (line -) -> empty (not stated)
+  Top Ring Color = 'None' (line -) -> empty (not stated)
+  Buckle Type = 'None' (line -) -> empty (not stated)
+  Strap Size Value = 'None' (line -) -> empty (not stated)
+  Strap Finish = 'None' (line -) -> empty (not stated)
+  Strap Type = 'None' (line -) -> empty (not stated)
+  Clasp Type = 'None' (line -) -> empty (not stated)
+  Model Year = 'None' (line -) -> empty (not stated)
+  Shock Resistance = 'None' (line -) -> empty (not stated)
+  Water Resistant = 'None' (line -) -> empty (not stated)
+  Water Proof = 'None' (line -) -> empty (not stated)
+  Date Display = 'None' (line -) -> empty (not stated)
+  Other Complications = 'None' (line -) -> empty (not stated)
+  Dial Function = 'None' (line -) -> empty (not stated)
+  Time Zone = 'None' (line -) -> empty (not stated)

@@ -1,0 +1,80 @@
+===== PRODUCT  119428181 | 5051895419526 | LEGO BATMAN: LEGACY OF THE DARK KNIGHT NMA PS5 GAME GD | template Video Game Software
+===== MODEL    groq (saved answer) (openai/gpt-oss-120b) | 2026-12-04 02:27:54 | saved answer - no tokens
+===== PROMPT FILE data/template_prompts/Video Game Software.py (PROMPT_VERSION 1)
+===== SYSTEM   You extract catalogue data and answer in JSON only.
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: LEGO BATMAN: LEGACY OF THE DARK KNIGHT NMA PS5 GAME GD
+FIELDS:
+- country of origin (only if a source states where it is made ('Made in ...', 'Swiss Made'))
+- Manufacturer Name (the maker named on the page)
+- Processor
+- Graphics
+- Memory
+- Disk space
+- System
+- Processor
+- Graphics
+- Memory
+- Disk space
+- System
+SOURCES:
+[1] playstation.com | LEGO® Batman™: Legacy of the Dark Knight - PS5 Games | PlayStation (India)
+[2] Buy LEGO® Batman™: Legacy of the Dark Knight on PlayStation Store.
+[3] Celebrate the legacy of the character - explore an open world, unlock over 100 suits and drive iconic Batmobiles from all eras, and thwart Gotham City's greatest villains.
+[4] 3dgameshop.com | Купить LEGO Batman: Legacy of the Dark Knight [PS5, русские субтитры] [БУ]
+[5] Интернет-магазин по продаже видеоигр и компьютерных аксессуаров
+[6] legogamessupport.wbgames.com | LEGO Batman: Legacy of the Dark Knight | July 2026 Update – LEGO Games Support
+[7] This update includes several stability, performance, and quality of life fixes.
+[8] PlayStation 5, XBOX Series X|S, PC (Steam & Epic Games Store) Fixed issues related to the “On the Prowl” mission...
+[9] amazon.in | LEGO Batman: Legacy of the Dark Knight for Playstation 5 : Amazon.in: Computers & Accessories
+[10] LEGO Batman: Legacy of the Dark Knight for Playstation 5 : Amazon.in: Computers & Accessories
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "fields": {
+  "country of origin": {
+   "value": "",
+   "line": 0
+  },
+  "Manufacturer Name": {
+   "value": "",
+   "line": 0
+  },
+  "Processor": {
+   "value": "",
+   "line": 0
+  },
+  "Graphics": {
+   "value": "",
+   "line": 0
+  },
+  "Memory": {
+   "value": "",
+   "line": 0
+  },
+  "Disk space": {
+   "value": "",
+   "line": 0
+  },
+  "System": {
+   "value": "",
+   "line": 0
+  }
+ }
+}
+===== CHECKED  0 of 12 field(s) used
+  country of origin = '' (line 0) -> empty (not stated)
+  Manufacturer Name = '' (line 0) -> empty (not stated)
+  Processor = '' (line 0) -> empty (not stated)
+  Graphics = '' (line 0) -> empty (not stated)
+  Memory = '' (line 0) -> empty (not stated)
+  Disk space = '' (line 0) -> empty (not stated)
+  System = '' (line 0) -> empty (not stated)
+  Processor = '' (line 0) -> empty (not stated)
+  Graphics = '' (line 0) -> empty (not stated)
+  Memory = '' (line 0) -> empty (not stated)
+  Disk space = '' (line 0) -> empty (not stated)
+  System = '' (line 0) -> empty (not stated)

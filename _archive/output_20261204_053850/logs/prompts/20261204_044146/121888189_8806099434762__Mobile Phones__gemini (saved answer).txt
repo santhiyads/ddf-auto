@@ -1,0 +1,282 @@
+===== PRODUCT  121888189 | 8806099434762 | SAMSUNG GALAXY S26 FE 8/512GB BLUEBERRY SM-S741BZVWMEA | template Mobile Phones
+===== MODEL    gemini (saved answer) (gemini-3.8-flash) | 2026-12-04 04:43:20 | saved answer - no tokens
+===== PROMPT FILE data/template_prompts/Mobile Phones.py (PROMPT_VERSION 1)
+===== SYSTEM   You extract catalogue data and answer in JSON only.
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: SAMSUNG GALAXY S26 FE 8/512GB BLUEBERRY SM-S741BZVWMEA
+FIELDS:
+- country of origin (only if a source states where it is made ('Made in ...', 'Swiss Made'))
+- Processor family
+- Processor model
+- Processor cores
+- Internal Capacity Value
+- Memory (RAM) Value
+- Display Type one of: AMOLED|Capacitive Touchsceen LCD|Full HD+|Full HD+ PureDisplay|Gorilla Glass|Haptic / Tactile Touchscreen|IPS-LCD|OLED|Resistive Touchscreen LCD|Retina Display|Retina HD Display|Super AMOLED|TFT LCD
+- Screen Size Value
+- Rear Camera Value
+- Rear Camera (Other Feature)
+- Front Camera (Other Feature)
+- Battery Capacity Value
+- Brand Description
+- Water Resistance Value
+- Other Processor Details
+- External Capacity (Up to): Value
+- Multi-Touch (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Front Camera Value
+- Retina Flash (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Audio Playback Format one of: 3GA|AAC|AMR|AWB|DFF|DSF|FLAC|IMY|M4A|MID|MIDI|MP3|MXMF|OGA|OGG|OTA|RTTTL|RTX|WAV|WMA|XMF
+- Audio Recording
+- Audio Playback
+- Audio Calling
+- Audio (Other Detail/Feature)
+- Video Playback Format one of: 3G2|3GP|ASF|AVI|FLV|M4V|MKV|MP4|WEBM|WMV
+- Standby (Up To) Value
+- Wireless Talk Time (Up To) Value
+- Wire Audio Playback (Up To) Value
+- Wireless Video Playback (Up To) Value
+- Internet Use on 3G (Up To) Value
+- Internet Use on 4G LTE (Up To) Value
+- Internet Use on WiFi (Up To) Value
+- Battery (Other Details)
+- Weight Value (product weight number as stated (not shipping weight))
+- Storage Type one of: Box|Clear Window|Other|Plastic Insert
+- Maximum Temperature Value
+EXAMPLES (other products):
+- line "Processor: A20Pro" -> Processor family: A20Pro
+- line "Processor: A20Pro" -> Processor model: A20Pro
+- line "Internal Memory: 1 TB" -> Internal Capacity Value: 1
+- line "RAM: 12 GB" -> Memory (RAM) Value: 12
+SOURCES:
+[1] samsung.com | Galaxy S26 FE Blueberry 512GB | Samsung Jordan
+[2] CPU Type: Deca-Core
+[3] Size (Main_Display): 171.1mm (6.7")
+[4] Resolution (Main Display): 1080 x 2340 (FHD+)
+[5] Technology (Main Display): Dynamic AMOLED 2X
+[6] Color Depth (Main Display): 16M
+[7] Max Refresh Rate (Main Display): 120 Hz
+[8] Rear Camera - Resolution (Multiple): 50.0 MP + 12.0 MP + 8.0 MP
+[9] Rear Camera - Auto Focus: Yes
+[10] Rear Camera - OIS: Yes
+[11] Rear Camera - Zoom: Optical Zoom 3x, Optical quality Zoom 2x (Enabled by Adaptive Pixel sensor) , Digital Zoom up to 30x
+[12] Front Camera - Resolution: 12.0 MP
+[13] Front Camera - F Number: F2.2
+[14] Front Camera - Auto Focus: No
+[15] Rear Camera - Flash: Yes
+[16] Video Recording Resolution: UHD 8K (7680 x 4320) @30fps
+[17] Memory_(GB): 8
+[18] Storage (GB): 512
+[19] Available Storage (GB): 479.1
+[20] SIM size: Nano-SIM (4FF), Embedded-SIM
+[21] SIM Slot Type: SIM 1 + SIM 2 / SIM 1 + eSIM / Dual eSIM
+[22] Weight (g): 193
+[23] Video Playback Time (Hours): Up to 29
+[24] Battery Capacity (mAh, Typical): 4900
+[25] Video Playing Format: MP4, M4V, 3GP, 3G2, AVI, FLV, MKV, WEBM
+[26] Video Playing Resolution: UHD 8K (7680 x 4320) @60fps
+[27] Audio Playing Format: MP3, M4A, 3GA, AAC, OGG, OGA, WAV, AMR, AWB, FLAC, MID, MIDI, XMF, MXMF, IMY, RTTTL, RTX, OTA, DFF, DSF, APE
+[28] Original Price: {{priceAnchor.priceWrapper.info.orignalPrice}}
+[29] Storage: 512 GB
+[30] Storage: 256 GB
+[31] Discover Galaxy S26 FE in Blueberry with 512GB, Galaxy AI, an Exynos 2500 processor, 50MP main camera, ProVisual Engine and IP68 protection from Samsung Jordan.
+[32] faydaqatar.com | Samsung Galaxy S26 FE 5G Smartphone, 8 GB RAM, 512 GB Storage, Blueberry, S741 price in Qatar | Comp
+[33] brand: Samsung
+[34] samsung.com | Galaxy S26 FE Blueberry 512 GB | Samsung Saudi Arabia
+[35] Main Camera - Auto Focus: Yes
+[36] Main Camera - Flash: Yes
+[37] Video Playing Resolution: UHD 8K (7680 x 4320)@60fps
+[38] Original Price: , Was {{priceAnchor.priceWrapper.info.orignalPrice}}
+[39] Features Product Ratings: 5.0
+[40] Storage: 128 GB
+[41] Explore Galaxy S26 FE in Blueberry, 512 GB: 6.7-inch FHD+ 120Hz display, 50MP triple camera, 4,900mAh battery, Galaxy AI and 7 OS upgrades.
+[42] samsung.com | Galaxy S26 FE phone blue blueberry 512GB | Samsung Jordan
+[43] Galaxy S26 FE phone blueberry with 512GB capacity includes Galaxy AI, Exynos 2500 processor, 50MP main camera, ProVisual engine and water and dust resistance rated IP68 from Samsung Jordan.
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "fields": {
+  "country of origin": {
+   "value": "",
+   "line": 0
+  },
+  "Processor family": {
+   "value": "Exynos 2500",
+   "line": 31
+  },
+  "Processor model": {
+   "value": "Exynos 2500",
+   "line": 31
+  },
+  "Processor cores": {
+   "value": "Deca-Core",
+   "line": 2
+  },
+  "Internal Capacity Value": {
+   "value": "512",
+   "line": 18
+  },
+  "Memory (RAM) Value": {
+   "value": "8",
+   "line": 17
+  },
+  "Display Type": {
+   "value": "AMOLED",
+   "line": 5
+  },
+  "Screen Size Value": {
+   "value": "6.7\"",
+   "line": 3
+  },
+  "Rear Camera Value": {
+   "value": "50.0 MP + 12.0 MP + 8.0 MP",
+   "line": 8
+  },
+  "Rear Camera (Other Feature)": {
+   "value": "Optical Zoom 3x, Optical quality Zoom 2x (Enabled by Adaptive Pixel sensor) , Digital Zoom up to 30x",
+   "line": 11
+  },
+  "Front Camera (Other Feature)": {
+   "value": "F2.2",
+   "line": 13
+  },
+  "Battery Capacity Value": {
+   "value": "4900",
+   "line": 24
+  },
+  "Brand Description": {
+   "value": "",
+   "line": 0
+  },
+  "Water Resistance Value": {
+   "value": "IP68",
+   "line": 31
+  },
+  "Other Processor Details": {
+   "value": "",
+   "line": 0
+  },
+  "External Capacity (Up to): Value": {
+   "value": "",
+   "line": 0
+  },
+  "Multi-Touch (Yes/No)": {
+   "value": "",
+   "line": 0
+  },
+  "Front Camera Value": {
+   "value": "12.0 MP",
+   "line": 12
+  },
+  "Retina Flash (Yes/No)": {
+   "value": "",
+   "line": 0
+  },
+  "Audio Playback Format": {
+   "value": "MP3",
+   "line": 27
+  },
+  "Audio Recording": {
+   "value": "",
+   "line": 0
+  },
+  "Audio Playback": {
+   "value": "",
+   "line": 0
+  },
+  "Audio Calling": {
+   "value": "",
+   "line": 0
+  },
+  "Audio (Other Detail/Feature)": {
+   "value": "",
+   "line": 0
+  },
+  "Video Playback Format": {
+   "value": "MP4",
+   "line": 25
+  },
+  "Standby (Up To) Value": {
+   "value": "",
+   "line": 0
+  },
+  "Wireless Talk Time (Up To) Value": {
+   "value": "",
+   "line": 0
+  },
+  "Wire Audio Playback (Up To) Value": {
+   "value": "",
+   "line": 0
+  },
+  "Wireless Video Playback (Up To) Value": {
+   "value": "",
+   "line": 0
+  },
+  "Internet Use on 3G (Up To) Value": {
+   "value": "",
+   "line": 0
+  },
+  "Internet Use on 4G LTE (Up To) Value": {
+   "value": "",
+   "line": 0
+  },
+  "Internet Use on WiFi (Up To) Value": {
+   "value": "",
+   "line": 0
+  },
+  "Battery (Other Details)": {
+   "value": "",
+   "line": 0
+  },
+  "Weight Value": {
+   "value": "193",
+   "line": 22
+  },
+  "Storage Type": {
+   "value": "",
+   "line": 0
+  },
+  "Maximum Temperature Value": {
+   "value": "",
+   "line": 0
+  }
+ }
+}
+===== CHECKED  7 of 36 field(s) used
+  country of origin = '' (line 0) -> empty (not stated)
+  Processor family = 'Exynos 2500' (line 31) -> USED
+  Processor model = 'Exynos 2500' (line 31) -> USED
+  Processor cores = 'Deca-Core' (line 2) -> NOT USED: the line is about 'CPU Type', not Processor cores
+  Internal Capacity Value = '512' (line 18) -> NOT USED: the line is about 'Storage (GB)', not Internal Capacity Value
+  Memory (RAM) Value = '8' (line 17) -> NOT USED: '8' has no number with an allowed unit
+  Display Type = 'AMOLED' (line 5) -> USED
+  Screen Size Value = '6.7"' (line 3) -> NOT USED: '6.7"' has no number with an allowed unit
+  Rear Camera Value = '50.0 MP + 12.0 MP + 8.0 MP' (line 8) -> NOT USED: '50.0 MP + 12.0 MP + 8.0 MP' has no number with an allowed unit
+  Rear Camera (Other Feature) = 'Optical Zoom 3x, Optical quality Zoom 2x (Enabled by Adaptive Pixel sensor) , Di' (line 11) -> USED
+  Front Camera (Other Feature) = 'F2.2' (line 13) -> USED
+  Battery Capacity Value = '4900' (line 24) -> NOT USED: '4900' has no number with an allowed unit
+  Brand Description = '' (line 0) -> empty (not stated)
+  Water Resistance Value = 'IP68' (line 31) -> NOT USED: 'IP68' has no number with an allowed unit
+  Other Processor Details = '' (line 0) -> empty (not stated)
+  External Capacity (Up to): Value = '' (line 0) -> empty (not stated)
+  Multi-Touch = 'None' (line -) -> empty (not stated)
+  Front Camera Value = '12.0 MP' (line 12) -> NOT USED: '12.0 MP' has no number with an allowed unit
+  Retina Flash = 'None' (line -) -> empty (not stated)
+  Audio Playback Format = 'MP3' (line 27) -> USED
+  Audio Recording = '' (line 0) -> empty (not stated)
+  Audio Playback = '' (line 0) -> empty (not stated)
+  Audio Calling = '' (line 0) -> empty (not stated)
+  Audio (Other Detail/Feature) = '' (line 0) -> empty (not stated)
+  Video Playback Format = 'MP4' (line 25) -> USED
+  Standby (Up To) Value = '' (line 0) -> empty (not stated)
+  Wireless Talk Time (Up To) Value = '' (line 0) -> empty (not stated)
+  Wire Audio Playback (Up To) Value = '' (line 0) -> empty (not stated)
+  Wireless Video Playback (Up To) Value = '' (line 0) -> empty (not stated)
+  Internet Use on 3G (Up To) Value = '' (line 0) -> empty (not stated)
+  Internet Use on 4G LTE (Up To) Value = '' (line 0) -> empty (not stated)
+  Internet Use on WiFi (Up To) Value = '' (line 0) -> empty (not stated)
+  Battery (Other Details) = '' (line 0) -> empty (not stated)
+  Weight Value = '193' (line 22) -> NOT USED: '193' has no number with an allowed unit
+  Storage Type = '' (line 0) -> empty (not stated)
+  Maximum Temperature Value = '' (line 0) -> empty (not stated)
