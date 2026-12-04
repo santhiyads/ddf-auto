@@ -268,7 +268,10 @@ class App(PageScan):
         # ---- 3) Google, only because Ecosia's answer is not good enough
         why = (f'{rec["PROCESSING_STATUS"]}/{rec["VERIFICATION_STATUS"]}' if rec else "no results")
         log.info("  Ecosia answer not good enough (%s) - trying Google", why)
-        q2, ranked2, states2 = self.get_ranked(p, "google", all_queries, config.GOOGLE_MAX_QUERIES)
+        # Ecosia blocked / resting after a robot check: Google is the only engine - it gets every query
+        ecosia_down = any(s == "blocked" for k, s in states1.items() if k.startswith("ecosia:"))
+        q2, ranked2, states2 = self.get_ranked(p, "google", all_queries, config.GOOGLE_MAX_QUERIES_ECOSIA_DOWN
+                                               if ecosia_down else config.GOOGLE_MAX_QUERIES)
         seen = {normalize_url(r["url"]) for r in ranked1}
         new = [r for r in ranked2 if normalize_url(r["url"]) not in seen]   # pages not opened yet
         states = {**states1, **states2}
@@ -391,6 +394,8 @@ class App(PageScan):
         found, qs, st = [], [], {}
         for engine in ("ecosia", "google"):
             take = left[engine][:budget]
+            if engine == "ecosia" and self.ecosia is not None and self.ecosia.blocked:
+                take = [q for q in take if self.cache.get_search("ecosia", q)]   # resting: cached answers only
             if not take:
                 continue
             qx, rk, sx = self.get_ranked(p, engine, take)

@@ -10,7 +10,19 @@ import config
 from search_engines.search_base import EXTRACT_JS, BaseSearch, SearchFailed
 
 log = logging.getLogger(__name__)
-MAX_RESOLVE = 10        # resolve at most this many Google redirect links per results page
+MAX_RESOLVE = 20        # resolve at most this many Google redirect links per results page
+NOT_RESULTS = ("read more", "translate this page", "more results", "see more", "feedback")
+_session = None
+
+
+def _http():
+    """One kept-alive HTTP session for the redirect links (a new connection per link failed often:
+    'Max retries exceeded' lost 18 of ~100 results in the 2026-12-04 run)."""
+    global _session
+    if _session is None:
+        _session = requests.Session()
+        _session.headers.update({"User-Agent": config.USER_AGENT, "Accept-Language": config.ACCEPT_LANGUAGE})
+    return _session
 
 
 def resolve_google_link(url: str) -> str:
@@ -28,16 +40,21 @@ def resolve_google_link(url: str) -> str:
             return v
     if p.path not in ("/goto", "/url"):
         return ""
-    try:
-        time.sleep(random.uniform(0.2, 0.6))
-        r = requests.get(url, allow_redirects=False, timeout=config.HTTP_TIMEOUT,
-                         headers={"User-Agent": config.USER_AGENT,
-                                  "Accept-Language": config.ACCEPT_LANGUAGE})
-        loc = r.headers.get("Location", "")
-        return loc if loc.startswith("http") and "google." not in urlparse(loc).netloc else ""
-    except requests.RequestException as e:
-        log.info("[google] could not resolve result link: %s", e)
-        return ""
+    for attempt in range(3):                     # a dropped connection is tried again
+        try:
+            time.sleep(random.uniform(0.2, 0.6) * (attempt + 1))
+            r = _http().get(url, allow_redirects=False, timeout=config.HTTP_TIMEOUT)
+            loc = r.headers.get("Location", "")
+            if loc.startswith("http") and "google." not in urlparse(loc).netloc:
+                return loc
+            log.info("[google] result link not resolved (HTTP %s -> %s)", r.status_code, loc[:80] or "no address")
+            return ""
+        except requests.RequestException as e:
+            global _session
+            _session = None
+            if attempt == 2:
+                log.info("[google] could not resolve result link: %s", str(e)[:120])
+    return ""
 
 
 def parse_google_html(page_html: str) -> list:
@@ -53,6 +70,8 @@ def parse_google_html(page_html: str) -> list:
             continue
         seen.add(href)
         own = a.get_text(" ", strip=True)
+        if own.lower() in NOT_RESULTS:
+            continue
         block = a
         for _ in range(4):                       # the card around the link carries the title
             if block.parent is None:
@@ -118,9 +137,14 @@ class GoogleSearch(BaseSearch):
                 raw = []
             if raw:
                 log.info("[google] %d result link(s) read with the fallback parser", len(raw))
-        out, seen, resolved = [], set(), 0
+        out, seen, resolved, asked = [], set(), 0, set()
         for r in raw:
+            if r.get("title", "").strip().lower() in NOT_RESULTS:
+                continue                           # 'Read more' / 'Translate this page' links of a card
             url = urljoin("https://www.google.com/", r["url"])
+            if url in asked:
+                continue
+            asked.add(url)
             if "google." in urlparse(url).netloc:
                 if resolved >= MAX_RESOLVE:
                     continue

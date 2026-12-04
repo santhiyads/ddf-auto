@@ -13,6 +13,20 @@ RESULT_COLS = ["IMAGE_PATH", "SOURCE_PAGE", "IMAGE_URL", "SOURCE_NAME", "MATCH_S
                "VISION_CONF", "IMAGE_FOLDER", "IMAGE_COUNT", "LOW_RES_LINKS", "ALSO_USED_BY"]
 
 
+def save_over(tmp, path):
+    """Move the finished temp file over `path`. When `path` is open in Excel (Windows refuses), save
+    it next to it as '<name>_<time>.xlsx' instead of losing the run's result; returns the path used."""
+    from datetime import datetime
+    try:
+        tmp.replace(path)
+        return path
+    except PermissionError:
+        other = path.with_name(f"{path.stem}_{datetime.now():%H%M%S}{path.suffix}")
+        tmp.replace(other)
+        log.warning("%s is open (Excel?) - written as %s instead; close it and run again", path.name, other.name)
+        return other
+
+
 def empty_record(processing_status="PENDING", status="NOT_FOUND", reason=""):
     r = {c: "" for c in RESULT_COLS}
     r.update(VERIFICATION_STATUS=status, PROCESSING_STATUS=processing_status, MATCH_REASON=reason)
@@ -74,7 +88,7 @@ def write_report(df: pd.DataFrame, cache, path=config.OUTPUT_FILE):
         for name, frame in (("Results", out), ("Product details", details), ("Images", images), ("Links", links)):
             frame.to_excel(xw, index=False, sheet_name=name)
             _format(xw.sheets[name], frame)
-    tmp.replace(path)
+    path = save_over(tmp, path)
     log.info("Excel report written: %s (%d rows, %d links)", path, len(out), len(links))
 
 

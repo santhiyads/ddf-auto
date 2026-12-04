@@ -14,6 +14,7 @@ from pathlib import Path
 import pandas as pd
 
 import config
+from storage.report import save_over
 from template_filling import prompt_files
 from template_filling.template_file import read_template, required_columns
 
@@ -48,14 +49,13 @@ def write_template(name: str, rows: list, out_dir=None) -> Path:
                     cell = ws.cell(r, idx)
                     cell.fill = mark
                     cell.comment = Comment("Not found on a page of this exact product - please fill by hand "
-                                           "(see output\template_review.xlsx)", "Product Image Finder")
+                                           "(see output\\template_review.xlsx)", "Product Image Finder")
         r += 1
     path = out_dir / f"{name}.xlsx"
     tmp = path.with_suffix(".tmp.xlsx")
     wb.save(tmp)
     wb.close()
-    tmp.replace(path)
-    return path
+    return save_over(tmp, path)
 
 
 def filled_by(v) -> str:
@@ -128,5 +128,4 @@ def write_review(results: list, path=None) -> Path:
             for col in ws.columns:
                 width = max(len(str(c.value or "")) for c in list(col)[:200])
                 ws.column_dimensions[col[0].column_letter].width = min(max(10, width + 2), 60)
-    tmp.replace(path)
-    return path
+    return save_over(tmp, path)

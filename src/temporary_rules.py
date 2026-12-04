@@ -141,7 +141,12 @@ BRAND_LABELS = ("brand", "marke", "marque", "marca", "producer", "produttore", "
 # Marketing text from a page is rejected when it reads like a promotion
 MARKETING_REJECT = (r"diskon|discount|% off|\bsale\b|buy now|free (?:shipping|delivery)|cashback|coupon|"
                     r"shop now|best price|add to (?:cart|bag)|in stock|out of stock|\bEMI\b|installment|"
-                    r"^shop for |\bat jomashop\b|: amazon\.")
+                    r"^shop for |\bat jomashop\b|: amazon\.|"
+                    # shop / seller text, not the product (watch test 2026-12-04)
+                    r"^buy (?:the )?|^comprar |\benv[ií]o\b|\bofficial warranty\b|\bdelivery across\b|"
+                    r"\bwarranty\b.*\bdelivery\b|\bauthori[sz]ed (?:dealer|distributor|retailer)\b|"
+                    r"\bdistribuidor\b|\bgarant[ií]a\b|\b(?:at|from) [a-z]+ watches\.?$|^about this item\b|"
+                    r"\btrue manufacture d.horlogerie\b|\bexperience luxury with\b")
 # Template text that is about the shop, not the product: never marketing / tasting text
 SHOP_TEXT = (r"^(?:we are|we're|we offer|we sell|our (?:shop|store|company|team))\b|\bwine merchant\b|"
              r"^(?:explore|discover|shop|browse) (?:our|the|all)\b|\b(?:our|the) [a-z ]{0,20}collection featuring\b|"
@@ -308,7 +313,7 @@ def origin_from_page(page, wine=False) -> tuple:
 WATCH_PARTS = {"DL": "dial", "STRP": "strap", "STP": "strap", "BRC": "bracelet", "BRCT": "bracelet",
                "BNGL": "bangle"}
 WATCH_COLOURS = {"BLK": "black", "BLU": "blue", "BLUE": "blue", "WH": "white", "WHT": "white", "WHITE": "white",
-                 "SLV": "silver", "SIL": "silver", "GLD": "gold", "GLDN": "golden", "GL": "gold", "YG": "yellow gold",
+                 "SLV": "silver", "SIL": "silver", "SILV": "silver", "GLD": "gold", "GLDN": "golden", "GL": "gold", "YG": "yellow gold",
                  "RG": "rose gold", "ROS": "rose", "GRN": "green", "GRY": "grey", "BRN": "brown", "BRWN": "brown",
                  "NVY": "navy", "NAVY": "navy", "CHAMP": "champagne", "CHMP": "champagne", "GUN": "gunmetal",
                  "BEIG": "beige", "YLW": "yellow", "TURQ": "turquoise", "PNK": "pink", "RED": "red", "PRPL": "purple",
@@ -383,7 +388,11 @@ def watch_value_from_description(attribute, text, description) -> str:
         m = re.search({"dial color": r"\b([a-z]+(?: of pearl)?) dial\b",
                        "strap color": r"\b([a-z]+) (?:leather |rubber |silicone |resin )?strap\b",
                        "color": r"$^"}[attribute], low)
-        if m and m.group(1) not in ("the", "with", "and"):
+        colours = {v.lower() for v in WATCH_COLOURS.values()} | {
+            "silver", "gold", "rose", "two tone", "multicolour", "multicolor", "transparent", "bronze", "teal"}
+        # only a colour word ('ECODRIVE LTHRSTRP' gave strap colour 'Ecodrive', 2026-12-04)
+        # ... and 'SNOWFLAKEDL' is a dial pattern, not a colour
+        if m and m.group(1) not in ("the", "with", "and") and (m.group(1) in colours or m.group(1).endswith("of pearl")):
             return m.group(1).title()
         return ""
     if attribute == "strap material":

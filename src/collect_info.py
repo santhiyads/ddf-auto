@@ -8,9 +8,10 @@ Run from the project root:
   python src\collect_info.py --template Watches --limit 20
   python src\collect_info.py --item <BARCODE> --refresh   collect again
   python src\collect_info.py --no-fetch      only pages already saved (nothing downloaded)
-  python src\collect_info.py --search --template Watches   + fill the template and search again (visible
-                                             Chrome, Ecosia/Google) for compulsory cells still empty;
-                                             writes output	emplates + template_review.xlsx"""
+  python src\collect_info.py --search --template Watches   + fill the template and search again (web-search
+                                             API, no browser) for compulsory cells still empty and products
+                                             with too few information pages; writes output	emplates +
+                                             template_review.xlsx"""
 import argparse
 import logging
 import sys
@@ -84,14 +85,14 @@ def search_for_gaps(df, args):
     if not acquire_run_lock():
         log.error("another run is active (cache/run.lock) - try again when it has finished")
         return
-    app = App(need_browser=True, need_llm=False)
+    app = App(need_browser=config.GAP_SEARCH_ENGINE != "api", need_llm=False)
     providers = [x.strip() for x in config.TEMPLATE_LLM.split(",") if x.strip()]
     filled, n = {}, 0
     try:
         for _, row in df.iterrows():
             p = row.to_dict()
             rec = app.cache.get_product(p["_KEY"])
-            if not rec or rec.get("PROCESSING_STATUS") not in ("DONE", "LINK_ONLY"):
+            if not rec or rec.get("PROCESSING_STATUS") not in config.TEMPLATE_FILL_STATUSES:
                 continue
             n += 1
             if args.limit and n > args.limit:

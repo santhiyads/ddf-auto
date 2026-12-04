@@ -63,7 +63,14 @@ def _pid_alive(pid: int) -> bool:
             return False
         code = ctypes.c_ulong()
         ok = k32.GetExitCodeProcess(h, ctypes.byref(code))
+        # Windows reuses process numbers: a lock left by a stopped run once pointed at an Edge window
+        # (2026-12-04) - only a running PYTHON process holds the lock
+        name = ctypes.create_unicode_buffer(1024)
+        size = ctypes.c_ulong(1024)
+        got = k32.QueryFullProcessImageNameW(h, 0, name, ctypes.byref(size))
         k32.CloseHandle(h)
+        if got and "python" not in name.value.lower():
+            return False
         return bool(ok) and code.value == 259            # STILL_ACTIVE
     try:
         os.kill(pid, 0)
@@ -362,7 +369,7 @@ def main():
                 if not rec.get("_KEPT"):          # kept earlier result: unchanged, so it is retried later
                     app.cache.put_product(p["_KEY"], rec)
                 if (config.TEMPLATE_FILL_AFTER_RUN and not args.search_only
-                        and rec.get("PROCESSING_STATUS") in ("DONE", "LINK_ONLY") and p.get("DDF_TEMPLATE")):
+                        and rec.get("PROCESSING_STATUS") in config.TEMPLATE_FILL_STATUSES and p.get("DDF_TEMPLATE")):
                     try:                          # template values now (model answers cached), so the
                         from template_filling import fill_product   # files written at the end are quick
                         from template_filling import gap_search

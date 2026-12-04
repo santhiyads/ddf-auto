@@ -7,6 +7,8 @@ INPUT_FILE = BASE_DIR / "input" / "ddf_input.xlsx"   # columns INPUT DATE, ITEM,
 # and the reports. The cache (saved searches / pages, resume state) stays in cache\.
 OUTPUT_DIR = BASE_DIR / "output"
 OUTPUT_FILE = OUTPUT_DIR / "product_image_results.xlsx"
+TEMPLATE_REVIEW_FILE = OUTPUT_DIR / "template_review.xlsx"
+STATUS_SUMMARY_FILE = OUTPUT_DIR / "status_summary.xlsx"   # per product: image found? template filled? both?
 IMAGES_DIR = OUTPUT_DIR / "images"
 REVIEW_IMAGES_DIR = IMAGES_DIR / "review"      # REVIEW_REQUIRED images go here
 CACHE_DIR = BASE_DIR / "cache"
@@ -91,6 +93,8 @@ ECOSIA_MAX_QUERIES = 6          # Ecosia step by step: barcode -> open pages -> 
 ECOSIA_PAGES_PER_QUERY = 3      # pages opened per Ecosia query (so the barcode query can't use them all)
 ECOSIA_MAX_PAGES = 12           # pages opened by all Ecosia queries together (cached plain HTTP: cheap)
 GOOGLE_MAX_QUERIES = 2          # queries Google gets when Ecosia's answer is not good enough
+GOOGLE_MAX_QUERIES_ECOSIA_DOWN = 5   # ... and when Ecosia is blocked / resting (Google is then the only engine;
+                                     # 2026-12-04: 14 of 25 watches failed with Google limited to 2 queries)
 GOOGLE_DIRECT_URL = True        # open google.com/search?q=... directly (typing into Google's new
 GOOGLE_SEARCH_URL = f"https://www.google.com/search?hl=en&gl={SEARCH_COUNTRY}&q="   # home page often did not submit)
 REVIEW_RESCUE = True            # product only REVIEW / LIKELY / not found after Ecosia + Google:
@@ -353,7 +357,17 @@ INFO_BRAND_SITE_BONUS = 2        # score bonus of the brand's own page (brand si
 GAP_SEARCH = True
 GAP_SEARCH_TEMPLATES = ("Watches",)     # one template at a time (watches first)
 GAP_SEARCH_MAX_QUERIES = 2
-GAP_SEARCH_PAGES = 4                    # new pages opened (plain HTTP) per product
+GAP_SEARCH_PAGES = 5                    # new pages opened (plain HTTP) per product
+GAP_SEARCH_ENGINE = "api"              # "api": web-search API (no browser, no robot checks; also when a product has
+                                        # too few information pages); "browser": the run's Ecosia / Google
+# ---- Web-search API (search_engines/api_search.py): Groq's browser_search tool, the Groq keys of .env.
+# Only the search's own result links are used (~1,500 tokens a search); pages are fetched + checked by us.
+# (Gemini + Google Search grounding was tried 2026-12-04: not in the free tier of these keys - quota 0.)
+API_SEARCH_MODEL = "openai/gpt-oss-20b"
+API_SEARCH_MAX_PER_RUN = 1500
+API_SEARCH_TIMEOUT = 60
+TEMPLATE_FILL_STATUSES = ("DONE", "LINK_ONLY", "SEARCH_FAILED", "NO_MATCH", "NO_IMAGE_CANDIDATES",
+                          "NO_SEARCH_RESULTS")   # templates are filled also without a photo (pages from the API)
 # ---- Models for the columns rules can't fill (src/template_filling/fill_by_model.py): local first, then Groq
 TEMPLATE_LLM = "groq"            # order of models to ask; "local" / "groq" / "local,groq" / "" (rules only).
                                  # "groq" for now (2026-12-04): the local Ollama step comes back once it is improved
@@ -447,7 +461,8 @@ DUPLICATE_MAX_DIFF = 3.0        # ... AND tiny thumbnails differ by <= 3/255 on 
 DUPLICATE_MAX_CHANGED = 0.5     # ... AND <= 0.5 % strongly changed (blue vs green dial = 3 %) -> larger copy kept
 HQ_EXTRA_PAGES = 2              # VERIFIED but below HQ_MIN_SIDE: open up to N more pages for a larger photo
 # ---- More photos, HD only (2026-12-04, image_search/page_scan.py)
-HD_ONLY = True                  # photo files only when the shorter side >= HQ_MIN_SIDE; smaller proven photos
+HD_MIN_LONG_SIDE = 800          # HD = the LONGER side >= this (watch photos are tall: 439x1000 is sharp)
+HD_ONLY = True                  # photo files only when HD (HD_MIN_LONG_SIDE); smaller proven photos
                                 # are kept as links (report column LOW_RES_LINKS); no HD photo at all ->
                                 # status LINK_ONLY (the search goes on; tried again next run)
 PHOTO_TARGET = 4                # different HD photos wanted per product ...

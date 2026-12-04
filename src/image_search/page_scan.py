@@ -26,6 +26,12 @@ from image_search.results import gallery_files, log_timing
 log = logging.getLogger("main")
 
 
+def is_hd(img) -> bool:
+    """HD photo: the LONGER side >= HD_MIN_LONG_SIDE (a watch photo is tall and narrow: 439x1000 is
+    a sharp photo; the shorter side alone rejected it)."""
+    return max(img.get("width") or 0, img.get("height") or 0) >= config.HD_MIN_LONG_SIDE
+
+
 class PageScan:
     """The pages of one product's ranked search results: open them, prove the product, pick and
     save the best photo + its gallery (App inherits this)."""
@@ -313,7 +319,7 @@ class PageScan:
             photos.insert(0, img)
 
         def hd_count():
-            return sum(min(g["width"], g["height"]) >= config.HQ_MIN_SIDE for g in photos)
+            return sum(is_hd(g) for g in photos)
 
         if not config.GALLERY_ENABLED or config.EXTRA_PHOTO_PAGES <= 0 or hd_count() >= config.PHOTO_TARGET:
             return photos
@@ -353,12 +359,13 @@ class PageScan:
     def _hd_photos(img, photos):
         """HD only (min side >= HQ_MIN_SIDE): (main photo, HD photos, smaller photos). The main photo is
         the chosen one when it is HD, else the first HD photo of the gallery; None when none is HD."""
-        hd = [g for g in photos if min(g["width"], g["height"]) >= config.HQ_MIN_SIDE]
-        low = [g for g in photos if min(g["width"], g["height"]) < config.HQ_MIN_SIDE]
+        hd = [g for g in photos if is_hd(g)]
+        low = [g for g in photos if not is_hd(g)]
         if not config.HD_ONLY:
             return img, photos, []
         if not hd:
-            log.info("  no HD photo (all below %dpx): %d link(s) kept, no file saved", config.HQ_MIN_SIDE, len(low))
+            log.info("  no HD photo (all below %dpx on the long side): %d link(s) kept, no file saved",
+                     config.HD_MIN_LONG_SIDE, len(low))
             return None, [], low
         main = img if any(g["sha256"] == img["sha256"] for g in hd) else hd[0]
         if main is not img:
@@ -373,7 +380,7 @@ class PageScan:
     def _link_only_record(p, queries, v, res, low) -> dict:
         """No HD photo: nothing saved, the photo links are kept (LINK_ONLY - tried again next run)."""
         main = low[0] if low else {}
-        rec = empty_record("LINK_ONLY", v.status, f"no HD photo (all below {config.HQ_MIN_SIDE}px) - links only; "
+        rec = empty_record("LINK_ONLY", v.status, f"no HD photo (all below {config.HD_MIN_LONG_SIDE}px) - links only; "
                            + v.reason[:700])
         rec.update({"IMAGE_URL": main.get("url", ""), "SOURCE_PAGE": res["url"],
                     "SOURCE_NAME": urlparse(res["url"]).netloc.removeprefix("www."), "MATCH_SCORE": v.score,
