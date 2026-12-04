@@ -27,6 +27,8 @@ def _candidates(p, ranked) -> list:
     """(brand, domain, page url) of brand-site pages of this product whose domain is not in the file."""
     desc = p.get("ITEM_DESC", "") or ""
     known = brand_websites.official_domains(desc)
+    if known:                  # the brand has its site in the file: no regional copies (Citizen got 12)
+        return []
     out = []
     for r in ranked:
         if not r.get("is_brand_page"):
