@@ -26,6 +26,8 @@ config.TRUSTED_DOMAINS = {"OMEGA": ["omegawatches.com"]}
 config.OFFICIAL_SITES_FILE = None     # the real brand-website file is tested separately below
 config.URL_CHECK_ENABLED = True       # the test covers the URL check even when config.py turns it off
 config.MAX_SITE_QUERIES = 2           # ... and site:<domain> queries
+import search_engines.api_search as _API  # noqa: E402
+_API.web_search = _API.web_search_many = lambda q, cache=None: []   # never the real web-search API here
 
 from image_search import page_scan as _PS, product_search as _SEARCH, results as _RES, run as _RUN  # noqa: E402
 from image_search import download_image  # noqa: E402
@@ -1627,7 +1629,7 @@ _gt = _rt("Watches")
 _gr0 = _FPR.fill_product_template(_gp, _tcache2 := _CacheT(tmp / "gap.sqlite"), [], {"LINKS": []})
 _gcols = _GS.empty_columns(_gt, _gr0)
 assert _gcols and not any(c["kind"] in ("image", "unit", "fixed") for c in _gcols)
-_gq = _GS.gap_queries(_gp, _gcols)
+config.GAP_SEARCH_ENGINE = "browser"; _gq = _GS.gap_queries(_gp, _gcols); config.GAP_SEARCH_ENGINE = "api"
 assert _gq[0] == "Tissot T1504103639100 official site specifications" or _gq[0].startswith("TISSOT T1504103639100 official site"), _gq
 assert _gq[1].startswith('"T1504103639100"') and "country of origin" in _gq[1], _gq
 _ghtml = ('<html><head><title>Tissot PR 100 T1504103639100 - Tissot</title></head><body><h1>PR 100 T150.410.36.391.00</h1>'
@@ -1643,12 +1645,66 @@ _gapp = _types2.SimpleNamespace(ecosia=True, google=None, cache=_tcache2, get_ra
      "shows_code": True, "is_brand_page": True, "engine": "ecosia"},
     {"url": "https://shop.example/x", "title": "watch", "relevance": 0.3, "shows_code": False}], {q: "ok" for q in qs}))
 _grec = {"PROCESSING_STATUS": "DONE", "LINKS": []}
+config.GAP_SEARCH_ENGINE = "browser"
 _gr1 = _GS.fill_gaps_by_search(_gp, _gapp, _grec, _gr0, [])
+config.GAP_SEARCH_ENGINE = "api"
 _PIM.fetch_page = _gsaved
 assert len(_gr1["missing"]) < len(_gr0["missing"]), (len(_gr0["missing"]), len(_gr1["missing"]))
 assert [lk["OUTCOME"] for lk in _grec["LINKS"]] == ["template search: information page"], _grec["LINKS"]
 assert _tcache2.get_info("7611608333204")["pages"][0]["url"].startswith("https://www.tissotwatches.com")
 _tcache2.db.close()
 print("template search ok", len(_gr0["missing"]), "->", len(_gr1["missing"]))
+
+# ---- 2026-12-04 fixes: Google result cards, HD by the long side, the web-search API for the template
+from search_engines.google_search import parse_google_html as _pgh, NOT_RESULTS as _NR  # noqa: E402
+_gcards = _pgh(open(ROOT / "tests" / "fixtures" / "google_results_2026-12.html", encoding="utf-8", errors="ignore").read())
+assert len({c["url"] for c in _gcards}) >= 8 and not any(c["title"].lower() in _NR for c in _gcards), len(_gcards)
+from image_search.page_scan import is_hd as _is_hd  # noqa: E402
+assert _is_hd({"width": 439, "height": 1000}) and not _is_hd({"width": 539, "height": 668})
+import requests as _rq  # noqa: E402
+import importlib as _il  # noqa: E402
+_API2 = _il.reload(_il.import_module("search_engines.api_search"))   # the real module (not the stub above)
+from template_filling import model_providers as _MPx  # noqa: E402
+_saved_post, _saved_keys = _rq.post, _MPx.groq_keys
+class _R:
+    status_code = 200; headers = {}; text = ""
+    def json(self):
+        return {"choices": [{"message": {"content": "done", "executed_tools": [{"type": "browser_search",
+                "search_results": {"results": [{"title": "Citizen AN8168-51H", "url": "https://www.citizenwatches.co.in/products/quartz/an8168-51h"},
+                                               {"title": "x", "url": "https://shop.example/an8168-51h"},
+                                               {"title": "dup", "url": "https://shop.example/an8168-51h"}]}}]}}]}
+_posts = []
+_rq.post = lambda *a, **k: (_posts.append(k["json"]), _R())[1]
+_MPx.groq_keys = lambda: ["gsk_test_key_000000000000000"]
+_acache = _CacheT(tmp / "api.sqlite")
+_res = _API2.web_search("CITIZEN AN8168-51H", _acache)
+assert [r["url"] for r in _res] == ["https://www.citizenwatches.co.in/products/quartz/an8168-51h", "https://shop.example/an8168-51h"]
+assert _posts[0]["tools"] == [{"type": "browser_search"}] and _API2.web_search("CITIZEN AN8168-51H", _acache) == _res
+assert len(_posts) == 1                                   # second time from the search cache
+_rq.post, _MPx.groq_keys = _saved_post, _saved_keys
+_acache.db.close()
+# the template search uses the API engine; a product WITHOUT any information page searches too
+_GS2 = _il.reload(_GS)
+_saved_ws = _API2.web_search_many
+_API2.web_search_many = lambda q, cache=None: [{"url": "https://www.tissotwatches.com/en-in/t1504103639100.html",
+                                           "title": "PR 100 T1504103639100", "snippet": "", "engine": "api"}]
+_PIM.fetch_page = lambda url, cache: _ghtml if "tissotwatches" in url else None
+_c3 = _CacheT(tmp / "gap3.sqlite")
+_gr2 = _FPR.fill_product_template(_gp, _c3, [], {"LINKS": []})
+_rec3 = {"PROCESSING_STATUS": "SEARCH_FAILED", "LINKS": []}
+_gr3 = _GS2.fill_gaps_by_search(_gp, None, _rec3, _gr2, [], cache=_c3)
+assert len(_gr3["missing"]) < len(_gr2["missing"]) and _c3.get_info(_gp["_KEY"])["pages"], "api template search"
+assert _GS2.gap_queries(_gp, [])[1] == "TISSOT T1504103639100"
+_PIM.fetch_page, _API2.web_search_many = _gsaved, _saved_ws
+_API2.web_search = _API2.web_search_many = lambda q, cache=None: []
+_n = []
+_rq.post = lambda *a, **k: (_n.append(k["json"]["messages"][0]["content"]), _R())[1]
+_MPx.groq_keys = lambda: ["gsk_test_key_000000000000000"]
+_API3 = _il.reload(_il.import_module("search_engines.api_search"))
+assert len(_API3.web_search_many(["A1 site:x.com", "BRAND A1"])) == 2 and len(_n) == 1 and "2 browser_search" in _n[0]
+_rq.post, _MPx.groq_keys = _saved_post, _saved_keys
+_API3.web_search = _API3.web_search_many = lambda q, cache=None: []
+_c3.db.close()
+print("google cards / HD long side / api search ok", len(_gcards), "cards")
 
 print("SMOKE PASSED")

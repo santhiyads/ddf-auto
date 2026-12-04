@@ -101,7 +101,7 @@ def fill_all_templates(input_path=None, template=None, item=None, limit=None, ll
     for _, row in products.iterrows():
         product = row.to_dict()
         saved_record = cache.get_product(product["_KEY"]) or {}
-        if searched_only and saved_record.get("PROCESSING_STATUS") not in ("DONE", "LINK_ONLY"):
+        if searched_only and saved_record.get("PROCESSING_STATUS") not in config.TEMPLATE_FILL_STATUSES:
             continue
         count += 1
         if limit and count > limit:
@@ -112,7 +112,13 @@ def fill_all_templates(input_path=None, template=None, item=None, limit=None, ll
     for name, rows in by_template.items():
         log.info("template written: %s (%d product(s))", write_template(name, rows), len(rows))
     if results:
-        log.info("review written: %s", write_review(results))
+        review = write_review(results)
+        log.info("review written: %s", review)
+        try:                                   # image + template status per product (one file)
+            from storage.status_summary import write_status_summary
+            write_status_summary(products, cache, review)
+        except Exception as e:                 # never lose the templates because of the summary
+            log.warning("status summary not written: %s", e)
     else:
         log.info("no product to fill (none searched with a template yet)")
     log.info("%d product(s) in %.0f s", len(results), time.time() - started)

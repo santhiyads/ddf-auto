@@ -181,6 +181,10 @@ def is_long_text_column(column) -> bool:
     return normalize_text(column["attribute"]) in [normalize_text(x) for x in rules.TEMPLATE_LLM_GROQ_ONLY]
 
 
+LABEL_QUALIFIERS = {"color", "colour", "material", "size", "width", "length", "type", "shape", "finish",
+                    "diameter", "thickness", "weight", "style"}
+
+
 def facts_for_column(column, facts) -> list:
     """The page facts whose label names this column, best first: the label IS the column's name or
     a synonym (in synonym order), then labels that start or end with one ('Case diameter' for
@@ -195,6 +199,10 @@ def facts_for_column(column, facts) -> list:
         if (label, value) in exact:
             continue
         for synonym in synonyms:
+            # the extra words must not name ANOTHER property: 'Strap Color' is not 'Strap' (material)
+            extra = set(folded.split()) - set(synonym.split()) - set(normalize_text(column["attribute"]).split())
+            if extra & LABEL_QUALIFIERS:
+                continue
             if len(folded.split()) <= len(synonym.split()) + 2 and (
                     folded.startswith(synonym + " ") or folded.endswith(" " + synonym)):
                 loose.append((label, value))
