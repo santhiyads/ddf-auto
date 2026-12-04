@@ -1,0 +1,67 @@
+===== PRODUCT  122323251 | 195951376912 | APPLE 49MM DARK OLIVE ALPINE LOOP BLACK TITANIUM FINISH LARGE MKDY4ZM/A | template Watch Bands
+===== MODEL    groq (saved answer) (openai/gpt-oss-120b) | 2026-12-04 05:29:43 | saved answer - no tokens
+===== PROMPT FILE data/template_prompts/Watch Bands.py (PROMPT_VERSION 1)
+===== SYSTEM   You extract catalogue data and answer in JSON only.
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: APPLE 49MM DARK OLIVE ALPINE LOOP BLACK TITANIUM FINISH LARGE MKDY4ZM/A
+FIELDS:
+- country of origin (only if a source states where it is made ('Made in ...', 'Swiss Made'))
+- Manufacturer Name (the maker named on the page)
+- Width Value
+- Length Value
+- Height Value
+- Weight Value (product weight number as stated (not shipping weight))
+EXAMPLES (other products):
+- line "manufacturer: Apple" -> Manufacturer Name: Apple
+SOURCES:
+[1] istore.co.na | 49mm Dark Olive Alpine Loop - Large - Black Titanium Finish
+ – iStore Namibia
+[2] The rugged Alpine Loop is made from two textile layers woven together into one continuous piece without stitching.
+[3] High-strength yarns reinforce the top loops, and the corrosion-resistant titanium G-hook slides easily into the loops for secure fit.
+[4] This strap is carbon neutral.
+[5] The Alpine Loop contains 43% recycled content by weight, 100% of manufa
+[6] klick.ee | Apple 49mm Alpine Loop kellarihm â Dark Olive Large - Klick
+[7] Apple 49mm Alpine Loop kellarihm â Dark Olive toon, Large suurus ja Black Titanium Finish viimistlus Apple Watch 49 mm mudelile sobivaks vahetusrihmaks.
+[8] istores.sk | Apple Watch 49mm Dark Olive Alpine Loop - Large - Black Titanium Finish | iStores - Apple Premium Pa
+[9] Robustná Alpine Loop je vyrobená z dvoch textilných vrstiev pretkaných do jedného súvislého kusu bez prešívania.
+[10] Vysokopevnostné priadze zosilňujú hor
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "fields": {
+  "country of origin": {
+   "value": "",
+   "line": 0
+  },
+  "Manufacturer Name": {
+   "value": "",
+   "line": 0
+  },
+  "Width Value": {
+   "value": "",
+   "line": 0
+  },
+  "Length Value": {
+   "value": "",
+   "line": 0
+  },
+  "Height Value": {
+   "value": "",
+   "line": 0
+  },
+  "Weight Value": {
+   "value": "",
+   "line": 0
+  }
+ }
+}
+===== CHECKED  0 of 6 field(s) used
+  country of origin = '' (line 0) -> empty (not stated)
+  Manufacturer Name = '' (line 0) -> empty (not stated)
+  Width Value = '' (line 0) -> empty (not stated)
+  Length Value = '' (line 0) -> empty (not stated)
+  Height Value = '' (line 0) -> empty (not stated)
+  Weight Value = '' (line 0) -> empty (not stated)

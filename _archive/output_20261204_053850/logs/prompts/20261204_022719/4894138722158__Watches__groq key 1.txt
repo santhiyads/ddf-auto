@@ -1,0 +1,87 @@
+===== PRODUCT  4894138722158 | 4894138722158 | ALBA MQ CORE BLKDL 41MM SSL 3HDD AJ6207X1 | template Watches
+===== MODEL    groq key 1 (openai/gpt-oss-120b) | 2026-12-04 02:27:21 | 711 in + 204 out tokens
+===== PROMPT FILE data/template_prompts/Watches.py (PROMPT_VERSION 1)
+===== SYSTEM   You extract catalogue data and answer in JSON only.
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: ALBA MQ CORE BLKDL 41MM SSL 3HDD AJ6207X1
+FIELDS:
+- country of origin (only if a source states where it is made ('Made in ...', 'Swiss Made'))
+- Product Marketing (copy 2-4 sentences of the source's own product description; never write new text)
+- Watch Case one of: Asymmetrical|Carage|Oval|Rectangle|Round|Square|Tank|Tonneau (the case outline (Round, Rectangle, Square, Tonneau ...), only if a source names it)
+- Dial Finish (dial texture/treatment (Sunray, Brushed, Mother-Of-Pearl, Textured) only if a source names it; hour markers and hands are not a finish)
+- Strap Color (colour of the strap as stated (not of another part))
+- Strap Size Value
+- Strap Finish
+- Strap Type one of: Aviator|Bund|Contrast Stitching|Double Ridge|Engineer|Jubilee|Link|Milanese|NASA|NATO|Oyster|Perlon|President|Rally|Shark Mesh|Tropic|Tropic/Rubber|Waffle|Zulu
+- Other Complications one of: Alarm (Reveil)|Jump Hour|Minute Repeater|Moonphase|None|Power Reverse Indicator|The Tourbillon
+- Dial Function one of: Analog|Chronograph|Digital
+EXAMPLES (other products):
+- line "Country of Origin:: Switzerland" -> country of origin: Switzerland
+- line "Watch Shape:: Round" -> Watch Case: Round
+- line "Case material finish: Brushed, Polished" -> Dial Finish: Brushed
+- line "Band Color:: Grey / Silver" -> Strap Color: Grey / Silver
+SOURCES:
+[1] jamtangan.com | Alba Prestige AJ6207X1 Men Black Dial Stainless Steel Strap | JAMTANGAN.COM
+[2] Alba Prestige AJ6207X1 Men Black Dial Stainless Steel Strap - Daftar Harga jam termurah, review, spesifikasi lengkap Indonesia di JAMTANGAN.COM
+[3] xcite.com | Alba Men's Watch 41mm Black Dial Stainless Steel Strap, SET AJ6207X1 - Silver Price in Kuwait - Xcit
+[4] Buy Alba Men&#039;s Watch 41mm Black Dial Stainless Steel Strap, SET AJ6207X1 - SilverAlba Men&#039;s Watch 41mm Black Dial Stainless Steel Strap, SET AJ6207X1 - Sil
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "fields": {
+  "country of origin": {
+   "value": "",
+   "line": 0
+  },
+  "Product Marketing": {
+   "value": "",
+   "line": 0
+  },
+  "Watch Case": {
+   "value": "",
+   "line": 0
+  },
+  "Dial Finish": {
+   "value": "",
+   "line": 0
+  },
+  "Strap Color": {
+   "value": "",
+   "line": 0
+  },
+  "Strap Size Value": {
+   "value": "",
+   "line": 0
+  },
+  "Strap Finish": {
+   "value": "",
+   "line": 0
+  },
+  "Strap Type": {
+   "value": "",
+   "line": 0
+  },
+  "Other Complications": {
+   "value": "",
+   "line": 0
+  },
+  "Dial Function": {
+   "value": "",
+   "line": 0
+  }
+ }
+}
+===== CHECKED  0 of 10 field(s) used
+  country of origin = '' (line 0) -> empty (not stated)
+  Product Marketing = '' (line 0) -> empty (not stated)
+  Watch Case = '' (line 0) -> empty (not stated)
+  Dial Finish = '' (line 0) -> empty (not stated)
+  Strap Color = '' (line 0) -> empty (not stated)
+  Strap Size Value = '' (line 0) -> empty (not stated)
+  Strap Finish = '' (line 0) -> empty (not stated)
+  Strap Type = '' (line 0) -> empty (not stated)
+  Other Complications = '' (line 0) -> empty (not stated)
+  Dial Function = '' (line 0) -> empty (not stated)

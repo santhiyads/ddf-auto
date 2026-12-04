@@ -1,0 +1,70 @@
+===== PRODUCT  119563192 | 7630615185781 | VERSACE LQ AURIA WHDL 35MM SSBRC VE5E00426 | template Watches
+===== MODEL    groq (saved answer) (openai/gpt-oss-120b) | 2026-12-04 07:11:51 | saved answer - no tokens
+===== PROMPT FILE data/template_prompts/Watches.py (PROMPT_VERSION 1)
+===== SYSTEM   You extract catalogue data and answer in JSON only.
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: VERSACE LQ AURIA WHDL 35MM SSBRC VE5E00426
+FIELDS:
+- Product Marketing (copy 2-4 sentences of the source's own product description; never write new text)
+- Watch Case one of: Asymmetrical|Carage|Oval|Rectangle|Round|Square|Tank|Tonneau (the case outline (Round, Rectangle, Square, Tonneau ...), only if a source names it)
+- Dial Finish (dial texture/treatment (Sunray, Brushed, Mother-Of-Pearl, Textured) only if a source names it; hour markers and hands are not a finish)
+- Strap Color (colour of the strap as stated (not of another part))
+- Model Year
+- Dial Function one of: Analog|Chronograph|Digital
+EXAMPLES (other products):
+- line "Case Shape: Round" -> Watch Case: Round
+- line "Strap Colour: Silver" -> Strap Color: Silver
+- line "Dial Type: Analog" -> Dial Function: Analog
+SOURCES:
+[1] karorauzlet.hu | Versace V-Auria Lady VE5E00426 Női Karóra - Óra, Karóra Outl
+[2] modell: V-Auria Lady
+[3] Versace V-Auria Lady VE5E00426 Női Karóra, Több ezer márkás óra akcióban!
+[4] 30.000,- Ft felett ingyenes szállítás!
+[5] Karórák diszkont áron.
+[6] Üzlet és webshop.
+[7] classicwatches.bg | Versace VE5E00426 – women's watch V-Auria | CLASSIC
+[8] Versace VE5E00426 V-Auria watch – Women's luxury watch with a silver dial, Medusa and Greca motif Versace VE5E00426 V-Auria is an exquisite women's watch that combines Versace's distinctive style with an elegant and balanced look.
+[9] The silver dial creates light
+[10] legjobbajanlat.hu | Versace V-Auria Lady VE5E00426 Női Karóra - Márkás karórák,
+[11] Versace V-Auria Lady VE5E00426 Női Karóra, Fedezd fel a legjobb ajánlatokat!
+[12] Márkás karórák, napszemüvegek és szemüvegkeretek verhetetlen áron, gyors szállításs
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "fields": {
+  "Product Marketing": {
+   "value": "",
+   "line": 0
+  },
+  "Watch Case": {
+   "value": "",
+   "line": 0
+  },
+  "Dial Finish": {
+   "value": "",
+   "line": 0
+  },
+  "Strap Color": {
+   "value": "",
+   "line": 0
+  },
+  "Model Year": {
+   "value": "",
+   "line": 0
+  },
+  "Dial Function": {
+   "value": "",
+   "line": 0
+  }
+ }
+}
+===== CHECKED  0 of 6 field(s) used
+  Product Marketing = '' (line 0) -> empty (not stated)
+  Watch Case = '' (line 0) -> empty (not stated)
+  Dial Finish = '' (line 0) -> empty (not stated)
+  Strap Color = '' (line 0) -> empty (not stated)
+  Model Year = '' (line 0) -> empty (not stated)
+  Dial Function = '' (line 0) -> empty (not stated)

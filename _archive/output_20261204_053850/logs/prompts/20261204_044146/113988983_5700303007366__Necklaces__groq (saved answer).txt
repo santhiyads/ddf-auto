@@ -1,0 +1,96 @@
+===== PRODUCT  113988983 | 5700303007366 | PANDORA 14K GOLDPLTD LINK NL 362303C0045 | template Necklaces
+===== MODEL    groq (saved answer) (openai/gpt-oss-120b) | 2026-12-04 04:43:21 | saved answer - no tokens
+===== PROMPT FILE data/template_prompts/Necklaces.py (PROMPT_VERSION 1)
+===== SYSTEM   You extract catalogue data and answer in JSON only.
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: PANDORA 14K GOLDPLTD LINK NL 362303C0045
+FIELDS:
+- country of origin (only if a source states where it is made ('Made in ...', 'Swiss Made'))
+- Gender one of: Men|Unisex|Women (who it is for, as stated (men / women / unisex / children))
+- Product Marketing (copy 2-4 sentences of the source's own product description; never write new text)
+- Occasions one of: Anniversary|Baptism|Bar Mitzvah|Birthday|Christening|Christmas|Engagement|Fathers Day|Graduation|Hanukkah|Holiday|Kwanzaa|Mothers Day|Promise Ring|Valentines Day|Wedding
+- Color (the product's colour as stated)
+- Clasp Type
+- Chain Type
+- Target Audience one of: Baby Boys|Baby Girls|Boys|Bridegrooms|Brides|Bridesmaids|Fathers Of The Bride|Flower Girls|Girls|Groomsmen|Men|Mothers Of The Bride|Ring Bearers|Unisex Adult|Unisex Baby|Unisex Children|Wedding Party Members|Women (the audience the page names)
+- Stone Color (colour of the stone as stated (not of another part))
+- Pearl Minimum Color (colour of the pearl minimum as stated (not of another part))
+- Pearl Surface Markings And Blemishes one of: Clean|Heavily Blemished|Lightly Blemished|Moderately Blemished|Very Lightly Blemished
+EXAMPLES (other products):
+- line "Jewellery color: Golden, White" -> Color: Golden, White
+- line "Clasp type: Lobster clasp" -> Clasp Type: Lobster clasp
+- line "Color: White (translated from: Colore: Bianco)" -> Stone Color: White
+SOURCES:
+[1] uhrenschmuck24.ch | Pandora Gold ME Collier Double Link
+[2] Type de bijou: Collier
+[3] Pays: Frais de port
+[4] Ton parcours d’expression personnelle commence ici : ce Collier Double Link Pandora ME offre une infinité de possibilités de personnalisation.
+[5] It features two openable link connectors designed with grooved surfaces that distinguish them, five links between each link connector and a small carabiner clasp.
+[6] La moitié du collier forme une double chaîne qui ajoute à l'ensemble une touche d'audace.
+[7] You can keep the original length, lengthen your chain of links or turn it into a choker, all by adding or removing links as you wish.
+[8] Après avoir personnalisé ta chaîne de links, réinvente-la en portant des médaillons et des mini dangles symboliques sur les links connecteurs ouvrables pour raconter ton histoire.
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "fields": {
+  "country of origin": {
+   "value": "",
+   "line": 0
+  },
+  "Gender": {
+   "value": "",
+   "line": 0
+  },
+  "Product Marketing": {
+   "value": "",
+   "line": 0
+  },
+  "Occasions": {
+   "value": "",
+   "line": 0
+  },
+  "Color": {
+   "value": "",
+   "line": 0
+  },
+  "Clasp Type": {
+   "value": "",
+   "line": 0
+  },
+  "Chain Type": {
+   "value": "",
+   "line": 0
+  },
+  "Target Audience": {
+   "value": "",
+   "line": 0
+  },
+  "Stone Color": {
+   "value": "",
+   "line": 0
+  },
+  "Pearl Minimum Color": {
+   "value": "",
+   "line": 0
+  },
+  "Pearl Surface Markings And Blemishes": {
+   "value": "",
+   "line": 0
+  }
+ }
+}
+===== CHECKED  0 of 11 field(s) used
+  country of origin = '' (line 0) -> empty (not stated)
+  Gender = '' (line 0) -> empty (not stated)
+  Product Marketing = '' (line 0) -> empty (not stated)
+  Occasions = '' (line 0) -> empty (not stated)
+  Color = '' (line 0) -> empty (not stated)
+  Clasp Type = '' (line 0) -> empty (not stated)
+  Chain Type = '' (line 0) -> empty (not stated)
+  Target Audience = '' (line 0) -> empty (not stated)
+  Stone Color = '' (line 0) -> empty (not stated)
+  Pearl Minimum Color = '' (line 0) -> empty (not stated)
+  Pearl Surface Markings And Blemishes = '' (line 0) -> empty (not stated)

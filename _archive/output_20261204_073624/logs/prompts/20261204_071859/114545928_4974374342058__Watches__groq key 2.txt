@@ -1,0 +1,147 @@
+===== PRODUCT  114545928 | 4974374342058 | CITIZEN LQ 40MM SSL BLKDL BI5127-51H | template Watches
+===== MODEL    groq key 2 (openai/gpt-oss-120b) | 2026-12-04 07:19:25 | 1088 in + 640 out tokens
+===== PROMPT FILE data/template_prompts/Watches.py (PROMPT_VERSION 1)
+===== SYSTEM   You extract catalogue data and answer in JSON only.
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: CITIZEN LQ 40MM SSL BLKDL BI5127-51H
+FIELDS:
+- country of origin (only if a source states where it is made ('Made in ...', 'Swiss Made'))
+- Product Marketing (copy 2-4 sentences of the source's own product description; never write new text)
+- Watch Case one of: Asymmetrical|Carage|Oval|Rectangle|Round|Square|Tank|Tonneau (the case outline (Round, Rectangle, Square, Tonneau ...), only if a source names it)
+- Dial Finish (dial texture/treatment (Sunray, Brushed, Mother-Of-Pearl, Textured) only if a source names it; hour markers and hands are not a finish)
+- Strap Color (colour of the strap as stated (not of another part))
+- Top Ring Material (material of the top ring as stated)
+- Strap Size Value
+- Strap Finish
+- Strap Type one of: Aviator|Bund|Contrast Stitching|Double Ridge|Engineer|Jubilee|Link|Milanese|NASA|NATO|Oyster|Perlon|President|Rally|Shark Mesh|Tropic|Tropic/Rubber|Waffle|Zulu
+- Clasp Type one of: Deployment Clasp|Deployment Clasp with Safety|Hidden (Butterfly) Clasp|Jewelry Clasp|Push Button Deployment Clasp
+- Model Year
+- Shock Resistance (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Water Resistant (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Water Resistance Value
+- Water Proof (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Date Display one of: Annual Calendar|Big Date|Date Window|Day-Date|Equation of Time|None|Perpetual Calendar|Pointer Date|Subsidiary Dial|Triple Calendar
+- Dial Function one of: Analog|Chronograph|Digital
+EXAMPLES (other products):
+- line "Country of Origin: Japan" -> country of origin: Japan
+- line "Case Shape: Round" -> Watch Case: Round
+- line "Strap Colour: Silver" -> Strap Color: Silver
+- line "Band Material: Stainless Steel, Glass Material : Sapphire" -> Top Ring Material: Stainless Steel
+SOURCES:
+[1] voguevenue.ae | Citizen Analog Black Dial Men's Watch-BI5127-51H - Vogue Venue
+[2] Display: Analog
+[3] Watch Movement Type: Quartz
+[4] Additional Features: 24 hour display, Chronograph, Second Hand, Small seconds, Water Resistant
+[5] Strap Type: Strap
+[6] Water Resistance Depth: 50 Meters
+[7] Sport Type: Running, Swimming, Walking
+[8] Clasp Type: Foldover Clasp With Push Button
+[9] Water Resistance Level: Water Resistant
+[10] Embellishment Feature: Crystal
+[11] Closure Type: Push-Button
+[12] Band Material: Stainless Steel, Glass Material : Sapphire
+[13] About this item This watch is equipped with a movement, Made in Japan.
+[14] Water Resistant 5 bar 3 Years 3 Months 3 Days Regional Warranty + 1 Year International Warranty Water Resistance Band Material: Stainless Steel, Glass Material : Sapphire Display Analog Watch Movement Type Quartz Additional Features 24 hour display, Chronograph, Second Hand, Small seconds, Water Resistant Power Source Battery Powered Strap Type Strap Water Resistance Depth 50 Meters Sport Type Running, Swimming, Walking Clasp Type Foldover Clasp With Push Button Water Resistance Level Water Resistant Embellishment Feature Crystal Closure Type Push-Button
+[15] citizen-vietnam.vn | Men's Authentic CITIZEN Quartz Watch BI5127-51H
+[16] Citizen BI5127-51H has a minimalist yet captivating style with a dark gray masculine dial.
+[17] Sharp Dauphine hands with a refined index create elegance and strength, suitable for gentlemen who love a sophisticated and classy style.
+[18] cuahangdonghocitizen.vn | Citizen Watch Store - BI5127-51H
+[19] Men's Citizen Quartz Battery Watch BI5127-51H
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "fields": {
+  "country of origin": {
+   "value": "Japan",
+   "line": 13
+  },
+  "Product Marketing": {
+   "value": "Citizen BI5127-51H has a minimalist yet captivating style with a dark gray masculine dial. Sharp Dauphine hands with a refined index create elegance and strength, suitable for gentlemen who love a sophisticated and classy style.",
+   "line": [
+    16,
+    17
+   ]
+  },
+  "Watch Case": {
+   "value": "",
+   "line": 0
+  },
+  "Dial Finish": {
+   "value": "",
+   "line": 0
+  },
+  "Strap Color": {
+   "value": "",
+   "line": 0
+  },
+  "Top Ring Material": {
+   "value": "Stainless Steel",
+   "line": 12
+  },
+  "Strap Size Value": {
+   "value": "",
+   "line": 0
+  },
+  "Strap Finish": {
+   "value": "",
+   "line": 0
+  },
+  "Strap Type": {
+   "value": "",
+   "line": 0
+  },
+  "Clasp Type": {
+   "value": "Push Button Deployment Clasp",
+   "line": 8
+  },
+  "Model Year": {
+   "value": "",
+   "line": 0
+  },
+  "Shock Resistance": {
+   "value": "",
+   "line": 0
+  },
+  "Water Resistant": {
+   "value": "Yes",
+   "line": 4
+  },
+  "Water Resistance Value": {
+   "value": "50 Meters",
+   "line": 6
+  },
+  "Water Proof": {
+   "value": "",
+   "line": 0
+  },
+  "Date Display": {
+   "value": "None",
+   "line": 4
+  },
+  "Dial Function": {
+   "value": "Analog",
+   "line": 2
+  }
+ }
+}
+===== CHECKED  3 of 17 field(s) used
+  country of origin = 'Japan' (line 13) -> USED
+  Product Marketing = 'Citizen BI5127-51H has a minimalist yet captivating style with a dark gray mascu' (line [16, 17]) -> USED
+  Watch Case = '' (line 0) -> empty (not stated)
+  Dial Finish = '' (line 0) -> empty (not stated)
+  Strap Color = '' (line 0) -> empty (not stated)
+  Top Ring Material = 'Stainless Steel' (line 12) -> USED
+  Strap Size Value = '' (line 0) -> empty (not stated)
+  Strap Finish = '' (line 0) -> empty (not stated)
+  Strap Type = '' (line 0) -> empty (not stated)
+  Clasp Type = 'Push Button Deployment Clasp' (line 8) -> NOT USED: the quote does not say 'Push Button Deployment Clasp'
+  Model Year = '' (line 0) -> empty (not stated)
+  Shock Resistance = '' (line 0) -> empty (not stated)
+  Water Resistant = 'Yes' (line 4) -> NOT USED: the line is about 'Additional Features', not Water Resistant
+  Water Resistance Value = '50 Meters' (line 6) -> NOT USED: '50 Meters' has no number with an allowed unit
+  Water Proof = '' (line 0) -> empty (not stated)
+  Date Display = 'None' (line 4) -> NOT USED: the line is about 'Additional Features', not Date Display
+  Dial Function = 'Analog' (line 2) -> NOT USED: the line is about 'Display', not Dial Function

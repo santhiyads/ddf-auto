@@ -1,0 +1,153 @@
+===== PRODUCT  114546044 | 7612330149149 | MIDO MA OS CAPAIN BLKDL 39MM BLKRUB M026.907.37.051.00 | template Watches
+===== MODEL    groq key 1 (openai/gpt-oss-120b) | 2026-12-04 05:14:09 | 1230 in + 527 out tokens
+===== PROMPT FILE data/template_prompts/Watches.py (PROMPT_VERSION 1)
+===== SYSTEM   You extract catalogue data and answer in JSON only.
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: MIDO MA OS CAPAIN BLKDL 39MM BLKRUB M026.907.37.051.00
+FIELDS:
+- Watch Case one of: Asymmetrical|Carage|Oval|Rectangle|Round|Square|Tank|Tonneau (the case outline (Round, Rectangle, Square, Tonneau ...), only if a source names it)
+- Dial Finish (dial texture/treatment (Sunray, Brushed, Mother-Of-Pearl, Textured) only if a source names it; hour markers and hands are not a finish)
+- Strap Color (colour of the strap as stated (not of another part))
+- Case Color (colour of the case as stated (not of another part))
+- Case Material one of: Ceramic|Diamond-like Carbon (DLC)|Gold|Gold Plate|PVD|Platinum|Stainless Steel|Steel|Tantalum|Titanium|Tungsten Carbide (material of the case as stated)
+- Case Thickness Value
+- Case Finish
+- Top Ring Material (material of the top ring as stated)
+- Top Ring Color (colour of the top ring as stated (not of another part))
+- Strap Size Value
+- Model Year
+- Water Resistant (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Water Resistance Value
+- Water Proof (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Other Complications one of: Alarm (Reveil)|Jump Hour|Minute Repeater|Moonphase|None|Power Reverse Indicator|The Tourbillon
+- Dial Function one of: Analog|Chronograph|Digital
+EXAMPLES (other products):
+- line "Watch Shape:: Round" -> Watch Case: Round
+- line "Case material finish: Brushed, Polished" -> Dial Finish: Brushed
+- line "Band Color:: Grey / Silver" -> Strap Color: Grey / Silver
+- line "Case color: Silver" -> Case Color: Silver
+SOURCES:
+[1] horloge.be | MIDO Ocean Star M0269073705100 Ocean Star Captain V Horloge • EAN: 7612330149149 • Horloge.be
+[2] Waterdichtheid: 20 Bar (duiken)
+[3] Type glas: Enkelvoudig ontspiegeld saffierglas
+[4] Functie ring: Duiken
+[5] Draaiende ring: Eén richting draaibaar
+[6] Materiaal Band: Rubber
+[7] Bandbreedte: 20 mm
+[8] Breedte bandaanzet: 20 mm
+[9] Bandbreedte bij sluiting: 18 mm
+[10] Color Band: Black
+[11] Type sluiting: Gesp
+[12] Band custom made?: No
+[13] Type Bevestiging: Bandpennen
+[14] Originele band: band MIDO M603019164
+[15] Bestel MIDO Ocean Star M0269073705100 Ocean Star Captain V Horloge bij Horloge.be.
+[16] ✔ Always quality control before shipping ✔ Free delivery & return 🎁 Free 1 year extra warranty
+[17] rivolishop.com | Mido Ocean Star 39  | RivoliShop.com
+[18] Get set for an adventure – on land or across the ocean, but always in great style!
+[19] MIDO proposes what is undeniably its most versatile Ocean Star watch model, a sporty, reliable and chic companion for any escape.
+[20] Its perfect 39 mm diameter, is combined with a beautifully slim case for the Ocean Star.
+[21] The aesthetic of this automatic watch is defined
+[22] relogios.pt | Relógio MIDO Ocean Star M0269073705100 Ocean Star Captain V • EAN: 7612330149149 • Relogios.pt
+[23] Material: Aço inoxidável
+[24] Material da parte de trás da caixa: Aço inoxidável
+[25] Material da luneta: Aço inoxidável
+[26] Tipo Bracelete: Borracha
+[27] Comprimento do pino (da bracelete): 20 mm
+[28] Largura da bracelete na fivela: 18 mm
+[29] Bracelet color: Black
+[30] Band size?: No
+[31] Encomende Relógio MIDO Ocean Star M0269073705100 Ocean Star Captain V em Relogios.pt.
+[32] ✔ Qualidade sempre verificada antes do envio ✔ Entrega rápida para todo o mundo 🎁 Oferta de 1 ano de garantia extra
+[33] jomashop.com | Mido Ocean Star 39 Automatic Black Dial Watch M026.907.37.051.00
+[34] Shop for Ocean Star 39 Automatic Black Dial Watch M026.907.37.051.00 by Mido at JOMASHOP.
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "fields": {
+  "Watch Case": {
+   "value": "",
+   "line": 0
+  },
+  "Dial Finish": {
+   "value": "",
+   "line": 0
+  },
+  "Strap Color": {
+   "value": "Black",
+   "line": 10
+  },
+  "Case Color": {
+   "value": "",
+   "line": 0
+  },
+  "Case Material": {
+   "value": "Stainless Steel",
+   "line": 23
+  },
+  "Case Thickness Value": {
+   "value": "",
+   "line": 0
+  },
+  "Case Finish": {
+   "value": "",
+   "line": 0
+  },
+  "Top Ring Material": {
+   "value": "",
+   "line": 0
+  },
+  "Top Ring Color": {
+   "value": "",
+   "line": 0
+  },
+  "Strap Size Value": {
+   "value": "20 mm",
+   "line": 7
+  },
+  "Model Year": {
+   "value": "",
+   "line": 0
+  },
+  "Water Resistant": {
+   "value": "Yes",
+   "line": 2
+  },
+  "Water Resistance Value": {
+   "value": "20 Bar",
+   "line": 2
+  },
+  "Water Proof": {
+   "value": "",
+   "line": 0
+  },
+  "Other Complications": {
+   "value": "",
+   "line": 0
+  },
+  "Dial Function": {
+   "value": "",
+   "line": 0
+  }
+ }
+}
+===== CHECKED  1 of 16 field(s) used
+  Watch Case = '' (line 0) -> empty (not stated)
+  Dial Finish = '' (line 0) -> empty (not stated)
+  Strap Color = 'Black' (line 10) -> USED
+  Case Color = '' (line 0) -> empty (not stated)
+  Case Material = 'Stainless Steel' (line 23) -> NOT USED: the line 'Material' does not say which part (case)
+  Case Thickness Value = '' (line 0) -> empty (not stated)
+  Case Finish = '' (line 0) -> empty (not stated)
+  Top Ring Material = '' (line 0) -> empty (not stated)
+  Top Ring Color = '' (line 0) -> empty (not stated)
+  Strap Size Value = '20 mm' (line 7) -> NOT USED: the line is about 'Bandbreedte', not Strap Size Value
+  Model Year = '' (line 0) -> empty (not stated)
+  Water Resistant = 'Yes' (line 2) -> NOT USED: the line is about 'Waterdichtheid', not Water Resistant
+  Water Resistance Value = '20 Bar' (line 2) -> NOT USED: the line is about 'Waterdichtheid', not Water Resistance Value
+  Water Proof = '' (line 0) -> empty (not stated)
+  Other Complications = '' (line 0) -> empty (not stated)
+  Dial Function = '' (line 0) -> empty (not stated)

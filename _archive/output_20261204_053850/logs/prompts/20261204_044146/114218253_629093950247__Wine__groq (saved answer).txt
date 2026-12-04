@@ -1,0 +1,84 @@
+===== PRODUCT  114218253 | 629093950247 | COLGIN CARIAD NAPA VALLEY 2008 750ML | template Wine
+===== MODEL    groq (saved answer) (openai/gpt-oss-120b) | 2026-12-04 04:42:53 | saved answer - no tokens
+===== PROMPT FILE data/template_prompts/Wine.py (PROMPT_VERSION 1)
+===== SYSTEM   You extract catalogue data and answer in JSON only.
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: COLGIN CARIAD NAPA VALLEY 2008 750ML
+FIELDS:
+- Alcohol by Volume Value
+- Style one of: Dry|Medium|Sweet (the wine's sweetness: Dry, Medium (off-dry / medium-sweet) or Sweet; 'medium-bodied' is the body, not the style)
+- Grape Variety (every grape the source names, comma-separated)
+- Tasting Notes (copy the source's sentences about aromas, palate and finish; never write new text)
+- Ingredients (copy the ingredient list exactly)
+- Allergens one of: Casein|Chitosan|Egg Whites|Gelatin|Gluten|Isinglass|Lipid Transfer Proteins|Sulfites
+- Wine Type one of: Dessert Wine|Fortified Wine|Light-Bodied Red Wine|Light-Bodied White|Medium-Bodied Red Wine|Red Wine|Rose Wine|Sparkling Wine|White Wine (the colour/kind the source states (red, white, rose, sparkling, fortified, dessert))
+EXAMPLES (other products):
+- line "Alcohol Percentage: 12.5 Percent" -> Alcohol by Volume Value: 12.5
+- line "heinemann-shop.com | Buy Baron Philippe de Rothschild, Mouton Cadet, Héritage, Bordeaux, A" -> Style: Dry
+- line "This iconic wine blends Sauvignon Blanc, Sémillon and Muscadelle and is aged in stainless " -> Grape Variety: Sauvignon Blanc, Sémillon, Muscadelle
+- line "Amuse Bouche Winery Vin Perdu 2021 is a 64% Merlot, 32% Petit Verdot, 4% Petite Sirah wine" -> Ingredients: 64% Merlot, 32% Petit Verdot, 4% Petite 
+SOURCES:
+[1] grandcruliquidassets.com | 2008 Colgin Cellars, Cariad, Napa Valley, Bottle (750ml)
+[2] category: wine
+[3] Type: Still
+[4] ABV: 15.6
+[5] Volume: 750mL
+[6] JS 96 "This shows such amazing aromas of porcini mushrooms with dark fruits and Chinese tea and smoke.
+[7] Decadent.
+[8] Changes all the time.
+[9] Exotic.
+[10] Full-bodied, with a round and soft texture.
+[11] Long and very intense with fabulous fruit.
+[12] So much going on.
+[13] 54% Cabernet Sauvignon, 32% Merlot 7% Cabernet Franc and 7% Petit Verdot.
+[14] Hard not to enjoy now but wi
+[15] vinovest.co | Colgin, Cariad, Napa Valley — Investment-Grade Fine Wine | Vinovest
+[16] category: Fine Wine
+[17] Wine Category: Investment-Grade
+[18] Cult Wine: A rare and highly sought-after California wine that enthusiasts pay large sums for
+[19] Buy Colgin, Cariad, Napa Valley on Vinovest's fine wine marketplace — an investment-grade collectible with authenticated provenance, bonded storage, and full ownership.
+[20] wallywine.com | 2008 Colgin Cariad Napa Valley Red 750mL
+[21] In the rolling hills of Napa Valley, the 2008 Colgin Cariad emerges as a timeless expression of bold red grapes, crafted with the precision that defines...
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "Alcohol by Volume Value": {
+  "value": "15.6",
+  "line": 4
+ },
+ "Style": {
+  "value": "",
+  "line": 0
+ },
+ "Grape Variety": {
+  "value": "Cabernet Sauvignon, Merlot, Cabernet Franc, Petit Verdot",
+  "line": 13
+ },
+ "Tasting Notes": {
+  "value": "This shows such amazing aromas of porcini mushrooms with dark fruits and Chinese tea and smoke. Full-bodied, with a round and soft texture. Long and very intense with fabulous fruit.",
+  "line": 6
+ },
+ "Ingredients": {
+  "value": "54% Cabernet Sauvignon, 32% Merlot 7% Cabernet Franc and 7% Petit Verdot",
+  "line": 13
+ },
+ "Allergens": {
+  "value": "",
+  "line": 0
+ },
+ "Wine Type": {
+  "value": "Red Wine",
+  "line": 20
+ }
+}
+===== CHECKED  0 of 7 field(s) used
+  Alcohol by Volume Value = 'None' (line -) -> empty (not stated)
+  Style = 'None' (line -) -> empty (not stated)
+  Grape Variety = 'None' (line -) -> empty (not stated)
+  Tasting Notes = 'None' (line -) -> empty (not stated)
+  Ingredients = 'None' (line -) -> empty (not stated)
+  Allergens = 'None' (line -) -> empty (not stated)
+  Wine Type = 'None' (line -) -> empty (not stated)

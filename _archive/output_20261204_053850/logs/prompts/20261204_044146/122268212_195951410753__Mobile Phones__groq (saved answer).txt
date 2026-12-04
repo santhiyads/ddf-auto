@@ -1,0 +1,365 @@
+===== PRODUCT  122268212 | 195951410753 | APPLE IPHONE 18 PRO MAX 1TB SILVER MJXF4AH/A | template Mobile Phones
+===== MODEL    groq (saved answer) (openai/gpt-oss-120b) | 2026-12-04 04:43:23 | saved answer - no tokens
+===== PROMPT FILE data/template_prompts/Mobile Phones.py (PROMPT_VERSION 1)
+===== SYSTEM   You extract catalogue data and answer in JSON only.
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: APPLE IPHONE 18 PRO MAX 1TB SILVER MJXF4AH/A
+FIELDS:
+- country of origin (only if a source states where it is made ('Made in ...', 'Swiss Made'))
+- Processor family
+- Processor model
+- Processor cores
+- Internal Capacity Value
+- Memory (RAM) Value
+- Display Type one of: AMOLED|Capacitive Touchsceen LCD|Full HD+|Full HD+ PureDisplay|Gorilla Glass|Haptic / Tactile Touchscreen|IPS-LCD|OLED|Resistive Touchscreen LCD|Retina Display|Retina HD Display|Super AMOLED|TFT LCD
+- Rear Camera Value
+- Rear Camera (Other Feature)
+- Front Camera (Other Feature)
+- Battery Capacity Value
+- Brand Description
+- Water Resistance Value
+- System Requirements
+- Features (features the page lists, comma-separated)
+- Free Apps
+- Other Processor Details
+- External Capacity (Up to): Value
+- Multi-Touch (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Front Camera Value
+- Retina Flash (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Audio Playback Format one of: 3GA|AAC|AMR|AWB|DFF|DSF|FLAC|IMY|M4A|MID|MIDI|MP3|MXMF|OGA|OGG|OTA|RTTTL|RTX|WAV|WMA|XMF
+- Audio Recording
+- Audio Playback
+- Audio Calling
+- Audio (Other Detail/Feature)
+- WiFi (Other Details)
+- 4G LTE (Other Details)
+- Bluetooth (Other Details)
+- Network  & Connectivity (Other Details)
+- 4G LTE (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- WiFi (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Video Playback Format one of: 3G2|3GP|ASF|AVI|FLV|M4V|MKV|MP4|WEBM|WMV
+- Video Recording
+- Standby (Up To) Value
+- Wireless Talk Time (Up To) Value
+- Wire Audio Playback (Up To) Value
+- Wireless Video Playback (Up To) Value
+- Internet Use on 3G (Up To) Value
+- Internet Use on 4G LTE (Up To) Value
+- Internet Use on WiFi (Up To) Value
+- Battery (Other Details)
+- Operating temperature
+- Non Operating Temperature
+- Operating altitude
+- Storage Type one of: Box|Clear Window|Other|Plastic Insert
+- Maximum Temperature Value
+EXAMPLES (other products):
+- line "Processor: A20Pro" -> Processor family: A20Pro
+- line "Processor: A20Pro" -> Processor model: A20Pro
+- line "Internal Memory: 1 TB" -> Internal Capacity Value: 1
+- line "RAM: 12 GB" -> Memory (RAM) Value: 12
+SOURCES:
+[1] saco.sa | Apple iPhone 18 Pro Max 1TB 12GB RAM 5G Smartphone Silver 6.9inch MJXF4AH/A | SACO
+[2] brand: Apple
+[3] Brands: Apple
+[4] Model Number: MJXF4AH/A
+[5] Type: Smartphone
+[6] Battery Type: Li-ion
+[7] Bluetooth: 6.0 ، A2DP ، LE
+[8] RAM: 12 GB
+[9] Battery Capacity: 5567 mAh
+[10] WiFi Type: Wi-Fi 802.11 a/b/g/n/ac/6e/7 ، tri-band ، hotspot
+[11] Internal Memory: 1 TB
+[12] Screen Type: LTPO Super Retina XDR OLED ، 120Hz ، HDR10 ، Dolby Vision ، 1000 nits (typ) ، 1600 nits (HBM) ، 3000 nits (peak)
+[13] Network: GSM / HSPA / LTE / 5G
+[14] Multitouch: No
+[15] Usage Time: Typical use: Up to 29 hours ، Video playback: Up to 43 hours ، Video playback (streamed): Up to 38 hours
+[16] Typical use: Up to 29 hours ، Video playback: Up to 43 hours ، Video playback (streamed): Up to 38 hours
+[17] Rear / Front Camera: 48 MP + 48 MP + 48 MP/18 MP
+[18] Video Resolution: 4K@24/25/30/60fps ، 1080p@25/30/60/120fps ، gyro-EIS
+[19] Front Camera: 18 MP multi-aspect ، f/1.9 ، 20mm (ultrawide) ، PDAF
+[20] Loudspeaker: Yes
+[21] Buy the Apple iPhone 18 Pro Max 1TB 12GB RAM 5G Smartphone Silver 6.9inch MJXF4AH/A.
+[22] Available now at SACO with fast delivery across Saudi Arabia.
+[23] gizmocrest.com | Apple iPhone 18 Pro Max | Gizmocrest
+[24] Storage: Choose an option 1 TB 2 TB 256 GB 512 GB
+[25] Memory: Choose an option 12 GB Not specified
+[26] Network: 5G
+[27] Type: Mobiles (not specified for every configuration)
+[28] Bluetooth: Yes (not specified for every configuration)
+[29] RAM: 12GB (not specified for every configuration)
+[30] Secondary Camera: 18 MP multi-aspect, f/1.9, 20mm (ultrawide), (depth/biometrics sensor) (not specified for every configuration)
+[31] Video: 4K@120fps, 1080p@240fps, HDR (up to 120fps), (up to 120fps), (spatial) video/audio, stereo sound rec. (not specified for
+[32] Capacity: 256GB · 1TB · 512GB · 1 TB · 256 GB · 2 TB · 512 GB (varies by configuration)
+[33] Storage: 256 GB · 1 TB · 512 GB · 2 TB (varies by configuration)
+[34] Memory: 12 GB · Not specified (varies by configuration)
+[35] Back Camera: 48 MP + 48 MP + 48 MP (not specified for every configuration)
+[36] Battery Capacity: Up to 30 hours (Typical Use) (not specified for every configuration)
+[37] Front Camera: 18 MP (not specified for every configuration)
+[38] Model No.: MJXE4AH/A · MJXG4AH/A · MJXH4AH/A · MJXF4AH/A · MJX54AH/A · MJX74AH/A · MJX84AH/A · MJX64AH/A · MJXJ4AH/A · MJXL4AH/A · 
+[39] Operating System: iOS 27 (not specified for every configuration)
+[40] Screen Type: Super Retina XDR display (not specified for every configuration)
+[41] Water & Dust Resistant: IP68 (not specified for every configuration)
+[42] Wireless Charging: Supported (not specified for every configuration)
+[43] Model: MJXE4AH/A · MJXG4AH/A · MJXH4AH/A · MJXF4AH/A · MJX54AH/A · MJX74AH/A · MJX84AH/A · MJX64AH/A · MJXJ4AH/A · MJXL4AH/A · 
+[44] Original price was: $163.10.
+[45] Original price was: $299.25.
+[46] Original price was: $40.57.
+[47] Your model.
+[48] Your configuration.
+[49] Select the options below to find your fit.
+[50] Sold by Gizmocrest as a new and unused product.
+[51] Review the listed specifications, compatibility and selected configuration before ordering.
+[52] xcite.com | iPhone 18 Pro Max 1TB Silver | Xcite Kuwait
+[53] Display: 6.9-Inch LTPO Super Retina XDR OLED
+[54] Processor: A20Pro
+[55] Camera: 48MP + 48MP + 48MP
+[56] Battery: Li-Ion
+[57] Shop iPhone 18 Pro Max 1TB Silver at Xcite Kuwait.
+[58] The ultimate Pro iPhone delivers a powerful upgrade with advanced features.
+[59] Order now.
+[60] apple.com | Buy iPhone 18 Pro Max 1TB Silver - Apple (IN)
+[61] Get the new iPhone 18 Pro or iPhone 18 Pro Max from Apple.
+[62] Shop online with free shipping.
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "country of origin": {
+  "value": "",
+  "line": 0
+ },
+ "Processor family": {
+  "value": "A20Pro",
+  "line": 54
+ },
+ "Processor model": {
+  "value": "A20Pro",
+  "line": 54
+ },
+ "Processor cores": {
+  "value": "",
+  "line": 0
+ },
+ "Internal Capacity Value": {
+  "value": "1",
+  "line": 11
+ },
+ "Memory (RAM) Value": {
+  "value": "12",
+  "line": 8
+ },
+ "Display Type": {
+  "value": "OLED",
+  "line": 12
+ },
+ "Rear Camera Value": {
+  "value": "48 MP + 48 MP + 48 MP",
+  "line": 17
+ },
+ "Rear Camera (Other Feature)": {
+  "value": "",
+  "line": 0
+ },
+ "Front Camera (Other Feature)": {
+  "value": "",
+  "line": 0
+ },
+ "Battery Capacity Value": {
+  "value": "5567 mAh",
+  "line": 9
+ },
+ "Brand Description": {
+  "value": "",
+  "line": 0
+ },
+ "Water Resistance Value": {
+  "value": "IP68",
+  "line": 41
+ },
+ "System Requirements": {
+  "value": "",
+  "line": 0
+ },
+ "Features": {
+  "value": "",
+  "line": 0
+ },
+ "Free Apps": {
+  "value": "",
+  "line": 0
+ },
+ "Other Processor Details": {
+  "value": "",
+  "line": 0
+ },
+ "External Capacity (Up to)": {
+  "value": "",
+  "line": 0
+ },
+ "Multi-Touch (Yes/No)": {
+  "value": "No",
+  "line": 14
+ },
+ "Front Camera Value": {
+  "value": "18 MP",
+  "line": 19
+ },
+ "Retina Flash (Yes/No)": {
+  "value": "",
+  "line": 0
+ },
+ "Audio Playback Format": {
+  "value": "",
+  "line": 0
+ },
+ "Audio Recording": {
+  "value": "",
+  "line": 0
+ },
+ "Audio Playback": {
+  "value": "",
+  "line": 0
+ },
+ "Audio Calling": {
+  "value": "",
+  "line": 0
+ },
+ "Audio (Other Detail/Feature)": {
+  "value": "",
+  "line": 0
+ },
+ "WiFi (Other Details)": {
+  "value": "Wi-Fi 802.11 a/b/g/n/ac/6e/7, tri-band, hotspot",
+  "line": 10
+ },
+ "4G LTE (Other Details)": {
+  "value": "GSM / HSPA / LTE / 5G",
+  "line": 13
+ },
+ "Bluetooth (Other Details)": {
+  "value": "6.0, A2DP, LE",
+  "line": 7
+ },
+ "Network  & Connectivity (Other Details)": {
+  "value": "GSM / HSPA / LTE / 5G",
+  "line": 13
+ },
+ "4G LTE (Yes/No)": {
+  "value": "Yes",
+  "line": 13
+ },
+ "WiFi (Yes/No)": {
+  "value": "Yes",
+  "line": 10
+ },
+ "Video Playback Format": {
+  "value": "",
+  "line": 0
+ },
+ "Video Recording": {
+  "value": "4K@24/25/30/60fps, 1080p@25/30/60/120fps, gyro-EIS",
+  "line": 18
+ },
+ "Standby (Up To) Value": {
+  "value": "",
+  "line": 0
+ },
+ "Wireless Talk Time (Up To) Value": {
+  "value": "",
+  "line": 0
+ },
+ "Wire Audio Playback (Up To) Value": {
+  "value": "",
+  "line": 0
+ },
+ "Wireless Video Playback (Up To) Value": {
+  "value": "",
+  "line": 0
+ },
+ "Internet Use on 3G (Up To) Value": {
+  "value": "",
+  "line": 0
+ },
+ "Internet Use on 4G LTE (Up To) Value": {
+  "value": "",
+  "line": 0
+ },
+ "Internet Use on WiFi (Up To) Value": {
+  "value": "",
+  "line": 0
+ },
+ "Battery (Other Details)": {
+  "value": "Li-ion",
+  "line": 6
+ },
+ "Operating temperature": {
+  "value": "",
+  "line": 0
+ },
+ "Non Operating Temperature": {
+  "value": "",
+  "line": 0
+ },
+ "Operating altitude": {
+  "value": "",
+  "line": 0
+ },
+ "Storage Type": {
+  "value": "",
+  "line": 0
+ },
+ "Maximum Temperature Value": {
+  "value": "",
+  "line": 0
+ }
+}
+===== CHECKED  0 of 47 field(s) used
+  country of origin = 'None' (line -) -> empty (not stated)
+  Processor family = 'None' (line -) -> empty (not stated)
+  Processor model = 'None' (line -) -> empty (not stated)
+  Processor cores = 'None' (line -) -> empty (not stated)
+  Internal Capacity Value = 'None' (line -) -> empty (not stated)
+  Memory (RAM) Value = 'None' (line -) -> empty (not stated)
+  Display Type = 'None' (line -) -> empty (not stated)
+  Rear Camera Value = 'None' (line -) -> empty (not stated)
+  Rear Camera (Other Feature) = 'None' (line -) -> empty (not stated)
+  Front Camera (Other Feature) = 'None' (line -) -> empty (not stated)
+  Battery Capacity Value = 'None' (line -) -> empty (not stated)
+  Brand Description = 'None' (line -) -> empty (not stated)
+  Water Resistance Value = 'None' (line -) -> empty (not stated)
+  System Requirements = 'None' (line -) -> empty (not stated)
+  Features = 'None' (line -) -> empty (not stated)
+  Free Apps = 'None' (line -) -> empty (not stated)
+  Other Processor Details = 'None' (line -) -> empty (not stated)
+  External Capacity (Up to): Value = 'None' (line -) -> empty (not stated)
+  Multi-Touch = 'None' (line -) -> empty (not stated)
+  Front Camera Value = 'None' (line -) -> empty (not stated)
+  Retina Flash = 'None' (line -) -> empty (not stated)
+  Audio Playback Format = 'None' (line -) -> empty (not stated)
+  Audio Recording = 'None' (line -) -> empty (not stated)
+  Audio Playback = 'None' (line -) -> empty (not stated)
+  Audio Calling = 'None' (line -) -> empty (not stated)
+  Audio (Other Detail/Feature) = 'None' (line -) -> empty (not stated)
+  WiFi (Other Details) = 'None' (line -) -> empty (not stated)
+  4G LTE (Other Details) = 'None' (line -) -> empty (not stated)
+  Bluetooth (Other Details) = 'None' (line -) -> empty (not stated)
+  Network  & Connectivity (Other Details) = 'None' (line -) -> empty (not stated)
+  4G LTE = 'None' (line -) -> empty (not stated)
+  WiFi = 'None' (line -) -> empty (not stated)
+  Video Playback Format = 'None' (line -) -> empty (not stated)
+  Video Recording = 'None' (line -) -> empty (not stated)
+  Standby (Up To) Value = 'None' (line -) -> empty (not stated)
+  Wireless Talk Time (Up To) Value = 'None' (line -) -> empty (not stated)
+  Wire Audio Playback (Up To) Value = 'None' (line -) -> empty (not stated)
+  Wireless Video Playback (Up To) Value = 'None' (line -) -> empty (not stated)
+  Internet Use on 3G (Up To) Value = 'None' (line -) -> empty (not stated)
+  Internet Use on 4G LTE (Up To) Value = 'None' (line -) -> empty (not stated)
+  Internet Use on WiFi (Up To) Value = 'None' (line -) -> empty (not stated)
+  Battery (Other Details) = 'None' (line -) -> empty (not stated)
+  Operating temperature = 'None' (line -) -> empty (not stated)
+  Non Operating Temperature = 'None' (line -) -> empty (not stated)
+  Operating altitude = 'None' (line -) -> empty (not stated)
+  Storage Type = 'None' (line -) -> empty (not stated)
+  Maximum Temperature Value = 'None' (line -) -> empty (not stated)

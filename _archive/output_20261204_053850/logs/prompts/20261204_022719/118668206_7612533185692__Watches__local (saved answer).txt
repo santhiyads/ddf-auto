@@ -1,0 +1,72 @@
+===== PRODUCT  118668206 | 7612533185692 | TAG HEUER MA MONACO TITN 39MM BLKCLF CDW2181.FC8360 | template Watches
+===== MODEL    local (saved answer) (qwen2.5vl:3b) | 2026-12-04 02:27:57 | saved answer - no tokens
+===== PROMPT FILE data/template_prompts/Watches.py (PROMPT_VERSION 1)
+===== SYSTEM   -
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: TAG HEUER MA MONACO TITN 39MM BLKCLF CDW2181.FC8360
+FIELDS:
+- country of origin (only if a source states where it is made ('Made in ...', 'Swiss Made'))
+- Watch Case one of: Asymmetrical|Carage|Oval|Rectangle|Round|Square|Tank|Tonneau (the case outline (Round, Rectangle, Square, Tonneau ...), only if a source names it)
+- Dial Finish (dial texture/treatment (Sunray, Brushed, Mother-Of-Pearl, Textured) only if a source names it; hour markers and hands are not a finish)
+- Clasp Type one of: Deployment Clasp|Deployment Clasp with Safety|Hidden (Butterfly) Clasp|Jewelry Clasp|Push Button Deployment Clasp
+- Strap Type one of: Aviator|Bund|Contrast Stitching|Double Ridge|Engineer|Jubilee|Link|Milanese|NASA|NATO|Oyster|Perlon|President|Rally|Shark Mesh|Tropic|Tropic/Rubber|Waffle|Zulu
+EXAMPLES (other products):
+- line "Country of Origin:: Switzerland" -> country of origin: Switzerland
+- line "Watch Shape:: Round" -> Watch Case: Round
+- line "Case material finish: Brushed, Polished" -> Dial Finish: Brushed
+- line "Clasp Type: Deployment clasp with push buttons" -> Clasp Type: Deployment Clasp
+SOURCES:
+[1] watchanchor.com | TAG Heuer Monaco Chronograph 39 CDW2181.FC8360 | Watch Anchor
+[2] Case diameter: 39 mm
+[3] Case material: Titanium
+[4] Case back: Exhibition
+[5] Strap/bracelet material: Leather
+[6] Strap/bracelet colour: Black
+[7] Dial colour: Blue
+[8] Movement type: Mechanical Automatic
+[9] Case size: 39 mm
+[10] Type: Automatic
+[11] The TAG Heuer Monaco Chronograph 39, reference CDW2181.FC8360, is a 39 mm watch in titanium with a blue dial.
+[12] Inside is the calibre TH20-11, an automatic movement with an 80-hour power reserve, visible through an exhibition case back.
+[13] It shows the chronograph and date and comes on a black leather strap.
+[14] harveystore.com | TAG Heuer CDW2181.FC8360 Monaco Automatic Men's Watch
+[15] Switzerland: for orders delivered in Switzerland, we do not accept returns of products over 1000 CHF. The limit applies to each singl
+[16] The TAG Heuer Monaco Chronograph CDW2181.FC8360 features a 39mm Grade 5 titanium case, combining lightness and durability.
+[17] It houses the in-house automatic Calibre TH20-11 movement, offering an 80-hour power reserve.
+[18] The blue opaline dial includes silver counters, red accents, and luminous rhodium-plated hands for clear legibility.
+[19] A black perforat
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "fields": {
+  "country of origin": {
+   "value": "Switzerland",
+   "line": 15
+  },
+  "Watch Case": {
+   "value": "Asymmetrical",
+   "line": 2
+  },
+  "Dial Finish": {
+   "value": "",
+   "line": 8
+  },
+  "Clasp Type": {
+   "value": "Deployment Clasp",
+   "line": 12
+  },
+  "Strap Type": {
+   "value": "Bund",
+   "line": 13
+  }
+ }
+}
+===== CHECKED  0 of 5 field(s) used
+  country of origin = 'Switzerland' (line 15) -> NOT USED: the quote names 'Switzerland' but not as the origin (no 'made in' / 'origin')
+  Watch Case = 'Asymmetrical' (line 2) -> NOT USED: the quote does not say 'Asymmetrical'
+  Dial Finish = '' (line 8) -> empty (not stated)
+  Clasp Type = 'Deployment Clasp' (line 12) -> NOT USED: the quote does not say 'Deployment Clasp'
+  Strap Type = 'Bund' (line 13) -> NOT USED: the quote does not say 'Bund'

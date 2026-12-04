@@ -1,0 +1,126 @@
+===== PRODUCT  122813241 | 7611608333167 | TISSOT LA BALLADE SILDL 30MM TT SSBRCLT T1562082203301 | template Watches
+===== MODEL    groq (saved answer) (openai/gpt-oss-120b) | 2026-12-04 05:29:41 | saved answer - no tokens
+===== PROMPT FILE data/template_prompts/Watches.py (PROMPT_VERSION 1)
+===== SYSTEM   You extract catalogue data and answer in JSON only.
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: TISSOT LA BALLADE SILDL 30MM TT SSBRCLT T1562082203301
+FIELDS:
+- country of origin (only if a source states where it is made ('Made in ...', 'Swiss Made'))
+- Watch Case one of: Asymmetrical|Carage|Oval|Rectangle|Round|Square|Tank|Tonneau (the case outline (Round, Rectangle, Square, Tonneau ...), only if a source names it)
+- Dial Finish (dial texture/treatment (Sunray, Brushed, Mother-Of-Pearl, Textured) only if a source names it; hour markers and hands are not a finish)
+- Strap Color (colour of the strap as stated (not of another part))
+- Strap Material (the strap/bracelet material, e.g. Stainless Steel, Leather, Rubber, Silicone)
+- Case Color (colour of the case as stated (not of another part))
+- Case Finish
+- Top Ring Material (material of the top ring as stated)
+- Model Year
+- Shock Resistance (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Water Resistant (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Water Resistance Value
+- Water Proof (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Other Complications one of: Alarm (Reveil)|Jump Hour|Minute Repeater|Moonphase|None|Power Reverse Indicator|The Tourbillon
+- Time Zone one of: Dual Movement|Dual Time|GMT|World Time Zone
+EXAMPLES (other products):
+- line "Country of Origin:: Switzerland" -> country of origin: Switzerland
+- line "Watch Shape:: Round" -> Watch Case: Round
+- line "Case material finish: Brushed, Polished" -> Dial Finish: Brushed
+- line "Band Color:: Grey / Silver" -> Strap Color: Grey / Silver
+SOURCES:
+[1] goodtimesbysaicreations.com | Tissot Ballade 30mm Womens Automatic Watch T156.208.22.033.01 | Buy Online at Good Times by Sai Crea
+[2] Country of Manufacture: Switzerland
+[3] Case Length: 30.00 mm
+[4] Case Width / Diameter: 30.00 mm
+[5] Case Thickness: 10.55 mm
+[6] Water Resistance: 10 bar (100 m / 330 ft)
+[7] Case Material: 316L Stainless Steel & PVD Coating
+[8] Case Options: See-through Caseback, Bicolour Execution: PVD Coating
+[9] Bezel Material: Plated Stainless Steel
+[10] Specification Details SKU T1562082203301 Weight 79 g Warranty 3 Years Country of Manufacture Switzerland Case Length 30.00 mm Case Width / Diameter 30.00 mm Case Thickness 10.55 mm Lug Width 16.00 mm Water Resistance 10 bar (100 m / 330 ft) Case Material 316L Stainless Steel & PVD Coating Case Options See-through Caseback, Bicolour Execution: PVD C
+[11] harveystore.com | Tissot T156.208.22.033.01 Ballade Automatic Woman's Watch
+[12] Switzerland: for orders delivered in Switzerland, we do not accept returns of products over 1000 CHF. The limit applies to each singl
+[13] The Tissot Ballade 30mm, reference T156.208.22.033.01, is a Swiss-made automatic watch featuring a 30.00 mm 316L stainless steel case with PVD coating.
+[14] It has a thickness of 10.55 mm and a lug width of 16.00 mm.
+[15] The watch is powered by a COSC-certified mechanical automatic movement with a 48-hour power reserve and includes a patented Nivachron™ bal
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "country of origin": {
+  "value": "Switzerland",
+  "line": 2
+ },
+ "Watch Case": {
+  "value": "",
+  "line": 0
+ },
+ "Dial Finish": {
+  "value": "",
+  "line": 0
+ },
+ "Strap Color": {
+  "value": "",
+  "line": 0
+ },
+ "Strap Material": {
+  "value": "",
+  "line": 0
+ },
+ "Case Color": {
+  "value": "",
+  "line": 0
+ },
+ "Case Finish": {
+  "value": "PVD Coating",
+  "line": 7
+ },
+ "Top Ring Material": {
+  "value": "",
+  "line": 0
+ },
+ "Model Year": {
+  "value": "",
+  "line": 0
+ },
+ "Shock Resistance": {
+  "value": "",
+  "line": 0
+ },
+ "Water Resistant": {
+  "value": "Yes",
+  "line": 6
+ },
+ "Water Resistance Value": {
+  "value": "10 bar (100 m / 330 ft)",
+  "line": 6
+ },
+ "Water Proof": {
+  "value": "",
+  "line": 0
+ },
+ "Other Complications": {
+  "value": "",
+  "line": 0
+ },
+ "Time Zone": {
+  "value": "",
+  "line": 0
+ }
+}
+===== CHECKED  0 of 15 field(s) used
+  country of origin = 'None' (line -) -> empty (not stated)
+  Watch Case = 'None' (line -) -> empty (not stated)
+  Dial Finish = 'None' (line -) -> empty (not stated)
+  Strap Color = 'None' (line -) -> empty (not stated)
+  Strap Material = 'None' (line -) -> empty (not stated)
+  Case Color = 'None' (line -) -> empty (not stated)
+  Case Finish = 'None' (line -) -> empty (not stated)
+  Top Ring Material = 'None' (line -) -> empty (not stated)
+  Model Year = 'None' (line -) -> empty (not stated)
+  Shock Resistance = 'None' (line -) -> empty (not stated)
+  Water Resistant = 'None' (line -) -> empty (not stated)
+  Water Resistance Value = 'None' (line -) -> empty (not stated)
+  Water Proof = 'None' (line -) -> empty (not stated)
+  Other Complications = 'None' (line -) -> empty (not stated)
+  Time Zone = 'None' (line -) -> empty (not stated)

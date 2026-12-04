@@ -1,0 +1,138 @@
+===== PRODUCT  120393224 | 3663424023245 | DEVIALET GEMINI II ANC TWS EARBUDS DEEP BLACK FOREST | template Headphones & Headsets
+===== MODEL    groq (saved answer) (openai/gpt-oss-120b) | 2026-12-04 02:27:58 | saved answer - no tokens
+===== PROMPT FILE data/template_prompts/Headphones & Headsets.py (PROMPT_VERSION 1)
+===== SYSTEM   You extract catalogue data and answer in JSON only.
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: DEVIALET GEMINI II ANC TWS EARBUDS DEEP BLACK FOREST
+FIELDS:
+- country of origin (only if a source states where it is made ('Made in ...', 'Swiss Made'))
+- Manufacturer Name (the maker named on the page)
+- Model Number (the maker's model / reference number as written)
+- Feature
+- Driver Type one of: Balanced Armature|Dynamic|Electrostatic|Planar Magnetic
+- Driver Size
+- Impedance
+- Sensitivity
+- Frequency Response
+- THD
+- Noise Cancellation (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Noise Isolation (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Product Awards Name
+- Width Value
+- Lenght Value
+- Height Value
+- Weight Value (product weight number as stated (not shipping weight))
+EXAMPLES (other products):
+- line "Country of Origin: China" -> country of origin: China
+- line "Manufacturer: Xiaomi" -> Manufacturer Name: Xiaomi
+- line "Manufacturer code (MPN): BHR08UJGL" -> Model Number: BHR08UJGL
+- line "Vægt: 44,5 g." -> Weight Value: 44.5
+SOURCES:
+[1] store.shopping.yahoo.co.jp | DEVIALET（デビアレ） アクティブノイズキャンセリング機能搭載 完全ワイヤレスイヤホン GEMINI2 DEEPFOREST : KANJITSU DIRECT - 通販 - Yahoo!ショッ
+[2] KANJITSU DIRECTのDevialet デビアレ アクティブノイズキャンセリング機能搭載 完全ワイヤレスイヤホン GEMINI2 DEEPFOREST:3663424023245ならYahoo!ショッピング！ランキングや口コミも豊富なネット通販。LINEアカウント連携でPayPayポイント毎日最大5%（支払い方法指定あり、条件・上限あり）スマホアプリも充実で毎日どこからでも気になる商品をその場でお求めいただけます。
+[3] magnumsound.nz | Devialet Gemini II
+– Magnum Sound and Vision
+[4] Devialet signature sound on-the-go.
+[5] Next-generation earbuds, next-level sound.
+[6] Devialet Gemini II packs a suite of enhanced tech to take you even deeper into pure sound.
+[7] With Devialet Adaptive Noise Cancellation™, you are protected from the ambient chaos and transported to a place that’s harmonious and pure.
+[8] Enhanced universal design.Devialet Gemin
+[9] fillion.ca | Devialet Gemini II - ÉCOUTEURS DANS L'OREILLE – Fillion Électronique
+[10] Devialet Gemini II - Opéra de Paris - écouteurs sans fil avec micro - intra-auriculaire - Bluetooth - Suppresseur de bruit actif - or - Devialet - Gemini II ÉCOUTEURS DANS L'OREILLE
+[11] kanjitsu.com | Gemini Ⅱ - DEVIALET | 完実電気株式会社 | KANJITSU DENKI CO.,LTD
+[12] - SECOND GENERATION SECOND TO NONE Devialet Adaptive Noise Cancellation™やAWR（アクティブウインドリダクション）をはじめとする数々の進化した機能と最新技術に支えられた完全ワイヤレスイヤホン「Devialet Gemini II」は、卓越し…
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "fields": {
+  "country of origin": {
+   "value": "",
+   "line": 0
+  },
+  "Manufacturer Name": {
+   "value": "",
+   "line": 0
+  },
+  "Model Number": {
+   "value": "",
+   "line": 0
+  },
+  "Feature": {
+   "value": "",
+   "line": 0
+  },
+  "Driver Type": {
+   "value": "",
+   "line": 0
+  },
+  "Driver Size": {
+   "value": "",
+   "line": 0
+  },
+  "Impedance": {
+   "value": "",
+   "line": 0
+  },
+  "Sensitivity": {
+   "value": "",
+   "line": 0
+  },
+  "Frequency Response": {
+   "value": "",
+   "line": 0
+  },
+  "THD": {
+   "value": "",
+   "line": 0
+  },
+  "Noise Cancellation": {
+   "value": "",
+   "line": 0
+  },
+  "Noise Isolation": {
+   "value": "",
+   "line": 0
+  },
+  "Product Awards Name": {
+   "value": "",
+   "line": 0
+  },
+  "Width Value": {
+   "value": "",
+   "line": 0
+  },
+  "Lenght Value": {
+   "value": "",
+   "line": 0
+  },
+  "Height Value": {
+   "value": "",
+   "line": 0
+  },
+  "Weight Value": {
+   "value": "",
+   "line": 0
+  }
+ }
+}
+===== CHECKED  0 of 17 field(s) used
+  country of origin = '' (line 0) -> empty (not stated)
+  Manufacturer Name = '' (line 0) -> empty (not stated)
+  Model Number = '' (line 0) -> empty (not stated)
+  Feature = '' (line 0) -> empty (not stated)
+  Driver Type = '' (line 0) -> empty (not stated)
+  Driver Size = '' (line 0) -> empty (not stated)
+  Impedance = '' (line 0) -> empty (not stated)
+  Sensitivity = '' (line 0) -> empty (not stated)
+  Frequency Response = '' (line 0) -> empty (not stated)
+  THD = '' (line 0) -> empty (not stated)
+  Noise Cancellation = '' (line 0) -> empty (not stated)
+  Noise Isolation = '' (line 0) -> empty (not stated)
+  Product Awards Name = '' (line 0) -> empty (not stated)
+  Width Value = '' (line 0) -> empty (not stated)
+  Lenght Value = '' (line 0) -> empty (not stated)
+  Height Value = '' (line 0) -> empty (not stated)
+  Weight Value = '' (line 0) -> empty (not stated)

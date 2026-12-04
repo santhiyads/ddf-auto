@@ -1,0 +1,66 @@
+===== PRODUCT  118244135 | 5030202226569 | BUCKLEY RHODIUM PAVE BARREL NECKLACE GN1306 | template Necklaces
+===== MODEL    local qwen2.5vl:3b (qwen2.5vl:3b) | 2026-12-03 14:13:14 | 497 in + 132 out tokens
+===== PROMPT FILE data/template_prompts/Necklaces.py (PROMPT_VERSION 1)
+===== SYSTEM   -
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: BUCKLEY RHODIUM PAVE BARREL NECKLACE GN1306
+FIELDS:
+- country of origin (only if a source states where it is made ('Made in ...', 'Swiss Made'))
+- Gender one of: Men|Unisex|Women
+- Occasions one of: Anniversary|Baptism|Bar Mitzvah|Birthday|Christening|Christmas|Engagement|Fathers Day|Graduation|Hanukkah|Holiday|Kwanzaa|Mothers Day|Promise Ring|Valentines Day|Wedding
+- Color
+- Clasp Type
+- Material
+EXAMPLES (other products):
+- line "Jewellery color: Golden, White" -> Color: Golden, White
+- line "Clasp type: Lobster clasp" -> Clasp Type: Lobster clasp
+- line "Jewellery material: Metal" -> Material: Metal
+SOURCES:
+[1] hnak.com | Buckley London Pavel Barrel Short Necklace GN1306 | Necklace, Buckley London | HNAK
+[2] Shop Buckley London Pavel Barrel Short Necklace GN1306 online from HNAK.
+[3] Wide range of Necklace, Buckley London available at great offers.
+[4] Get an additional discount on your first order
+[5] hnak.com | باكلي لندن قلادة قصيرة بتصميم برميل بافي - GN1306 | السلاسل, باكلي لندن | هنك
+[6] تسوق من باكلي لندن قلادة قصيرة بتصميم برميل بافي - GN1306 عبر الإنترنت من HNAK.
+[7] تتوفر مجموعة كبيرة من السلاسل, باكلي لندن في عروض رائعة.
+[8] احصل على خصم إضافي على طلبك الأول
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "fields": {
+  "country of origin": {
+   "value": "",
+   "line": 1
+  },
+  "Gender": {
+   "value": "Unisex",
+   "line": 1
+  },
+  "Occasions": {
+   "value": "",
+   "line": 1
+  },
+  "Color": {
+   "value": "",
+   "line": 1
+  },
+  "Clasp Type": {
+   "value": "",
+   "line": 1
+  },
+  "Material": {
+   "value": "",
+   "line": 1
+  }
+ }
+}
+===== CHECKED  0 of 6 field(s) used
+  country of origin = '' (line 1) -> empty (not stated)
+  Gender = 'Unisex' (line 1) -> NOT USED: the quote does not say 'Unisex'
+  Occasions = '' (line 1) -> empty (not stated)
+  Color = '' (line 1) -> empty (not stated)
+  Clasp Type = '' (line 1) -> empty (not stated)
+  Material = '' (line 1) -> empty (not stated)

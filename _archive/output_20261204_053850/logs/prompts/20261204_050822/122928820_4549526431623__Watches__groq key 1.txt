@@ -1,0 +1,140 @@
+===== PRODUCT  122928820 | 4549526431623 | CASIO MQ BLKDL GRYSTRP LF-40W-8ADF | template Watches
+===== MODEL    groq key 1 (openai/gpt-oss-120b) | 2026-12-04 05:24:55 | 970 in + 536 out tokens
+===== PROMPT FILE data/template_prompts/Watches.py (PROMPT_VERSION 1)
+===== SYSTEM   You extract catalogue data and answer in JSON only.
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: CASIO MQ BLKDL GRYSTRP LF-40W-8ADF
+FIELDS:
+- country of origin (only if a source states where it is made ('Made in ...', 'Swiss Made'))
+- Product Marketing (copy 2-4 sentences of the source's own product description; never write new text)
+- Watch Case one of: Asymmetrical|Carage|Oval|Rectangle|Round|Square|Tank|Tonneau (the case outline (Round, Rectangle, Square, Tonneau ...), only if a source names it)
+- Case Size Value (case diameter in millimetres; not thickness, not lug width)
+- Dial Finish (dial texture/treatment (Sunray, Brushed, Mother-Of-Pearl, Textured) only if a source names it; hour markers and hands are not a finish)
+- Strap Material (the strap/bracelet material, e.g. Stainless Steel, Leather, Rubber, Silicone)
+- Case Color (colour of the case as stated (not of another part))
+- Case Material one of: Ceramic|Diamond-like Carbon (DLC)|Gold|Gold Plate|PVD|Platinum|Stainless Steel|Steel|Tantalum|Titanium|Tungsten Carbide (material of the case as stated)
+- Case Thickness Value
+- Case Finish
+- Top Ring Material (material of the top ring as stated)
+- Top Ring Color (colour of the top ring as stated (not of another part))
+- Strap Size Value
+- Model Year
+- Water Resistant (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Alarm (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Other Complications one of: Alarm (Reveil)|Jump Hour|Minute Repeater|Moonphase|None|Power Reverse Indicator|The Tourbillon
+- Dial Function one of: Analog|Chronograph|Digital
+- Time Zone one of: Dual Movement|Dual Time|GMT|World Time Zone
+EXAMPLES (other products):
+- line "Country of Origin:: Switzerland" -> country of origin: Switzerland
+- line "Watch Shape:: Round" -> Watch Case: Round
+- line "Case Width: 33 mm" -> Case Size Value: 33
+- line "Case material finish: Brushed, Polished" -> Dial Finish: Brushed
+SOURCES:
+[1] zalora.com.ph | Buy CASIO Digital Watch LF-40W-8ADF 2026 Online | ZALORA Philippines
+[2] Color: Grey
+[3] Case size (L× W× H): 37.8 × 33.7 × 8.6 mmWeight: 23 gCase and bezel material: ResinBio-based resin bandWater ResistantBattery: CR1616Resin GlassCompatible band size: 125 to 200 mmMulti Time (4 different cities)World time31 time zones (48 cities + coordinated universal time), daylight saving on/off, Home city/World time city swapping1/100-second stopwatchMeasuring capacity: 23:59'59.99''Measuring modes: Elapsed time, split time, 1st-2nd place timesCountdown timerMeasuring unit: 1/10 secondCountdown range: 24 hoursCountdown start time setting range: 1 second to 24 hours (1-second increments, 1-minute increments and 1-hour increments)5 daily alarms or one-time alarmsHourly time signalLED backlightSelectable illumination duration (1.5 seconds or 3 seconds), afterglowLED:AmberFull auto-calendar (to year 2099)Button operation tone on/offAccuracy: ±30 seconds per month12/24-hour formatRegular t
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "fields": {
+  "country of origin": {
+   "value": "",
+   "line": 0
+  },
+  "Product Marketing": {
+   "value": "Buy CASIO Digital Watch LF-40W-8ADF 2026 Online",
+   "line": 1
+  },
+  "Watch Case": {
+   "value": "",
+   "line": 0
+  },
+  "Case Size Value": {
+   "value": "",
+   "line": 0
+  },
+  "Dial Finish": {
+   "value": "",
+   "line": 0
+  },
+  "Strap Material": {
+   "value": "Bio-based resin",
+   "line": 3
+  },
+  "Case Color": {
+   "value": "Grey",
+   "line": 2
+  },
+  "Case Material": {
+   "value": "Resin",
+   "line": 3
+  },
+  "Case Thickness Value": {
+   "value": "8.6",
+   "line": 3
+  },
+  "Case Finish": {
+   "value": "",
+   "line": 0
+  },
+  "Top Ring Material": {
+   "value": "",
+   "line": 0
+  },
+  "Top Ring Color": {
+   "value": "",
+   "line": 0
+  },
+  "Strap Size Value": {
+   "value": "",
+   "line": 0
+  },
+  "Model Year": {
+   "value": "",
+   "line": 0
+  },
+  "Water Resistant": {
+   "value": "Yes",
+   "line": 3
+  },
+  "Alarm": {
+   "value": "Yes",
+   "line": 3
+  },
+  "Other Complications": {
+   "value": "Alarm",
+   "line": 3
+  },
+  "Dial Function": {
+   "value": "Digital",
+   "line": 1
+  },
+  "Time Zone": {
+   "value": "",
+   "line": 0
+  }
+ }
+}
+===== CHECKED  3 of 19 field(s) used
+  country of origin = '' (line 0) -> empty (not stated)
+  Product Marketing = 'Buy CASIO Digital Watch LF-40W-8ADF 2026 Online' (line 1) -> NOT USED: marketing text not taken from a source
+  Watch Case = '' (line 0) -> empty (not stated)
+  Case Size Value = '' (line 0) -> empty (not stated)
+  Dial Finish = '' (line 0) -> empty (not stated)
+  Strap Material = 'Bio-based resin' (line 3) -> USED
+  Case Color = 'Grey' (line 2) -> NOT USED: the line 'Color' does not say which part (case)
+  Case Material = 'Resin' (line 3) -> NOT USED: 'Resin' is not an allowed value
+  Case Thickness Value = '8.6' (line 3) -> NOT USED: '8.6' has no number with an allowed unit
+  Case Finish = '' (line 0) -> empty (not stated)
+  Top Ring Material = '' (line 0) -> empty (not stated)
+  Top Ring Color = '' (line 0) -> empty (not stated)
+  Strap Size Value = '' (line 0) -> empty (not stated)
+  Model Year = '' (line 0) -> empty (not stated)
+  Water Resistant = 'Yes' (line 3) -> NOT USED: the quote does not say the product has Water Resistant
+  Alarm = 'Yes' (line 3) -> USED
+  Other Complications = 'Alarm' (line 3) -> NOT USED: 'Alarm' is not an allowed value
+  Dial Function = 'Digital' (line 1) -> USED
+  Time Zone = '' (line 0) -> empty (not stated)

@@ -1,0 +1,59 @@
+===== PRODUCT  114098866 | 5700303030814 | PANDORA MARVEL SNAKE CHAIN SLV BRACELET WITH MARVEL CLASP AND WHITE ENM 592561C01-20 | template Bracelets
+===== MODEL    local qwen2.5vl:3b (qwen2.5vl:3b) | 2026-12-03 14:10:19 | 465 in + 115 out tokens
+===== PROMPT FILE data/template_prompts/Bracelets.py (PROMPT_VERSION 1)
+===== SYSTEM   -
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: PANDORA MARVEL SNAKE CHAIN SLV BRACELET WITH MARVEL CLASP AND WHITE ENM 592561C01-20
+FIELDS:
+- country of origin (only if a source states where it is made ('Made in ...', 'Swiss Made'))
+- Gender one of: Men|Unisex|Women
+- Occasions one of: Anniversary|Baptism|Bar Mitzvah|Birthday|Christening|Christmas|Engagement|Fathers Day|Graduation|Hanukkah|Holiday|Kwanzaa|Mothers Day|Promise Ring|Valentines Day|Wedding
+- Color
+- Material
+EXAMPLES (other products):
+- line "Color: No color" -> Color: No color
+- line "Ce bracelet jonc Chopard en or rose 18 carats, sertie de diamants et ornée de nacre incarn" -> Material: Rose Gold 18 carats
+SOURCES:
+[1] amazon.co.jp | Amazon.co.jp: Pandora Moments Marvel Logo Clasp Snake Chain Bracelet 592561C01-20
+[2] Color: シルバー
+[3] Bracelet Form: Chain
+[4] Stone Color: シルバー
+[5] Material: シルバー
+[6] Amazon.co.jp: Pandora Moments Marvel Logo Clasp Snake Chain Bracelet 592561C01-20
+[7] jacobtime.com | Pandora Moments Marvel Logo Clasp Snake Chain Bracelet 592561C01-20 - Jacob Time Inc
+[8] Authentic, brand new, apparel & accessories at wholesale prices
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "fields": {
+  "country of origin": {
+   "value": "",
+   "line": 1
+  },
+  "Gender": {
+   "value": "Unisex",
+   "line": 2
+  },
+  "Occasions": {
+   "value": "",
+   "line": 3
+  },
+  "Color": {
+   "value": "Silver",
+   "line": 4
+  },
+  "Material": {
+   "value": "Silver",
+   "line": 5
+  }
+ }
+}
+===== CHECKED  0 of 5 field(s) used
+  country of origin = '' (line 1) -> empty (not stated)
+  Gender = 'Unisex' (line 2) -> NOT USED: the line is about 'Color', not Gender
+  Occasions = '' (line 3) -> empty (not stated)
+  Color = 'Silver' (line 4) -> NOT USED: value is not in its quote
+  Material = 'Silver' (line 5) -> NOT USED: value is not in its quote

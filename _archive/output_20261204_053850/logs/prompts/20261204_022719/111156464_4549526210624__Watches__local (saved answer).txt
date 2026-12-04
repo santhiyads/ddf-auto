@@ -1,0 +1,79 @@
+===== PRODUCT  111156464 | 4549526210624 | CASIO MQ MQ EDIFICE EFR-564D-1AVUDF | template Watches
+===== MODEL    local (saved answer) (qwen2.5vl:3b) | 2026-12-04 02:27:45 | saved answer - no tokens
+===== PROMPT FILE data/template_prompts/Watches.py (PROMPT_VERSION 1)
+===== SYSTEM   -
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: CASIO MQ MQ EDIFICE EFR-564D-1AVUDF
+FIELDS:
+- country of origin (only if a source states where it is made ('Made in ...', 'Swiss Made'))
+- Watch Case one of: Asymmetrical|Carage|Oval|Rectangle|Round|Square|Tank|Tonneau (the case outline (Round, Rectangle, Square, Tonneau ...), only if a source names it)
+- Dial Finish (dial texture/treatment (Sunray, Brushed, Mother-Of-Pearl, Textured) only if a source names it; hour markers and hands are not a finish)
+- Strap Color
+- Clasp Type one of: Deployment Clasp|Deployment Clasp with Safety|Hidden (Butterfly) Clasp|Jewelry Clasp|Push Button Deployment Clasp
+- Strap Type one of: Aviator|Bund|Contrast Stitching|Double Ridge|Engineer|Jubilee|Link|Milanese|NASA|NATO|Oyster|Perlon|President|Rally|Shark Mesh|Tropic|Tropic/Rubber|Waffle|Zulu
+EXAMPLES (other products):
+- line "Country of Origin:: Switzerland" -> country of origin: Switzerland
+- line "Watch Shape:: Round" -> Watch Case: Round
+- line "Case material finish: Brushed, Polished" -> Dial Finish: Brushed
+- line "Band Color:: Grey / Silver" -> Strap Color: Grey / Silver
+SOURCES:
+[1] h2hubwatches.com | CASIO EDIFICE EFR-564D-1AVUDF MEN'S WATCH
+    
+    
+    
+      – H2 Hub
+[2] Case Material: Stainless Steel
+[3] Case Color: Silver
+[4] Strap Material: Stainless Steel
+[5] Case Size: 48.9mm
+[6] Casio Edifice is a series from the Casio brand of watches designed for those who want a watch with classic styling but mixed with modern functionality.
+[7] The Edifice series from Casio mixes style with toughness, which is a classic Casio trait.
+[8] Glass Mineral Case Material Stainless Steel Case Color Silver Strap Material Stainless Steel Movement Quartz
+[9] myntra.com | Buy CASIO Edifice Men Black Dial Chronograph Watch EFR 564D 1AVUDF   EX472  - Watches for Men 100696
+[10] Buy CASIO Edifice Men Black Dial Chronograph Watch EFR 564D 1AVUDF EX472 - Watches for Men from CASIO at Rs.
+[11] 8995.
+[12] Style ID: 10069681
+[13] flipkart.com | CASIO Edifice Edifice ( EFR-564D-1AVUDF ) Analog Watch  - For Men - Buy CASIO Edifice Edifice ( EFR-
+[14] CASIO Edifice Edifice ( EFR-564D-1AVUDF ) Analog Watch - For Men - Buy CASIO Edifice Edifice ( EFR-564D-1AVUDF ) Analog Watch - For Men EX472 Online at Rs.8995.0 in India Only at Flipkart.com.
+[15] - Great Discounts, Only Genuine Products, 30 Day Replacement Guarantee, Free Shipping.
+[16] Cash On Delivery!
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "fields": {
+  "country of origin": {
+   "value": "",
+   "line": 0
+  },
+  "Watch Case": {
+   "value": "Square",
+   "line": 0
+  },
+  "Dial Finish": {
+   "value": "",
+   "line": 0
+  },
+  "Strap Color": {
+   "value": "",
+   "line": 0
+  },
+  "Clasp Type": {
+   "value": "",
+   "line": 0
+  },
+  "Strap Type": {
+   "value": "",
+   "line": 0
+  }
+ }
+}
+===== CHECKED  0 of 6 field(s) used
+  country of origin = '' (line 0) -> empty (not stated)
+  Watch Case = 'Square' (line 0) -> NOT USED: quote not found in the sources
+  Dial Finish = '' (line 0) -> empty (not stated)
+  Strap Color = '' (line 0) -> empty (not stated)
+  Clasp Type = '' (line 0) -> empty (not stated)
+  Strap Type = '' (line 0) -> empty (not stated)

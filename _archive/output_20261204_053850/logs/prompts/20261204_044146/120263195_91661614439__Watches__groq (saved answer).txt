@@ -1,0 +1,213 @@
+===== PRODUCT  120263195 | 91661614439 | GUESS LQ CALLA YGDL 36MM YG MSHBRC GW1040L2 | template Watches
+===== MODEL    groq (saved answer) (openai/gpt-oss-120b) | 2026-12-04 04:43:25 | saved answer - no tokens
+===== PROMPT FILE data/template_prompts/Watches.py (PROMPT_VERSION 1)
+===== SYSTEM   You extract catalogue data and answer in JSON only.
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: GUESS LQ CALLA YGDL 36MM YG MSHBRC GW1040L2
+FIELDS:
+- country of origin (only if a source states where it is made ('Made in ...', 'Swiss Made'))
+- Dial Finish (dial texture/treatment (Sunray, Brushed, Mother-Of-Pearl, Textured) only if a source names it; hour markers and hands are not a finish)
+- Case Color (colour of the case as stated (not of another part))
+- Case Thickness Value
+- Case Finish
+- Top Ring Material (material of the top ring as stated)
+- Top Ring Color (colour of the top ring as stated (not of another part))
+- Lifestyle one of: Activity Tracker|Casual|Dive|Dress|Fashion|Hybrid|Luxury|Smartwatch|Sports
+- Family / Platform
+- Lug Width Value
+- Buckle Type one of: Ardillon Buckle|Deployment Buckle|Tang Buckle
+- Strap Size Value
+- Strap Finish
+- Strap Type one of: Aviator|Bund|Contrast Stitching|Double Ridge|Engineer|Jubilee|Link|Milanese|NASA|NATO|Oyster|Perlon|President|Rally|Shark Mesh|Tropic|Tropic/Rubber|Waffle|Zulu
+- Clasp Type one of: Deployment Clasp|Deployment Clasp with Safety|Hidden (Butterfly) Clasp|Jewelry Clasp|Push Button Deployment Clasp
+- Model Year
+- Shock Resistance (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Water Resistant (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Water Resistance Value
+- Water Proof (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Alarm (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Date Display one of: Annual Calendar|Big Date|Date Window|Day-Date|Equation of Time|None|Perpetual Calendar|Pointer Date|Subsidiary Dial|Triple Calendar
+- Other Complications one of: Alarm (Reveil)|Jump Hour|Minute Repeater|Moonphase|None|Power Reverse Indicator|The Tourbillon
+- Dial Function one of: Analog|Chronograph|Digital
+- Time Zone one of: Dual Movement|Dual Time|GMT|World Time Zone
+- Other Feature
+EXAMPLES (other products):
+- line "Country of Origin:: Switzerland" -> country of origin: Switzerland
+- line "Case material finish: Brushed, Polished" -> Dial Finish: Brushed
+- line "Case color: Silver" -> Case Color: Silver
+- line "Case Thickness:: 10.98 mm" -> Case Thickness Value: 10.98
+SOURCES:
+[1] amazon.in | Buy Guess Calla Round 36mm Champagne Dial Analog Women Watch - GW1040L2 at Amazon.in
+[2] Display Type: Analog
+[3] Movement Type: Quartz
+[4] Special Feature(s)1 - Special Feature(s)3: Waterproof
+[5] Power Source Type: Battery Powered
+[6] Strap Type: Metal Bracelet
+[7] Water Resistance Depth: 30 Metres
+[8] Clasp Type: Hook & Loop
+[9] Water Resistance Level: Water Resistant
+[10] Case Shape: Round
+[11] Band Colour: Gold
+[12] Dial Colour: Beige
+[13] Model Name: GW1040L2
+[14] Model Number: GW1040L2
+[15] Item Type Name: Casual Watch
+[16] Band Material: Mesh/Stainless Steel
+[17] Case Material1 - Case Material2: Stainless Steel
+[18] Crystal Material: Mineral Glass
+[19] Case Diameter: 36 Millimetres
+[20] Band Width: 1.42 Millimetres
+[21] Case Thickness: 9
+[22] Warranty Type: Limited
+[23] Buy Guess Calla Round 36mm Champagne Dial Analog Women Watch - GW1040L2 from Wrist Watches at Amazon.in.
+[24] 30 days free exchange or return
+[25] watches.ae | Guess Women's Watch Gold Tone Case Champagne Dial Quartz GW1040L2
+ – The Watch House
+[26] color: Champagne
+[27] model: GW1040L2
+[28] Dial color: Champagne
+[29] Strap material: Steel Mesh
+[30] Case size: 36 mm
+[31] The mesh bracelet gives this Guess a sleek, second-skin feel, champagne tones adding warmth.
+[32] Quartz movement keeps things dependable, sized between 30mm and 40mm.
+[33] The Guess Women's Watch Gold Tone Case Champagne Dial Quartz is effortless to style.
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "fields": {
+  "country of origin": {
+   "value": "",
+   "line": 0
+  },
+  "Dial Finish": {
+   "value": "",
+   "line": 0
+  },
+  "Case Color": {
+   "value": "Champagne",
+   "line": 26
+  },
+  "Case Thickness Value": {
+   "value": "9",
+   "line": 21
+  },
+  "Case Finish": {
+   "value": "",
+   "line": 0
+  },
+  "Top Ring Material": {
+   "value": "",
+   "line": 0
+  },
+  "Top Ring Color": {
+   "value": "",
+   "line": 0
+  },
+  "Lifestyle": {
+   "value": "Casual",
+   "line": 15
+  },
+  "Family / Platform": {
+   "value": "",
+   "line": 0
+  },
+  "Lug Width Value": {
+   "value": "",
+   "line": 0
+  },
+  "Buckle Type": {
+   "value": "",
+   "line": 0
+  },
+  "Strap Size Value": {
+   "value": "1.42",
+   "line": 20
+  },
+  "Strap Finish": {
+   "value": "",
+   "line": 0
+  },
+  "Strap Type": {
+   "value": "",
+   "line": 0
+  },
+  "Clasp Type": {
+   "value": "",
+   "line": 0
+  },
+  "Model Year": {
+   "value": "",
+   "line": 0
+  },
+  "Shock Resistance": {
+   "value": "",
+   "line": 0
+  },
+  "Water Resistant": {
+   "value": "Yes",
+   "line": 9
+  },
+  "Water Resistance Value": {
+   "value": "30 Metres",
+   "line": 7
+  },
+  "Water Proof": {
+   "value": "Yes",
+   "line": 4
+  },
+  "Alarm": {
+   "value": "",
+   "line": 0
+  },
+  "Date Display": {
+   "value": "",
+   "line": 0
+  },
+  "Other Complications": {
+   "value": "",
+   "line": 0
+  },
+  "Dial Function": {
+   "value": "Analog",
+   "line": 2
+  },
+  "Time Zone": {
+   "value": "",
+   "line": 0
+  },
+  "Other Feature": {
+   "value": "",
+   "line": 0
+  }
+ }
+}
+===== CHECKED  2 of 26 field(s) used
+  country of origin = '' (line 0) -> empty (not stated)
+  Dial Finish = '' (line 0) -> empty (not stated)
+  Case Color = 'Champagne' (line 26) -> NOT USED: the line 'color' does not say which part (case)
+  Case Thickness Value = '9' (line 21) -> NOT USED: '9' has no number with an allowed unit
+  Case Finish = '' (line 0) -> empty (not stated)
+  Top Ring Material = '' (line 0) -> empty (not stated)
+  Top Ring Color = '' (line 0) -> empty (not stated)
+  Lifestyle = 'Casual' (line 15) -> NOT USED: the line is about 'Item Type Name', not Lifestyle
+  Family / Platform = '' (line 0) -> empty (not stated)
+  Lug Width Value = '' (line 0) -> empty (not stated)
+  Buckle Type = '' (line 0) -> empty (not stated)
+  Strap Size Value = '1.42' (line 20) -> NOT USED: the line is about 'Band Width', not Strap Size Value
+  Strap Finish = '' (line 0) -> empty (not stated)
+  Strap Type = '' (line 0) -> empty (not stated)
+  Clasp Type = '' (line 0) -> empty (not stated)
+  Model Year = '' (line 0) -> empty (not stated)
+  Shock Resistance = '' (line 0) -> empty (not stated)
+  Water Resistant = 'Yes' (line 9) -> USED
+  Water Resistance Value = '30 Metres' (line 7) -> NOT USED: '30 Metres' has no number with an allowed unit
+  Water Proof = 'Yes' (line 4) -> USED
+  Alarm = '' (line 0) -> empty (not stated)
+  Date Display = '' (line 0) -> empty (not stated)
+  Other Complications = '' (line 0) -> empty (not stated)
+  Dial Function = 'Analog' (line 2) -> NOT USED: the line is about 'Display Type', not Dial Function
+  Time Zone = '' (line 0) -> empty (not stated)
+  Other Feature = '' (line 0) -> empty (not stated)

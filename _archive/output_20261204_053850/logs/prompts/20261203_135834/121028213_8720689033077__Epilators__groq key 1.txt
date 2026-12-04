@@ -1,0 +1,77 @@
+===== PRODUCT  121028213 | 8720689033077 | PHILIPS EPILATOR WET & DRY 8000 SERIES BRE709/00 | template Epilators
+===== MODEL    groq key 1 (openai/gpt-oss-120b) | 2026-12-03 13:58:37 | 578 in + 172 out tokens
+===== PROMPT FILE data/template_prompts/Epilators.py (PROMPT_VERSION 1)
+===== SYSTEM   You extract catalogue data and answer in JSON only.
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: PHILIPS EPILATOR WET & DRY 8000 SERIES BRE709/00
+FIELDS:
+- country of origin (only if a source states where it is made ('Made in ...', 'Swiss Made'))
+- Manufacturer Name (the maker named on the page)
+- Shaving System
+- Battery Type
+- Max Power Consumption
+- Stand-by Power
+- Shaving Time Value
+- Charging Time Value
+SOURCES:
+[1] jbhifi.com.au | Philips Epilator Series 8000 - JB Hi-Fi
+[2] Shaver/Trimmer type: Women's shavers & epilators
+[3] Manufacturer's warranty: 2 Years
+[4] Power: Longer run time with 1 hour Lithium Ion Battery
+[5] Key FeaturesNEW ProGlide to gently stretch your skin to reduce skin pullingCordless & Wet/Dry Use 3 x light modes to help spot even the finest hairs Super speedy catching as short as 0.5mm hairs to stay smooth for weeksLonger run time with 1 hour Lithium Ion Battery4 x accessories incl a shaving head
+[6] gulfelectronics.ae | Philips BRE709/00 Series 8000 Cordless Wet & Dry Epilator
+[7] Philips Epilator Series 8000 BRE709/00 offers smooth, long-lasting results with gentle and efficient hair removal.
+[8] Designed for cordless wet & dry use for maximum convenience.
+[9] • Smooth skin up to 4 weeks • Cordless wet & dry use • Effective even on short hairs • Gentle ceramic tweezers • Easy, comfortable handling
+[10] dateks.lv | Philips Epilator Series 8000 BRE709/00 (BRE709/00)
+[11] Philips Epilator Series 8000 BRE709/00 - Price 105.94 €, In stock 2 units Buy and get free shipping!
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "fields": {
+  "country of origin": {
+   "value": "",
+   "line": 0
+  },
+  "Manufacturer Name": {
+   "value": "",
+   "line": 0
+  },
+  "Shaving System": {
+   "value": "",
+   "line": 0
+  },
+  "Battery Type": {
+   "value": "",
+   "line": 0
+  },
+  "Max Power Consumption": {
+   "value": "",
+   "line": 0
+  },
+  "Stand-by Power": {
+   "value": "",
+   "line": 0
+  },
+  "Shaving Time Value": {
+   "value": "",
+   "line": 0
+  },
+  "Charging Time Value": {
+   "value": "",
+   "line": 0
+  }
+ }
+}
+===== CHECKED  0 of 8 field(s) used
+  country of origin = '' (line 0) -> empty (not stated)
+  Manufacturer Name = '' (line 0) -> empty (not stated)
+  Shaving System = '' (line 0) -> empty (not stated)
+  Battery Type = '' (line 0) -> empty (not stated)
+  Max Power Consumption = '' (line 0) -> empty (not stated)
+  Stand-by Power = '' (line 0) -> empty (not stated)
+  Shaving Time Value = '' (line 0) -> empty (not stated)
+  Charging Time Value = '' (line 0) -> empty (not stated)

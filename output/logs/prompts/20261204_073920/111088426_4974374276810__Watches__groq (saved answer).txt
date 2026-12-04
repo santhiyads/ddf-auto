@@ -1,0 +1,204 @@
+===== PRODUCT  111088426 | 4974374276810 | CITIZEN MQ AQ MID BI5000-87A | template Watches
+===== MODEL    groq (saved answer) (openai/gpt-oss-120b) | 2026-12-04 07:46:46 | saved answer - no tokens
+===== PROMPT FILE data/template_prompts/Watches.py (PROMPT_VERSION 1)
+===== SYSTEM   You extract catalogue data and answer in JSON only.
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: CITIZEN MQ AQ MID BI5000-87A
+FIELDS:
+- country of origin (only if a source states where it is made ('Made in ...', 'Swiss Made'))
+- Product Marketing (copy 2-4 sentences of the source's own product description; never write new text)
+- Dial Finish (dial texture/treatment (Sunray, Brushed, Mother-Of-Pearl, Textured) only if a source names it; hour markers and hands are not a finish)
+- Case Color (colour of the case as stated (not of another part))
+- Case Finish
+- Top Ring Material (material of the top ring as stated)
+- Top Ring Color (colour of the top ring as stated (not of another part))
+- Family / Platform
+- Lug Width Value
+- Strap Size Value
+- Strap Finish
+- Strap Type one of: Aviator|Bund|Contrast Stitching|Double Ridge|Engineer|Jubilee|Link|Milanese|NASA|NATO|Oyster|Perlon|President|Rally|Shark Mesh|Tropic|Tropic/Rubber|Waffle|Zulu
+- Clasp Type one of: Deployment Clasp|Deployment Clasp with Safety|Hidden (Butterfly) Clasp|Jewelry Clasp|Push Button Deployment Clasp
+- Model Year
+- Shock Resistance (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Water Resistant (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Water Proof (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Date Display one of: Annual Calendar|Big Date|Date Window|Day-Date|Equation of Time|None|Perpetual Calendar|Pointer Date|Subsidiary Dial|Triple Calendar
+- Other Complications one of: Alarm (Reveil)|Jump Hour|Minute Repeater|Moonphase|None|Power Reverse Indicator|The Tourbillon
+- Dial Function one of: Analog|Chronograph|Digital
+- Time Zone one of: Dual Movement|Dual Time|GMT|World Time Zone
+EXAMPLES (other products):
+- line "Country of Origin: Japan" -> country of origin: Japan
+- line "CASE COLOR: Silver" -> Case Color: Silver
+- line "Lug Width: 15 mm" -> Lug Width Value: 15
+- line "Clasp: Deployment Clasp" -> Clasp Type: Deployment Clasp
+SOURCES:
+[1] citywatches.co.nz | Citizen Quartz Silver Dial BI5000-87A Watch
+[2] Model: BI5000-87A
+[3] Case Size: 38-39mm
+[4] Case Thickness: 8-9.9mm
+[5] Case Material: Stainless Steel
+[6] Case Shape: Round
+[7] Case Back: Solid Case Back
+[8] Dial Type: Analog
+[9] Dial Color: Silver
+[10] Dial Markers: Index
+[11] Water Resistance: 50M
+[12] Functions: Date, Hour, Minute, Second
+[13] Features: Analog Display
+[14] Clasp: Deployment Clasp
+[15] Band Color: Silver
+[16] Band Type: Bracelet
+[17] Band Material: Stainless Steel
+[18] Product Category: Watches
+[19] Buy the Citizen BI5000-87A quartz men's dress watch with silver dial, stainless steel bracelet and 50M water resistance at City Watches New Zealand.
+[20] strakechrono.com | Citizen BI5000-87A Classic Silver Quartz Watch | STRAKE
+[21] Model reference: BI5000-87A
+[22] Case width / diameter: 39 mm
+[23] Case thickness: 8 mm
+[24] Case / bezel material: Silver-tone stainless steel
+[25] Dial / display colour: Silver sunray
+[26] Strap / bracelet: Stainless-steel bracelet
+[27] Water resistance: 50 m / 5 bar
+[28] Functions: Hours, minutes, seconds and date
+[29] Dial markers: Applied baton indexes
+[30] Clasp: Push-button deployment clasp
+[31] Case diameter: 39 mm
+[32] Case material: Silver-tone stainless steel
+[33] Dial colour: Silver sunray
+[34] Bracelet or strap: Stainless-steel bracelet
+[35] Movement type: Quartz
+[36] Case width: 39 mm
+[37] Case / bezel material or finish: Silver-tone stainless steel
+[38] Dial: Silver sunray
+[39] Strap / bracelet material: Stainless-steel bracelet
+[40] max-width: none
+[41] color: var(--sc-ink)
+[42] width: 100%
+[43] font-family: inherit
+[44] color: #fff
+[45] font-size: 12px
+[46] font-size: 11px
+[47] padding-top: 18px
+[48] color: var(--sc-muted)
+[49] font-size: clamp(19px,2vw,25px)
+[50] font-size: 30px
+[51] .sc-product-fallback:has(.strake-model-page){width:100%;max-width:none;margin-inline:0;padding:0} .sc-product-fallback:has(.strake-model-page)>h2{display:none} .strake-model-page{--sc-ink:#20211f;--sc-paper:#f5f3ed;--sc-muted:#676862;--sc-line:#d8d7ce;color:var(--sc-ink);background:var(--sc-paper);width:100%;font-family:inherit;line-height:1.65;text-align:left} .strake-model-page,.strake-model-page *{box-sizing:border-box} .strake-model-page figure,.strake-model-page p,.strake-model-page h2,.strake-model-page h3{margin:0} .strake-model-page img{display:block;width:100%;height:auto} .strake-model-page .sc-reference-media-fill{position:relative;inset:auto;width:100%;height:auto;overflow:hidden} .strake-model-page .sc-reference-media-fill img{position:static;transform:none} .strake-model-page .kt-section{padding:clamp(38px,6vw,88px) clamp(20px,5vw,72px)} .strake-model-page .kt-section__inne
+[52] timepiece.com | Citizen Quartz Silver Dial Stainless Steel Mens Watch BI5000-87A
+[53] Dial Type: Analog Dial Color: Silver Crystal: Scratch Resistant Mineral Hands: Luminous Silver-tone Second Markers: Minute Markers 
+[54] Band Color: Silver Tone Band Type: Bracelet Band Width: 22 mm Clasp: Fold Over with Push Button Release Bracelet: Stainless Steel
+[55] Style Type: Casual Watch Sub-Class: Watches Warranty: 5 Year TimePiece Warranty UPC: 4974374276810
+[56] jomashop.com | Citizen Quartz Silver Dial Stainless Steel Men's Watch BI5000-87A
+[57] Shop for Quartz Silver Dial Stainless Steel Men's Watch BI5000-87A by Citizen at JOMASHOP.
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "country of origin": {
+  "value": "",
+  "line": 0
+ },
+ "Product Marketing": {
+  "value": "Buy the Citizen BI5000-87A quartz men's dress watch with silver dial, stainless steel bracelet and 50M water resistance at City Watches New Zealand.",
+  "line": 19
+ },
+ "Dial Finish": {
+  "value": "Sunray",
+  "line": 25
+ },
+ "Case Color": {
+  "value": "Silver-tone",
+  "line": 24
+ },
+ "Case Finish": {
+  "value": "",
+  "line": 0
+ },
+ "Top Ring Material": {
+  "value": "",
+  "line": 0
+ },
+ "Top Ring Color": {
+  "value": "",
+  "line": 0
+ },
+ "Family / Platform": {
+  "value": "",
+  "line": 0
+ },
+ "Lug Width Value": {
+  "value": "",
+  "line": 0
+ },
+ "Strap Size Value": {
+  "value": "22 mm",
+  "line": 54
+ },
+ "Strap Finish": {
+  "value": "",
+  "line": 0
+ },
+ "Strap Type": {
+  "value": "",
+  "line": 0
+ },
+ "Clasp Type": {
+  "value": "Push Button Deployment Clasp",
+  "line": 30
+ },
+ "Model Year": {
+  "value": "",
+  "line": 0
+ },
+ "Shock Resistance": {
+  "value": "",
+  "line": 0
+ },
+ "Water Resistant": {
+  "value": "Yes",
+  "line": 11
+ },
+ "Water Proof": {
+  "value": "",
+  "line": 0
+ },
+ "Date Display": {
+  "value": "Date Window",
+  "line": 12
+ },
+ "Other Complications": {
+  "value": "None",
+  "line": 0
+ },
+ "Dial Function": {
+  "value": "Analog",
+  "line": 8
+ },
+ "Time Zone": {
+  "value": "",
+  "line": 0
+ }
+}
+===== CHECKED  0 of 21 field(s) used
+  country of origin = 'None' (line -) -> empty (not stated)
+  Product Marketing = 'None' (line -) -> empty (not stated)
+  Dial Finish = 'None' (line -) -> empty (not stated)
+  Case Color = 'None' (line -) -> empty (not stated)
+  Case Finish = 'None' (line -) -> empty (not stated)
+  Top Ring Material = 'None' (line -) -> empty (not stated)
+  Top Ring Color = 'None' (line -) -> empty (not stated)
+  Family / Platform = 'None' (line -) -> empty (not stated)
+  Lug Width Value = 'None' (line -) -> empty (not stated)
+  Strap Size Value = 'None' (line -) -> empty (not stated)
+  Strap Finish = 'None' (line -) -> empty (not stated)
+  Strap Type = 'None' (line -) -> empty (not stated)
+  Clasp Type = 'None' (line -) -> empty (not stated)
+  Model Year = 'None' (line -) -> empty (not stated)
+  Shock Resistance = 'None' (line -) -> empty (not stated)
+  Water Resistant = 'None' (line -) -> empty (not stated)
+  Water Proof = 'None' (line -) -> empty (not stated)
+  Date Display = 'None' (line -) -> empty (not stated)
+  Other Complications = 'None' (line -) -> empty (not stated)
+  Dial Function = 'None' (line -) -> empty (not stated)
+  Time Zone = 'None' (line -) -> empty (not stated)

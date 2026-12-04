@@ -1,0 +1,177 @@
+===== PRODUCT   | 4942715033842 | ORIENT MA MAKO WHTDL SSL 41.8MM RA-AA0825S39B | template Watches
+===== MODEL    groq key 1 (openai/gpt-oss-120b) | 2026-12-04 05:26:14 | 1573 in + 442 out tokens
+===== PROMPT FILE data/template_prompts/Watches.py (PROMPT_VERSION 1)
+===== SYSTEM   You extract catalogue data and answer in JSON only.
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: ORIENT MA MAKO WHTDL SSL 41.8MM RA-AA0825S39B
+FIELDS:
+- Dial Finish (dial texture/treatment (Sunray, Brushed, Mother-Of-Pearl, Textured) only if a source names it; hour markers and hands are not a finish)
+- Case Finish
+- Top Ring Material (material of the top ring as stated)
+- Top Ring Color (colour of the top ring as stated (not of another part))
+- Strap Size Value
+- Strap Finish
+- Model Year
+- Shock Resistance (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Water Resistant (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Water Proof (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Date Display one of: Annual Calendar|Big Date|Date Window|Day-Date|Equation of Time|None|Perpetual Calendar|Pointer Date|Subsidiary Dial|Triple Calendar
+- Other Complications one of: Alarm (Reveil)|Jump Hour|Minute Repeater|Moonphase|None|Power Reverse Indicator|The Tourbillon
+- Dial Function one of: Analog|Chronograph|Digital
+- Time Zone one of: Dual Movement|Dual Time|GMT|World Time Zone
+EXAMPLES (other products):
+- line "Case material finish: Brushed, Polished" -> Dial Finish: Brushed
+- line "Case material finish: Brushed, Polished" -> Case Finish: Brushed, Polished
+- line "Strap width: 22 mm" -> Strap Size Value: 22
+- line "Watch Band Finish: Embossed" -> Strap Finish: Embossed
+SOURCES:
+[1] hollandwatchgroup.com | Orient Mako RA-AA0825S39B Mako Kamasu Watch • EAN: 4942715033842 • hollandwatchgroup.com
+[2] Water Resistance: 20 Bar (Dive)
+[3] Time: hours - Analogue hand
+[4] Year: 2026 Fall / Winter
+[5] Display Type: Analog
+[6] Dial color: Silver
+[7] Hand colors (h-m-s): Silver, Silver, Red
+[8] Case code: F692-UAA0
+[9] Case Thickness: 12.8 mm
+[10] Case material: Stainless steel
+[11] Case material finish: Brushed, Polished
+[12] Case Shape: Round
+[13] Case color: Silver
+[14] Back case material: Stainless steel
+[15] Back Case: Screwed case back
+[16] Material crystal: Sapphire
+[17] Bezel Material: Stainless steel
+[18] Bezel Function: Recreational diving
+[19] Band material: Stainless steel
+[20] Strap material finish: Brushed
+[21] Strap Type: Solid link bracelet
+[22] Strap width: 22 mm
+[23] Band color: Silver
+[24] Clasp Type: Deployment clasp with push buttons and safety
+[25] Clasp color: Silver
+[26] Mount type: Pushpins
+[27] Straight strap mount: Yes
+[28] Suitable for wrist size: 160 mm - 210 mm
+[29] Original strap: Strap Orient UM025113J0
+[30] Date: Window
+[31] This Orient watch has a case made of stainless steel with a diameter of 41.8 mm and is fitted with a stainless steel band.
+[32] Inside the case lies a Orient movement and the watch features a Sapphire crystal.
+[33] The watch is 20 ATM.
+[34] This means the watch is suitable for diving.
+[35] The watch comes with 3 Year Warranty.
+[36] timeshop24.com | Orient RA-AA0825S39B - Mens watch by now | Top price | Timeshop24
+[37] Display: Analog
+[38] Movement Type: 22 Bearing jewels, F6922, Orient
+[39] Functions: Date, Minute, Second, Hour, Day
+[40] Case width: 42
+[41] Case thickness: 13
+[42] Waterresistance: 20
+[43] Case Color: Black, Silver
+[44] Case Bottom: Stainless steel bottom, screwed
+[45] Watchband Material: Stainless steel
+[46] Watchband Color: Silver
+[47] Water resistance: 20 ATM
+[48] Material: Stainless steel
+[49] Case width: 42 mm
+[50] colour: Silver
+[51] Orient RA-AA0825S39B The Orient Mens watch RA-AA0825S39B is a companion for diving enthusiasts from the model series Mako Kamasu Automatic 42mm 20ATM.
+[52] A perfect choice if you are looking for a timepiece with a diving related look.
+[53] The watch has a silver case, made of Stainless steel, which looks like a real eye-catcher thanks to the Matted surface.
+[54] mastersintime.com | Reloj Orient Mako RA-AA0825S39B Mako Kamasu • EAN: 4942715033842 • Mastersintime.com
+[55] Dial color: Silver
+[56] Hand color (h,m,s): Silver, Silver, Red
+[57] Material: Stainless steel
+[58] Acabado del material de la caja: Cepillado, Pulido
+[59] Color de la caja: Plateado
+[60] Case back material: Stainless steel
+[61] Bezel material: Stainless steel
+[62] Strap material: Stainless steel
+[63] Strap material finish: Brushed
+[64] Strap color: Silver
+[65] Color del cierre: Plateado
+[66] This Orient brand watch has an Inox case with a diameter of 41.8 mm and comes with an Inox strap.
+[67] Dentro de la caja se encuentra un mecanismo de Orient de alta calidad el cual esta protegido por un cristal Zafiro.
+[68] El reloj es resistente al agua hasta 20 ATM.
+[69] Esto significa que el reloj es apto para el buceo.
+[70] The watch comes with 3 years of ga
+[71] jomashop.com | Orient Mako Automatic Watch RA-AA0825S39B
+[72] Shop for Mako Automatic Watch RA-AA0825S39B by Orient at JOMASHOP.
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "Dial Finish": {
+  "value": "",
+  "line": 0
+ },
+ "Case Finish": {
+  "value": "Brushed, Polished",
+  "line": 11
+ },
+ "Top Ring Material": {
+  "value": "",
+  "line": 0
+ },
+ "Top Ring Color": {
+  "value": "",
+  "line": 0
+ },
+ "Strap Size Value": {
+  "value": "22",
+  "line": 22
+ },
+ "Strap Finish": {
+  "value": "Brushed",
+  "line": 20
+ },
+ "Model Year": {
+  "value": "2026",
+  "line": 4
+ },
+ "Shock Resistance": {
+  "value": "",
+  "line": 0
+ },
+ "Water Resistant": {
+  "value": "Yes",
+  "line": 2
+ },
+ "Water Proof": {
+  "value": "",
+  "line": 0
+ },
+ "Date Display": {
+  "value": "Date Window",
+  "line": 30
+ },
+ "Other Complications": {
+  "value": "None",
+  "line": 0
+ },
+ "Dial Function": {
+  "value": "Analog",
+  "line": 5
+ },
+ "Time Zone": {
+  "value": "",
+  "line": 0
+ }
+}
+===== CHECKED  0 of 14 field(s) used
+  Dial Finish = 'None' (line -) -> empty (not stated)
+  Case Finish = 'None' (line -) -> empty (not stated)
+  Top Ring Material = 'None' (line -) -> empty (not stated)
+  Top Ring Color = 'None' (line -) -> empty (not stated)
+  Strap Size Value = 'None' (line -) -> empty (not stated)
+  Strap Finish = 'None' (line -) -> empty (not stated)
+  Model Year = 'None' (line -) -> empty (not stated)
+  Shock Resistance = 'None' (line -) -> empty (not stated)
+  Water Resistant = 'None' (line -) -> empty (not stated)
+  Water Proof = 'None' (line -) -> empty (not stated)
+  Date Display = 'None' (line -) -> empty (not stated)
+  Other Complications = 'None' (line -) -> empty (not stated)
+  Dial Function = 'None' (line -) -> empty (not stated)
+  Time Zone = 'None' (line -) -> empty (not stated)

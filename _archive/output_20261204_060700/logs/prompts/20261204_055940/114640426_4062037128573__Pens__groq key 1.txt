@@ -1,0 +1,69 @@
+===== PRODUCT  114640426 | 4062037128573 | MONTBLANC RB SE GCH E.FERRARI 132145 | template Pens
+===== MODEL    groq key 1 (openai/gpt-oss-120b) | 2026-12-04 06:03:58 | 1276 in + 180 out tokens
+===== PROMPT FILE data/template_prompts/Pens.py (PROMPT_VERSION 1)
+===== SYSTEM   You extract catalogue data and answer in JSON only.
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: MONTBLANC RB SE GCH E.FERRARI 132145
+FIELDS:
+- country of origin (only if a source states where it is made ('Made in ...', 'Swiss Made'))
+- Type one of: Ballpoint|Fountain Pen|Roller
+- Manufacturer Name (the maker named on the page)
+- Material (the main material as stated)
+EXAMPLES (other products):
+- line "rivolishop.com | Montblanc Great Characters Enzo Ferrari Special Edition Rollerball Pen  |" -> Type: Roller
+- line "rivolishop.com | Montblanc The Origin Collection Classique Fountain Pen Green Resin  | Riv" -> Manufacturer Name: Montblanc
+- line "he founded the legendary Scuderia Ferrari and established a global automotive empire whose" -> Material: Red precious resin
+SOURCES:
+[1] montblanc.com | Great Characters Enzo Ferrari Special Edition Rollerball - Red - Montblanc® SA
+[2] Your name in Arabic: Change
+[3] Do you want to change your Arabic name to: Use
+[4] In 2021, Montblanc pays tribute to the visionary Enzo Ferrari: both motor racing driver and entrepreneur, he founded the legendary Scuderia Ferrari and established a global automotive empire whose name has become synonymous with superb quality and a passion for speed.Made from red precious resin, the edition symbolizes the beginning of Enzo Ferrari
+[5] montblanc.com | Rollerball Great Characters Enzo Ferrari Edición Especial - Red - Montblanc® ES
+[6] En 2021.
+[7] Montblanc rinde homenaje al espíritu visionario de Enzo Ferrari: el piloto de carreras.
+[8] además de empresario.
+[9] que fundó la legendaria Scuderia Ferrari y estableció un imperio automovilístico mundial cuyo nombre se ha convertido en sinónimo de excelente calidad y pasión por la velocidad.Esta edición.
+[10] elaborada en resina preciosa roja.
+[11] simbo
+[12] montblanc.com | Great Characters Enzo Ferrari Special Edition Rollerball - Red - Montblanc® DE
+[13] 2021 würdigt Montblanc den Wegbereiter Enzo Ferrari.
+[14] The racing driver and entrepreneur founded the legendary Scuderia Ferrari, laying the foundation for a worldwide automotive empire.
+[15] whose name is synonymous with the highest quality and passion for speed. This edition made of red precious resin embodies the beginnings
+[16] montblanc.com | Rollerball Great Characters Enzo Ferrari Édition Spéciale - Rouge - Montblanc® FR
+[17] En 2021, Montblanc rend hommage au visionnaire Enzo Ferrari : à la fois pilote automobile et entrepreneur, il a fondé la légendaire Scuderia Ferrari et créé un empire automobile mondial dont le nom est devenu synonyme de qualité d’exception et de passion pour la vitesse.
+[18] Fabriquée en résine précieuse rouge, l’édition symbolise la naissance de la pa
+[19] montblanc.com | Famous Figures Series Enzo Ferrari Special Edition Rollerball Pen - Red Series - Montblanc® TW
+[20] In 2021, Montblanc paid tribute to the visionary Enzo Ferrari: he was both a racing driver and an entrepreneur, not only founding the legendary Ferrari racing team but also building a global automotive empire; his name has become a symbol of outstanding quality and a passion for speed. The special edition is made of red precious resin, symbolizing Enzo Ferrari's passion for racing. The color inspiration comes from a special red “Rosso 70 Anni”, created especially to celebrate the 70th anniversary of the Ferrari team, and has been used for various classic red shades over the years. The top of the pen cap is adorned with the Montblanc logo embedded in a yellow surface metal mesh, honoring his birthplace Modena. The back of the pen cap features Ferrari’s famous “prancing horse” logo. The metal pen clip is finely engraved with Enzo’s quote: “You cannot describe passion.. you can only live it.” (您無法描述熱情，而只能活出熱情。) The tail end of the pen body displays two important dates from Enzo Ferrari’s early career.
+[21] you can only live it.（您無法描述熱情，而只能活出熱情。）
+[22] montblanc.com | Great Characters Enzo Ferrari Special Edition Rollerball - Red - Montblanc® JP
+[23] In 2021, Montblanc pays homage to Enzo Ferrari, who was not only a racing driver but also an entrepreneur with foresight. He established the legendary Scuderia Ferrari, and his name became synonymous with exceptional quality and a passion for speed, building an automotive empire known worldwide. This edition, made of red precious resin, symbolizes the beginning of Enzo Ferrari’s passion for car racing. Inspired by the special red color “Rosso 70 Anni” prepared for the 70th anniversary of Scuderia Ferrari, it expresses the iconic red color to date. To honor his birthplace Modena, the cap top features the Montblanc symbol on a yellow surface metal
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "fields": {
+  "country of origin": {
+   "value": "",
+   "line": 0
+  },
+  "Type": {
+   "value": "Roller",
+   "line": 1
+  },
+  "Manufacturer Name": {
+   "value": "Montblanc",
+   "line": 1
+  },
+  "Material": {
+   "value": "red precious resin",
+   "line": 4
+  }
+ }
+}
+===== CHECKED  3 of 4 field(s) used
+  country of origin = '' (line 0) -> empty (not stated)
+  Type = 'Roller' (line 1) -> USED
+  Manufacturer Name = 'Montblanc' (line 1) -> USED
+  Material = 'red precious resin' (line 4) -> USED

@@ -1,0 +1,161 @@
+===== PRODUCT  114460299 | 4974374294739 | CITIZEN MQ ECODRIVE RSEDL SSL  EM0503-75X | template Watches
+===== MODEL    groq key 2 (openai/gpt-oss-120b) | 2026-12-04 07:51:16 | 1305 in + 473 out tokens
+===== PROMPT FILE data/template_prompts/Watches.py (PROMPT_VERSION 1)
+===== SYSTEM   You extract catalogue data and answer in JSON only.
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: CITIZEN MQ ECODRIVE RSEDL SSL  EM0503-75X
+FIELDS:
+- country of origin (only if a source states where it is made ('Made in ...', 'Swiss Made'))
+- Watch Case one of: Asymmetrical|Carage|Oval|Rectangle|Round|Square|Tank|Tonneau (the case outline (Round, Rectangle, Square, Tonneau ...), only if a source names it)
+- Dial Finish (dial texture/treatment (Sunray, Brushed, Mother-Of-Pearl, Textured) only if a source names it; hour markers and hands are not a finish)
+- Case Thickness Value
+- Case Finish
+- Top Ring Material (material of the top ring as stated)
+- Top Ring Color (colour of the top ring as stated (not of another part))
+- Buckle Type one of: Ardillon Buckle|Deployment Buckle|Tang Buckle
+- Strap Size Value
+- Strap Finish
+- Strap Type one of: Aviator|Bund|Contrast Stitching|Double Ridge|Engineer|Jubilee|Link|Milanese|NASA|NATO|Oyster|Perlon|President|Rally|Shark Mesh|Tropic|Tropic/Rubber|Waffle|Zulu
+- Clasp Type one of: Deployment Clasp|Deployment Clasp with Safety|Hidden (Butterfly) Clasp|Jewelry Clasp|Push Button Deployment Clasp
+- Model Year
+- Shock Resistance (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Water Resistant (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Water Proof (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Other Complications one of: Alarm (Reveil)|Jump Hour|Minute Repeater|Moonphase|None|Power Reverse Indicator|The Tourbillon
+- Dial Function one of: Analog|Chronograph|Digital
+- Time Zone one of: Dual Movement|Dual Time|GMT|World Time Zone
+EXAMPLES (other products):
+- line "Country of Origin: Japan" -> country of origin: Japan
+- line "Case Shape: Round" -> Watch Case: Round
+- line "With a compact design, a sparkling mother-of-pearl dial and delicately set Crystal stones," -> Dial Finish: Mother-Of-Pearl
+- line "Case Thickness: 9.1 mm" -> Case Thickness Value: 9.1
+SOURCES:
+[1] watchhouse.de | Citizen Ladies Eco Drive EM0503-75X Elegant Womens Solar Watch
+[2] Model: Citizen Elegant Eco Drive
+[3] Case Size: 32mm
+[4] Case Height: 8mm
+[5] Case Material: Stainless Steel
+[6] Case Color: Rose Gold
+[7] Water resistance: 50m (5 ATM) Rain, hand washing and occasional contact with water are fine – it is not intended for prolonged immersion.
+[8] Band Color: Rose Gold
+[9] Buckle: Clasp Buckle
+[10] Band Material: Stainless Steel
+[11] Face Color: Rose
+[12] Dial Division: Roman numerals
+[13] With the Citizen ladies watch EM0503-75X watchmaking and filigree jewelry design go hand in hand The beauty of the time is shown here
+[14] citizenwatch.eu | EM0503-75X Female Stainless steel | lightrose | ø 32mm Citizen Onlineshop
+[15] Manufacturer of all models: CITIZEN WATCH CO.,LTD. 6-1-12, TANASH!-CHO, NISHI-TOKYO-SH TOKYO 188-8511, JAPAN Tel: +81-42-468-4910 Fax: +81-42-468-46
+[16] Importer of all models: Citizen Watch Europe GmbH Hans-Duncker Str. 8 21035 Hamburg Germany Tel: 0049 40 734 62 0 Mail: info@citizenwatch.de
+[17] Official Shop - Visit the official Citizen Watch online shop.
+[18] Discover a wide range of products now.
+[19] Wide selection of Citizen watches available.
+[20] zilkahodinky.sk | Citizen EM0503-75X Eco Drive - Žilka hodinky
+[21] Materiál remienka :: Nerezová oceľ
+[22] Materiál puzdra :: Nerezová ocel
+[23] Citizen EM0503-75X Eco Drive u nás na zilkahodinky.sk za skvelú cenu a navyše s predĺženou zárukou!
+[24] happytime.com.pl | CITIZEN EM0503-75X - ZEGAREK ECO-DRIVE ELEGANCE  - HappyTime.com.pl
+[25] Elegancki zegarek damski CITIZEN EM0503-75X, SOLAR - Gwarancja oryginalności ✓Najlepsza cena ✓Kurier gratis ✓Zwrot 30 dni ✓Negocjacje ➤Zapraszamy!
+[26] Salon ⌚Kraków Tel: 12 294 19 11
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "country of origin": {
+  "value": "Japan",
+  "line": 15
+ },
+ "Watch Case": {
+  "value": "",
+  "line": 0
+ },
+ "Dial Finish": {
+  "value": "",
+  "line": 0
+ },
+ "Case Thickness Value": {
+  "value": "8",
+  "line": 4
+ },
+ "Case Finish": {
+  "value": "",
+  "line": 0
+ },
+ "Top Ring Material": {
+  "value": "",
+  "line": 0
+ },
+ "Top Ring Color": {
+  "value": "",
+  "line": 0
+ },
+ "Buckle Type": {
+  "value": "",
+  "line": 0
+ },
+ "Strap Size Value": {
+  "value": "",
+  "line": 0
+ },
+ "Strap Finish": {
+  "value": "",
+  "line": 0
+ },
+ "Strap Type": {
+  "value": "",
+  "line": 0
+ },
+ "Clasp Type": {
+  "value": "",
+  "line": 0
+ },
+ "Model Year": {
+  "value": "",
+  "line": 0
+ },
+ "Shock Resistance": {
+  "value": "",
+  "line": 0
+ },
+ "Water Resistant": {
+  "value": "Yes",
+  "line": 7
+ },
+ "Water Proof": {
+  "value": "",
+  "line": 0
+ },
+ "Other Complications": {
+  "value": "",
+  "line": 0
+ },
+ "Dial Function": {
+  "value": "",
+  "line": 0
+ },
+ "Time Zone": {
+  "value": "",
+  "line": 0
+ }
+}
+===== CHECKED  0 of 19 field(s) used
+  country of origin = 'None' (line -) -> empty (not stated)
+  Watch Case = 'None' (line -) -> empty (not stated)
+  Dial Finish = 'None' (line -) -> empty (not stated)
+  Case Thickness Value = 'None' (line -) -> empty (not stated)
+  Case Finish = 'None' (line -) -> empty (not stated)
+  Top Ring Material = 'None' (line -) -> empty (not stated)
+  Top Ring Color = 'None' (line -) -> empty (not stated)
+  Buckle Type = 'None' (line -) -> empty (not stated)
+  Strap Size Value = 'None' (line -) -> empty (not stated)
+  Strap Finish = 'None' (line -) -> empty (not stated)
+  Strap Type = 'None' (line -) -> empty (not stated)
+  Clasp Type = 'None' (line -) -> empty (not stated)
+  Model Year = 'None' (line -) -> empty (not stated)
+  Shock Resistance = 'None' (line -) -> empty (not stated)
+  Water Resistant = 'None' (line -) -> empty (not stated)
+  Water Proof = 'None' (line -) -> empty (not stated)
+  Other Complications = 'None' (line -) -> empty (not stated)
+  Dial Function = 'None' (line -) -> empty (not stated)
+  Time Zone = 'None' (line -) -> empty (not stated)

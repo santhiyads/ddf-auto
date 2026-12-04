@@ -1,0 +1,53 @@
+===== PRODUCT   | 5055810043971 | COOL&COOL  BODY WASH FOREST SHOWERS 500ML B11000 | template Body Wash
+===== MODEL    local (saved answer) (qwen2.5vl:3b) | 2026-12-04 02:28:01 | saved answer - no tokens
+===== PROMPT FILE data/template_prompts/Body Wash.py (PROMPT_VERSION 1)
+===== SYSTEM   -
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: COOL&COOL  BODY WASH FOREST SHOWERS 500ML B11000
+FIELDS:
+- country of origin (only if a source states where it is made ('Made in ...', 'Swiss Made'))
+- Solution for Concern
+- Skin Type one of: Combination|Dry|Normal|Oily|Sensitive
+- Gender one of: Men|Unisex|Women
+- How to Apply
+EXAMPLES (other products):
+- line "Shop Forest Showers Body Wash 500ml by Cool & Cool for a fresh, nature-inspired personal c" -> Solution for Concern: Fresh, nature-inspired
+SOURCES:
+[1] coolandcool.ae | Forest Showers Body Wash 500ml | Cool & Cool UAE
+[2] Shop Forest Showers Body Wash 500ml by Cool & Cool for a fresh, nature-inspired personal care routine.
+[3] Order online for convenient delivery across the UAE.
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "fields": {
+  "country of origin": {
+   "value": "UAE",
+   "line": 1
+  },
+  "Solution for Concern": {
+   "value": "Fresh, nature-inspired",
+   "line": 2
+  },
+  "Skin Type": {
+   "value": "Normal",
+   "line": 0
+  },
+  "Gender": {
+   "value": "Unisex",
+   "line": 0
+  },
+  "How to Apply": {
+   "value": "Use as a body wash",
+   "line": 0
+  }
+ }
+}
+===== CHECKED  1 of 5 field(s) used
+  country of origin = 'UAE' (line 1) -> NOT USED: the quote names 'United Arab Emirates' but not as the origin (no 'made in' / 'origin')
+  Solution for Concern = 'Fresh, nature-inspired' (line 2) -> USED
+  Skin Type = 'Normal' (line 0) -> NOT USED: quote not found in the sources
+  Gender = 'Unisex' (line 0) -> NOT USED: quote not found in the sources
+  How to Apply = 'Use as a body wash' (line 0) -> NOT USED: quote not found in the sources

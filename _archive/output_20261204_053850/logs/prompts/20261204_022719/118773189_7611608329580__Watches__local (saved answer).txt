@@ -1,0 +1,69 @@
+===== PRODUCT  118773189 | 7611608329580 | TISSOT MA PR516 BLUDL 38MM SSBRC T1494071104100 | template Watches
+===== MODEL    local (saved answer) (qwen2.5vl:3b) | 2026-12-04 02:27:50 | saved answer - no tokens
+===== PROMPT FILE data/template_prompts/Watches.py (PROMPT_VERSION 1)
+===== SYSTEM   -
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: TISSOT MA PR516 BLUDL 38MM SSBRC T1494071104100
+FIELDS:
+- country of origin (only if a source states where it is made ('Made in ...', 'Swiss Made'))
+- Watch Case one of: Asymmetrical|Carage|Oval|Rectangle|Round|Square|Tank|Tonneau (the case outline (Round, Rectangle, Square, Tonneau ...), only if a source names it)
+- Dial Finish (dial texture/treatment (Sunray, Brushed, Mother-Of-Pearl, Textured) only if a source names it; hour markers and hands are not a finish)
+- Strap Color
+- Clasp Type one of: Deployment Clasp|Deployment Clasp with Safety|Hidden (Butterfly) Clasp|Jewelry Clasp|Push Button Deployment Clasp
+- Strap Type one of: Aviator|Bund|Contrast Stitching|Double Ridge|Engineer|Jubilee|Link|Milanese|NASA|NATO|Oyster|Perlon|President|Rally|Shark Mesh|Tropic|Tropic/Rubber|Waffle|Zulu
+EXAMPLES (other products):
+- line "Country of Origin:: Switzerland" -> country of origin: Switzerland
+- line "Watch Shape:: Round" -> Watch Case: Round
+- line "Case material finish: Brushed, Polished" -> Dial Finish: Brushed
+- line "Band Color:: Grey / Silver" -> Strap Color: Grey / Silver
+SOURCES:
+[1] ethoswatches.com | Tissot T-Sport Automatic Watch | T149.407.11.041.00
+[2] Spotlight Celebrity Watch: Jacob & Co Epic X Ram Janmabhoomi And Sher-e-Punjab: Watches Worn By Superstars
+[3] Luxury Watch Concierge: +91 87250 28887 +91 87250 28882
+[4] Tissot Tissot PR516 38 mm - Buy Switzerland made watch in Round shape with Date feature online/in-store at great price in India.
+[5] | T149.407.11.041.00
+[6] rivolishop.com | Tissot PRS 516  | RivoliShop.com
+[7] This watch showcases a sleek 38mm stainless-steel case and a dynamic dial, embodying the spirit of speed and precision.
+[8] Equipped with a Powermatic 80 movement, it offers unmatched accuracy for the active lifestyle.
+[9] Super-LumiNova®️-coated indices ensure visibility in all conditions.
+[10] Its versatile design is complemented by a quick interchangeable br
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "fields": {
+  "country of origin": {
+   "value": "Switzerland",
+   "line": 4
+  },
+  "Watch Case": {
+   "value": "Round",
+   "line": 4
+  },
+  "Dial Finish": {
+   "value": "",
+   "line": 7
+  },
+  "Strap Color": {
+   "value": "",
+   "line": 7
+  },
+  "Clasp Type": {
+   "value": "",
+   "line": 7
+  },
+  "Strap Type": {
+   "value": "",
+   "line": 7
+  }
+ }
+}
+===== CHECKED  1 of 6 field(s) used
+  country of origin = 'Switzerland' (line 4) -> NOT USED: the quote names 'Switzerland' but not as the origin (no 'made in' / 'origin')
+  Watch Case = 'Round' (line 4) -> USED
+  Dial Finish = '' (line 7) -> empty (not stated)
+  Strap Color = '' (line 7) -> empty (not stated)
+  Clasp Type = '' (line 7) -> empty (not stated)
+  Strap Type = '' (line 7) -> empty (not stated)

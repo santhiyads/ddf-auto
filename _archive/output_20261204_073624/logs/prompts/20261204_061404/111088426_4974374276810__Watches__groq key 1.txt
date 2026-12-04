@@ -1,0 +1,123 @@
+===== PRODUCT  111088426 | 4974374276810 | CITIZEN MQ AQ MID BI5000-87A | template Watches
+===== MODEL    groq key 1 (openai/gpt-oss-120b) | 2026-12-04 06:22:10 | 746 in + 340 out tokens
+===== PROMPT FILE data/template_prompts/Watches.py (PROMPT_VERSION 1)
+===== SYSTEM   You extract catalogue data and answer in JSON only.
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: CITIZEN MQ AQ MID BI5000-87A
+FIELDS:
+- country of origin (only if a source states where it is made ('Made in ...', 'Swiss Made'))
+- Dial Finish (dial texture/treatment (Sunray, Brushed, Mother-Of-Pearl, Textured) only if a source names it; hour markers and hands are not a finish)
+- Case Color (colour of the case as stated (not of another part))
+- Case Finish
+- Top Ring Material (material of the top ring as stated)
+- Top Ring Color (colour of the top ring as stated (not of another part))
+- Strap Size Value
+- Clasp Type one of: Deployment Clasp|Deployment Clasp with Safety|Hidden (Butterfly) Clasp|Jewelry Clasp|Push Button Deployment Clasp
+- Model Year
+- Shock Resistance (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Water Resistant (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Water Proof (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Date Display one of: Annual Calendar|Big Date|Date Window|Day-Date|Equation of Time|None|Perpetual Calendar|Pointer Date|Subsidiary Dial|Triple Calendar
+- Dial Function one of: Analog|Chronograph|Digital
+EXAMPLES (other products):
+- line "Country of Origin: Japan" -> country of origin: Japan
+- line "Water Resistance (M): 100" -> Water Resistant: Yes
+SOURCES:
+[1] citywatches.ca | Citizen Quartz Silver Dial Bracelet BI5000-87A Watch
+[2] Model: BI5000-87A
+[3] Case Size: 38-39mm
+[4] Case Thickness: 8-9.9mm
+[5] Case Material: Stainless Steel
+[6] Case Shape: Round
+[7] Case Back: Solid Case Back
+[8] Dial Type: Analog
+[9] Dial Color: Silver
+[10] Dial Markers: Index
+[11] Water Resistance: 50M
+[12] Functions: Date, Hour, Minute, Second
+[13] Features: Analog Display
+[14] Clasp: Deployment Clasp
+[15] Band Color: Silver
+[16] Band Type: Bracelet
+[17] Band Material: Stainless Steel
+[18] Buy the Citizen BI5000-87A men's quartz dress watch with silver dial, stainless steel bracelet and 50M water resistance at City Watches Canada.
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "fields": {
+  "country of origin": {
+   "value": "",
+   "line": 0
+  },
+  "Dial Finish": {
+   "value": "",
+   "line": 0
+  },
+  "Case Color": {
+   "value": "",
+   "line": 0
+  },
+  "Case Finish": {
+   "value": "",
+   "line": 0
+  },
+  "Top Ring Material": {
+   "value": "",
+   "line": 0
+  },
+  "Top Ring Color": {
+   "value": "",
+   "line": 0
+  },
+  "Strap Size Value": {
+   "value": "",
+   "line": 0
+  },
+  "Clasp Type": {
+   "value": "Deployment Clasp",
+   "line": 14
+  },
+  "Model Year": {
+   "value": "",
+   "line": 0
+  },
+  "Shock Resistance": {
+   "value": "",
+   "line": 0
+  },
+  "Water Resistant": {
+   "value": "Yes",
+   "line": 11
+  },
+  "Water Proof": {
+   "value": "",
+   "line": 0
+  },
+  "Date Display": {
+   "value": "Date Window",
+   "line": 12
+  },
+  "Dial Function": {
+   "value": "Analog",
+   "line": 8
+  }
+ }
+}
+===== CHECKED  3 of 14 field(s) used
+  country of origin = '' (line 0) -> empty (not stated)
+  Dial Finish = '' (line 0) -> empty (not stated)
+  Case Color = '' (line 0) -> empty (not stated)
+  Case Finish = '' (line 0) -> empty (not stated)
+  Top Ring Material = '' (line 0) -> empty (not stated)
+  Top Ring Color = '' (line 0) -> empty (not stated)
+  Strap Size Value = '' (line 0) -> empty (not stated)
+  Clasp Type = 'Deployment Clasp' (line 14) -> USED
+  Model Year = '' (line 0) -> empty (not stated)
+  Shock Resistance = '' (line 0) -> empty (not stated)
+  Water Resistant = 'Yes' (line 11) -> USED
+  Water Proof = '' (line 0) -> empty (not stated)
+  Date Display = 'Date Window' (line 12) -> NOT USED: the line is about 'Functions', not Date Display
+  Dial Function = 'Analog' (line 8) -> USED

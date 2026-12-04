@@ -1,0 +1,97 @@
+===== PRODUCT  118288956 | 3616306699793 | ADIDASVIBES HAPPY FEELS BODY MIST 99350244182 | template Perfume & Cologne
+===== MODEL    groq (saved answer) (openai/gpt-oss-120b) | 2026-12-04 04:42:56 | saved answer - no tokens
+===== PROMPT FILE data/template_prompts/Perfume & Cologne.py (PROMPT_VERSION 1)
+===== SYSTEM   You extract catalogue data and answer in JSON only.
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: ADIDASVIBES HAPPY FEELS BODY MIST 99350244182
+FIELDS:
+- country of origin (only if a source states where it is made ('Made in ...', 'Swiss Made'))
+- Gender one of: Children|Men's|Unisex|Women's (who it is for, as stated (men / women / unisex / children))
+- Fragrance Type one of: After-Shave Balm|After-Shave Lotion|Body Lotion|Body Spray|Dehn el Oud|Deodorant|Diffuser|Eau Fraiche|Eau de Cologne|Eau de Parfum|Eau de Parfum Intense|Eau de Splash|Eau de Toilette|Esprit de Parfum|Extrait de Parfum|Hair Mist|Hair Perfume|Musk|Oud|Parfum|Pefume Oil|Perfume Mist|Perfume Set|Shower Gel
+- Size Value (net size number (unit separately))
+- Fragrance Range
+- Best With
+- Ingredients (copy the ingredient list exactly)
+- Fragrance Top Note
+- Fragrance Middle Note
+- Fragrance Base Note
+EXAMPLES (other products):
+- line "Gender: Unisex" -> Gender: Unisex
+- line "farmalife.com.ar | Adidas Body Vibes Happy Feels 236Ml - Farmalife" -> Size Value: 236
+- line "Ingredients: Top NotesGrapefruit, Blackcurrant, Lychee, Red AppleMiddle NotesMay Rose, Jas" -> Ingredients: Top NotesGrapefruit, Blackcurrant, Lyche
+- line "A blend of apple juice, berries, and refreshing fruity notes that awakens your senses and " -> Fragrance Top Note: Apple
+SOURCES:
+[1] edgars.co.za | Adidas Vibes Happy Feels Fragrance Hair & Body Mist
+[2] Fragrance Family: Floral
+[3] Top Notes: Kiwi, Grapefruit, Pink Pepper.
+[4] Heart Notes: Shisolia, Water Lily, Arabian Jasmine.
+[5] Base Notes: Sandalwood, Musk, Cedarwood.
+[6] Feel the vibe and feel uplifted with the new adidas fragrances.
+[7] Vibes Happy Feels Hair & Body Mist is proven to make you feel positive.
+[8] Positive and sparkling, to feel the joy of the moment just like in those happy summer days.
+[9] With Grapefruit and notes of Jasmine FRAGRANCE NOTES: Fragrance Family: Floral Top Notes: Kiwi, Grapefruit, Pink Pepper.
+[10] farmalife.com.ar | Adidas Body Vibes Happy Feels 236Ml - Farmalife
+[11] I got the best in fragrances and feminine, with Adidas Body Vibes Happy Feels 236Ml.
+[12] Take advantage of bank promos and interest‑free installments!
+[13] vendome.com.py | VIBES HAPPY FEELS BODY MIST 236 ML | Vendôme
+[14] Vendôme
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "fields": {
+  "country of origin": {
+   "value": "",
+   "line": 0
+  },
+  "Gender": {
+   "value": "",
+   "line": 0
+  },
+  "Fragrance Type": {
+   "value": "",
+   "line": 0
+  },
+  "Size Value": {
+   "value": "236",
+   "line": 10
+  },
+  "Fragrance Range": {
+   "value": "",
+   "line": 0
+  },
+  "Best With": {
+   "value": "",
+   "line": 0
+  },
+  "Ingredients": {
+   "value": "",
+   "line": 0
+  },
+  "Fragrance Top Note": {
+   "value": "Kiwi, Grapefruit, Pink Pepper",
+   "line": 3
+  },
+  "Fragrance Middle Note": {
+   "value": "Shisolia, Water Lily, Arabian Jasmine",
+   "line": 4
+  },
+  "Fragrance Base Note": {
+   "value": "Sandalwood, Musk, Cedarwood",
+   "line": 5
+  }
+ }
+}
+===== CHECKED  3 of 10 field(s) used
+  country of origin = '' (line 0) -> empty (not stated)
+  Gender = '' (line 0) -> empty (not stated)
+  Fragrance Type = '' (line 0) -> empty (not stated)
+  Size Value = '236' (line 10) -> USED
+  Fragrance Range = '' (line 0) -> empty (not stated)
+  Best With = '' (line 0) -> empty (not stated)
+  Ingredients = '' (line 0) -> empty (not stated)
+  Fragrance Top Note = 'Kiwi, Grapefruit, Pink Pepper' (line 3) -> USED
+  Fragrance Middle Note = 'Shisolia, Water Lily, Arabian Jasmine' (line 4) -> NOT USED: the line is about 'Heart Notes', not Fragrance Middle Note
+  Fragrance Base Note = 'Sandalwood, Musk, Cedarwood' (line 5) -> USED

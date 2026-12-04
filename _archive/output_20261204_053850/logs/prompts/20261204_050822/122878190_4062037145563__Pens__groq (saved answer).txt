@@ -1,0 +1,95 @@
+===== PRODUCT  122878190 | 4062037145563 | MONT BLANC FP MOA  HENRI MATISSE LE 888 M MOP 133396 | template Pens
+===== MODEL    groq (saved answer) (openai/gpt-oss-120b) | 2026-12-04 05:29:41 | saved answer - no tokens
+===== PROMPT FILE data/template_prompts/Pens.py (PROMPT_VERSION 1)
+===== SYSTEM   You extract catalogue data and answer in JSON only.
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: MONT BLANC FP MOA  HENRI MATISSE LE 888 M MOP 133396
+FIELDS:
+- country of origin (only if a source states where it is made ('Made in ...', 'Swiss Made'))
+- Manufacturer Name (the maker named on the page)
+- Material (the main material as stated)
+- Nib
+- Packaging
+- Filling system
+- Trim
+- Width Value
+- Length Value
+- Height Value
+- Weight Value (product weight number as stated (not shipping weight))
+EXAMPLES (other products):
+- line "rivolishop.com | Montblanc The Origin Collection Classique Fountain Pen Green Resin  | Riv" -> Manufacturer Name: Montblanc
+- line "he founded the legendary Scuderia Ferrari and established a global automotive empire whose" -> Material: Red precious resin
+- line "Nib Size:: Medium (M)" -> Nib: Medium (M)
+- line "100% authentic, brand new MONTBLANC Meisterstuck The Origin Collection Classique (M) Fount" -> Packaging: manufacturer’s packaging
+SOURCES:
+[1] rivolishop.com | Montblanc Masters Of Art Homage To Henri Matisse Limited Edition 888 Fountain Pen  | RivoliShop.com
+[2] Great artists throughout history have expressed the human experience in a universal language of form and beauty.
+[3] The Montblanc Masters of Art Collection honors their eternal contribution to the quest for perfection in art – a quest Montblanc both celebrates and participates in.Henri Matisse is a pivotal figure in the art world of the 20th century,
+[4] montblanc-boutique-monaco.com | Stylo-Plume Masters of Art Hommage à Henri Matisse Édition Limitée 888
+– Boutique Montblanc Monaco
+[5] Au cours de l’histoire, de grands artistes ont raconté l’expérience humaine dans un langage universel de forme et de beauté.
+[6] La collection Montblanc Masters of Art honore leur contribution éternelle à la quête de la perfection dans l'art - une quête que Montblanc célèbre et à laquelle elle participe.
+[7] Henri Matisse est une figure centrale du monde a
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "country of origin": {
+  "value": "",
+  "line": 0
+ },
+ "Manufacturer Name": {
+  "value": "",
+  "line": 0
+ },
+ "Material": {
+  "value": "",
+  "line": 0
+ },
+ "Nib": {
+  "value": "",
+  "line": 0
+ },
+ "Packaging": {
+  "value": "",
+  "line": 0
+ },
+ "Filling system": {
+  "value": "",
+  "line": 0
+ },
+ "Trim": {
+  "value": "",
+  "line": 0
+ },
+ "Width Value": {
+  "value": "",
+  "line": 0
+ },
+ "Length Value": {
+  "value": "",
+  "line": 0
+ },
+ "Height Value": {
+  "value": "",
+  "line": 0
+ },
+ "Weight Value": {
+  "value": "",
+  "line": 0
+ }
+}
+===== CHECKED  0 of 11 field(s) used
+  country of origin = 'None' (line -) -> empty (not stated)
+  Manufacturer Name = 'None' (line -) -> empty (not stated)
+  Material = 'None' (line -) -> empty (not stated)
+  Nib = 'None' (line -) -> empty (not stated)
+  Packaging = 'None' (line -) -> empty (not stated)
+  Filling system = 'None' (line -) -> empty (not stated)
+  Trim = 'None' (line -) -> empty (not stated)
+  Width Value = 'None' (line -) -> empty (not stated)
+  Length Value = 'None' (line -) -> empty (not stated)
+  Height Value = 'None' (line -) -> empty (not stated)
+  Weight Value = 'None' (line -) -> empty (not stated)

@@ -1,0 +1,57 @@
+===== PRODUCT  114137684 | 8887549792977 | PANASONIC 2000W HAIR DRYER EHNE66 | template Hair Dryers
+===== MODEL    groq key 1 (openai/gpt-oss-120b) | 2026-12-04 05:29:49 | 477 in + 287 out tokens
+===== PROMPT FILE data/template_prompts/Hair Dryers.py (PROMPT_VERSION 1)
+===== SYSTEM   You extract catalogue data and answer in JSON only.
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: PANASONIC 2000W HAIR DRYER EHNE66
+FIELDS:
+- Product Colour (colour of the product as stated (not of another part))
+- Hanging Type
+- Cool Shot Function (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Ionic Function (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Weight Value (product weight number as stated (not shipping weight))
+SOURCES:
+[1] nayontelecom.com.bd | Panasonic EH-NE66 2300W ionity Hair Dryer Price in Bangladesh
+[2] Weight: 340gm
+[3] Panasonic EH-NE66 2300W Ionity Hair Dryer features 2300W powerful airflow, Ionity technology, multiple heat and speed settings, a cool shot function, and a...
+[4] family.qa | Panasonic Powerful Ionity Hair Dryer 2000w Eh-ne66-k685 | Family Food Center - Qatar
+[5] IONITY HAIR DRYER
+[6] ansargallery.com | Panasonic 2000 Watt Hair Dryer | Ansar Gallery
+[7] Price of Panasonic 2000 Watt Hair Dryer in Qatar.
+[8] ✓ Fast delivery ✓ Secure online shopping ✓ Cash on delivery and card payment.
+[9] Order now from Ansar Gallery.
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "fields": {
+  "Product Colour": {
+   "value": "",
+   "line": 0
+  },
+  "Hanging Type": {
+   "value": "",
+   "line": 0
+  },
+  "Cool Shot Function": {
+   "value": "Yes",
+   "line": 3
+  },
+  "Ionic Function": {
+   "value": "Yes",
+   "line": 3
+  },
+  "Weight Value": {
+   "value": "340gm",
+   "line": 2
+  }
+ }
+}
+===== CHECKED  1 of 5 field(s) used
+  Product Colour = '' (line 0) -> empty (not stated)
+  Hanging Type = '' (line 0) -> empty (not stated)
+  Cool Shot Function = 'Yes' (line 3) -> USED
+  Ionic Function = 'Yes' (line 3) -> NOT USED: the quote does not say the product has Ionic Function
+  Weight Value = '340gm' (line 2) -> NOT USED: '340gm' has no number with an allowed unit

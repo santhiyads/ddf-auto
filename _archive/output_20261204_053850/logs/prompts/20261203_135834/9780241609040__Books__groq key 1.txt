@@ -1,0 +1,108 @@
+===== PRODUCT   | 9780241609040 | DANIEL GOLEMAN OPTIMAL 63 | template Books
+===== MODEL    groq key 1 (openai/gpt-oss-120b) | 2026-12-03 14:06:32 | 871 in + 391 out tokens
+===== PROMPT FILE data/template_prompts/Books.py (PROMPT_VERSION 1)
+===== SYSTEM   You extract catalogue data and answer in JSON only.
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: DANIEL GOLEMAN OPTIMAL 63
+FIELDS:
+- Type of Book one of: Arts & Photography|Biographies & Memoirs|Business & Money|Calendars|Children's Books|Christian Books & Bibles|Comics & Graphic Novels|Computers & Technology|Contemporary Literature & Fiction|Cookbooks, Food & Wine|Crafts, Hobbies & Home|Education & Teaching|Engineering & Transportation|Health, Fitness & Dieting|History|Humor & Entertainment|Law|Lesbian, Gay, Bisexual & Transgender Books|Literature & Fiction|Medical Books|Mystery, Thriller & Suspense|Parenting & Relationships|Politics & Social Sciences|Reference|Religion & Spirituality|Romance|Science & Math|Science Fiction & Fantasy|Self-Help|Sports & Outdoors|Teen & Young Adult|Teen & Young Adult Literature & Fiction|Test Preparation|Travel
+- Book Format one of: Audible Audiobook|Audio CD|Board Book|Hardcover|Kindle Edition|Large Print|Paperback
+- Book Language
+- Condition one of: Collectible|New|Used
+- Paperback Value
+- Book Series
+- Children's Books Age Range one of: Ages 3 to 5|Ages 6 to 8|Ages 9 to 12|Baby to 2
+- Children's Book Type one of: Bath Books|Beginning Readers|Board Books|Chapter Books|Cloth Books|Coloring Books|Magnetic Books|Picture Books|Pop-Up & Lift-the-Flap|Sound Books|Sticker Books|Touch & Feel Books
+- Net/Drained Weight Value
+- Gross Weight Value
+- Size Value (net size number (unit separately))
+EXAMPLES (other products):
+- line "Format: Hardcover" -> Book Format: Hardcover
+- line "Language: English" -> Book Language: English
+- line "Condition: Used: Good" -> Condition: Used
+SOURCES:
+[1] textbookcentre.com | Optimal: How to Sustain Excellence Every Day (D.Goleman)
+[2] Age Range: Adults 25+
+[3] Pack Size (uom): 1 PIECE
+[4] Book Type: Hardcopy
+[5] Language: English
+[6] Binding Type: Paperback
+[7] Weight (g): 195.00
+[8] Strange Academy: The Deadly Field Trip KSh 1,950.00
+[9] Optimal: How to Sustain Excellence Every Day (Penguin) D.Goleman
+[10] antoineonline.com | Optimal (how To Sustain Excellence Every Day)
+[11] Languages: English
+[12] Weight: 0.195000
+[13] Optimal (how To Sustain Excellence Every Day) by Goleman Daniel, Paperback / Softback.
+[14] ‘Actionable tools and insights that are essential to unlocking your
+[15] kazabul.com | OPTIMAL
+                                            | Les Librairies
+[16] Aucun résumé disponible
+[17] goodreads.com | Optimal: How to Sustain Personal and Organizational Excellence Every Day ― A Look at Performance and
+[18] Read 74 reviews from the world’s largest community for readers.
+[19] In his groundbreaking #1 bestseller Emotional Intelligence, Daniel Goleman revolutionized h…
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "fields": {
+  "Type of Book": {
+   "value": "",
+   "line": 0
+  },
+  "Book Format": {
+   "value": "Paperback",
+   "line": 6
+  },
+  "Book Language": {
+   "value": "English",
+   "line": 5
+  },
+  "Condition": {
+   "value": "",
+   "line": 0
+  },
+  "Paperback Value": {
+   "value": "",
+   "line": 0
+  },
+  "Book Series": {
+   "value": "",
+   "line": 0
+  },
+  "Children's Books Age Range": {
+   "value": "",
+   "line": 0
+  },
+  "Children's Book Type": {
+   "value": "",
+   "line": 0
+  },
+  "Net/Drained Weight Value": {
+   "value": "195.00 g",
+   "line": 7
+  },
+  "Gross Weight Value": {
+   "value": "",
+   "line": 0
+  },
+  "Size Value": {
+   "value": "",
+   "line": 0
+  }
+ }
+}
+===== CHECKED  2 of 11 field(s) used
+  Type of Book = '' (line 0) -> empty (not stated)
+  Book Format = 'Paperback' (line 6) -> NOT USED: the line is about 'Binding Type', not Book Format
+  Book Language = 'English' (line 5) -> USED
+  Condition = '' (line 0) -> empty (not stated)
+  Paperback Value = '' (line 0) -> empty (not stated)
+  Book Series = '' (line 0) -> empty (not stated)
+  Children's Books Age Range = '' (line 0) -> empty (not stated)
+  Children's Book Type = '' (line 0) -> empty (not stated)
+  Net/Drained Weight Value = '195.00 g' (line 7) -> USED
+  Gross Weight Value = '' (line 0) -> empty (not stated)
+  Size Value = '' (line 0) -> empty (not stated)

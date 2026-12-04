@@ -1,0 +1,79 @@
+===== PRODUCT  116344689 | 7610522887787 | SWATCH LQ MINTY MANGO DREAM SS08P111 | template Watches
+===== MODEL    groq key 1 (openai/gpt-oss-120b) | 2026-12-04 05:16:08 | 759 in + 275 out tokens
+===== PROMPT FILE data/template_prompts/Watches.py (PROMPT_VERSION 1)
+===== SYSTEM   You extract catalogue data and answer in JSON only.
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: SWATCH LQ MINTY MANGO DREAM SS08P111
+FIELDS:
+- Watch Case one of: Asymmetrical|Carage|Oval|Rectangle|Round|Square|Tank|Tonneau (the case outline (Round, Rectangle, Square, Tonneau ...), only if a source names it)
+- Case Size Value (case diameter in millimetres; not thickness, not lug width)
+- Dial Color (colour of the dial as stated (not of another part))
+- Dial Finish (dial texture/treatment (Sunray, Brushed, Mother-Of-Pearl, Textured) only if a source names it; hour markers and hands are not a finish)
+- Strap Color (colour of the strap as stated (not of another part))
+- Strap Material (the strap/bracelet material, e.g. Stainless Steel, Leather, Rubber, Silicone)
+- Case Material one of: Ceramic|Diamond-like Carbon (DLC)|Gold|Gold Plate|PVD|Platinum|Stainless Steel|Steel|Tantalum|Titanium|Tungsten Carbide (material of the case as stated)
+- Top Ring Material (material of the top ring as stated)
+EXAMPLES (other products):
+- line "Watch Shape:: Round" -> Watch Case: Round
+- line "Case Width: 33 mm" -> Case Size Value: 33
+- line "Dial color: Purple" -> Dial Color: Purple
+- line "Case material finish: Brushed, Polished" -> Dial Finish: Brushed
+SOURCES:
+[1] zegarek.net | Swatch SS08P111 MINTY MANGO DREAM - Zegarek.net
+[2] Swatch SS08P111 z kolekcji Skin to damski zegarek o miętowej tarczy i koralowo-pomarańczowym pasku, nazwany MINTY MANGO DREAM.
+[3] Należy do najcieńszych propozycji marki, dzięki czemu lekko układa się na nadgarstku i ledwo wystaje spod rękawa.Tarcza ma miętowo-turkusowy kolor z promienistym wykończeniem, a jej środek obejmuje koralowy pierścień.
+[4] Kresk
+[5] chronoshop.cz | Swatch SKIN SS08P111 SS08P111 od 3 190 Kč | Chronoshop.cz
+[6] Materiál Pouzdra:: BIOCERAMIC - keramika a bioplast
+[7] Materiál Sklíčka:: Plast
+[8] Swatch SKIN SS08P111 SWATCH MINTY MANGO DREAM Skin Classic z Chronoshopu
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "fields": {
+  "Watch Case": {
+   "value": "",
+   "line": 0
+  },
+  "Case Size Value": {
+   "value": "",
+   "line": 0
+  },
+  "Dial Color": {
+   "value": "minty turquoise",
+   "line": 3
+  },
+  "Dial Finish": {
+   "value": "Sunray",
+   "line": 3
+  },
+  "Strap Color": {
+   "value": "coral orange",
+   "line": 2
+  },
+  "Strap Material": {
+   "value": "",
+   "line": 0
+  },
+  "Case Material": {
+   "value": "Bioceramic",
+   "line": 6
+  },
+  "Top Ring Material": {
+   "value": "",
+   "line": 0
+  }
+ }
+}
+===== CHECKED  0 of 8 field(s) used
+  Watch Case = '' (line 0) -> empty (not stated)
+  Case Size Value = '' (line 0) -> empty (not stated)
+  Dial Color = 'minty turquoise' (line 3) -> NOT USED: value is not in its quote
+  Dial Finish = 'Sunray' (line 3) -> NOT USED: value is not in its quote
+  Strap Color = 'coral orange' (line 2) -> NOT USED: value is not in its quote
+  Strap Material = '' (line 0) -> empty (not stated)
+  Case Material = 'Bioceramic' (line 6) -> NOT USED: 'Bioceramic' is not an allowed value
+  Top Ring Material = '' (line 0) -> empty (not stated)

@@ -1,0 +1,55 @@
+===== PRODUCT  118621966 | 4064092376708 | ARMANI MQ MINIMALIST BLUDL 42MM SSBRC AR11771 | template Watches
+===== MODEL    local (saved answer) (qwen2.5vl:3b) | 2026-12-04 02:27:44 | saved answer - no tokens
+===== PROMPT FILE data/template_prompts/Watches.py (PROMPT_VERSION 1)
+===== SYSTEM   -
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: ARMANI MQ MINIMALIST BLUDL 42MM SSBRC AR11771
+FIELDS:
+- country of origin (only if a source states where it is made ('Made in ...', 'Swiss Made'))
+- Dial Finish (dial texture/treatment (Sunray, Brushed, Mother-Of-Pearl, Textured) only if a source names it; hour markers and hands are not a finish)
+- Clasp Type one of: Deployment Clasp|Deployment Clasp with Safety|Hidden (Butterfly) Clasp|Jewelry Clasp|Push Button Deployment Clasp
+EXAMPLES (other products):
+- line "Country of Origin:: Switzerland" -> country of origin: Switzerland
+- line "Case material finish: Brushed, Polished" -> Dial Finish: Brushed
+- line "Clasp Type: Deployment clasp with push buttons" -> Clasp Type: Deployment Clasp
+SOURCES:
+[1] hollandwatchgroup.com | Emporio Armani AR11771 Watch • EAN: 4064092376708 • hollandwatchgroup.com
+[2] Display Type: Analog
+[3] Swiss Made: No
+[4] Dial color: Blue
+[5] Strap Type: Solid link bracelet
+[6] Band width at clasp: 20 mm
+[7] Clasp Type: Butterfly clasp with push buttons
+[8] Clasp color: Silver
+[9] Mount type: Pushpins
+[10] Country: IN
+[11] This Emporio Armani watch has a case made of stainless steel with a diameter of 42 mm and is fitted with a stainless steel band.
+[12] Inside the case lies a Miyota movement and the watch features a Mineral crystal.
+[13] The watch is 5 ATM.
+[14] This means the watch is suitable for showering.
+[15] The watch comes with 2 Year Warranty.
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "fields": {
+  "country of origin": {
+   "value": "IN",
+   "line": 10
+  },
+  "Dial Finish": {
+   "value": "",
+   "line": 0
+  },
+  "Clasp Type": {
+   "value": "Deployment Clasp with Safety",
+   "line": 7
+  }
+ }
+}
+===== CHECKED  0 of 3 field(s) used
+  country of origin = 'IN' (line 10) -> NOT USED: the quote does not say 'IN'
+  Dial Finish = '' (line 0) -> empty (not stated)
+  Clasp Type = 'Deployment Clasp with Safety' (line 7) -> NOT USED: the quote does not say 'Deployment Clasp with Safety'
