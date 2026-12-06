@@ -174,7 +174,7 @@ def _fill_text_column(column, text, source, method, out) -> bool:
         return False
     if ("color" in name or "colour" in name) and len(str(text).split()) > 4:
         return False                  # 'Dense and imposing. Dark... RED' is a tasting note, not a colour
-    if name in rules.COLOUR_CHECKED_COLUMNS and not rules.is_colour_value(text):
+    if colour_problem(name, text):
         return False                  # 'Dial: Crystal Glass' is the glass, not the dial colour
     if name in ("region", "sub region", "subregion"):
         if rules.is_wine_classification_only(text):
@@ -191,6 +191,18 @@ def _fill_text_column(column, text, source, method, out) -> bool:
         return False
     out[column["index"]] = make_value(clean_spaces(text, 1500 if long_text else 200), source=source, method=method)
     return True
+
+
+def colour_problem(name, text) -> str:
+    """Why `text` can't go in the colour column `name` ('' = it can): it must name a colour and no
+    material ('Crystal Glass', 'Silver-tone stainless steel' are not colours)."""
+    if name not in rules.COLOUR_CHECKED_COLUMNS:
+        return ""
+    if not rules.is_colour_value(text):
+        return f"'{text}' is not a colour"
+    if rules.names_a_material(text):
+        return f"'{text}' names a material, not only a colour"
+    return ""
 
 
 def is_long_text_column(column) -> bool:

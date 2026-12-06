@@ -16,7 +16,7 @@ import fuzzy
 import temporary_rules as rules
 from template_filling.template_file import allowed_labels, encode_value, normalize_text
 from template_filling.text_checks import is_latin_text, is_product_prose, is_shop_text, marketing_text
-from template_filling.value_matching import (column_synonyms, fill_column_from_text, is_body_word,
+from template_filling.value_matching import (colour_problem, column_synonyms, fill_column_from_text, is_body_word,
                                              is_long_text_column, labels_named_in, make_value)
 
 NEGATION = re.compile(r"\b(?:no|not|non|without|none|n/a)\b|\bnon-", re.I)
@@ -228,6 +228,8 @@ def _accept_number(column, template, value, quote, method, values) -> str:
 
 
 def _accept_text(column, name, value, quote, method, values) -> str:
+    if colour_problem(name, value):
+        return colour_problem(name, value)
     if "year" in name.split() and re.search(r"\d{4}\s*(?:-|–|to)\s*(?:\d{2,4}|now|present|today)\b", value, re.I):
         return "a range of years ('2010-Now') is not one model year"
     said, heard = rules.us_spelling(value), rules.us_spelling(quote)          # 'Grey' is stated by 'Gray'

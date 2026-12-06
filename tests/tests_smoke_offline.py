@@ -1889,6 +1889,18 @@ _o = {}; assert _AC.accept_answer(_wrv, _wt, {"value": "100", "line": 1}, "[1] W
 assert _o[_wrv["index"]]["value"] == "100"
 _myc = next(c for c in _wt["columns"] if c["attribute"] == "Model Year")
 assert "range" in _AC.accept_answer(_myc, _wt, {"value": "2010-Now", "line": 1}, "[1] Year Manufactured:: 2010-Now", "llm-groq", {})
+# a MODEL answer for a colour cell gets the same colour check as a page fact (colour only, no material)
+_ccl = next(c for c in _wt["columns"] if c["attribute"] == "Case Color")
+_cq = "[1] Silver-tone stainless steel case with a silver-tone band.\n[2] Dial: Crystal Glass"
+assert "material" in _AC.accept_answer(_ccl, _wt, {"value": "Silver-tone stainless steel", "line": 1}, _cq, "llm-groq", {})
+assert "not a colour" in _AC.accept_answer(_dcw, _wt, {"value": "Crystal Glass", "line": 2}, _cq, "llm-groq", {})
+# the small model failing (Ollama down / timeout): its other batches of this product are skipped
+_fails = []
+def _local_down(prompt, cols):
+    _fails.append(1); raise RuntimeError("timed out")
+_FM.fill_empty_columns_with_models(_lp, _wt, [_lpage], {"values": {}, "notes": []},
+                                   None, ["local"], ask={"local": _local_down})
+assert len(_fails) == 1, _fails
 print("model profiles ok")
 
 print("SMOKE PASSED")
