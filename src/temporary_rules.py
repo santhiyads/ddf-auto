@@ -560,6 +560,17 @@ def watch_facts_from_title(text) -> dict:
 # TEMPORARY (hard-coded): a jewellery piece's metal colour. Used by fill_by_rules.py.
 # =====================================================================================================
 METAL_COLOUR_TEMPLATES = ("earrings", "necklaces", "bracelets", "anklets", "charms pendants")
+# A watch description's metal word is its COLOUR ('Fossil Harlow Black Dial 22mm ES5496 Black/Yellow Gold'
+# is a gold-tone steel watch, not gold - delivered records, 2026-12-06). The material columns read from a
+# description ignore it unless it says real gold ('18K', 'karat', 'solid gold').
+MATERIAL_FROM_DESCRIPTION_COLUMNS = ("case material", "strap material", "top ring material")
+METAL_COLOUR_IN_NAME = re.compile(r"\b(?:yellow |rose |pink |white |champagne )?(?:gold|silver)(?:[- ]?tone)?\b", re.I)
+REAL_METAL = re.compile(r"\b(?:\d{1,2}\s?k|\d{1,2}\s?kt|karat|carat|solid gold|sterling)\b", re.I)
+
+
+def description_for_material(text) -> str:
+    """The description with its metal colour words removed, unless it names real gold / silver."""
+    return text if REAL_METAL.search(text or "") else METAL_COLOUR_IN_NAME.sub(" ", text or "")
 METAL_WORDS = {"rose gold": "Rose Gold", "pink gold": "Rose Gold", "white gold": "White Gold",
                "yellow gold": "Yellow Gold", "platinum": "Platinum", "sterling silver": "Silver"}
 METAL_CODES = {"RG": "Rose Gold", "PG": "Rose Gold", "WG": "White Gold", "YG": "Yellow Gold"}

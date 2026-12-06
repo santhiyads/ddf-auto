@@ -2146,4 +2146,16 @@ assert "dimensions" in _AC40.accept_answer(_csz, _w40, {"value": "28.5 mm", "lin
 assert not _v40
 print("batch halves ok")
 
+# ---- delivered records (2026-12-06): a metal word in a watch name is its colour, not its material
+from template_filling.fill_by_rules import fill_from_description as _ffd  # noqa: E402
+_wt = _TFILE.read_template("Watches")
+_mat = {c["index"]: c["attribute"] for c in _wt["columns"] if "aterial" in c["attribute"]}
+_m1 = _ffd({"ITEM_DESC": "Fossil Harlow Black Dial 22mm ES5496 Black/Yellow Gold", "BARCODE": "1",
+            "DDF_TEMPLATE": "Watches"}, _wt, {})
+assert not any(i in _m1 for i in _mat), {_mat[i]: _m1[i]["value"] for i in _mat if i in _m1}
+_m2 = _ffd({"ITEM_DESC": "Longines 18K Yellow Gold Case L1234 Brown Leather Strap", "BARCODE": "1",
+            "DDF_TEMPLATE": "Watches"}, _wt, {})
+assert {_mat[i]: _m2[i]["value"] for i in _mat if i in _m2}.get("Case Material") == "Gold"
+print("metal colour ok")
+
 print("SMOKE PASSED")
