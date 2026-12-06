@@ -2092,10 +2092,19 @@ _ecache = _te.SimpleNamespace(get_page=lambda u: _en if "/en/" in u else None)
 _epage, _ewhy = _IPe.checked_page(_ep, _w40, "https://shop.jp/ja/t1504103639100", _ja, _ecache)
 assert not _ewhy and _epage["url"] == "https://shop.jp/en/t1504103639100", (_ewhy, _epage and _epage["url"])
 assert _epage["original_url"] == "https://shop.jp/ja/t1504103639100"
-# the English page is not this product (no code): the original page is kept
+# the English page is not this product (no code), or there is none: the foreign page is skipped
 _ecache2 = _te.SimpleNamespace(get_page=lambda u: '<html lang="en"><title>Tissot watches</title></html>' if "/en/" in u else None)
-_epage2, _ = _IPe.checked_page(_ep, _w40, "https://shop.jp/ja/t1504103639100", _ja, _ecache2)
-assert _epage2 and _epage2["url"] == "https://shop.jp/ja/t1504103639100"
+_epage2, _ewhy2 = _IPe.checked_page(_ep, _w40, "https://shop.jp/ja/t1504103639100", _ja, _ecache2)
+assert _epage2 is None and "not in English" in _ewhy2, _ewhy2
+_ja_only = _ja.replace('<link rel="alternate" hreflang="en" href="/en/t1504103639100">', "")
+assert _IPe.checked_page(_ep, _w40, "https://shop.jp/ja/t1504103639100", _ja_only, _ecache)[0] is None
+config.ENGLISH_PAGES_ONLY = False                 # switched off: the foreign page is used as before
+assert _IPe.checked_page(_ep, _w40, "https://shop.jp/ja/t1504103639100", _ja_only, _ecache)[0]
+config.ENGLISH_PAGES_ONLY = True
+# an English page (lang="en", 'gb', or no lang with an English title) is used directly
+assert _IPe.is_english_page(_en) and _IPe.is_english_page('<html lang="gb">') \
+    and _IPe.is_english_page("<html><title>Tissot PR 100 watch</title></html>") \
+    and not _IPe.is_english_page("<html><title>ティソ 腕時計</title></html>")
 assert _IPe.english_alternate(_en, "https://x/") == "" and _IPe.english_alternate("<html lang='de'>", "https://x/") == ""
 print("english pages ok")
 

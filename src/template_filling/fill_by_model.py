@@ -240,12 +240,17 @@ def original_of_answer(sources, answer) -> str:
 
 
 def _pages_of_this_product(product, pages, cache) -> list:
-    """Info-collector records (checked again), or (url, html) pages checked and parsed here."""
+    """Info-collector records (checked again), or (url, html) pages checked and parsed here.
+    ENGLISH_PAGES_ONLY: a page not in English is not read (its English version comes via info_pages)."""
+    from template_filling.info_pages import is_english_page
     records = []
     for page in pages:
         if isinstance(page, dict):
-            if not why_record_is_not_this_product(product, page):
+            foreign = config.ENGLISH_PAGES_ONLY and translate_sources.needs_translation(page.get("title", ""))
+            if not foreign and not why_record_is_not_this_product(product, page):
                 records.append(page)
+        elif config.ENGLISH_PAGES_ONLY and not is_english_page(page[1]):
+            continue
         elif not why_page_is_not_this_product(product, page[1], page[0]):
             records.append(read_page_facts_cached(page[0], page[1], cache))
     return records

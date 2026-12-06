@@ -56,6 +56,9 @@ CONSENT_BUTTON_TEXTS = ["reject all", "accept all", "i agree", "accept"]
 SEARCH_LANGUAGE = "en-IN"       # Chrome's language + the language every website is asked for
 SEARCH_COUNTRY = "IN"           # Google results for India (gl=IN)
 ACCEPT_LANGUAGE = "en-IN,en;q=0.9"   # sent with every page / image download (sites then serve English)
+ENGLISH_PAGES_ONLY = True       # template information pages: a page in another language is read through its
+                                # English version (hreflang); none -> the page is skipped (user, 2026-12-06).
+                                # Photos are not affected. False = foreign pages are used (lines translated)
 ECOSIA_MARKET = "en-in"         # Ecosia region cookie set before each search; None = Ecosia chooses
 
 # ---- Ecosia (direct search-URL technique; raw SERP HTML is cached for offline re-parsing)

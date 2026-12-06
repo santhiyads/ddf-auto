@@ -133,11 +133,21 @@ def page_language(html) -> str:
     return m.group(1).lower() if m else ""
 
 
+def is_english_page(html) -> bool:
+    """The page is in English: its <html lang> says so ('en', 'en-GB'; some shops write 'gb'), or - when
+    it doesn't say - its title is in English (no non-Latin letters, no foreign words)."""
+    language = page_language(html)
+    if language:
+        return language.startswith("en") or language == "gb"
+    from template_filling.translate_sources import needs_translation
+    m = re.search(r"<title[^>]*>(.*?)</title>", (html or "")[:20000], re.I | re.S)
+    return not (m and needs_translation(m.group(1)))
+
+
 def english_alternate(html, url) -> str:
     """The link of the page's English version, when the page is not in English and names one:
     <link rel="alternate" hreflang="en" href="https://shop.jp/en/..."> - '' otherwise."""
-    language = page_language(html)
-    if not language or language.startswith("en"):
+    if is_english_page(html):
         return ""
     for tag in re.findall(r"<link\b[^>]*>", (html or "")[:200000], re.I):
         rel = re.search(r"\brel\s*=\s*[\"']?alternate", tag, re.I)
@@ -153,8 +163,11 @@ def english_alternate(html, url) -> str:
 def checked_page(product, template, url, html, cache=None):
     """(page record, '') for a page of THIS product - the same identity gate as the images - or
     (None, why not). The record: site, identity proof, information score, title, facts, description.
-    With `cache`: a page in another language that names its English version (hreflang) is read in
-    English - the English page passes the same gate, else the original is used (2026-12-06)."""
+    A page in another language is read through its English version (hreflang) - that page passes the
+    same gate. ENGLISH_PAGES_ONLY (user, 2026-12-06): no English version (or it is not this product)
+    -> the page is not used for the template (photos are not affected: they never come here)."""
+    if is_english_page(html):
+        return _checked_page(product, template, url, html)
     alternate = english_alternate(html, url) if cache is not None else ""
     if alternate:
         from image_search.page_images import fetch_page
@@ -166,6 +179,8 @@ def checked_page(product, template, url, html, cache=None):
                 page["original_url"] = url
                 return page, ""
             log.info("    English version not used (%s): %s", why, alternate[:100])
+    if config.ENGLISH_PAGES_ONLY:
+        return None, f"not in English ({page_language(html) or 'title'}) and no English version of this product"
     return _checked_page(product, template, url, html)
 
 
