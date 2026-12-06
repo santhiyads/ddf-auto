@@ -290,10 +290,8 @@ def field_spec(column, template=None) -> dict:
     return spec
 
 
-def build_prompt(product, columns, sources, examples=(), *, template=None) -> str:
-    """A short prompt (free API limits): rules in four lines, one line per field, and a few examples
-    of correct answers for this template (from earlier products).
-    NOTE: the exact text is part of the saved-answer key - changing it asks every model again."""
+def field_lines(columns, template=None) -> list:
+    """One line per field: '- Dial Color one of: Black|Blue|... (instruction)'."""
     lines = []
     for column in columns:
         spec = field_spec(column, template)
@@ -301,6 +299,14 @@ def build_prompt(product, columns, sources, examples=(), *, template=None) -> st
                  f" one of: {'|'.join(spec['one_of'])}" if spec.get("one_of") else "")
         extra += f" ({spec['guidance']})" if spec.get("guidance") else ""
         lines.append(f"- {spec['name']}{extra}")
+    return lines
+
+
+def build_prompt(product, columns, sources, examples=(), *, template=None) -> str:
+    """A short prompt (free API limits): rules in four lines, one line per field, and a few examples
+    of correct answers for this template (from earlier products).
+    NOTE: the exact text is part of the saved-answer key - changing it asks every model again."""
+    lines = field_lines(columns, template)
     shown = ""
     if examples:
         shown = "EXAMPLES (other products):\n" + "\n".join(

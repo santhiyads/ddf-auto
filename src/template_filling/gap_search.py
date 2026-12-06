@@ -10,8 +10,12 @@ information pages than wanted) is searched again in ROUNDS, each round with NEW 
     round 3  browser  the same questions on Ecosia (Google when Ecosia rests) in the visible Chrome,
                       at most GAP_SEARCH_BROWSER_QUESTIONS
 
-GAP_SEARCH_ENGINE picks the engines: "both" (above), "api" (all rounds API), "browser" (one Ecosia/Google
-round). An API round is ONE request (search_engines/api_search.py, Groq browser_search, no robot checks).
+GAP_SEARCH_ENGINE picks the engines: "both" (above), "api" (all rounds API), "browser" (the default since
+2026-12-06 - no tokens): Ecosia (Google when Ecosia rests) in the visible Chrome, two rounds:
+    round 1  '<code> site:<brand site>' - skipped when the brand's own page is already read
+    round 2  at most GAP_SEARCH_BROWSER_QUESTIONS questions, only for the empty columns NO saved page
+             names (uncovered_columns) - a column a page names is left to the model, not searched
+An API round is ONE request (search_engines/api_search.py, Groq browser_search, no robot checks).
 
 When the rounds stop:
     - every compulsory cell is filled, or
@@ -44,7 +48,7 @@ log = logging.getLogger(__name__)
 NOT_SEARCHED = ("gtin", "brand name", "status", "target markets", "barcode type", "category", "description",
                 "product id")
 COLUMN_WORDS = {"product marketing": "description", "case size value": "case size"}
-ROUND_ENGINES = {"api": ("api", "api", "api"), "browser": ("browser",), "both": ("api", "api", "browser")}
+ROUND_ENGINES = {"api": ("api", "api", "api"), "browser": ("browser", "browser"), "both": ("api", "api", "browser")}
 
 
 # ---------------------------------------------------------------- what is missing
@@ -123,8 +127,8 @@ def round_queries(p, columns, round_no, engine) -> list:
         return first[:config.GAP_SEARCH_MAX_QUERIES]
     common = [c for c in columns if not is_rare(c)]
     if engine == "browser":
-        if config.GAP_SEARCH_ENGINE == "browser":            # the only round: brand site + questions
-            return [first[0]] + search_questions(p, common or columns, code)[:config.GAP_SEARCH_BROWSER_QUESTIONS - 1]
+        if config.GAP_SEARCH_ENGINE == "browser" and round_no == 1:     # Ecosia / Google only: the brand site
+            return [first[0]] if code else []
         return search_questions(p, common, code)[:config.GAP_SEARCH_BROWSER_QUESTIONS]
     questions = search_questions(p, columns, code)            # API: rare ones last, they cost little here
     per = config.GAP_SEARCH_QUESTIONS
@@ -196,7 +200,7 @@ def new_information_pages(p, template, ranked, known, rec, cache) -> list:
         if r["url"] in known or r.get("relevance", 0) <= 0 or r.get("is_listing") or not r.get("shows_code"):
             continue
         html = fetch_page(r["url"], cache)
-        page, why = info_pages.checked_page(p, template, r["url"], html) if html else (None, "page could not be fetched")
+        page, why = info_pages.checked_page(p, template, r["url"], html, cache) if html else (None, "page could not be fetched")
         outcome = "template search: information page" if page else f"template search: not used ({why})"
         log.info("    %s: %s", outcome, r["url"][:110])
         links.append({"RANK": len(rec.get("LINKS") or []) + len(links) + 1, "URL": r["url"],
@@ -210,6 +214,18 @@ def new_information_pages(p, template, ranked, known, rec, cache) -> list:
         if rec.get("PROCESSING_STATUS"):
             cache.put_product(p["_KEY"], rec)
     return pages
+
+
+def uncovered_columns(columns, pages) -> list:
+    """The empty columns no saved page names (not in a fact label, not in the text): searching helps
+    only for these - a column a page already names is left to the model (no search for it)."""
+    return [c for c in columns if not pages_can_help(pages, [c])]
+
+
+def has_brand_page(p, info) -> bool:
+    """A page of the brand's own site is already among the product's information pages."""
+    desc = p.get("ITEM_DESC", "")
+    return any(brand_websites.is_brand_host(pg.get("url", ""), desc) for pg in info.get("pages") or [])
 
 
 def pages_can_help(pages, columns) -> bool:
@@ -285,6 +301,17 @@ def fill_gaps_by_search(p, app, rec, result, providers, cache=None):
         if engine == "browser" and not has_browser(app):
             log.info("  template search round %d: no browser in this run - Ecosia / Google round skipped", round_no)
             break
+        if config.GAP_SEARCH_ENGINE == "browser":
+            if round_no == 1 and has_brand_page(p, info):
+                log.info("  template search round 1: the brand's own page is already read - no brand-site search")
+                continue
+            if round_no > 1:
+                # Ecosia / Google questions only for columns no saved page names (the model reads the rest)
+                columns = uncovered_columns(columns, info.get("pages") or [])
+                if not any(not is_rare(c) for c in columns):
+                    log.info("  template search round %d: every empty column is named on a saved page - "
+                             "left to the model, no search", round_no)
+                    break
         queries = round_queries(p, columns, round_no, engine)
         if not queries:
             break

@@ -16,7 +16,7 @@ import fuzzy
 import temporary_rules as rules
 from template_filling.template_file import allowed_labels, encode_value, normalize_text
 from template_filling.text_checks import is_latin_text, is_product_prose, is_shop_text, marketing_text
-from template_filling.value_matching import (colour_problem, column_synonyms, fill_column_from_text, finish_problem,
+from template_filling.value_matching import (DIMENSIONS, colour_problem, column_synonyms, fill_column_from_text, finish_problem,
                                              is_body_word, is_long_text_column, labels_named_in, make_value)
 
 NEGATION = re.compile(r"\b(?:no|not|non|without|none|n/a)\b|\bnon-", re.I)
@@ -232,6 +232,8 @@ def _accept_number(column, template, value, quote, method, values) -> str:
     number_pattern = r"(?<![\d.,])" + r"[.,]".join(digits) + r"(?!\d)"
     if not number or not re.search(number_pattern, quote):
         return f"the number '{value}' is not in its quote"
+    if DIMENSIONS.search(quote):              # '42.5 × 28.5 × 6.7 mm': which one is the size is a guess
+        return "the quote lists several dimensions - not one value"
     filled = {}
     text = value if re.search(r"[a-zA-Z\"]", value) else f"{value} {quote}"
     if not re.search(r"[a-zA-Z\"]", value) and unit_in_label(quote):

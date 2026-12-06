@@ -32,6 +32,29 @@ def saved_pages_of_product(saved_record, cache) -> list:
     return pages[:config.TEMPLATE_MAX_PAGES]
 
 
+BATCH_PROVIDER = "gemini-batch"        # TEMPLATE_LLM name of the group call (template_filling/batch_fill.py)
+
+
+def per_product_providers(providers) -> list:
+    """The models asked product by product ('local,gemini-batch' -> ['local'])."""
+    return [x for x in (providers or []) if x != BATCH_PROVIDER]
+
+
+def uses_batch(providers) -> bool:
+    return BATCH_PROVIDER in (providers or [])
+
+
+def product_pages(product, cache, saved_record=None, info=None) -> list:
+    """What a product's template is filled from: its information record (best pages, already checked),
+    plus every other saved page of the product (checked again)."""
+    saved_record = saved_record if saved_record is not None else (cache.get_product(product["_KEY"]) or {})
+    info = info if info is not None else cache.get_info(product["_KEY"])
+    pages = list(info["pages"]) if info and info.get("pages") else []
+    have = {page["url"] for page in pages}
+    pages += [(url, html) for url, html in saved_pages_of_product(saved_record, cache) if url not in have]
+    return pages
+
+
 def fill_product_template(product, cache, providers=("local", "groq"), saved_record=None, info=None,
                           only=None) -> dict:
     """Fill one product's template row: rules, then the models for what is still empty.
@@ -40,12 +63,8 @@ def fill_product_template(product, cache, providers=("local", "groq"), saved_rec
     Returns {'values', 'missing', 'notes', 'product', 'template', 'pages', 'rules_filled', 'seconds'}."""
     saved_record = saved_record if saved_record is not None else (cache.get_product(product["_KEY"]) or {})
     template = read_template(product["DDF_TEMPLATE"])
-    info = info if info is not None else cache.get_info(product["_KEY"])
-    # the clean information record (best 3 pages, already checked) when collected ...
-    pages = list(info["pages"]) if info and info.get("pages") else []
-    have = {page["url"] for page in pages}
-    # ... + every other saved page of the product (checked again): maximum data
-    pages += [(url, html) for url, html in saved_pages_of_product(saved_record, cache) if url not in have]
+    pages = product_pages(product, cache, saved_record, info)
+    providers = per_product_providers(providers)          # 'gemini-batch' is asked later, for a group
     started = time.time()
     result = fill_by_rules(product, template, saved_record, pages)
     compulsory = len(required_columns(template))
@@ -113,6 +132,9 @@ def fill_all_templates(input_path=None, template=None, item=None, limit=None, ll
         result = prefilled.get(product["_KEY"]) or fill_product_template(product, cache, providers, saved_record)
         by_template[product["DDF_TEMPLATE"]].append(result)
         results.append(result)
+    if uses_batch(providers) and results:              # what is still empty: one Gemini call per group
+        from template_filling import batch_fill
+        log.info("Gemini batch: %s", batch_fill.fill_in_batches(results, cache))
     for name, rows in by_template.items():
         log.info("template written: %s (%d product(s))", write_template(name, rows), len(rows))
     if results:

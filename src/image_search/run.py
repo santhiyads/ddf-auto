@@ -224,6 +224,21 @@ def per_category_pick(todo_rows, n, by_brand=False):
     return out
 
 
+_queue = {"queue": None}            # the run's Gemini batch queue (TEMPLATE_LLM '...,gemini-batch')
+
+
+def batch_queue(cache, filled):
+    """The products waiting for their group call; after each call the template files are written."""
+    if _queue["queue"] is None:
+        from template_filling import batch_fill, fill_product
+
+        def write_files(results):
+            if config.TEMPLATE_WRITE_EACH_PRODUCT:
+                fill_product.write_templates_so_far(filled)
+        _queue["queue"] = batch_fill.BatchQueue(cache, on_done=write_files)
+    return _queue["queue"]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--input", default=str(config.INPUT_FILE))
@@ -377,7 +392,11 @@ def main():
                         filled[p["_KEY"]] = fill_product.fill_product_template(p, app.cache, providers, rec)
                         # compulsory cells still empty: search again for them (brand site first)
                         filled[p["_KEY"]] = gap_search.fill_gaps_by_search(p, app, rec, filled[p["_KEY"]], providers)
-                        if config.TEMPLATE_WRITE_EACH_PRODUCT:
+                        if fill_product.uses_batch(providers):
+                            # what is still empty waits for the group call (one Gemini call per
+                            # TEMPLATE_BATCH_SIZE products); the files are written after each call
+                            batch_queue(app.cache, filled).add(filled[p["_KEY"]])
+                        elif config.TEMPLATE_WRITE_EACH_PRODUCT:
                             # the template file grows product by product (a stopped run keeps them)
                             fill_product.write_templates_so_far(filled, p["DDF_TEMPLATE"])
                     except Exception as e:
@@ -413,6 +432,8 @@ def main():
         later = r"python src\fill_templates.py --searched-only"
         try:
             from template_filling.fill_product import fill_all_templates
+            if _queue["queue"] is not None:      # the last products waiting for their Gemini call
+                _queue["queue"].flush()
             log.info("=== writing the DDF templates of the searched products%s ...",
                      " (Ctrl+C again to skip)" if interrupted else "")
             # products filled during this run are reused as they are (no second fill / model call)

@@ -16,8 +16,9 @@ record per product - the input of template filling.
   6 save            cache.put_info(_KEY, record): facts, cleaned description, title per page - a few KB
                     (the key is the barcode, or ITEM_<id> when the input has none)"""
 import logging
+import re
 import time
-from urllib.parse import urlparse
+from urllib.parse import urljoin, urlparse
 
 import config
 import temporary_rules as rules
@@ -101,7 +102,7 @@ def collect_information_pages(product, saved_record, cache, fetch=True) -> dict:
         if not html:
             notes.append(f"not fetched: {url[:90]}")
             continue
-        page, why = checked_page(product, template, url, html)
+        page, why = checked_page(product, template, url, html, cache)
         if why:
             notes.append(f"not this product ({why}): {url[:90]}")
             continue
@@ -126,9 +127,49 @@ def pages_wanted(product) -> int:
     return config.INFO_PAGES_BY_TEMPLATE.get(product.get("DDF_TEMPLATE"), config.INFO_PAGES)
 
 
-def checked_page(product, template, url, html):
+def page_language(html) -> str:
+    """The page's own language ('<html lang="ja">' -> 'ja'), '' when it doesn't say."""
+    m = re.search(r"<html\b[^>]*\blang\s*=\s*[\"']?([A-Za-z]{2,3}(?:[-_][A-Za-z0-9]+)?)", (html or "")[:5000], re.I)
+    return m.group(1).lower() if m else ""
+
+
+def english_alternate(html, url) -> str:
+    """The link of the page's English version, when the page is not in English and names one:
+    <link rel="alternate" hreflang="en" href="https://shop.jp/en/..."> - '' otherwise."""
+    language = page_language(html)
+    if not language or language.startswith("en"):
+        return ""
+    for tag in re.findall(r"<link\b[^>]*>", (html or "")[:200000], re.I):
+        rel = re.search(r"\brel\s*=\s*[\"']?alternate", tag, re.I)
+        lang = re.search(r"\bhreflang\s*=\s*[\"']?(en(?:[-_][a-z]{2})?)[\"'\s>]", tag, re.I)
+        href = re.search(r"\bhref\s*=\s*[\"']([^\"']+)", tag, re.I)
+        if rel and lang and href:
+            link = urljoin(url, href.group(1).strip())
+            if link.startswith("http") and link != url:
+                return link
+    return ""
+
+
+def checked_page(product, template, url, html, cache=None):
     """(page record, '') for a page of THIS product - the same identity gate as the images - or
-    (None, why not). The record: site, identity proof, information score, title, facts, description."""
+    (None, why not). The record: site, identity proof, information score, title, facts, description.
+    With `cache`: a page in another language that names its English version (hreflang) is read in
+    English - the English page passes the same gate, else the original is used (2026-12-06)."""
+    alternate = english_alternate(html, url) if cache is not None else ""
+    if alternate:
+        from image_search.page_images import fetch_page
+        english = cache.get_page(alternate) or fetch_page(alternate, cache)
+        if english:
+            page, why = _checked_page(product, template, alternate, english)
+            if page:
+                log.info("    English version used: %s (instead of %s)", alternate[:100], url[:80])
+                page["original_url"] = url
+                return page, ""
+            log.info("    English version not used (%s): %s", why, alternate[:100])
+    return _checked_page(product, template, url, html)
+
+
+def _checked_page(product, template, url, html):
     from image_search.page_images import page_evidence
     why = why_page_is_not_this_product(product, html, url)
     if why:

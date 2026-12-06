@@ -1630,9 +1630,13 @@ _gt = _rt("Watches")
 _gr0 = _FPR.fill_product_template(_gp, _tcache2 := _CacheT(tmp / "gap.sqlite"), [], {"LINKS": []})
 _gcols = _GS.empty_columns(_gt, _gr0)
 assert _gcols and not any(c["kind"] in ("image", "unit", "fixed") for c in _gcols)
-config.GAP_SEARCH_ENGINE = "browser"; _gq = _GS.gap_queries(_gp, _gcols); config.GAP_SEARCH_ENGINE = "api"
-assert _gq[0] == "Tissot T1504103639100 official site specifications" or _gq[0].startswith("TISSOT T1504103639100 official site"), _gq
-assert _gq[1].startswith("where is the Tissot T1504103639100 watch made") or "Tissot T1504103639100 watch" in _gq[1], _gq
+config.GAP_SEARCH_ENGINE = "browser"
+_gq, _gq2 = _GS.gap_queries(_gp, _gcols), _GS.gap_queries(_gp, _gcols, 2)
+config.GAP_SEARCH_ENGINE = "api"
+# Ecosia / Google only (2026-12-06): round 1 the brand site, round 2 at most 2 questions
+assert len(_gq) == 1 and (_gq[0] == "Tissot T1504103639100 official site specifications"
+                          or _gq[0].startswith("TISSOT T1504103639100 official site")), _gq
+assert 0 < len(_gq2) <= config.GAP_SEARCH_BROWSER_QUESTIONS and "Tissot T1504103639100 watch" in _gq2[0], _gq2
 _ghtml = ('<html><head><title>Tissot PR 100 T1504103639100 - Tissot</title></head><body><h1>PR 100 T150.410.36.391.00</h1>'
           '<p>Reference T1504103639100. Men watch, quartz.</p><ul class="specs">'
           '<li><span>Dial finish</span><span>Sunray</span></li><li><span>Dial colour</span><span>Silver</span></li>'
@@ -1975,5 +1979,149 @@ assert _AC40.accept_answer(_my40, _w40, {"value": "2026 Fall / Winter", "line": 
                            "[4] Year: 2026 Fall / Winter", "llm-groq", _v40) == ""
 assert _v40[_my40["index"]]["value"] == "2026", _v40
 print("40-watch fixes ok")
+
+# ---- Gemini batch (2026-12-06): one call per TEMPLATE_BATCH_SIZE products, each checked on its own lines
+import json as _jsonb  # noqa: E402
+import re as _reb  # noqa: E402
+from template_filling import batch_fill as _BF  # noqa: E402
+_bcache = _CacheT(tmp / "batch.sqlite")
+_bcolours = ["Blue", "Green", "Black", "White", "Grey", "Red", "Silver"]
+
+
+def _bproduct(i):
+    code = f"T15041036391{i:02d}"
+    return {"_KEY": f"76116083332{i:02d}", "BARCODE": f"76116083332{i:02d}", "ITEM": str(i),
+            "ITEM_DESC": f"TISSOT MQ PR 100 40MM {code}", "DDF_TEMPLATE": "Watches"}
+
+
+def _bpages(product):
+    code = product["ITEM_DESC"].split()[-1]
+    i = int(code[-2:])
+    return [{"url": f"https://shop.example/{code}", "title": f"Tissot PR 100 {code} watch", "description": "",
+             "facts": [("Dial Color", _bcolours[i]), ("Case Material", "Stainless Steel")]}]
+
+
+_saved_pp = _BF.product_pages
+_BF.product_pages = lambda product, cache, *a, **k: _bpages(product)
+_bcalls, _bfallback = [], []
+
+
+def _fake_batch(prompt, columns, profile_name="gemini_batch", schema=None):
+    """Answers every product's Dial Color from its own block; product 1 of a group gets the colour of
+    the NEXT product (a line of another product) - that answer must be rejected."""
+    _bcalls.append(prompt)
+    if "BROKEN" in prompt:
+        raise ValueError("broken JSON")
+    blocks = _reb.split(r"=== PRODUCT (\d+) ", prompt)[1:]
+    found = {}
+    for number, block in zip(blocks[::2], blocks[1::2]):
+        m = _reb.search(r"^\[(\d+)\] Dial Color: (\w+)", block, _reb.M)
+        found[number] = (m.group(1), m.group(2))
+    out = {}
+    for number, (line, colour) in found.items():
+        other = found.get(str(int(number) + 1))
+        value = other[1] if number == "1" and other else colour
+        out[number] = {"Dial Color": {"value": value, "line": int(line)}}
+    if schema:                     # the enforced shape (responseSchema)
+        return {"products": [{"product": int(n), "answers": [{"field": f, **a} for f, a in fields.items()]}
+                             for n, fields in out.items()]}
+    return {"products": out}
+
+
+_bask = {"gemini": _fake_batch, "groq": lambda prompt, columns: (_bfallback.append(prompt), {"fields": {}})[1]}
+config.TEMPLATE_BATCH_SIZE = 3
+_bdc = next(c for c in _w40["columns"] if c["attribute"] == "Dial Color")
+_bres = [{"product": _bproduct(i), "template": "Watches", "values": {}, "notes": [], "missing": []} for i in range(7)]
+_bst = _BF.fill_in_batches(_bres, _bcache, ask=_bask)
+assert len(_bcalls) == 3 and _bst["calls"] == 3, (_bst, len(_bcalls))            # 7 products, 3 per call
+for _i, _r in enumerate(_bres):
+    _v = _r["values"].get(_bdc["index"])
+    if _i in (0, 3, 6):          # product 1 of each group answered with ANOTHER product's colour: rejected
+        assert _v is None or _v["value"] == _bcolours[_i], (_i, _v)
+    else:
+        assert _v and _v["value"] == _bcolours[_i] and _v["source"].endswith(f"391{_i:02d}"), (_i, _v)
+assert "PRODUCT 1 (Watches)" in _bcalls[0] and "MISSING:" in _bcalls[0] and _bcalls[0].count("FIELDS (Watches)") == 1
+# a re-run with the same lines costs nothing (each product's answer saved under its own key)
+_bres2 = [{"product": _bproduct(i), "template": "Watches", "values": {}, "notes": [], "missing": []} for i in range(7)]
+_bcalls.clear()
+_bst2 = _BF.fill_in_batches(_bres2, _bcache, ask=_bask)
+assert not _bcalls and _bst2["saved"] == 7, _bst2
+assert _bres2[1]["values"][_bdc["index"]]["value"] == "Green"
+# Gemini fails: the group asks the fallback (Groq) one product at a time
+_bres3 = [{"product": {**_bproduct(i), "ITEM_DESC": _bproduct(i)["ITEM_DESC"] + " BROKEN"}, "template": "Watches",
+           "values": {}, "notes": [], "missing": []} for i in range(2)]
+_BF.product_pages = lambda product, cache, *a, **k: _bpages({**product, "ITEM_DESC": product["ITEM_DESC"].replace(" BROKEN", "")})
+_bst3 = _BF.fill_in_batches(_bres3, _bcache, ask=_bask)
+assert _bst3["fallback"] == 2 and len(_bfallback) == 2, (_bst3, len(_bfallback))
+# the queue: products wait until a group is full, flush() asks the rest
+_bcalls.clear()
+_bdone = []
+_bq = _BF.BatchQueue(_CacheT(tmp / "batch2.sqlite"), on_done=lambda rs: _bdone.append(len(rs)), ask=_bask)
+_BF.product_pages = lambda product, cache, *a, **k: _bpages(product)
+for _i in range(4):
+    _bq.add({"product": _bproduct(_i), "template": "Watches", "values": {}, "notes": [], "missing": []})
+assert _bdone == [3] and len(_bcalls) == 1
+_bq.flush()
+assert _bdone == [3, 1] and len(_bcalls) == 2
+_BF.product_pages = _saved_pp
+config.TEMPLATE_BATCH_SIZE = 15
+# per product the batch is never called; 'local,gemini-batch' asks only the local model per product
+assert _FPR.per_product_providers(["local", "gemini-batch"]) == ["local"] and _FPR.uses_batch(["local", "gemini-batch"])
+# the template search (Ecosia / Google): questions only for columns no saved page names
+_uc = _GS.uncovered_columns([_bdc, _co], [{"facts": [("Dial Color", "Blue")], "description": ""}])
+assert _uc == [_co], [c["attribute"] for c in _uc]
+# a bare value without its line (Gemini, 40-watch re-fill): the line that states it is found, else 0
+assert _BF.with_lines({"Dial Color": "Blue", "Model Year": "", "Case Color": {"value": "Silver", "line": 2},
+                       "Water Resistant": "Yes"}, "[1] site | title\n[2] Dial Color: Blue") == \
+    {"Dial Color": {"value": "Blue", "line": 2}, "Model Year": "", "Case Color": {"value": "Silver", "line": 2},
+     "Water Resistant": {"value": "Yes", "line": 0}}
+print("gemini batch ok")
+
+# ---- English pages (2026-12-06): a page in another language that names its English version is read in English
+from template_filling import info_pages as _IPe  # noqa: E402
+import types as _te  # noqa: E402
+_ep = {"_KEY": "7611608333204", "BARCODE": "7611608333204", "ITEM_DESC": "TISSOT MQ PR 100 SILVDL 40MM T1504103639100",
+       "DDF_TEMPLATE": "Watches"}
+_ja = ('<html lang="ja"><head><title>ティソ T1504103639100 腕時計</title>'
+       '<link rel="alternate" hreflang="en" href="/en/t1504103639100"></head>'
+       '<body><h1>ティソ PR 100 T1504103639100</h1><p>ケース素材: ステンレス</p></body></html>')
+_en = ('<html lang="en"><head><title>Tissot PR 100 T1504103639100 watch</title></head><body>'
+       '<h1>Tissot PR 100 T1504103639100</h1><ul class="specs"><li><span>Case material</span><span>Stainless steel</span>'
+       '</li><li><span>Country of origin</span><span>Switzerland</span></li></ul></body></html>')
+_ecache = _te.SimpleNamespace(get_page=lambda u: _en if "/en/" in u else None)
+_epage, _ewhy = _IPe.checked_page(_ep, _w40, "https://shop.jp/ja/t1504103639100", _ja, _ecache)
+assert not _ewhy and _epage["url"] == "https://shop.jp/en/t1504103639100", (_ewhy, _epage and _epage["url"])
+assert _epage["original_url"] == "https://shop.jp/ja/t1504103639100"
+# the English page is not this product (no code): the original page is kept
+_ecache2 = _te.SimpleNamespace(get_page=lambda u: '<html lang="en"><title>Tissot watches</title></html>' if "/en/" in u else None)
+_epage2, _ = _IPe.checked_page(_ep, _w40, "https://shop.jp/ja/t1504103639100", _ja, _ecache2)
+assert _epage2 and _epage2["url"] == "https://shop.jp/ja/t1504103639100"
+assert _IPe.english_alternate(_en, "https://x/") == "" and _IPe.english_alternate("<html lang='de'>", "https://x/") == ""
+print("english pages ok")
+
+# ---- batch re-fill findings: a cut-off answer is asked again in halves; a dimension list proves no size
+_hcalls = []
+
+
+def _cut_when_big(prompt, columns, profile_name="gemini_batch", schema=None):
+    _hcalls.append(prompt.count("=== PRODUCT "))
+    if prompt.count("=== PRODUCT ") > 2:
+        raise ValueError("Gemini answer is not complete JSON (finish MAX_TOKENS)")
+    return _fake_batch(prompt, columns, profile_name, schema)
+
+
+config.TEMPLATE_BATCH_SIZE = 4
+_BF.product_pages = lambda product, cache, *a, **k: _bpages(product)
+_hres = [{"product": _bproduct(i), "template": "Watches", "values": {}, "notes": [], "missing": []} for i in range(4)]
+_hst = _BF.fill_in_batches(_hres, _CacheT(tmp / "batch3.sqlite"), ask={"gemini": _cut_when_big, "groq": _bask["groq"]})
+assert _hcalls == [4, 2, 2] and _hst["fallback"] == 0 and "_last_error" not in _hst, (_hcalls, _hst)
+_BF.product_pages = _saved_pp
+config.TEMPLATE_BATCH_SIZE = 15
+_csz = next(c for c in _w40["columns"] if c["attribute"] == "Case Size Value")
+_v40 = {}
+assert "dimensions" in _AC40.accept_answer(_csz, _w40, {"value": "28.5 mm", "line": 3},
+                                           "[3] Case Size (L× W× H): 42.5 × 28.5 × 6.7 mm", "llm-gemini", _v40)
+assert not _v40
+print("batch halves ok")
 
 print("SMOKE PASSED")

@@ -185,7 +185,7 @@ def ask_groq(prompt, columns):
 
 
 # ---------------------------------------------------------------- Gemini (Groq's backup)
-def ask_gemini(prompt, columns):
+def ask_gemini(prompt, columns, profile_name="gemini", schema=None):
     """Google Gemini (generateContent, JSON answer) - the backup when Groq is used up or fails
     (TEMPLATE_LLM_FALLBACK). A key at its daily quota or refused is set aside; the next key is used."""
     global gemini_calls, last_answered_by, last_usage
@@ -198,11 +198,13 @@ def ask_gemini(prompt, columns):
     models = [config.GEMINI_MODEL] + [m for m in config.GEMINI_MODELS_BACKUP if m != config.GEMINI_MODEL]
     model = models[0]
     from template_filling.llm_profiles import profile, system_prompt
-    settings = profile("gemini")
-    body = {"systemInstruction": {"parts": [{"text": system_prompt("gemini")}]},
+    settings = profile(profile_name)                 # "gemini_batch": a group of products in one call
+    body = {"systemInstruction": {"parts": [{"text": system_prompt(profile_name)}]},
             "contents": [{"role": "user", "parts": [{"text": prompt}]}],
             "generationConfig": {"temperature": settings["temperature"], "responseMimeType": "application/json",
                                  "maxOutputTokens": settings["max_answer_tokens"]}}
+    if schema:                  # the answer's shape is enforced (value + line for every field)
+        body["generationConfig"]["responseSchema"] = schema
     waits = 0
     while True:
         key = next((k for k in keys if k not in dead_gemini_keys), "")
@@ -246,13 +248,21 @@ def ask_gemini(prompt, columns):
         gemini_tokens["prompt"] += int(usage.get("promptTokenCount") or 0)
         gemini_tokens["completion"] += int(usage.get("candidatesTokenCount") or 0)
         gemini_tokens["calls"] += 1
-        log.info("    gemini tokens: %s in + %s out (%d field(s) asked, key %d)", usage.get("promptTokenCount", "?"),
-                 usage.get("candidatesTokenCount", "?"), len(columns), keys.index(key) + 1)
+        candidate = (data.get("candidates") or [{}])[0]
+        finish = candidate.get("finishReason", "")
+        log.info("    gemini tokens: %s in + %s out + %s thinking (%d field(s) asked, key %d, %s, %s)",
+                 usage.get("promptTokenCount", "?"), usage.get("candidatesTokenCount", "?"),
+                 usage.get("thoughtsTokenCount", 0), len(columns), keys.index(key) + 1, model, finish or "-")
         last_answered_by = f"gemini key {keys.index(key) + 1}"
         last_usage = {"in": usage.get("promptTokenCount", ""), "out": usage.get("candidatesTokenCount", "")}
-        parts = ((data.get("candidates") or [{}])[0].get("content") or {}).get("parts") or []
+        parts = (candidate.get("content") or {}).get("parts") or []
         text = re.sub(r"^```(?:json)?\s*|\s*```$", "", "".join(p.get("text", "") for p in parts).strip())
-        return json.loads(text or "{}")
+        try:
+            return json.loads(text or "{}")
+        except ValueError:
+            # cut off (MAX_TOKENS: thinking counts against the answer's limit) or broken: the caller decides
+            raise ValueError(f"Gemini answer is not complete JSON (finish {finish or '?'}, "
+                             f"{len(text)} characters, {usage.get('thoughtsTokenCount', 0)} thinking tokens)")
 
 
 def may_answer(provider, column) -> bool:
