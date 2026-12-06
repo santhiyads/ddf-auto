@@ -142,7 +142,11 @@ def fill_from_description(product, template, values):
             # (1000 grape names) only for the compulsory columns
             if set(codes) <= {"yes", "no"} or (not column["required"] and len(codes) > 80):
                 continue
-            fill_column_from_text(column, text, "description", "desc", template, values)
+            if name in rules.MATERIAL_FROM_DESCRIPTION_COLUMNS:     # 'Yellow Gold' in a name is a colour
+                fill_column_from_text(column, rules.description_for_material(text), "description", "desc",
+                                      template, values)
+            else:
+                fill_column_from_text(column, text, "description", "desc", template, values)
         elif name in SIZE_COLUMNS:
             if name.startswith("size"):
                 size = item_description.size_info(description)
@@ -156,7 +160,8 @@ def fill_from_description(product, template, values):
             if model_codes:
                 values[column["index"]] = make_value(model_codes[0], source="description", method="desc")
         elif name in rules.WATCH_DESCRIPTION_COLUMNS:
-            value = rules.watch_value_from_description(name, text, description)
+            words = rules.description_for_material(text) if name in rules.MATERIAL_FROM_DESCRIPTION_COLUMNS else text
+            value = rules.watch_value_from_description(name, words, description)
             if value:
                 values[column["index"]] = make_value(value, source="description", method="desc")
     return values
