@@ -1631,7 +1631,7 @@ _gcols = _GS.empty_columns(_gt, _gr0)
 assert _gcols and not any(c["kind"] in ("image", "unit", "fixed") for c in _gcols)
 config.GAP_SEARCH_ENGINE = "browser"; _gq = _GS.gap_queries(_gp, _gcols); config.GAP_SEARCH_ENGINE = "api"
 assert _gq[0] == "Tissot T1504103639100 official site specifications" or _gq[0].startswith("TISSOT T1504103639100 official site"), _gq
-assert _gq[1].startswith('"T1504103639100"') and "country of origin" in _gq[1], _gq
+assert _gq[1].startswith("where is the Tissot T1504103639100 watch made") or "Tissot T1504103639100 watch" in _gq[1], _gq
 _ghtml = ('<html><head><title>Tissot PR 100 T1504103639100 - Tissot</title></head><body><h1>PR 100 T150.410.36.391.00</h1>'
           '<p>Reference T1504103639100. Men watch, quartz.</p><ul class="specs">'
           '<li><span>Dial finish</span><span>Sunray</span></li><li><span>Dial colour</span><span>Silver</span></li>'
@@ -1730,9 +1730,10 @@ _c4.put_info(_gp["_KEY"], {"key": _gp["_KEY"], "pages": list(_old_pages[:2])})
 _gr4 = _FPR.fill_product_template(_gp, _c4, [], {"LINKS": []})
 _real_fill = _FPR.fill_product_template
 _FPR.fill_product_template = lambda *a, **k: {**_gr4, "missing": _gr4["missing"] + [{"attribute": "x", "kind": "text"}]}
+_FPR.fill_product_template = lambda *a, **k: {**_gr4, "values": {}, "missing": list(_gr4["missing"])}
 _gr5 = _GS4.fill_gaps_by_search(_gp, None, {"PROCESSING_STATUS": "DONE", "LINKS": []}, _gr4, [], cache=_c4)
 _FPR.fill_product_template = _real_fill
-assert _gr5 is _gr4 and len(_c4.get_info(_gp["_KEY"])["pages"]) == 2, "worse refill must not be saved"
+assert _gr5["values"] == _gr4["values"] and len(_gr5["missing"]) == len(_gr4["missing"]), "a refill never empties a cell"
 # a better refill: saved, and trimmed to pages_wanted (6 for watches) with the brand page in
 _c4.put_info(_gp["_KEY"], {"key": _gp["_KEY"], "pages": list(_old_pages)})
 _gr6 = _GS4.fill_gaps_by_search(_gp, None, {"PROCESSING_STATUS": "DONE", "LINKS": []}, _gr4, [], cache=_c4)
@@ -1782,5 +1783,53 @@ _PIM.fetch_page = _gsaved
 _API5.web_search = _API5.web_search_many = lambda q, cache=None: []
 _c5.db.close()
 print("search rounds ok", len(_asked), "rounds", len(_gr7["missing"]), "->", len(_gr8["missing"]))
+
+# ---- "both": rounds 1-2 API, round 3 the questions on Ecosia (Google when Ecosia rests); Dial Finish
+# alone starts no extra round; the model is asked only the empty cells (2026-12-06)
+config.GAP_SEARCH_ENGINE = "both"
+_GS6 = _il.reload(_GS)
+_API6 = _il.import_module("search_engines.api_search")
+_API6.web_search_many = lambda q, cache=None: []                     # the API finds nothing new
+_eco_q = []
+def _eco_ranked(p, engine, qs):
+    _eco_q.append((engine, qs[0]))
+    if engine == "ecosia":
+        return qs, [], {f"ecosia:{qs[0]}": "blocked"}                     # Ecosia rests -> Google
+    return qs, [{"url": "https://www.tissotwatches.com/en-in/t1504103639100.html", "title": "PR 100 T1504103639100",
+                 "relevance": 0.8, "shows_code": True, "is_brand_page": True, "engine": "google"}], {}
+_bapp = _types2.SimpleNamespace(ecosia=True, google=True, get_ranked=_eco_ranked)
+_PIM.fetch_page = lambda url, cache: _ghtml if "tissotwatches" in url else None
+_c6 = _CacheT(tmp / "gap6.sqlite")
+_gr9 = _FPR.fill_product_template(_gp, _c6, [], {"LINKS": []})
+_gr10 = _GS6.fill_gaps_by_search(_gp, _bapp, {"PROCESSING_STATUS": "DONE", "LINKS": []}, _gr9, [], cache=_c6)
+assert _eco_q and all("Tissot T1504103639100 watch" in q for _, q in _eco_q), _eco_q
+assert {e for e, _ in _eco_q} == {"ecosia", "google"} and len({q for _, q in _eco_q}) <= config.GAP_SEARCH_BROWSER_QUESTIONS
+assert len(_gr10["missing"]) < len(_gr9["missing"]) and all(i in _gr10["values"] for i in _gr9["values"])
+# no browser: the Ecosia / Google round is skipped without an error
+_gr11 = _GS6.fill_gaps_by_search(_gp, None, {"PROCESSING_STATUS": "DONE", "LINKS": []}, _gr9, [], cache=_CacheT(tmp / "gap7.sqlite"))
+# only Dial Finish empty: no round after round 1
+_df = [c for c in _gt["columns"] if c["required"] and _GS6.column_name(c) == "dial finish"]
+assert _df and not _GS6.should_search(2, _df, True) and _GS6.should_search(1, _df, False)
+assert _GS6.search_questions(_gp, _df + _gcols, "T1504103639100")[-1].startswith("what is the dial finish")
+config.GAP_SEARCH_ENGINE = "api"
+_PIM.fetch_page = _gsaved
+_API6.web_search = _API6.web_search_many = lambda q, cache=None: []
+_c6.db.close()
+print("both engines ok", _eco_q)
+# fill only the asked columns
+
+# ---- wrong values of the 8-watch run (2026-12-06) must not come back
+from template_filling import value_matching as _VM  # noqa: E402
+from template_filling.text_checks import marketing_text as _mkt  # noqa: E402
+_dcol = next(c for c in _gt["columns"] if _VM.normalize_text(c["attribute"]) == "dial color")
+_szc = next(c for c in _gt["columns"] if _VM.normalize_text(c["attribute"]) == "case size value")
+_o = {}; assert not _VM.fill_column_from_text(_dcol, "Crystal Glass", "x", "page", _gt, _o, fact=True) and not _o
+_o = {}; assert _VM.fill_column_from_text(_dcol, "Midnight Blue", "x", "page", _gt, _o, fact=True)
+_o = {}; assert not _VM.fill_column_from_text(_szc, "Case Size: 38-39mm", "x", "page", _gt, _o) and not _o
+_o = {}; assert _VM.fill_column_from_text(_szc, "Case Size: 39mm", "x", "page", _gt, _o) and _o[_szc["index"]]["value"] == "39"
+assert _VM.number_and_unit("BI5000-87L 39 mm") == ("39", "mm")
+assert not _mkt("Shop Ladies Quartz Crystal Mother of Pearl Dial Watch - EU6062-50D by Citizen. Buy Citizen watches "
+                "online with fast shipping and friendly service from our team today, and enjoy it every day.")
+print("wrong values of 2026-12-06 stay out")
 
 print("SMOKE PASSED")

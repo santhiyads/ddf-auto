@@ -83,9 +83,23 @@ def is_body_word(label, text) -> bool:
                           normalize_text(text)))
 
 
+# a number range with a unit: '38-39mm', '38 to 39 mm' - the first number must stand alone, so the
+# digits of a model code ('BI5000-87L') never count as a range
+RANGE = re.compile(r"(?<![A-Za-z0-9.,])\d+(?:[.,]\d+)?\s*(?:mm|cm|ml|g|%)?\s*(?:-|–|—|to)\s*"
+                   r"\d+(?:[.,]\d+)?\s*(?:%|mm|cm|ml|cl|l|g|kg|oz|in|inch|atm|bar|m)\b", re.I)
+
+
+def is_number_range(text) -> bool:
+    """'Case Size: 38-39mm' / '38 to 39 mm' names a range, not one value: never written (a guess)."""
+    return bool(RANGE.search(str(text or "")))
+
+
 def number_and_unit(text):
-    """('42', 'mm') from '42 mm' / '42MM' / '13,5 %', else (None, None)."""
-    m = re.search(r"(\d+(?:[.,]\d+)?)\s*(?:(%)|(mm|cm|ml|cl|l|g|kg|oz|fl\.?\s*oz|gb|tb|mb|m|in|inch|atm|bar|ft|feet|\")\b)",
+    """('42', 'mm') from '42 mm' / '42MM' / '13,5 %', else (None, None). A range gives (None, None)."""
+    if is_number_range(text):
+        return None, None
+    # the number stands alone: '87L' in the model code 'BI5000-87L' is not 87 litres
+    m = re.search(r"(?<![A-Za-z0-9.,-])(\d+(?:[.,]\d+)?)\s*(?:(%)|(mm|cm|ml|cl|l|g|kg|oz|fl\.?\s*oz|gb|tb|mb|m|in|inch|atm|bar|ft|feet|\")\b)",
                   text or "", re.I)
     if not m:
         return None, None
@@ -159,6 +173,8 @@ def _fill_text_column(column, text, source, method, out) -> bool:
         return False
     if ("color" in name or "colour" in name) and len(str(text).split()) > 4:
         return False                  # 'Dense and imposing. Dark... RED' is a tasting note, not a colour
+    if name in rules.COLOUR_CHECKED_COLUMNS and not rules.is_colour_value(text):
+        return False                  # 'Dial: Crystal Glass' is the glass, not the dial colour
     if name in ("region", "sub region", "subregion"):
         if rules.is_wine_classification_only(text):
             return False                          # 'Appellation: AOP (AOC)' names no region

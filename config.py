@@ -350,21 +350,24 @@ INFO_MIN_SCORE = 2               # a page counts as 'good' with this many templa
 INFO_PAGES_BY_TEMPLATE = {"Watches": 6}          # more pages for these templates (2026-12-04: watches first)
 INFO_MAX_FETCH_BY_TEMPLATE = {"Watches": 10}
 INFO_BRAND_SITE_BONUS = 2        # score bonus of the brand's own page (brand site = first trusted source)
-# ---- Template search (2026-12-04, template_filling/gap_search.py): compulsory cells still empty after
-# rules + models -> at most GAP_SEARCH_MAX_QUERIES more searches written from the template (brand site
-# first, then "<code>" + the empty columns' names); new pages pass the identity gate, then the
-# template is filled again. Nothing is guessed: model answers still need a quoted page line.
+# ---- Template search (template_filling/gap_search.py): compulsory cells still empty after rules +
+# models -> search again in rounds with NEW queries: round 1 the brand site, then questions a person
+# would ask ('what is the dial finish of the Tissot T150... watch'). New pages pass the identity gate;
+# the model is asked only the cells still empty; filled cells are never emptied. Nothing is guessed.
 GAP_SEARCH = True
 GAP_SEARCH_TEMPLATES = ("Watches",)     # one template at a time (watches first)
-GAP_SEARCH_MAX_QUERIES = 2             # queries per round (the API runs them in one request)
-GAP_SEARCH_ROUNDS = 3                   # search again with NEW queries while compulsory cells stay empty
-                                        # (api engine; round 1 brand site, 2-3 one question per empty
-                                        # column: 'what is the dial finish of the <brand> <code> watch').
-                                        # Each round = one API request (~1,500 tokens + ~300 per question)
-GAP_SEARCH_QUESTIONS = 4                # questions per round (temporary_rules.SEARCH_QUESTIONS)
+GAP_SEARCH_MAX_QUERIES = 2             # queries of the first (brand site) round
+GAP_SEARCH_ROUNDS = 3                   # rounds at most; each round searches with NEW queries
+GAP_SEARCH_ENGINE = "both"             # which engine each round uses (template_filling/gap_search.py):
+                                        #   "api"     rounds 1-3 web-search API (no browser, no robot checks)
+                                        #   "browser" one round in the run's Ecosia / Google
+                                        #   "both"    rounds 1-2 API (brand site, questions), round 3 the same
+                                        #             questions on Ecosia (Google when Ecosia rests)
+GAP_SEARCH_QUESTIONS = 4                # questions per API round (wording: temporary_rules.SEARCH_QUESTIONS)
+GAP_SEARCH_BROWSER_QUESTIONS = 2        # questions on Ecosia / Google per product (visible searches: few)
+GAP_SEARCH_RARE_COLUMNS = ("dial finish",)   # pages seldom state these: asked in round 1, but alone they
+                                        # do not start more rounds (2026-12-06: Dial Finish kept 5 of 8 busy)
 GAP_SEARCH_PAGES = 5                    # new pages opened (plain HTTP) per round
-GAP_SEARCH_ENGINE = "api"              # "api": web-search API (no browser, no robot checks; also when a product has
-                                        # too few information pages); "browser": the run's Ecosia / Google
 # ---- Web-search API (search_engines/api_search.py): Groq's browser_search tool, the Groq keys of .env.
 # Only the search's own result links are used (~1,500 tokens a search); pages are fetched + checked by us.
 # (Gemini + Google Search grounding was tried 2026-12-04: not in the free tier of these keys - quota 0.)
