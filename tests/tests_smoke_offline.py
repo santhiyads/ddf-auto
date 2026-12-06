@@ -1707,4 +1707,50 @@ _API3.web_search = _API3.web_search_many = lambda q, cache=None: []
 _c3.db.close()
 print("google cards / HD long side / api search ok", len(_gcards), "cards")
 
+# ---- 2026-12-06 review fixes: broken API reply, worse refill not saved, info pages trimmed, status sheet
+_API4 = _il.reload(_il.import_module("search_engines.api_search"))
+class _RBad:
+    status_code = 200; headers = {}; text = "{}"
+    def json(self):
+        return {}
+_rq.post = lambda *a, **k: _RBad()
+_MPx.groq_keys = lambda: ["gsk_test_key_000000000000000"]
+assert _API4.web_search_many(["X1 broken reply"]) == [] and _API4.calls == 1
+_rq.post, _MPx.groq_keys = _saved_post, _saved_keys
+_API4.web_search = _API4.web_search_many = lambda q, cache=None: [{"url": "https://www.tissotwatches.com/en-in/t1504103639100.html",
+                                           "title": "PR 100 T1504103639100", "snippet": "", "engine": "api"}]
+_GS4 = _il.reload(_GS)
+_PIM.fetch_page = lambda url, cache: _ghtml if "tissotwatches" in url else None
+_old_pages = [{"url": f"https://shop{i}.example/t1504103639100", "site": f"shop{i}.example", "identity": "model",
+               "info_score": 1, "title": "Tissot T1504103639100", "facts": [], "description": "", "gtins": []}
+              for i in range(6)]
+# a refill that is WORSE: the new pages are not saved
+_c4 = _CacheT(tmp / "gap4.sqlite")
+_c4.put_info(_gp["_KEY"], {"key": _gp["_KEY"], "pages": list(_old_pages[:2])})
+_gr4 = _FPR.fill_product_template(_gp, _c4, [], {"LINKS": []})
+_real_fill = _FPR.fill_product_template
+_FPR.fill_product_template = lambda *a, **k: {**_gr4, "missing": _gr4["missing"] + [{"attribute": "x", "kind": "text"}]}
+_gr5 = _GS4.fill_gaps_by_search(_gp, None, {"PROCESSING_STATUS": "DONE", "LINKS": []}, _gr4, [], cache=_c4)
+_FPR.fill_product_template = _real_fill
+assert _gr5 is _gr4 and len(_c4.get_info(_gp["_KEY"])["pages"]) == 2, "worse refill must not be saved"
+# a better refill: saved, and trimmed to pages_wanted (6 for watches) with the brand page in
+_c4.put_info(_gp["_KEY"], {"key": _gp["_KEY"], "pages": list(_old_pages)})
+_gr6 = _GS4.fill_gaps_by_search(_gp, None, {"PROCESSING_STATUS": "DONE", "LINKS": []}, _gr4, [], cache=_c4)
+_pg6 = _c4.get_info(_gp["_KEY"])["pages"]
+assert len(_pg6) == _GS4.info_pages.pages_wanted(_gp) == 6 and any("tissotwatches" in pg["url"] for pg in _pg6), len(_pg6)
+_PIM.fetch_page = _gsaved
+_API4.web_search = _API4.web_search_many = lambda q, cache=None: []
+_c4.db.close()
+# status sheet: a review photo is IMAGE TO CHECK, a product without template is listed
+from storage.status_summary import write_status_summary as _wss  # noqa: E402
+_sdf = pd.DataFrame([{"_KEY": "A1", "_DUP": False, "ITEM": "1", "BARCODE": "A1", "ITEM_DESC": "a", "DDF_TEMPLATE": "Watches"},
+                     {"_KEY": "B2", "_DUP": False, "ITEM": "2", "BARCODE": "B2", "ITEM_DESC": "b", "DDF_TEMPLATE": ""}])
+_srecs = {"A1": {"PROCESSING_STATUS": "DONE", "VERIFICATION_STATUS": "REVIEW_REQUIRED", "IMAGE_COUNT": 1},
+          "B2": {"PROCESSING_STATUS": "DONE", "VERIFICATION_STATUS": "VERIFIED", "IMAGE_COUNT": 2}}
+_spath = _wss(_sdf, _types2.SimpleNamespace(all_products=lambda: _srecs), tmp / "no_review.xlsx", tmp / "status.xlsx")
+_ssum = pd.read_excel(_spath, sheet_name="Summary", dtype=str).fillna("")
+assert list(_ssum["OVERALL"]) == ["IMAGE TO CHECK", "IMAGE ONLY"], list(_ssum["OVERALL"])
+assert list(_ssum["TEMPLATE_STATUS"]) == ["NOT FILLED", "NO TEMPLATE"], list(_ssum["TEMPLATE_STATUS"])
+print("review fixes ok")
+
 print("SMOKE PASSED")

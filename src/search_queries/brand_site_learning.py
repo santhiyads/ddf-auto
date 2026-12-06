@@ -35,9 +35,7 @@ def _candidates(p, ranked) -> list:
             continue
         host = urlparse(r["url"]).netloc.lower().removeprefix("www.")
         domain = brand_websites.registrable_domain(host)
-        if any(domain == d or domain.endswith("." + d) or d.endswith("." + domain) for d in known):
-            continue
-        if not brand_websites.named_after_brand(host, desc):     # in the file already, or not the brand's
+        if not brand_websites.named_after_brand(host, desc):     # not the brand's own site
             continue
         brand = item_description.brand_of(desc).title()
         if brand and (brand, domain) not in [(b, d) for b, d, _ in out]:
