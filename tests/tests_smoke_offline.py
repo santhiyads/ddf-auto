@@ -1883,6 +1883,9 @@ _cx.db.close()
 # an answer without the {"fields": ...} wrapper is still read (Groq left it out in half the calls of 2026-12-06)
 assert _FM.answer_fields({"Dial Color": {"value": "Blue", "line": 2}, "x": 1}, [_dcw]) == {"Dial Color": {"value": "Blue", "line": 2}}
 assert _FM.answer_fields({"fields": {"Dial Color": {"value": "Red"}}}, [_dcw]) == {"Dial Color": {"value": "Red"}}
+# Groq's snake_case keys (Tommy Hilfiger, 40-watch test: all 18 answers were dropped)
+assert _FM.answer_fields({"dial_color": {"value": "Blue", "line": 2}}, [_dcw]) == {"Dial Color": {"value": "Blue", "line": 2}}
+assert _FM.answer_fields({"fields": {"DIAL-COLOR": {"value": "Red"}}}, [_dcw]) == {"Dial Color": {"value": "Red"}}
 # the unit in the label's brackets: 'Water Resistance (M): 100' -> 100 Meters; a year range is not a model year
 _wrv = next(c for c in _wt["columns"] if c["attribute"] == "Water Resistance Value")
 _o = {}; assert _AC.accept_answer(_wrv, _wt, {"value": "100", "line": 1}, "[1] Water Resistance (M): 100", "llm-groq", _o) == "", _o
@@ -1892,7 +1895,9 @@ assert "range" in _AC.accept_answer(_myc, _wt, {"value": "2010-Now", "line": 1},
 # a MODEL answer for a colour cell gets the same colour check as a page fact (colour only, no material)
 _ccl = next(c for c in _wt["columns"] if c["attribute"] == "Case Color")
 _cq = "[1] Silver-tone stainless steel case with a silver-tone band.\n[2] Dial: Crystal Glass"
-assert "material" in _AC.accept_answer(_ccl, _wt, {"value": "Silver-tone stainless steel", "line": 1}, _cq, "llm-groq", {})
+_ccv = {}                     # the material is dropped, only the colour is written (2026-12-06, 40-watch test)
+assert _AC.accept_answer(_ccl, _wt, {"value": "Silver-tone stainless steel", "line": 1}, _cq, "llm-groq", _ccv) == ""
+assert _ccv[_ccl["index"]]["value"] == "Silver-tone", _ccv
 assert "not a colour" in _AC.accept_answer(_dcw, _wt, {"value": "Crystal Glass", "line": 2}, _cq, "llm-groq", {})
 # the small model failing (Ollama down / timeout): its other batches of this product are skipped
 _fails = []
@@ -1902,5 +1907,73 @@ _FM.fill_empty_columns_with_models(_lp, _wt, [_lpage], {"values": {}, "notes": [
                                    None, ["local"], ask={"local": _local_down})
 assert len(_fails) == 1, _fails
 print("model profiles ok")
+
+# ---- fixes from the 40-watch test (2026-12-06): every string is a real one that gave a wrong value
+from template_filling import answer_checks as _AC40, value_matching as _VM40  # noqa: E402
+import temporary_rules as _R40  # noqa: E402
+_w40 = _TFILE.read_template("Watches")
+_c40 = {c["attribute"]: c for c in _w40["columns"]}
+# 1. 'Country: US' (hollandwatchgroup / auer) is the shop's market, not the country of origin
+_co = next(c for c in _w40["columns"] if _TFILE.normalize_text(c["attribute"]) == "country of origin")
+assert _VM40.facts_for_column(_co, [("Country", "US")]) == []
+assert _VM40.facts_for_column(_co, [("Country of Origin", "Japan")]) == [("Country of Origin", "Japan")]
+assert _VM40.facts_for_column(_co, [("Country of manufacture", "Switzerland")])
+assert _R40.origin_from_page({"facts": [("Country", "US")], "title": "", "description": ""}) == ("", "")
+assert _R40.origin_from_page({"facts": [("Country", "US"), ("Country of Origin", "Japan")], "title": "",
+                              "description": ""})[0] == "Japan"
+assert _R40.origin_from_page({"facts": [("Country", "Switzerland")], "title": "", "description": ""})[0]
+assert _R40.origin_from_page({"facts": [("Swiss Made", "No"), ("Country", "US")], "title": "", "description": ""}) == ("", "")
+assert _R40.origin_from_page({"facts": [("Swiss Made", "Yes")], "title": "", "description": ""})[0] == "Switzerland"
+# 2. meters before feet: '50 meters / 165 feet' is 50 m
+assert _VM40.number_and_unit("Water Resistance:: 50 meters / 165 feet") == ("50", "m")
+assert _VM40.number_and_unit("Water resistance: 50 mt. / 165 ft") == ("50", "m")
+# 3. a list of dimensions is not one size; a pack of bottles still is
+assert _VM40.number_and_unit("Case Size (L× W× H): 42.5 × 28.5 × 6.7 mm") == (None, None)
+assert _VM40.number_and_unit("6 x 75cl") == ("75", "cl")
+# 4. 'Sedna Gold / Black / Bracelet': Black is not the bracelet's colour
+assert "strap color" not in _R40.watch_facts_from_title("Speedmaster Moonwatch 3861 Sedna Gold / Black / Bracelet")
+assert _R40.watch_facts_from_title("Blue Dial Brown Leather Strap")["strap color"] == "Brown"
+# 5. a finish cell holds a finish
+for _bad in ("Silver-tone stainless steel", "Two-Tone stainless steel", "blue-plated stainless steel"):
+    assert _VM40.finish_problem("case finish", _bad), _bad
+for _ok in ("Brushed, Polished", "Gloss", "Brushed/Polished", "brushed and polished"):
+    assert not _VM40.finish_problem("case finish", _ok), _ok
+_cf = next(c for c in _w40["columns"] if _TFILE.normalize_text(c["attribute"]) == "case finish")
+_v40 = {}
+assert _AC40.accept_answer(_cf, _w40, {"value": "Silver-tone stainless steel", "quote":
+                           "Case / bezel material or finish: Silver-tone stainless steel"},
+                           "[1] Case / bezel material or finish: Silver-tone stainless steel", "llm-groq", _v40)
+assert not _v40
+# 6. 'splash waterproof' (3 bar) is not Water Proof = Yes
+_wp40 = next((c for c in _w40["columns"] if _TFILE.normalize_text(c["attribute"]) == "water proof"), None)
+if _wp40 is not None:
+    assert _AC40.why_yes_no_not_stated(_wp40, "Yes", "This means the watch is splash waterproof.")
+    assert not _AC40.why_yes_no_not_stated(_wp40, "Yes", "Waterproof: yes, for diving")
+# 7. an 11-digit barcode is a UPC-A that lost its leading 0
+_bt = next(c for c in _w40["columns"] if _TFILE.normalize_text(c["header"]) == "barcode type")
+_kv = _FR.fill_known_columns({"BARCODE": "91661148750", "ITEM_DESC": "GC MQ PRISM BLUDL 42MM SSBRC Z89003G7"}, _w40)
+assert _kv[_bt["index"]]["value"] == "UPC-A", _kv.get(_bt["index"])
+# 8. the evidence shows the part of a long line that holds the value
+_ev = _AC40.evidence_of("x" * 200 + " [FREDERIQUE CONSTANT 2025 new release]", "2025")
+assert "2025 new release" in _ev and _ev.startswith("…")
+assert _AC40.evidence_of("Year: 2025", "2025") == "Year: 2025"
+# 9. right answers the checks used to drop: 'black leather' (strap colour) and 'Swiss made' (origin)
+assert _AC40.colour_without_material("strap color", "black leather") == "black"
+assert _AC40.colour_without_material("dial color", "Crystal Glass") == "Crystal Glass"     # still rejected
+_sc40 = next(c for c in _w40["columns"] if _TFILE.normalize_text(c["attribute"]) == "strap color")
+_v40 = {}
+assert _AC40.accept_answer(_sc40, _w40, {"value": "black leather", "line": 9},
+                           "[9] Strap: strap black leather", "llm-groq", _v40) == ""
+assert _v40[_sc40["index"]]["value"] == "black"
+_v40 = {}
+assert _AC40.accept_answer(_co, _w40, {"value": "Swiss made", "line": 21},
+                           "[21] Origin: Swiss made", "llm-groq", _v40) == ""
+assert _v40[_co["index"]]["value"] == "Switzerland", _v40
+_my40 = next(c for c in _w40["columns"] if _TFILE.normalize_text(c["attribute"]) == "model year")
+_v40 = {}
+assert _AC40.accept_answer(_my40, _w40, {"value": "2026 Fall / Winter", "line": 4},
+                           "[4] Year: 2026 Fall / Winter", "llm-groq", _v40) == ""
+assert _v40[_my40["index"]]["value"] == "2026", _v40
+print("40-watch fixes ok")
 
 print("SMOKE PASSED")

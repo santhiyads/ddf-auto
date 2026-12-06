@@ -55,8 +55,8 @@ TEMPLATE_FIELD_SYNONYMS = {
     "model number": ["reference", "reference number", "ref", "model", "mpn", "model no"],
     "gender": ["for", "target group", "suitable for", "ideal for"],
     "country of origin": ["made in", "origin", "manufactured in", "countryoforigin", "country", "land",
-                          "herkunftsland", "pays"],
-    "size": ["volume", "capacity", "content", "net content", "size ml"],
+                          "herkunftsland", "pays", "country of manufacture"],
+    "size":["volume", "capacity", "content", "net content", "size ml"],
     "color": ["colour", "shade", "color family"],
     "fragrance type": ["concentration", "type", "fragrance concentration"],
     "fragrance family": ["olfactory family", "scent family", "scent type", "fragrance notes family"],
@@ -322,10 +322,13 @@ def origin_from_page(page, wine=False) -> tuple:
     belongs to one country). ('', '') when the page says nothing (never guessed from the brand)."""
     labels = [normalize_text(x) for x in ORIGIN_LABELS]
     for label, value in page["facts"]:
-        if normalize_text(label) in labels and 0 < len(value.split()) <= 4:
+        if normalize_text(label) in labels and 0 < len(value.split()) <= 4 \
+                and not is_shop_market_fact(label, value):          # 'Country: US' = the shop's market
             return ORIGIN_WORDS.get(normalize_text(value), value.strip().title()), f"{label}: {value}"[:160]
+    # a fact answered 'No' says the opposite: 'Swiss Made: No' (hollandwatchgroup) is not Swiss Made
     text = " ".join([page.get("title", ""), page.get("description", "")]
-                    + [f"{label} {value}" for label, value in page["facts"]])
+                    + [f"{label} {value}" for label, value in page["facts"]
+                       if normalize_text(value) not in ("no", "false", "none", "n", "0", "nein", "non")])
     m = re.search(r"\b(swiss|japanese|german|french|italian|danish)\s+made\b", text, re.I)
     if m:
         return ORIGIN_WORDS.get(m.group(1).lower(), ""), m.group(0)
@@ -379,6 +382,43 @@ MATERIAL_WORDS = {"leather", "silicone", "rubber", "stainless", "steel", "mesh",
 def names_a_material(text) -> bool:
     """True when the text names a material ('stainless steel', 'leather') - not a colour value."""
     return bool(set(re.findall(r"[a-z]+", str(text or "").lower())) & MATERIAL_WORDS)
+
+
+# A finish cell holds a finish: 'Silver-tone stainless steel' is a colour + material (2026-12-06)
+FINISH_CHECKED_COLUMNS = ("case finish", "strap finish", "bezel finish")
+FINISH_WORDS = {"polished", "brushed", "satin", "satined", "matte", "matt", "gloss", "glossy", "sandblasted",
+                "blasted", "bead", "hammered", "mirror", "pvd", "ip", "plated", "coated", "lacquered",
+                "textured", "engraved", "guilloche", "frosted", "microblasted", "dlc", "sunray", "vertical",
+                "circular", "grained", "smooth", "shiny"}
+# 'plated'/'coated' with a material ('blue-plated stainless steel') still name the colour + material
+FINISH_ONLY_WITH = {"plated", "coated", "pvd", "ip", "dlc"}
+
+
+def is_finish_value(text) -> bool:
+    """True when the text names a surface finish ('Brushed, Polished', 'Gloss') and not only a
+    colour + material ('Silver-tone stainless steel', 'blue-plated stainless steel')."""
+    words = set(re.findall(r"[a-z]+", str(text or "").lower()))
+    found = words & FINISH_WORDS
+    if not found:
+        return False
+    return not (found <= FINISH_ONLY_WITH and words & MATERIAL_WORDS)
+
+
+# 'Country: US' on some shops (hollandwatchgroup, auer) is the shop's market, not the origin
+# (2026-12-06): a bare 'country' label with a 2-letter code is never the country of origin
+MARKET_COUNTRY_LABELS = {"country", "land", "pays"}
+
+
+def is_shop_market_fact(label, value) -> bool:
+    """'Country: US' - a shop's market code, not where the product is made."""
+    folded = re.sub(r"[^a-z ]", "", str(label or "").lower()).strip()
+    return folded in MARKET_COUNTRY_LABELS and bool(re.fullmatch(r"\s*[A-Za-z]{2}\s*", str(value or "")))
+
+
+# 'Water Proof: Yes' needs a waterproof watch: a splash / shower / hand-wash rating is only
+# water RESISTANT ('This means the watch is splash waterproof.', 3 bar) (2026-12-06)
+WATER_PROOF_COLUMNS = ("water proof", "waterproof")
+SPLASH_WORDS = re.compile(r"\b(?:splash\w*|shower|wash(?:ing)? (?:your )?hands|rain\w*|resistan\w*)\b", re.I)
 
 
 def is_colour_value(text) -> bool:
@@ -488,7 +528,10 @@ def watch_facts_from_title(text) -> dict:
     'Dial Black' / 'Black Dial' -> dial color; 'Stainless Steel Band / Strap / Bracelet' -> strap
     material; a colour right before the band ('Brown Leather Strap') -> strap color - but never the
     colour that belongs to the dial ('Dial Black Stainless Steel Band': Black is the dial's)."""
-    t = " " + " ".join(re.sub(r"[^a-z0-9 ]", " ", str(text or "").lower()).split()) + " "
+    # '/', '|', ',' and dashes between words separate parts: in 'Sedna Gold / Black / Bracelet'
+    # Black is not the bracelet's colour ('_' stays as a boundary word)
+    t = re.sub(r"\s*[/|,;–—]\s*|\s+-\s+", " _ ", str(text or "").lower())
+    t = " " + " ".join(re.sub(r"[^a-z0-9_ ]", " ", t).split()) + " "
     colour = "|".join(re.escape(c) for c in colour_words())
     material = "|".join(re.escape(m) for m in WATCH_MATERIAL_WORDS)
     out = {}

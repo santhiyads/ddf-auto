@@ -15,7 +15,7 @@ from pathlib import Path
 
 from search_queries import item_shorthand
 import config
-from search_queries import brand_websites, item_description
+from search_queries import barcode_numbers, brand_websites, item_description
 import temporary_rules as rules
 from template_filling.page_facts import product_page_records
 from template_filling.template_file import encode_value, normalize_text, required_columns
@@ -83,7 +83,9 @@ def fill_known_columns(product, template, saved_record=None) -> dict:
             if code:
                 values[index] = make_value(market, code, "config", "auto")
         elif header == "barcode type":
-            label = rules.BARCODE_TYPE_BY_LENGTH.get(len(barcode)) if barcode.isdigit() else None
+            # Excel drops the leading 0 of a UPC-A: 91661148750 is 091661148750 (check digit verified)
+            full = barcode_numbers.search_barcode(barcode) if barcode.isdigit() else ""
+            label = rules.BARCODE_TYPE_BY_LENGTH.get(len(full)) if full else None
             code = encode_value(column, label) if label else ""
             if code:
                 values[index] = make_value(label, code, "input", "auto")
@@ -204,12 +206,14 @@ def fill_from_page_titles(product, template, records, values):
     columns = {normalize_text(c["attribute"]): c for c in columns_to_fill(template)
                if c["kind"] not in SKIPPED_COLUMN_KINDS}
     for page in records:
-        found = rules.watch_facts_from_title(f"{page.get('title', '')} | {page.get('description', '')[:200]}")
-        for name, value in found.items():
-            column = columns.get(name)
-            if column is not None and column["index"] not in values:
-                if fill_column_from_text(column, value, page.get("url", ""), "page", template, values, fact=True):
-                    values[column["index"]]["note"] = f"page title: {page.get('title', '')[:120]}"
+        # the title first, then the start of the page description - the note names the one used
+        for where, text in (("page title", page.get("title", "")),
+                            ("page description", page.get("description", "")[:200])):
+            for name, value in rules.watch_facts_from_title(text).items():
+                column = columns.get(name)
+                if column is not None and column["index"] not in values:
+                    if fill_column_from_text(column, value, page.get("url", ""), "page", template, values, fact=True):
+                        values[column["index"]]["note"] = f"{where}: {text[:160]}"
     _fill_metal_colour(product, template, records, values, columns)
 
 

@@ -16,8 +16,8 @@ import fuzzy
 import temporary_rules as rules
 from template_filling.template_file import allowed_labels, encode_value, normalize_text
 from template_filling.text_checks import is_latin_text, is_product_prose, is_shop_text, marketing_text
-from template_filling.value_matching import (colour_problem, column_synonyms, fill_column_from_text, is_body_word,
-                                             is_long_text_column, labels_named_in, make_value)
+from template_filling.value_matching import (colour_problem, column_synonyms, fill_column_from_text, finish_problem,
+                                             is_body_word, is_long_text_column, labels_named_in, make_value)
 
 NEGATION = re.compile(r"\b(?:no|not|non|without|none|n/a)\b|\bnon-", re.I)
 LABEL_LINE = re.compile(r"^\s*([A-Za-z][A-Za-z /&()\-]{1,40}?)\s*:\s*\S")
@@ -26,6 +26,19 @@ LABEL_LINE = re.compile(r"^\s*([A-Za-z][A-Za-z /&()\-]{1,40}?)\s*:\s*\S")
 def numbered_source_lines(sources) -> dict:
     """{line number: text} of a numbered source text ('[7] Alcohol: 13.5%')."""
     return {int(m.group(1)): m.group(2) for m in re.finditer(r"^\[(\d+)\] (.*)$", sources or "", re.M)}
+
+
+def evidence_of(quote, value, limit=120) -> str:
+    """The quote as the cell's evidence: its start, or - when the value comes later in a long line -
+    the part around the value ('… [Frederique Constant 2025 new release]'), so the proof is visible."""
+    quote = str(quote or "")
+    if len(quote) <= limit:
+        return quote
+    at = quote.lower().find(str(value or "").lower()[:40]) if value else -1
+    if at < 0 or at + len(str(value)) <= limit:
+        return quote[:limit]
+    start = max(0, at - limit // 3)
+    return "… " + quote[start:start + limit]
 
 
 def is_in_sources(quote, sources) -> bool:
@@ -51,7 +64,9 @@ def why_yes_no_not_stated(column, label, heard) -> str:
     name = normalize_text(column["attribute"])
     heard_folded = normalize_text(heard)
     feature = [w for w in name.split() if len(w) > 2 and w not in ("display", "type")]
-    if name == "water proof":
+    if name in rules.WATER_PROOF_COLUMNS:
+        if label == "Yes" and rules.SPLASH_WORDS.search(heard):
+            return "a splash / shower / water-resistant rating is not waterproof"
         named = bool(re.search(r"\bwater ?-?proof\b", heard, re.I))
     else:
         tokens = re.findall(r"[a-z]+", heard_folded)
@@ -149,6 +164,8 @@ def _accept_marketing(column, value, quote, sources, method, values) -> str:
 
 def _accept_country(column, template, value, quote, method, values) -> str:
     label, code = rules.country_label_and_code(column, value)
+    if not code:                                   # 'Swiss made' -> Switzerland
+        label, code = rules.country_label_and_code(column, rules.country_in_text(value, column))
     if not code:
         return f"'{value}' is not a country in the sheet"
     # the quote must state this country ('Country: France', 'French', 'Pauillac'), not just a place
@@ -159,7 +176,7 @@ def _accept_country(column, template, value, quote, method, values) -> str:
     # the product was made. A wine's region / appellation line is the origin itself.
     if not rules.ORIGIN_WORDING.search(quote) and normalize_text(template.get("name", "")) != "wine":
         return f"the quote names '{label}' but not as the origin (no 'made in' / 'origin')"
-    values[column["index"]] = make_value(label, code, "sources", method, note=quote[:120])
+    values[column["index"]] = make_value(label, code, "sources", method, note=evidence_of(quote, value))
     return ""
 
 
@@ -179,7 +196,7 @@ def _accept_code(column, template, name, value, quote, method, values) -> str:
         if why:
             return why
         values[column["index"]] = make_value(labels[0], encode_value(column, labels[0]), "sources", method,
-                                             note=quote[:120])
+                                             note=evidence_of(quote, value))
         return ""
     for label in labels:
         if name == "gender":
@@ -197,7 +214,7 @@ def _accept_code(column, template, name, value, quote, method, values) -> str:
     code = encode_value(column, ", ".join(labels)) if many else encode_value(column, labels[0])
     if not code:
         return f"'{value}' is not an allowed value"
-    values[column["index"]] = make_value(", ".join(labels), code, "sources", method, note=quote[:120])
+    values[column["index"]] = make_value(", ".join(labels), code, "sources", method, note=evidence_of(quote, value))
     return ""
 
 
@@ -222,16 +239,31 @@ def _accept_number(column, template, value, quote, method, values) -> str:
     if not fill_column_from_text(column, text, "sources", method, template, filled):
         return f"'{value}' has no number with an allowed unit"
     for index, cell in filled.items():
-        cell["note"] = quote[:120]
+        cell["note"] = evidence_of(quote, value)
         values[index] = cell
     return ""
 
 
+def colour_without_material(name, value) -> str:
+    """A colour column's answer that also names the material ('black leather', 'silver stainless
+    steel') -> the colour words only ('black'); other answers unchanged. The quote check still runs."""
+    if name not in rules.COLOUR_CHECKED_COLUMNS or not rules.names_a_material(value):
+        return value
+    words = [w for w in re.split(r"\s+", str(value).strip()) if not rules.names_a_material(w)]
+    colour = " ".join(words).strip(" ,-/")
+    return colour if colour and rules.is_colour_value(colour) else value
+
+
 def _accept_text(column, name, value, quote, method, values) -> str:
+    value = colour_without_material(name, value)          # 'black leather' -> 'black' (strap colour)
     if colour_problem(name, value):
         return colour_problem(name, value)
+    if finish_problem(name, value):
+        return finish_problem(name, value)
     if "year" in name.split() and re.search(r"\d{4}\s*(?:-|–|to)\s*(?:\d{2,4}|now|present|today)\b", value, re.I):
         return "a range of years ('2010-Now') is not one model year"
+    if "year" in name.split() and len(re.findall(r"\b(?:19|20)\d{2}\b", value)) == 1:
+        value = re.search(r"\b(?:19|20)\d{2}\b", value).group(0)          # '2026 Fall / Winter' -> '2026'
     said, heard = rules.us_spelling(value), rules.us_spelling(quote)          # 'Grey' is stated by 'Gray'
     if fuzzy.fold(said) not in fuzzy.fold(heard) and fuzzy.word_share(said.split(), heard) < 0.6:
         return "value is not in its quote"
@@ -243,5 +275,5 @@ def _accept_text(column, name, value, quote, method, values) -> str:
     if long_text and name != "ingredients" and not is_product_prose(value):
         return "not a sentence about the product"
     values[column["index"]] = make_value(value[:1500 if long_text else 200], source="sources", method=method,
-                                         note=quote[:120])
+                                         note=evidence_of(quote, value))
     return ""
