@@ -1753,4 +1753,31 @@ assert list(_ssum["OVERALL"]) == ["IMAGE TO CHECK", "IMAGE ONLY"], list(_ssum["O
 assert list(_ssum["TEMPLATE_STATUS"]) == ["NOT FILLED", "NO TEMPLATE"], list(_ssum["TEMPLATE_STATUS"])
 print("review fixes ok")
 
+# ---- search again in rounds with NEW queries while compulsory cells stay empty (2026-12-06)
+_GS5 = _il.reload(_GS)
+_r1, _r2, _r3 = _GS5.gap_queries(_gp, _gcols, 1), _GS5.gap_queries(_gp, _gcols, 2), _GS5.gap_queries(_gp, _gcols, 3)
+assert _r1 and _r2 and _r3 and not (set(_r1) & set(_r2)) and not (set(_r2) & set(_r3)), (_r1, _r2, _r3)
+assert _gp["BARCODE"] in _r2 and "specifications" in _r3[0] and _GS5.gap_queries(_gp, _gcols, 4) == []
+_asked = []
+def _round_results(q, cache=None):                 # round 1 finds a page without facts, round 2 the spec page
+    _asked.append(list(q))
+    url = ("https://shop1.example/t1504103639100" if len(_asked) == 1
+           else "https://www.tissotwatches.com/en-in/t1504103639100.html")
+    return [{"url": url, "title": "PR 100 T1504103639100", "snippet": "", "engine": "api"}]
+_API5 = _il.import_module("search_engines.api_search")
+_API5.web_search_many = _round_results
+_PIM.fetch_page = lambda url, cache: (_ghtml if "tissotwatches" in url else
+                                      "<html><head><title>Tissot T1504103639100</title></head><body>T1504103639100</body></html>")
+_c5 = _CacheT(tmp / "gap5.sqlite")
+_gr7 = _FPR.fill_product_template(_gp, _c5, [], {"LINKS": []})
+_rec7 = {"PROCESSING_STATUS": "DONE", "LINKS": []}
+_gr8 = _GS5.fill_gaps_by_search(_gp, None, _rec7, _gr7, [], cache=_c5)
+assert len(_asked) >= 2 and _asked[0] != _asked[1], _asked           # searched again, new queries
+assert len(_gr8["missing"]) < len(_gr7["missing"])
+assert any("tissotwatches" in pg["url"] for pg in _c5.get_info(_gp["_KEY"])["pages"])
+_PIM.fetch_page = _gsaved
+_API5.web_search = _API5.web_search_many = lambda q, cache=None: []
+_c5.db.close()
+print("search rounds ok", len(_asked), "rounds", len(_gr7["missing"]), "->", len(_gr8["missing"]))
+
 print("SMOKE PASSED")

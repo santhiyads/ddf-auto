@@ -356,8 +356,11 @@ INFO_BRAND_SITE_BONUS = 2        # score bonus of the brand's own page (brand si
 # template is filled again. Nothing is guessed: model answers still need a quoted page line.
 GAP_SEARCH = True
 GAP_SEARCH_TEMPLATES = ("Watches",)     # one template at a time (watches first)
-GAP_SEARCH_MAX_QUERIES = 2
-GAP_SEARCH_PAGES = 5                    # new pages opened (plain HTTP) per product
+GAP_SEARCH_MAX_QUERIES = 2             # queries per round (the API runs them in one request)
+GAP_SEARCH_ROUNDS = 3                   # search again with NEW queries while compulsory cells stay empty
+                                        # (api engine; round 1 brand site, 2 empty columns + barcode,
+                                        # 3 specifications). Each round = one API request (~1,500 tokens)
+GAP_SEARCH_PAGES = 5                    # new pages opened (plain HTTP) per round
 GAP_SEARCH_ENGINE = "api"              # "api": web-search API (no browser, no robot checks; also when a product has
                                         # too few information pages); "browser": the run's Ecosia / Google
 # ---- Web-search API (search_engines/api_search.py): Groq's browser_search tool, the Groq keys of .env.
