@@ -1,23 +1,20 @@
-"""Search again for what the template still misses: after rules + models, a product whose compulsory
-columns are still empty gets at most GAP_SEARCH_MAX_QUERIES more searches (Ecosia, Google when
-Ecosia is blocked), written from the template:
+"""Search again for what the template still misses: a product whose compulsory columns are still empty
+after rules + models (or that has fewer information pages than wanted) gets ONE more search request.
 
-    1. the brand's own site (the first trusted source): '<code> site:<brand site>', or
-       '<brand> <code> official site specifications' when the site is not known
-    2. '"<code>" <brand> <names of the empty columns>'  ('dial finish country of origin watch case')
+GAP_SEARCH_ENGINE = "api" (default): the web-search API (search_engines/api_search.py, Groq
+browser_search, no browser, no robot checks) runs both searches in one request:
+    1. the brand's own site: '<code> site:<brand site>', or '<brand> <code> official site'
+    2. '<brand> <code>'
+GAP_SEARCH_ENGINE = "browser": the run's Ecosia / Google session, query 2 then adds the names of the
+empty columns ('dial finish country of origin ...').
 
-Up to GAP_SEARCH_PAGES new result pages that show our model code / barcode (brand site first) are
-opened with plain HTTP, pass the same identity gate as every page (info_pages.checked_page ->
-page_facts.why_page_is_not_this_product) and join the product's information pages. Then the
-template is filled again - with the same rules and the same quote check for model answers: nothing
-is guessed, a value still needs a page line that states it.
+Up to GAP_SEARCH_PAGES result pages that show our model code / barcode (brand site first) are fetched
+with plain HTTP and pass the same identity gate as every page (info_pages.checked_page ->
+page_facts.why_page_is_not_this_product). The template is filled again with them - same rules, same
+quote check for model answers - and the pages are saved only when the fill is not worse.
 
     fill_gaps_by_search(p, app, rec, result, providers)   during the image run (main.py)
-    python src\\collect_info.py --search ...                for products searched earlier
-
-GAP_SEARCH_ENGINE = "api" (default): the searches go to a web-search API (search_engines/api_search.py,
-no browser, no robot checks); it also runs when a product has fewer information pages than wanted
-(an empty product info record). "browser": the run's Ecosia / Google session."""
+    python src\\collect_info.py --search ...                for products searched earlier"""
 import logging
 import re
 
@@ -139,11 +136,15 @@ def fill_gaps_by_search(p, app, rec, result, providers, cache=None):
         log.info("  template search: no new information page")
         return result
     # best pages first (brand page, most template facts), at most the template's number
-    info["pages"] = info_pages._best_pages_one_per_site(info["pages"], max(info_pages.pages_wanted(p), len(info["pages"])))
+    info["pages"] = info_pages._best_pages_one_per_site(info["pages"], info_pages.pages_wanted(p))
     info.setdefault("notes", []).append(f"template search ({config.GAP_SEARCH_ENGINE}): {added} page(s) added")
-    cache.put_info(p["_KEY"], info)
     from template_filling.fill_product import fill_product_template
-    again = fill_product_template(p, cache, providers, rec)
+    again = fill_product_template(p, cache, providers, rec, info=info)     # try the pages before saving them
     before, after = len(result.get("missing", [])), len(again.get("missing", []))
+    if after > before:
+        log.info("  template search: %d page(s) found but the fill was worse (compulsory empty %d -> %d) - "
+                 "pages not kept", added, before, after)
+        return result
+    cache.put_info(p["_KEY"], info)
     log.info("  template search: %d page(s) added -> compulsory empty %d -> %d", added, before, after)
-    return again if after <= before else result
+    return again

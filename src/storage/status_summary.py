@@ -93,10 +93,11 @@ def write_status_summary(df, cache, review_path=None, path=None):
         else:
             filled, total, empty = t["filled"], t["total"], ", ".join(t["empty"])
             tstate = "FILLED" if filled == total else "NOT FILLED (compulsory empty)"
-        image_ok = img["IMAGE_STATUS"].startswith("FOUND")
+        image_ok = img["IMAGE_STATUS"] == "FOUND"                 # proven photo (VERIFIED / LIKELY_MATCH)
+        to_check = img["IMAGE_STATUS"].startswith("FOUND - CHECK")   # photo in images/review: a person checks
         template_ok = tstate == "FILLED"
-        overall = ("BOTH DONE" if image_ok and template_ok else "IMAGE ONLY" if image_ok else
-                   "TEMPLATE ONLY" if template_ok else "NEITHER")
+        overall = ("BOTH DONE" if image_ok and template_ok else "IMAGE TO CHECK" if to_check else
+                   "IMAGE ONLY" if image_ok else "TEMPLATE ONLY" if template_ok else "NEITHER")
         info = infos.get(row["_KEY"]) or {}
         rows.append({"PRODUCT_ID": row.get("ITEM", ""), "BARCODE": row.get("BARCODE", ""),
                      "ITEM_DESC": row.get("ITEM_DESC", ""), "TEMPLATE": row.get("DDF_TEMPLATE", ""),
@@ -115,6 +116,8 @@ def write_status_summary(df, cache, review_path=None, path=None):
     totals = pd.DataFrame([
         ("products", len(all_), ""),
         ("image found (HD photo saved)", int(found.sum()), f"{100 * found.sum() / n:.0f}%"),
+        ("  of which photo to check (images/review)", int((all_["OVERALL"] == "IMAGE TO CHECK").sum()), ""),
+        ("no template for the product", int((all_["TEMPLATE_STATUS"] == "NO TEMPLATE").sum()), ""),
         ("image link only (no HD photo)", int((all_["IMAGE_STATUS"] == "LINK ONLY (no HD photo)").sum()), ""),
         ("image not found", int((~found).sum()), f"{100 * (~found).sum() / n:.0f}%"),
         ("template: every compulsory cell filled", int(tfill.sum()), f"{100 * tfill.sum() / n:.0f}%"),

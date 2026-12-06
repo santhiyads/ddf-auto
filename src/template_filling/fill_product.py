@@ -32,12 +32,14 @@ def saved_pages_of_product(saved_record, cache) -> list:
     return pages[:config.TEMPLATE_MAX_PAGES]
 
 
-def fill_product_template(product, cache, providers=("local", "groq"), saved_record=None) -> dict:
+def fill_product_template(product, cache, providers=("local", "groq"), saved_record=None, info=None) -> dict:
     """Fill one product's template row: rules, then the models for what is still empty.
+    info: an information record to use instead of the cached one (template search tries new pages
+    before saving them).
     Returns {'values', 'missing', 'notes', 'product', 'template', 'pages', 'rules_filled', 'seconds'}."""
     saved_record = saved_record if saved_record is not None else (cache.get_product(product["_KEY"]) or {})
     template = read_template(product["DDF_TEMPLATE"])
-    info = cache.get_info(product["_KEY"])
+    info = info if info is not None else cache.get_info(product["_KEY"])
     # the clean information record (best 3 pages, already checked) when collected ...
     pages = list(info["pages"]) if info and info.get("pages") else []
     have = {page["url"] for page in pages}
@@ -88,6 +90,7 @@ def fill_all_templates(input_path=None, template=None, item=None, limit=None, ll
     prefilled = prefilled or {}
     products = read_products(input_path or str(config.INPUT_FILE))
     ddf_classify.annotate(products)
+    every_product = products[products["_VALID"] & ~products["_DUP"]]     # status sheet: all of them
     products = products[products["_VALID"] & ~products["_DUP"] & (products["DDF_TEMPLATE"] != "")]
     if template:
         products = products[products["DDF_TEMPLATE"].str.lower() == template.lower()]
@@ -116,7 +119,7 @@ def fill_all_templates(input_path=None, template=None, item=None, limit=None, ll
         log.info("review written: %s", review)
         try:                                   # image + template status per product (one file)
             from storage.status_summary import write_status_summary
-            write_status_summary(products, cache, review)
+            write_status_summary(every_product, cache, review)
         except Exception as e:                 # never lose the templates because of the summary
             log.warning("status summary not written: %s", e)
     else:

@@ -51,12 +51,12 @@ def web_search_many(queries, cache=None) -> list:
     body = {"model": config.API_SEARCH_MODEL, "messages": [{"role": "user", "content": prompt}],
             "tools": [{"type": "browser_search"}], "temperature": 0,
             "max_completion_tokens": 400 + 300 * len(queries), "reasoning_effort": "low"}
+    calls += 1                                   # one per product request (key retries not counted)
     for _ in range(len(mp.groq_keys()) + 2):
         key = next((k for k in mp.groq_keys() if k not in mp.dead_groq_keys), "")
         if not key:
             log.warning("  [api] no Groq key left today - web search skipped")
             return []
-        calls += 1
         try:
             r = requests.post(mp.GROQ_URL, json=body, headers={"Authorization": f"Bearer {key}"},
                               timeout=config.API_SEARCH_TIMEOUT)
@@ -76,10 +76,14 @@ def web_search_many(queries, cache=None) -> list:
         if r.status_code != 200:
             log.info("  [api] search answered HTTP %s: %s", r.status_code, r.text[:120])
             return []
-        msg = r.json()["choices"][0]["message"]
+        try:
+            msg = r.json()["choices"][0]["message"]
+        except (ValueError, KeyError, IndexError, TypeError):
+            log.info("  [api] search: unexpected answer (%s) - no results", r.text[:120])
+            return []
         out, seen = [], set()
         for tool in msg.get("executed_tools") or []:
-            for x in ((tool.get("search_results") or {}).get("results") or []):
+            for x in (((tool or {}).get("search_results") or {}).get("results") or []):
                 url = (x.get("url") or "").strip()
                 if not url.startswith("http") or url in seen:
                     continue
