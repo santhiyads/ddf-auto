@@ -530,6 +530,21 @@ Module map (Stage 1 rewrite, same behaviour; old names in brackets):
   - **routing** (`model_providers.may_answer`): the local model gets choice lists (≤ `TEMPLATE_LLM_MAX_CHOICES` labels), numbers and short facts; long free text (`TEMPLATE_LLM_GROQ_ONLY`: marketing, tasting notes) goes to Groq only;
   - **examples:** correct answers (page facts found by the rules, and checked model answers) are kept per template (`tplex|<template>` in `llm_checks`, `learn_examples`), and up to 4 are shown in the prompt for the same fields;
   - `--local-model qwen2.5:3b` picks the Ollama model for one run (`TEMPLATE_LLM_LOCAL_MODEL` in config). A text model fits this job better than the vision model.
+- **One approach per model** (`config.LLM_PROFILES`, `template_filling/llm_profiles.py`, added 2026-12-06):
+
+  | Setting | local (Ollama) | groq | gemini |
+  |---|---|---|---|
+  | `fields_per_call` | 4 (batches) | 0 = all in one call | 0 |
+  | `source_chars` | 2,500 | 9,000 (a ceiling) | 9,000 |
+  | `facts_per_page` | 10 | 40 | 40 |
+  | `only_field_lines` | yes: description sentences only when they name an asked field | no | no |
+  | `examples` | 2 | 4 | 4 |
+  | `max_answer_tokens` / `num_ctx` | 400 / 4,096 | 4,000 / - | 4,000 / - |
+  | `system_prompt` | `data/llm_prompts/ollama_system.txt` | `groq_system.txt` | `gemini_system.txt` |
+
+  `source_text` also drops shop sentences (`temporary_rules.SHOP_SENTENCE`: 'Processing time ...', 'Buy ... EMI option'), a sentence already sent, and a cut-off last piece ('Easy Ret...'); text is cut at a sentence end or word (`text_checks.cut_text`), never mid-word. Only the lines actually sent are translated. `examples_for` never shows an example from the product's own sources or with its code/barcode.
+  Answer checks: '12.5 Percent' = 12.5 %, a unit in the label's brackets counts ('Water Resistance (M): 100' = 100 m), British = US spelling ('sulphites' states Sulfites, `temporary_rules.SPELLING_VARIANTS`), a year range ('2010-Now') is not a model year, and an answer without the `{"fields": ...}` wrapper is still read (`answer_fields`).
+  Measured on 8 archived watches with Groq (2026-12-06): 1,345 -> 1,291 tokens in per call, 176 -> 191 values filled (compulsory 137 = 137), none lost. qwen2.5:3b in batches: ~440 tokens and ~20 s per call, but its 5 answers were guesses the quote check rejected (model choice: milestone M5).
 - `write_files`: `write_template` copies the template (the original is never changed) with one row per product from row 4. `write_review` writes `output/template_review.xlsx` (Coverage + Values).
 - Pages are cached gzip-compressed (`storage.cache put_page/get_page`, `PAGE_CACHE_GZIP`); `tools/compress_page_cache.py` converts older `.html` files.
 - Measured: on 57 archived watches, rules alone fill 75 % of the Watches template's compulsory cells. On the 15-product pilot (wine, perfume, chocolate, dates), rules plus Groq fill 82–92 %.
@@ -694,7 +709,8 @@ output\images\review\<BARCODE>\...                  <- REVIEW_REQUIRED (check by
 | `products` | One JSON result record per product key (resume state, includes `LINKS`) |
 | `image_hashes`, `image_hash_users` | SHA-256 → products using that image |
 | `url_checks` | Ollama URL verdict per (product, URL) |
-| `cache\product_pages\` | Raw product-page HTML (SHA-1 of URL) |
+| `cache\product_pages\` | Raw product-page HTML (SHA-1 of URL); `index.csv` = file name -> URL |
+| `cache\product_info\<KEY>.json` | The product's checked information pages (facts, description, title) - the readable main store; sqlite `product_info` is the index. `<KEY>.sources.txt` = the numbered lines last sent to each model, with the page of every line. `tools\show_sources.py <BARCODE>` prints both |
 | `cache\ecosia_html\` | Raw Ecosia result pages |
 | `cache\ecosia\`, `cache\google\` | Search results as readable JSON |
 | `cache\sitemaps\` | Brand sitemaps |

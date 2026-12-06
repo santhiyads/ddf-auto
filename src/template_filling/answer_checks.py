@@ -201,6 +201,13 @@ def _accept_code(column, template, name, value, quote, method, values) -> str:
     return ""
 
 
+def unit_in_label(quote) -> str:
+    """The unit a page label gives in brackets before the value: 'Water Resistance (M): 100' -> 'm',
+    'Case Size (mm): 40' -> 'mm'; '' when none."""
+    m = re.match(r"\s*[^:]{0,60}\((mm|cm|m|ml|cl|l|g|kg|oz|in|inch|atm|bar|ft)\)\s*:", str(quote or ""), re.I)
+    return m.group(1).lower() if m else ""
+
+
 def _accept_number(column, template, value, quote, method, values) -> str:
     # the number itself must be in the quoted line (13.5 / 13,5), not only somewhere in the answer
     number = re.search(r"\d+(?:[.,]\d+)?", value)
@@ -210,6 +217,8 @@ def _accept_number(column, template, value, quote, method, values) -> str:
         return f"the number '{value}' is not in its quote"
     filled = {}
     text = value if re.search(r"[a-zA-Z\"]", value) else f"{value} {quote}"
+    if not re.search(r"[a-zA-Z\"]", value) and unit_in_label(quote):
+        text = f"{value} {unit_in_label(quote)}"            # 'Water Resistance (M): 100' -> '100 M'
     if not fill_column_from_text(column, text, "sources", method, template, filled):
         return f"'{value}' has no number with an allowed unit"
     for index, cell in filled.items():
@@ -219,7 +228,10 @@ def _accept_number(column, template, value, quote, method, values) -> str:
 
 
 def _accept_text(column, name, value, quote, method, values) -> str:
-    if fuzzy.fold(value) not in fuzzy.fold(quote) and fuzzy.word_share(value.split(), quote) < 0.6:
+    if "year" in name.split() and re.search(r"\d{4}\s*(?:-|–|to)\s*(?:\d{2,4}|now|present|today)\b", value, re.I):
+        return "a range of years ('2010-Now') is not one model year"
+    said, heard = rules.us_spelling(value), rules.us_spelling(quote)          # 'Grey' is stated by 'Gray'
+    if fuzzy.fold(said) not in fuzzy.fold(heard) and fuzzy.word_share(said.split(), heard) < 0.6:
         return "value is not in its quote"
     if is_shop_text(value):
         return "the text is about the shop, not the product"

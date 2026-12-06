@@ -22,7 +22,7 @@ from template_filling.template_file import normalize_text
 
 log = logging.getLogger(__name__)
 
-SYSTEM_TEXT = "You extract catalogue data and answer in JSON only."
+# system prompts: data/llm_prompts/<provider>_system.txt (template_filling/llm_profiles.py)
 GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
 GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 
@@ -40,6 +40,9 @@ dead_gemini_keys = {}
 
 def model_name(provider) -> str:
     """The model a provider uses ('local' -> the Ollama model)."""
+    from template_filling.llm_profiles import profile
+    if provider in config.LLM_PROFILES and profile(provider).get("model"):
+        return profile(provider)["model"]
     return {"local": config.TEMPLATE_LLM_LOCAL_MODEL or config.OLLAMA_MODEL,
             "groq": config.GROQ_MODEL, "gemini": config.GEMINI_MODEL}.get(provider, provider)
 
@@ -60,12 +63,15 @@ def ask_local(prompt, columns):
                                            "required": ["value", "line"]}
     schema = {"type": "object", "properties": {"fields": {"type": "object", "properties": properties,
                                                           "required": list(properties)}}, "required": ["fields"]}
+    from template_filling.llm_profiles import profile, system_prompt
+    settings = profile("local")
     payload = {"model": model_name("local"), "stream": False, "format": schema,
                "keep_alive": config.OLLAMA_KEEP_ALIVE,
-               "options": {"temperature": 0, "num_ctx": config.TEMPLATE_LLM_LOCAL_CTX, "num_predict": 600},
-               "messages": [{"role": "user", "content": prompt}]}
-    r = requests.post(f"{config.OLLAMA_URL.rstrip('/')}/api/chat", json=payload,
-                      timeout=config.TEMPLATE_LLM_LOCAL_TIMEOUT)
+               "options": {"temperature": settings["temperature"], "num_ctx": settings["num_ctx"],
+                           "num_predict": settings["max_answer_tokens"]},
+               "messages": [{"role": "system", "content": system_prompt("local")},
+                            {"role": "user", "content": prompt}]}
+    r = requests.post(f"{config.OLLAMA_URL.rstrip('/')}/api/chat", json=payload, timeout=settings["timeout"])
     r.raise_for_status()
     data = r.json()
     last_usage = {"in": data.get("prompt_eval_count", ""), "out": data.get("eval_count", "")}
@@ -125,12 +131,14 @@ def ask_groq(prompt, columns):
     budget = config.GROQ_MAX_CALLS_PER_RUN * max(1, len(groq_keys()))
     if groq_calls >= budget:
         raise RuntimeError(f"Groq budget reached ({groq_calls} calls this run, GROQ_MAX_CALLS_PER_RUN per key)")
-    body = {"model": config.GROQ_MODEL, "temperature": 0,
-            "max_completion_tokens": config.GROQ_MAX_COMPLETION_TOKENS,
+    from template_filling.llm_profiles import profile, system_prompt
+    settings = profile("groq")
+    body = {"model": model_name("groq"), "temperature": settings["temperature"],
+            "max_completion_tokens": settings["max_answer_tokens"],
             "response_format": {"type": "json_object"},
-            "messages": [{"role": "system", "content": SYSTEM_TEXT}, {"role": "user", "content": prompt}]}
-    if str(config.GROQ_MODEL).startswith("openai/gpt-oss"):
-        body["reasoning_effort"] = config.GROQ_REASONING
+            "messages": [{"role": "system", "content": system_prompt("groq")}, {"role": "user", "content": prompt}]}
+    if str(model_name("groq")).startswith("openai/gpt-oss") and settings.get("reasoning"):
+        body["reasoning_effort"] = settings["reasoning"]
     waits = 0
     while True:
         key = _working_groq_key()
@@ -141,7 +149,7 @@ def ask_groq(prompt, columns):
             raise RuntimeError(groq_stopped_why)
         groq_calls += 1
         calls_per_groq_key[key] = calls_per_groq_key.get(key, 0) + 1
-        r = requests.post(GROQ_URL, json=body, headers={"Authorization": f"Bearer {key}"}, timeout=config.GROQ_TIMEOUT)
+        r = requests.post(GROQ_URL, json=body, headers={"Authorization": f"Bearer {key}"}, timeout=settings["timeout"])
         if r.status_code == 429:
             message = ""
             try:
@@ -189,10 +197,12 @@ def ask_gemini(prompt, columns):
         raise RuntimeError(f"Gemini budget reached ({gemini_calls} calls this run, GEMINI_MAX_CALLS_PER_RUN per key)")
     models = [config.GEMINI_MODEL] + [m for m in config.GEMINI_MODELS_BACKUP if m != config.GEMINI_MODEL]
     model = models[0]
-    body = {"systemInstruction": {"parts": [{"text": SYSTEM_TEXT}]},
+    from template_filling.llm_profiles import profile, system_prompt
+    settings = profile("gemini")
+    body = {"systemInstruction": {"parts": [{"text": system_prompt("gemini")}]},
             "contents": [{"role": "user", "parts": [{"text": prompt}]}],
-            "generationConfig": {"temperature": 0, "responseMimeType": "application/json",
-                                 "maxOutputTokens": config.GEMINI_MAX_OUTPUT_TOKENS}}
+            "generationConfig": {"temperature": settings["temperature"], "responseMimeType": "application/json",
+                                 "maxOutputTokens": settings["max_answer_tokens"]}}
     waits = 0
     while True:
         key = next((k for k in keys if k not in dead_gemini_keys), "")
@@ -201,7 +211,7 @@ def ask_gemini(prompt, columns):
         gemini_calls += 1
         try:
             r = requests.post(GEMINI_URL.format(model=model), json=body, headers={"x-goog-api-key": key},
-                              timeout=config.GEMINI_TIMEOUT)
+                              timeout=settings["timeout"])
         except requests.RequestException as e:
             r = None
             why = f"no answer ({type(e).__name__})"

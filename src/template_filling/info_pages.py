@@ -23,7 +23,7 @@ import config
 import temporary_rules as rules
 from template_filling.page_facts import read_page_facts, why_page_is_not_this_product
 from template_filling.template_file import normalize_text, read_template, required_columns
-from template_filling.text_checks import marketing_text
+from template_filling.text_checks import cut_text, marketing_text
 from template_filling.value_matching import SKIPPED_COLUMN_KINDS, fact_for_column
 
 log = logging.getLogger(__name__)
@@ -140,7 +140,7 @@ def checked_page(product, template, url, html):
     site = urlparse(url).netloc.lower().removeprefix("www.")
     return {"url": url, "site": site, "identity": identity, "info_score": score,
             "title": page["title"][:200], "facts": page["facts"][:80],
-            "description": marketing_text(page["description"]) or page["description"][:1500],
+            "description": marketing_text(page["description"]) or cut_text(page["description"], 1500),
             "gtins": evidence.get("page_gtins", [])}, ""
 
 

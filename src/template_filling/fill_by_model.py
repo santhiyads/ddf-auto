@@ -23,13 +23,14 @@ from urllib.parse import urlparse
 import config
 import fuzzy
 import temporary_rules as rules
-from template_filling import model_providers, prompt_files, prompt_log, translate_sources
+from template_filling import llm_profiles, model_providers, prompt_files, prompt_log, translate_sources
 from template_filling.answer_checks import accept_answer, is_not_a_finish, numbered_source_lines
 from template_filling.page_facts import (read_page_facts_cached, why_page_is_not_this_product,
                                          why_record_is_not_this_product)
 from template_filling.template_file import allowed_labels, normalize_text, required_columns
-from template_filling.text_checks import is_shop_text, marketing_text
-from template_filling.value_matching import SKIPPED_COLUMN_KINDS, column_synonyms, columns_to_fill
+from template_filling.text_checks import cut_text, is_shop_sentence, is_shop_text, marketing_text
+from template_filling.value_matching import (SKIPPED_COLUMN_KINDS, column_synonyms, columns_to_fill,
+                                             is_long_text_column)
 
 log = logging.getLogger(__name__)
 
@@ -108,13 +109,46 @@ def _wanted_words(columns) -> set:
     return words
 
 
-def source_text(product, pages, limit, columns=(), cache=None, max_facts=None, translate=None) -> str:
+def mentions_a_field(sentence, wanted) -> bool:
+    """A description sentence that names one of the asked fields' words ('dial', 'origin', 'strap' ...)."""
+    words = set(normalize_text(sentence).split())
+    return any(w in words or (len(w) > 4 and any(x.startswith(w) for x in words)) for w in wanted)
+
+
+SAVED_DESCRIPTION_CHARS = 1500     # info records before 2026-12-06 cut the description here, mid-word
+
+
+def description_lines(description, sent_before, only_wanted=None) -> list:
+    """The description one sentence per line (so an answer can point at it), without: sentences about
+    buying (shop text), a sentence already sent (also inside a longer line), a cut-off last piece
+    ('Easy Ret...', 'Its chron'), and - with only_wanted (small model) - sentences naming no asked field."""
+    sentences = [x.strip() for x in re.split(r"(?<=[.!?])\s+", description) if len(x.strip()) > 3]
+    if sentences and (sentences[-1].endswith(("...", "…")) or (
+            len(description) >= SAVED_DESCRIPTION_CHARS and not re.search(r"[.!?)\"'”]$", sentences[-1]))):
+        sentences = sentences[:-1]
+    sent = " | ".join(sent_before).lower()
+    out = []
+    for sentence in sentences:
+        if is_shop_sentence(sentence) or (len(sentence) >= 20 and sentence.lower().rstrip(".") in sent):
+            continue
+        if only_wanted and not mentions_a_field(sentence, only_wanted):
+            continue
+        out.append(sentence)
+        sent += " | " + sentence.lower()
+    return out
+
+
+def source_text(product, pages, limit, columns=(), cache=None, max_facts=None, translate=None,
+                only_field_lines=False) -> str:
     """The text the model reads - kept small for free API limits: per page that is THIS product only
     the facts whose label is about an empty column, a short description (long only when the
     marketing text is wanted), the title, and the site name (not the whole URL). Lines repeated on
     several pages are given once. Every line is numbered ('[7] Alcohol: 13.5%') so an answer can
-    point at the line that states it. translate = the model call that translates non-English lines."""
+    point at the line that states it. translate = the model call that translates non-English lines.
+    only_field_lines (small local model): description sentences only when they name an asked field,
+    unless a long text (marketing, tasting notes, ingredients) is asked."""
     wanted = _wanted_words(columns) if columns else set()
+    long_text = any(is_long_text_column(c) for c in columns)
     marketing = any(normalize_text(c["attribute"]) == "product marketing" for c in columns)
     origin = any(normalize_text(c["attribute"]) == "country of origin" for c in columns)
     description_chars = config.TEMPLATE_LLM_DESC_CHARS_MARKETING if marketing else config.TEMPLATE_LLM_DESC_CHARS
@@ -126,14 +160,14 @@ def source_text(product, pages, limit, columns=(), cache=None, max_facts=None, t
             folded = normalize_text(label)
             useful = (not wanted or any(w in folded for w in wanted)
                       or (origin and any(w in folded for w in ("made", "origin", "country"))))
-            line = f"- {label}: {value[:120]}"
-            if useful and line.lower() not in seen:
+            line = f"- {label}: {cut_text(value, 120)}"
+            if useful and line.lower() not in seen and not is_shop_sentence(line[2:]):
                 seen.add(line.lower())
                 lines.append(line)
         lines = lines[:max_facts or config.TEMPLATE_LLM_MAX_FACTS]
         description = marketing_text(page["description"]) or ("" if is_shop_text(page["description"])
                                                                else page["description"])
-        description = description[:description_chars]
+        description = cut_text(description, description_chars)
         if description.lower() in seen:
             description = ""
         seen.add(description.lower())
@@ -142,12 +176,13 @@ def source_text(product, pages, limit, columns=(), cache=None, max_facts=None, t
         site = urlparse(url).netloc.removeprefix("www.")
         start = len(blocks)
         title_lines.add(len(blocks))
-        blocks.append(f"{site} | {page['title'][:100]}")
+        blocks.append(f"{site} | {cut_text(page['title'], 100)}")
         blocks += [line[2:] for line in lines]                        # '- Label: value' -> 'Label: value'
-        # the description one sentence per line, so a line can be pointed at
-        blocks += [x.strip() for x in re.split(r"(?<=[.!?])\s+", description) if len(x.strip()) > 3]
+        blocks += description_lines(description, blocks,
+                                    wanted if only_field_lines and wanted and not long_text else None)
         for j in range(start, len(blocks)):
             url_of_line[j + 1] = url
+    blocks = blocks[:_lines_that_fit(blocks, limit)]       # translate only the lines that are sent
     blocks, original_of_line = _in_english(blocks, title_lines, cache, translate)
     out, total = [], 0
     for number, line in enumerate(blocks, 1):
@@ -160,6 +195,16 @@ def source_text(product, pages, limit, columns=(), cache=None, max_facts=None, t
     _page_of_line[text_key] = url_of_line
     _original_of_line[text_key] = original_of_line
     return "\n".join(out)
+
+
+def _lines_that_fit(blocks, limit) -> int:
+    """How many numbered lines fit in `limit` characters."""
+    total = 0
+    for number, line in enumerate(blocks, 1):
+        total += len(f"[{number}] {line}") + 1
+        if total > limit + 1:
+            return number - 1
+    return len(blocks)
 
 
 def _in_english(blocks, title_lines, cache, translate):
@@ -292,18 +337,39 @@ def saved_answer_key(provider, model, prompt, version=1) -> str:
 
 
 # ---------------------------------------------------------------- examples (learned from correct answers)
-def examples_for(cache, template, columns, n=4) -> list:
-    """Up to one correct answer per asked field from earlier products of this template."""
-    if not cache:
+def examples_for(cache, template, columns, n=4, sources="", product=None) -> list:
+    """Up to one correct answer per asked field from OTHER products of this template: an example whose
+    line is in this product's sources, or that names this product's code / barcode, is not shown
+    (it would give the answer twice and cost tokens)."""
+    if not cache or not n:
         return []
     saved = cache.get_llm("tplex|" + template["name"]) or {}
+    own = _own_words(product, sources)
     out = []
     for column in columns:
         good = [x for x in saved.get(column["attribute"], [])
-                if is_good_example_pair(column["attribute"], x[0], x[1], template)][:1]
+                if is_good_example_pair(column["attribute"], x[0], x[1], template)
+                and not _is_from_this_product(x[0], own)][:1]
         for line, value in good:
             out.append((column["attribute"], line, value))
     return out[:n]
+
+
+def _own_words(product, sources) -> dict:
+    """What marks this product's own lines: its folded source text, model codes and barcode."""
+    from search_queries import item_description
+    desc = (product or {}).get("ITEM_DESC", "")
+    codes = [fuzzy.fold(c).replace(" ", "") for c in item_description.model_codes(desc)]
+    barcode = str((product or {}).get("BARCODE") or "")
+    return {"sources": fuzzy.fold(sources or ""), "codes": [c for c in codes if len(c) >= 4] + ([barcode] if barcode else [])}
+
+
+def _is_from_this_product(line, own) -> bool:
+    folded = fuzzy.fold(str(line or ""))
+    if len(folded) >= 20 and folded[:60] in own["sources"]:
+        return True
+    compact = folded.replace(" ", "")
+    return any(code in compact for code in own["codes"])
 
 
 def is_good_example(attribute, note, template) -> bool:
@@ -371,14 +437,30 @@ def fill_empty_columns_with_models(product, template, pages, result, cache=None,
 
 
 def _ask_one_provider(product, template, pages, values, notes, cache, provider, columns, ask) -> bool:
-    """One model's question and answer. False = stop asking further models (nothing to read / ask)."""
+    """One model: its fields in the calls it can handle (llm_profiles.batches - the small local model
+    gets a few fields at a time, Groq / Gemini all in one). False = nothing to read: stop asking."""
+    calls = llm_profiles.batches(columns, provider)
+    if len(calls) > 1:
+        log.info("    %s: %d field(s) in %d calls of at most %d", provider, len(columns), len(calls),
+                 llm_profiles.profile(provider)["fields_per_call"])
+    for number, batch in enumerate(calls, 1):
+        label = f"{provider} call {number}/{len(calls)}" if len(calls) > 1 else provider
+        status = _ask_one_call(product, template, pages, values, notes, cache, provider, batch, ask, label)
+        if status == "no sources" and number == 1:
+            return False                                  # no page of this product to read at all
+    return True
+
+
+def _ask_one_call(product, template, pages, values, notes, cache, provider, columns, ask, label="") -> str:
+    """One question to one model: 'asked', 'no sources' or 'nothing to ask'."""
     local = provider == "local"
-    sources = source_text(product, pages, config.TEMPLATE_LLM_LOCAL_CHARS if local else config.TEMPLATE_LLM_GROQ_CHARS,
-                          columns, cache, max_facts=None if local else config.TEMPLATE_LLM_GROQ_MAX_FACTS,
-                          translate=ask.get("groq"))
+    settings = llm_profiles.profile(provider)
+    sources = source_text(product, pages, settings["source_chars"], columns, cache,
+                          max_facts=settings["facts_per_page"], translate=ask.get("groq"),
+                          only_field_lines=bool(settings.get("only_field_lines")))
     if not sources:
         notes.append(f"{provider}: no page of this product to read - model not asked")
-        return False
+        return "no sources"
     all_columns = columns
     # tokens: Groq/Gemini are asked an OPTIONAL column only when the page text mentions it (a Candy
     # prompt went from ~11,000 to ~1,200 tokens), and a prompt never exceeds TEMPLATE_PROMPT_MAX_TOKENS.
@@ -386,21 +468,46 @@ def _ask_one_provider(product, template, pages, values, notes, cache, provider, 
     prompt_template = None if local else template
     if not local:
         columns = columns_the_pages_mention(columns, sources)
-    columns = fit_token_budget(product, columns, sources, examples_for(cache, template, columns), prompt_template)
+    examples = examples_for(cache, template, columns, settings["examples"], sources, product)
+    columns = fit_token_budget(product, columns, sources, examples, prompt_template)
     if not columns:
-        return False
-    prompt = build_prompt(product, columns, sources, examples_for(cache, template, columns), template=prompt_template)
+        return "nothing to ask"
+    examples = examples_for(cache, template, columns, settings["examples"], sources, product)
+    prompt = build_prompt(product, columns, sources, examples, template=prompt_template)
+    save_sources_file(product, label or provider, sources, cache)
     answer, provider, columns, prompt, key = _saved_answer(product, template, cache, provider, columns, all_columns,
                                                            sources, prompt, prompt_template)
     fresh = answer is None
     if fresh:
         answer, provider, key = _ask_model(product, template, notes, provider, columns, sources, prompt, ask, key)
         if answer is None:
-            return True                                   # this model failed: the next one may still answer
+            return "asked"                                # this model failed: the next one may still answer
         if cache:
             cache.put_llm(key, answer)
     _check_answers(product, template, values, notes, provider, columns, sources, prompt, answer, fresh)
-    return True
+    return "asked"
+
+
+def save_sources_file(product, provider, sources, cache=None):
+    """The numbered lines a model reads, readable next to the product's info record:
+    cache/product_info/<KEY>.sources.txt (the latest call of each model, page of every line)."""
+    try:
+        key = str(product.get("_KEY") or product.get("BARCODE") or "").strip()
+        if not key or cache is None or not hasattr(cache, "info_path"):
+            return
+        path = cache.info_path(key, ".sources.txt")
+        path.parent.mkdir(parents=True, exist_ok=True)
+        pages = _page_of_line.get(hashlib.sha1(sources.encode("utf-8", "ignore")).hexdigest(), {})
+        lines = [f"# {product.get('ITEM_DESC', '')} | model: {provider} | {time.strftime('%Y-%m-%d %H:%M')}"]
+        for number, line in enumerate(sources.splitlines(), 1):
+            lines.append(f"{line}    <- {pages.get(number, '')}")
+        previous = path.read_text(encoding="utf-8") if path.exists() else ""
+        if f"model: {provider} |" in previous:          # keep only the latest call of this model
+            blocks = [b for b in previous.split("\n\n") if b.strip() and f"model: {provider} |" not in b]
+            previous = "\n\n".join(blocks)
+        path.write_text((previous + "\n\n" if previous.strip() else "") + "\n".join(lines) + "\n", encoding="utf-8")
+    except OSError as e:
+        log.debug("sources file not written: %s", e)
 
 
 def _saved_answer(product, template, cache, provider, columns, all_columns, sources, prompt, prompt_template):
@@ -460,9 +567,21 @@ def _ask_model(product, template, notes, provider, columns, sources, prompt, ask
     return answer, provider, key
 
 
+def answer_fields(answer, columns) -> dict:
+    """{field: answer} from a model's JSON. Asked for {"fields": {...}}, Groq sometimes leaves the
+    wrapper out ({"Dial Color": {...}}) - about half the calls on 2026-12-06; both shapes are read,
+    so a paid, correct answer is never thrown away."""
+    if not isinstance(answer, dict):
+        return {}
+    if isinstance(answer.get("fields"), dict):
+        return answer["fields"]
+    names = {c["attribute"] for c in columns}
+    return {k: v for k, v in answer.items() if k in names}
+
+
 def _check_answers(product, template, values, notes, provider, columns, sources, prompt, answer, fresh):
     """Keep each answer that passes the checks; log the prompt and every verdict."""
-    fields = (answer or {}).get("fields") or {}
+    fields = answer_fields(answer, columns)
     if fresh:
         answered_by = model_providers.last_answered_by if provider != "local" else f"local {model_providers.model_name('local')}"
     else:

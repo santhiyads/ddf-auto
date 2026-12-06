@@ -130,9 +130,24 @@ FACT_VALUE_WORDS = {"rot": "red", "rotwein": "red wine", "weiss": "white", "weis
                     "herren": "men", "damen": "women", "homme": "men", "femme": "women"}
 
 
+# British and US spelling are the same word: 'Contains sulphites' states the allergen 'Sulfites'.
+# Word starts, so plurals and other endings follow ('sulphites', 'colours', 'flavoured').
+SPELLING_VARIANTS = {"sulphite": "sulfite", "sulphur": "sulfur", "colour": "color", "flavour": "flavor",
+                     "aluminium": "aluminum", "grey": "gray", "fibre": "fiber", "centre": "center",
+                     "litre": "liter", "metre": "meter", "odour": "odor"}
+
+
+def us_spelling(text) -> str:
+    """The text with British spellings in US form ('sulphites' -> 'sulfites', 'colour' -> 'color')."""
+    for british, american in SPELLING_VARIANTS.items():
+        text = re.sub(rf"\b{british}", american, text, flags=re.I)
+    return text
+
+
 def translate_foreign_words(text) -> str:
-    """Folded text with foreign value words in English ('rot' -> 'red', 'trocken' -> 'dry')."""
-    t = normalize_text(text)
+    """Folded text with foreign value words in English ('rot' -> 'red', 'trocken' -> 'dry') and
+    British spellings in US form ('sulphites' -> 'sulfites')."""
+    t = us_spelling(normalize_text(text))
     for word, english in sorted(FACT_VALUE_WORDS.items(), key=lambda kv: -len(kv[0])):
         t = re.sub(rf"\b{re.escape(word)}\b", english, t)
     return t
@@ -168,6 +183,11 @@ MARKETING_REJECT = (r"diskon|discount|% off|\bsale\b|buy now|free (?:shipping|de
                     r"\btrue manufacture d.horlogerie\b|\bexperience luxury with\b|"
                     # 'Shop Ladies Quartz ... Watch - EU6062-50D by Citizen. Buy Citizen ...' (2026-12-06)
                     r"^shop\b|\bbuy [a-z]+ (?:online|watch(?:es)?|at|from)\b|\bbuy [a-z]+\.")
+# One sentence of a page description that is about buying, not the product: never sent to a model
+# ('Processing time: 1-3 business days', 'Buy ... at lowest prices ... EMI option, Cash on Delivery').
+SHOP_SENTENCE = (r"^(?:shop|buy|order)\b|\bprocessing time\b|\bbusiness days\b|\bcash on delivery\b|"
+                 r"\bfree (?:shipping|delivery|returns?)\b|\bemi\b|\blowest prices?\b|\badd to (?:cart|bag)\b|"
+                 r"\b(?:in|out of) stock\b|\breturn policy\b|\beasy returns?\b|\bpayment is received\b")
 # Template text that is about the shop, not the product: never marketing / tasting text
 SHOP_TEXT = (r"^(?:we are|we're|we offer|we sell|our (?:shop|store|company|team))\b|\bwine merchant\b|"
              r"^(?:explore|discover|shop|browse) (?:our|the|all)\b|\b(?:our|the) [a-z ]{0,20}collection featuring\b|"
