@@ -358,8 +358,10 @@ GAP_SEARCH = True
 GAP_SEARCH_TEMPLATES = ("Watches",)     # one template at a time (watches first)
 GAP_SEARCH_MAX_QUERIES = 2             # queries per round (the API runs them in one request)
 GAP_SEARCH_ROUNDS = 3                   # search again with NEW queries while compulsory cells stay empty
-                                        # (api engine; round 1 brand site, 2 empty columns + barcode,
-                                        # 3 specifications). Each round = one API request (~1,500 tokens)
+                                        # (api engine; round 1 brand site, 2-3 one question per empty
+                                        # column: 'what is the dial finish of the <brand> <code> watch').
+                                        # Each round = one API request (~1,500 tokens + ~300 per question)
+GAP_SEARCH_QUESTIONS = 4                # questions per round (temporary_rules.SEARCH_QUESTIONS)
 GAP_SEARCH_PAGES = 5                    # new pages opened (plain HTTP) per round
 GAP_SEARCH_ENGINE = "api"              # "api": web-search API (no browser, no robot checks; also when a product has
                                         # too few information pages); "browser": the run's Ecosia / Google

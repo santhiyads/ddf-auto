@@ -6,8 +6,10 @@ every compulsory cell is filled or GAP_SEARCH_ROUNDS rounds are done:
 
     round 1  the brand's own site   '<code> site:<brand site>' (or '<brand> <code> official site')
                                     + '<brand> <code>'
-    round 2  what is missing        '<brand> <code> <names of the empty columns>' + the barcode
-    round 3  spec sheets            '"<code>" specifications' + '<brand> <code> <template>'
+    round 2  questions, like a person asks: one per empty column (temporary_rules.SEARCH_QUESTIONS)
+             'what is the dial finish of the Tissot T1504103639100 watch'
+             'where is the Tissot T1504103639100 watch made'
+    round 3  the next questions, else '"<code>" specifications'
 
 GAP_SEARCH_ENGINE = "api" (default): each round is ONE request to the web-search API
 (search_engines/api_search.py: Groq browser_search, no browser, no robot checks).
@@ -26,6 +28,7 @@ import logging
 import re
 
 import config
+import temporary_rules as rules
 from search_queries import brand_websites, item_description, item_shorthand
 from template_filling import info_pages
 from template_filling.template_file import read_template
@@ -57,8 +60,35 @@ def column_words(columns, limit=6) -> list:
     return words[:limit]
 
 
+def product_name_for_questions(p, code) -> str:
+    """'Tissot T1504103639100 watch': brand + model code (or barcode) + what the product is."""
+    desc = p.get("ITEM_DESC", "")
+    brand = (item_shorthand.search_brand(desc) or item_description.brand_of(desc)).title()
+    noun = rules.SEARCH_QUESTION_NOUN.get(p.get("DDF_TEMPLATE", ""), "")
+    return " ".join(x for x in (brand, code or str(p.get("BARCODE") or ""), noun) if x)
+
+
+def search_questions(p, columns, code) -> list:
+    """One human-style question per empty column: 'what is the dial finish of the Tissot T150... watch'."""
+    product = product_name_for_questions(p, code)
+    out = []
+    for c in columns:
+        name = info_pages.normalize_text(c["attribute"]).replace(" value", "").replace(" unit", "")
+        question = rules.SEARCH_QUESTIONS.get(name, rules.SEARCH_QUESTION_DEFAULT)
+        question = question.format(product=product, column=name)
+        if question not in out:
+            out.append(question)
+    return out
+
+
 def gap_queries(p, columns, round_no=1) -> list:
-    """The queries of one search round ([] when there is no such round)."""
+    """The queries of one search round ([] when there is no such round).
+
+    api engine:
+        round 1  the brand's own site + '<brand> <code>'
+        round 2  questions for the first GAP_SEARCH_QUESTIONS empty columns
+        round 3  questions for the next empty columns, else '"<code>" specifications'
+    browser engine: round 1 only (each query is a visible search)."""
     desc = p.get("ITEM_DESC", "")
     barcode = str(p.get("BARCODE") or "")
     codes = item_description.model_codes(desc)
@@ -66,24 +96,28 @@ def gap_queries(p, columns, round_no=1) -> list:
     brand = item_shorthand.search_brand(desc) or item_description.brand_of(desc)
     if not brand or not (code or barcode):
         return []
-    missing = column_words(columns)
-    if not code:                                   # no model code: the barcode is the product's name
-        rounds = [[barcode, f"{brand} {barcode}"],
-                  [" ".join([brand, barcode] + missing)]]
-    else:
-        domains = (brand_websites.official_domains(desc)
-                   or [d for d in brand_websites.trusted_domains(desc) if brand_websites.named_after_brand(d, desc)])
-        brand_site = f"{code} site:{domains[0]}" if domains else f"{brand} {code} official site"
-        if config.GAP_SEARCH_ENGINE == "api":
-            template = str(p.get("DDF_TEMPLATE") or "").lower()
-            rounds = [[brand_site, f"{brand} {code}"],
-                      [" ".join([brand, code] + missing), barcode],
-                      [f'"{code}" specifications', f"{brand} {code} {template}".strip()]]
-        else:                                      # browser: one round (each query is a visible search)
-            rounds = [[brand_site, " ".join([f'"{code}"', brand] + missing)]]
-    if round_no > len(rounds):
-        return []
-    return [q for q in rounds[round_no - 1] if q][:config.GAP_SEARCH_MAX_QUERIES]
+    if config.GAP_SEARCH_ENGINE != "api":
+        if not code:
+            return [barcode, f"{brand} {barcode}"][:config.GAP_SEARCH_MAX_QUERIES]
+        return [brand_site_query(desc, brand, code),
+                " ".join([f'"{code}"', brand] + column_words(columns))][:config.GAP_SEARCH_MAX_QUERIES]
+    if round_no == 1:
+        first = [brand_site_query(desc, brand, code), f"{brand} {code}"] if code else [barcode, f"{brand} {barcode}"]
+        return first[:config.GAP_SEARCH_MAX_QUERIES]
+    questions = search_questions(p, columns, code)
+    per_round = config.GAP_SEARCH_QUESTIONS
+    if round_no == 2:
+        return questions[:per_round]
+    if round_no == 3:
+        return questions[per_round:2 * per_round] or ([f'"{code}" specifications'] if code else [])
+    return []
+
+
+def brand_site_query(desc, brand, code) -> str:
+    """'<code> site:<brand site>' when the brand's site is known, else '<brand> <code> official site'."""
+    domains = (brand_websites.official_domains(desc)
+               or [d for d in brand_websites.trusted_domains(desc) if brand_websites.named_after_brand(d, desc)])
+    return f"{code} site:{domains[0]}" if domains else f"{brand} {code} official site"
 
 
 # ---------------------------------------------------------------- one round: search, pages, fill
