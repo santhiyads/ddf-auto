@@ -1757,7 +1757,10 @@ print("review fixes ok")
 _GS5 = _il.reload(_GS)
 _r1, _r2, _r3 = _GS5.gap_queries(_gp, _gcols, 1), _GS5.gap_queries(_gp, _gcols, 2), _GS5.gap_queries(_gp, _gcols, 3)
 assert _r1 and _r2 and _r3 and not (set(_r1) & set(_r2)) and not (set(_r2) & set(_r3)), (_r1, _r2, _r3)
-assert _gp["BARCODE"] in _r2 and "specifications" in _r3[0] and _GS5.gap_queries(_gp, _gcols, 4) == []
+assert all("Tissot T1504103639100 watch" in q for q in _r2) and "what is the dial finish of the Tissot T1504103639100 watch" in _r2 + _r3, _r2
+assert any("where is the Tissot T1504103639100 watch made" == q for q in _r2 + _r3), _r2 + _r3
+assert _GS5.gap_queries(_gp, _gcols, 4) == []
+print("questions:", _r2 + _r3)
 _asked = []
 def _round_results(q, cache=None):                 # round 1 finds a page without facts, round 2 the spec page
     _asked.append(list(q))
