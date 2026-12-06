@@ -572,13 +572,25 @@ def _ask_model(product, template, notes, provider, columns, sources, prompt, ask
 def answer_fields(answer, columns) -> dict:
     """{field: answer} from a model's JSON. Asked for {"fields": {...}}, Groq sometimes leaves the
     wrapper out ({"Dial Color": {...}}) - about half the calls on 2026-12-06; both shapes are read,
-    so a paid, correct answer is never thrown away."""
+    so a paid, correct answer is never thrown away. Keys are matched loosely: Groq also writes
+    'country_of_origin' / 'Strap color' for 'country of origin' / 'Strap Color' (40-watch test)."""
     if not isinstance(answer, dict):
         return {}
-    if isinstance(answer.get("fields"), dict):
-        return answer["fields"]
-    names = {c["attribute"] for c in columns}
-    return {k: v for k, v in answer.items() if k in names}
+    given = answer["fields"] if isinstance(answer.get("fields"), dict) else answer
+    by_key = {_folded_key(k): v for k, v in given.items()}
+    found = {}
+    for column in columns:
+        name = column["attribute"]
+        if name in given:
+            found[name] = given[name]
+        elif _folded_key(name) in by_key:
+            found[name] = by_key[_folded_key(name)]
+    return found
+
+
+def _folded_key(key) -> str:
+    """'country_of_origin' / 'Country Of Origin' / 'country-of-origin' -> 'country of origin'."""
+    return " ".join(re.sub(r"[^a-z0-9]+", " ", str(key).lower()).split())
 
 
 def _check_answers(product, template, values, notes, provider, columns, sources, prompt, answer, fresh):

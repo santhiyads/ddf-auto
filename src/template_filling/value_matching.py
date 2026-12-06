@@ -89,9 +89,15 @@ RANGE = re.compile(r"(?<![A-Za-z0-9.,])\d+(?:[.,]\d+)?\s*(?:mm|cm|ml|g|%)?\s*(?:
                    r"\d+(?:[.,]\d+)?\s*(?:%|mm|cm|ml|cl|l|g|kg|oz|in|inch|atm|bar|m)\b", re.I)
 
 
+# a list of dimensions: 'Case Size (L× W× H): 42.5 × 28.5 × 6.7 mm' - which one is the size is a guess
+# ('6 x 75cl' is a pack of bottles, so two numbers are not enough: length x width x height)
+DIMENSIONS = re.compile(r"\d(?:[.,]\d+)?\s*(?:mm|cm)?\s*[x×*]\s*\d+(?:[.,]\d+)?\s*(?:mm|cm)?\s*[x×*]\s*\d", re.I)
+
+
 def is_number_range(text) -> bool:
-    """'Case Size: 38-39mm' / '38 to 39 mm' names a range, not one value: never written (a guess)."""
-    return bool(RANGE.search(str(text or "")))
+    """'Case Size: 38-39mm' / '38 to 39 mm' names a range, and '42.5 × 28.5 × 6.7 mm' a list of
+    dimensions - not one value: never written (a guess)."""
+    return bool(RANGE.search(str(text or "")) or DIMENSIONS.search(str(text or "")))
 
 
 def number_and_unit(text):
@@ -100,12 +106,13 @@ def number_and_unit(text):
     if is_number_range(text):
         return None, None
     # the number stands alone: '87L' in the model code 'BI5000-87L' is not 87 litres
-    m = re.search(r"(?<![A-Za-z0-9.,-])(\d+(?:[.,]\d+)?)\s*(?:(%|percent\b|per\s+cent\b|pct\b)|(mm|cm|ml|cl|l|g|kg|oz|fl\.?\s*oz|gb|tb|mb|m|in|inch|atm|bar|ft|feet|\")\b)",
+    m = re.search(r"(?<![A-Za-z0-9.,-])(\d+(?:[.,]\d+)?)\s*(?:(%|percent\b|per\s+cent\b|pct\b)|(mm|cm|ml|cl|l|g|kg|oz|fl\.?\s*oz|gb|tb|mb|meters?|metres?|mtrs?|mt|m|in|inch|atm|bar|ft|feet|\")\b)",
                   text or "", re.I)
     if not m:
         return None, None
     unit = "%" if m.group(2) else m.group(3).lower().replace(" ", "").replace("fl.oz", "oz").replace("floz", "oz")
-    unit = {"\"": "in", "inch": "in", "feet": "ft"}.get(unit, unit)
+    unit = {"\"": "in", "inch": "in", "feet": "ft", "meter": "m", "meters": "m", "metre": "m", "metres": "m",
+            "mt": "m", "mtr": "m", "mtrs": "m"}.get(unit, unit)
     return m.group(1).replace(",", "."), unit
 
 
@@ -176,6 +183,8 @@ def _fill_text_column(column, text, source, method, out) -> bool:
         return False                  # 'Dense and imposing. Dark... RED' is a tasting note, not a colour
     if colour_problem(name, text):
         return False                  # 'Dial: Crystal Glass' is the glass, not the dial colour
+    if finish_problem(name, text):
+        return False                  # 'Silver-tone stainless steel' is no case finish
     if name in ("region", "sub region", "subregion"):
         if rules.is_wine_classification_only(text):
             return False                          # 'Appellation: AOP (AOC)' names no region
@@ -205,6 +214,14 @@ def colour_problem(name, text) -> str:
     return ""
 
 
+def finish_problem(name, text) -> str:
+    """Why `text` can't go in the finish column `name` ('' = it can): it must name a surface finish
+    ('Brushed, Polished'), not a colour + material ('Silver-tone stainless steel')."""
+    if name not in rules.FINISH_CHECKED_COLUMNS or rules.is_finish_value(text):
+        return ""
+    return f"'{text}' is not a finish (polished, brushed, matte ...)"
+
+
 def is_long_text_column(column) -> bool:
     """Marketing / tasting notes / ingredients (TEMPLATE_LLM_GROQ_ONLY): long free text."""
     return normalize_text(column["attribute"]) in [normalize_text(x) for x in rules.TEMPLATE_LLM_GROQ_ONLY]
@@ -220,6 +237,7 @@ def facts_for_column(column, facts) -> list:
     'diameter') - but not long headings that merely end with a word ('A Legendary Vertical
     Tasting: Vintages 1998-2021' is not a tasting note)."""
     synonyms = column_synonyms(column)
+    facts = [(k, v) for k, v in facts if not rules.is_shop_market_fact(k, v)]   # 'Country: US' = the shop's market
     exact, loose = [], []
     for synonym in synonyms:
         exact += [(k, v) for k, v in facts if normalize_text(k) == synonym and (k, v) not in exact]
