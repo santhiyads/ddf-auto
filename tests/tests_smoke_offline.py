@@ -1764,7 +1764,7 @@ _GS5 = _il.reload(_GS)
 _r1, _r2, _r3 = _GS5.gap_queries(_gp, _gcols, 1), _GS5.gap_queries(_gp, _gcols, 2), _GS5.gap_queries(_gp, _gcols, 3)
 assert _r1 and _r2 and _r3 and not (set(_r1) & set(_r2)) and not (set(_r2) & set(_r3)), (_r1, _r2, _r3)
 assert all("Tissot T1504103639100 watch" in q for q in _r2) and "what is the dial finish of the Tissot T1504103639100 watch" in _r2 + _r3, _r2
-assert any("where is the Tissot T1504103639100 watch made" == q for q in _r2 + _r3), _r2 + _r3
+assert any("what is the country of origin of the Tissot T1504103639100 watch" == q for q in _r2 + _r3), _r2 + _r3
 assert _GS5.gap_queries(_gp, _gcols, 4) == []
 print("questions:", _r2 + _r3)
 _asked = []
@@ -1810,6 +1810,19 @@ _gr10 = _GS6.fill_gaps_by_search(_gp, _bapp, {"PROCESSING_STATUS": "DONE", "LINK
 assert _eco_q and all("Tissot T1504103639100 watch" in q for _, q in _eco_q), _eco_q
 assert {e for e, _ in _eco_q} == {"ecosia", "google"} and len({q for _, q in _eco_q}) <= config.GAP_SEARCH_BROWSER_QUESTIONS
 assert len(_gr10["missing"]) < len(_gr9["missing"]) and all(i in _gr10["values"] for i in _gr9["values"])
+# one direct question per missing field; a field named on a page found by an earlier question is not asked
+_qasked = []
+_q_saved_search, _q_saved_new = _GS6.search, _GS6.new_information_pages
+_GS6.search = lambda p, app, cache, queries, engine: (_qasked.extend(queries), [])[1]
+_GS6.new_information_pages = lambda *a, **k: ([{"url": "https://x/spec", "facts": [("Country of origin", "Japan"),
+                                                ("Case shape", "Round")], "description": ""}] if len(_qasked) == 1 else [])
+_qcols = [{"attribute": "Country of Origin", "index": 1}, {"attribute": "Watch Case", "index": 2},
+          {"attribute": "Strap Color", "index": 3}]
+_qpages = _GS6.question_pages(_gp, _bapp, None, None, _qcols, {"pages": []}, {"LINKS": []})
+assert _qasked == ["what is the country of origin of the Tissot T1504103639100 watch",
+                   "what is the strap colour of the Tissot T1504103639100 watch"], _qasked
+assert len(_qpages) == 1
+_GS6.search, _GS6.new_information_pages = _q_saved_search, _q_saved_new
 # no browser: the Ecosia / Google round is skipped without an error
 _gr11 = _GS6.fill_gaps_by_search(_gp, None, {"PROCESSING_STATUS": "DONE", "LINKS": []}, _gr9, [], cache=_CacheT(tmp / "gap7.sqlite"))
 # only Dial Finish empty: no round after round 1

@@ -6,7 +6,7 @@ information pages than wanted) is searched again in ROUNDS, each round with NEW 
     round 1  API      the brand's own site: '<code> site:<brand site>' + '<brand> <code>'
     round 2  API      questions a person would ask, one per empty column (temporary_rules.SEARCH_QUESTIONS):
                       'what is the dial finish of the Tissot T1504103639100 watch'
-                      'where is the Tissot T1504103639100 watch made'
+                      'what is the country of origin of the Tissot T1504103639100 watch'
     round 3  browser  the same questions on Ecosia (Google when Ecosia rests) in the visible Chrome,
                       at most GAP_SEARCH_BROWSER_QUESTIONS
 
@@ -276,6 +276,26 @@ def fill_with_pages(p, cache, providers, rec, info, pages, current, columns, rou
 
 # ---------------------------------------------------------------- the rounds
 
+def question_pages(p, app, cache, template, columns, info, rec) -> list:
+    """Ecosia / Google questions, one missing field at a time ('what is the country of origin of the
+    Citizen BI5006-81P watch'), at most GAP_SEARCH_BROWSER_QUESTIONS. After each question the fields a
+    new page already names are dropped - one spec page often answers several, so fewer searches run."""
+    _, code, _ = product_parts(p)
+    left, pages, asked = [c for c in columns if not is_rare(c)], [], 0
+    while left and asked < config.GAP_SEARCH_BROWSER_QUESTIONS:
+        query = search_questions(p, [left[0]], code)[0]
+        asked += 1
+        ranked = search(p, app, cache, [query], "browser")
+        new = new_information_pages(p, template, ranked, pages_already_known(info, rec) | {pg["url"] for pg in pages},
+                                    rec, cache)
+        pages += new
+        before = len(left) - 1
+        left = [c for c in left[1:] if not pages_can_help(pages, [c])]
+        log.info("    question %d: %s -> %d new page(s)%s", asked, query, len(new),
+                 f", {before - len(left)} more field(s) named on them" if before > len(left) else "")
+    return pages
+
+
 def should_search(round_no, columns, few_pages) -> bool:
     """Round 1: any empty compulsory column, or too few information pages. Later rounds: only while a
     column that pages usually state is empty (not only GAP_SEARCH_RARE_COLUMNS)."""
@@ -318,8 +338,11 @@ def fill_gaps_by_search(p, app, rec, result, providers, cache=None):
         log.info("  template search round %d (%s): %d compulsory column(s) empty (%s), %d information page(s): %s",
                  round_no, engine, len(columns), ", ".join(c["attribute"] for c in columns) or "-",
                  len(info.get("pages") or []), queries)
-        ranked = search(p, app, cache, queries, engine)
-        pages = new_information_pages(p, template, ranked, pages_already_known(info, rec), rec, cache)
+        if config.GAP_SEARCH_ENGINE == "browser" and round_no > 1:
+            pages = question_pages(p, app, cache, template, columns, info, rec)
+        else:
+            ranked = search(p, app, cache, queries, engine)
+            pages = new_information_pages(p, template, ranked, pages_already_known(info, rec), rec, cache)
         if not pages:
             log.info("  template search round %d: no new information page", round_no)
             continue
