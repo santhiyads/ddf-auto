@@ -348,8 +348,9 @@ def learn_examples(cache, template, values):
 
 # ---------------------------------------------------------------- the whole model step
 def fill_empty_columns_with_models(product, template, pages, result, cache=None, providers=("local", "groq"),
-                                   ask=None):
+                                   ask=None, only=None):
     """Ask the models (in order) for the columns still empty in result['values'].
+    only = column indexes to ask (the template search asks just the cells still empty); None = all.
     `ask` = {'local': fn, 'groq': fn} replaces the real calls (tests)."""
     ask = ask or {"local": model_providers.ask_local, "groq": model_providers.ask_groq,
                   "gemini": model_providers.ask_gemini}
@@ -358,7 +359,8 @@ def fill_empty_columns_with_models(product, template, pages, result, cache=None,
     learn_examples(cache, template, values)                      # page facts found by the rules
     for provider in providers:
         columns = [c for c in columns_to_ask(template, provider)
-                   if c["index"] not in values and model_providers.may_answer(provider, c)]
+                   if c["index"] not in values and model_providers.may_answer(provider, c)
+                   and (only is None or c["index"] in only)]
         if not columns:
             break
         if not _ask_one_provider(product, template, pages, values, notes, cache, provider, columns, ask):
@@ -488,7 +490,8 @@ def _check_answers(product, template, values, notes, provider, columns, sources,
                 values[index]["by"] = answered_by
                 if url:
                     values[index]["source"] = url
-                if original:
-                    values[index]["note"] = f"{values[index].get('note', '')} (translated from: {original})"[:300]
+                if original:              # the page's own words first, so QC sees what the page says
+                    values[index]["note"] = (f"PAGE: {original[:250]} | TRANSLATED: "
+                                             f"{values[index].get('note', '')}")[:500]
     prompt_log.log_prompt(product, template, provider, answered_by, prompt, answer, checks,
                           model_providers.last_usage if fresh else {})

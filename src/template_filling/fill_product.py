@@ -32,10 +32,11 @@ def saved_pages_of_product(saved_record, cache) -> list:
     return pages[:config.TEMPLATE_MAX_PAGES]
 
 
-def fill_product_template(product, cache, providers=("local", "groq"), saved_record=None, info=None) -> dict:
+def fill_product_template(product, cache, providers=("local", "groq"), saved_record=None, info=None,
+                          only=None) -> dict:
     """Fill one product's template row: rules, then the models for what is still empty.
     info: an information record to use instead of the cached one (template search tries new pages
-    before saving them).
+    before saving them). only: column indexes the models are asked (None = every empty column).
     Returns {'values', 'missing', 'notes', 'product', 'template', 'pages', 'rules_filled', 'seconds'}."""
     saved_record = saved_record if saved_record is not None else (cache.get_product(product["_KEY"]) or {})
     template = read_template(product["DDF_TEMPLATE"])
@@ -50,7 +51,7 @@ def fill_product_template(product, cache, providers=("local", "groq"), saved_rec
     compulsory = len(required_columns(template))
     rules_filled = compulsory - len(result["missing"])
     if providers and any(c["index"] not in result["values"] for c in columns_to_ask(template, providers[-1])):
-        fill_empty_columns_with_models(product, template, pages, result, cache, list(providers))
+        fill_empty_columns_with_models(product, template, pages, result, cache, list(providers), only=only)
     apply_clean_title(product, template, result)        # clean product title in the template's order
     log.info("%s %-45s %-22s %d page(s) | rules %d/%d -> %d/%d in %.0f s", product["_KEY"],
              product["ITEM_DESC"][:45], product["DDF_TEMPLATE"][:22], len(pages), rules_filled, compulsory,

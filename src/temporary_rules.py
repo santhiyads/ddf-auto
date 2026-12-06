@@ -165,7 +165,9 @@ MARKETING_REJECT = (r"diskon|discount|% off|\bsale\b|buy now|free (?:shipping|de
                     r"^buy (?:the )?|^comprar |\benv[ií]o\b|\bofficial warranty\b|\bdelivery across\b|"
                     r"\bwarranty\b.*\bdelivery\b|\bauthori[sz]ed (?:dealer|distributor|retailer)\b|"
                     r"\bdistribuidor\b|\bgarant[ií]a\b|\b(?:at|from) [a-z]+ watches\.?$|^about this item\b|"
-                    r"\btrue manufacture d.horlogerie\b|\bexperience luxury with\b")
+                    r"\btrue manufacture d.horlogerie\b|\bexperience luxury with\b|"
+                    # 'Shop Ladies Quartz ... Watch - EU6062-50D by Citizen. Buy Citizen ...' (2026-12-06)
+                    r"^shop\b|\bbuy [a-z]+ (?:online|watch(?:es)?|at|from)\b|\bbuy [a-z]+\.")
 # Template text that is about the shop, not the product: never marketing / tasting text
 SHOP_TEXT = (r"^(?:we are|we're|we offer|we sell|our (?:shop|store|company|team))\b|\bwine merchant\b|"
              r"^(?:explore|discover|shop|browse) (?:our|the|all)\b|\b(?:our|the) [a-z ]{0,20}collection featuring\b|"
@@ -338,6 +340,22 @@ WATCH_COLOURS = {"BLK": "black", "BLU": "blue", "BLUE": "blue", "WH": "white", "
                  "BEIG": "beige", "YLW": "yellow", "TURQ": "turquoise", "PNK": "pink", "RED": "red", "PRPL": "purple",
                  "PRP": "purple", "MOP": "mother of pearl", "WHMOP": "white mother of pearl", "BLSH": "blush",
                  "ORG": "orange", "CRM": "cream", "IVR": "ivory", "SILWH": "silver white", "GRNDL": "green"}
+# Colour columns take a value only when it names a colour ('Dial: Crystal Glass' is the glass, not the
+# dial colour - watch test 2026-12-06). Used by template_filling/value_matching.py for every source.
+COLOUR_CHECKED_COLUMNS = ("dial color", "strap color")
+COLOUR_WORDS = set(WATCH_COLOURS.values()) | {
+    "silver", "gold", "golden", "rose", "two tone", "two-tone", "bicolor", "bi-color", "multicolour", "multicolor",
+    "multi", "transparent", "clear", "bronze", "teal", "copper", "tan", "camel", "burgundy", "maroon", "khaki",
+    "olive", "aqua", "lilac", "violet", "anthracite", "charcoal", "slate", "mint", "coral", "salmon", "rhodium",
+    "pearl", "nude", "taupe", "cognac", "steel", "platinum", "skeleton", "gray", "midnight", "sky", "ice"}
+
+
+def is_colour_value(text) -> bool:
+    """True when the text names a colour: 'Midnight Blue', 'Silver & Gold', 'Mother of Pearl', 'Two Tone'."""
+    t = " " + re.sub(r"[^a-z]+", " ", str(text or "").lower()) + " "
+    return any(f" {w.replace('-', ' ')} " in t for w in COLOUR_WORDS)
+
+
 WATCH_MATERIALS = {"LTHR": "leather", "SILC": "silicone", "SLCN": "silicone", "RUB": "rubber", "RBR": "rubber",
                    "SS": "stainless steel", "MSH": "mesh", "MESH": "mesh", "CER": "ceramic", "NYL": "nylon",
                    "TI": "titanium", "RES": "resin", "SIL": "silicone"}
