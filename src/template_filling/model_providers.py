@@ -195,10 +195,12 @@ def ask_gemini(prompt, columns, profile_name="gemini", schema=None):
     budget = config.GEMINI_MAX_CALLS_PER_RUN * len(keys)
     if gemini_calls >= budget:
         raise RuntimeError(f"Gemini budget reached ({gemini_calls} calls this run, GEMINI_MAX_CALLS_PER_RUN per key)")
-    models = [config.GEMINI_MODEL] + [m for m in config.GEMINI_MODELS_BACKUP if m != config.GEMINI_MODEL]
-    model = models[0]
     from template_filling.llm_profiles import profile, system_prompt
     settings = profile(profile_name)                 # "gemini_batch": a group of products in one call
+    first = settings.get("model") or config.GEMINI_MODEL          # a profile may name its own model
+    models = [first] + [m for m in [config.GEMINI_MODEL] + config.GEMINI_MODELS_BACKUP if m != first]
+    models = list(dict.fromkeys(models))
+    model = models[0]
     body = {"systemInstruction": {"parts": [{"text": system_prompt(profile_name)}]},
             "contents": [{"role": "user", "parts": [{"text": prompt}]}],
             "generationConfig": {"temperature": settings["temperature"], "responseMimeType": "application/json",
