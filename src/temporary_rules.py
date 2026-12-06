@@ -25,20 +25,21 @@ from template_filling.template_file import encode_value, normalize_text, read_te
 # TEMPORARY (hard-coded): which page labels mean a column, what the model is told per column, which
 # columns are filled / asked. Used by template_filling/value_matching.py and fill_by_model.py.
 # =====================================================================================================
-# Search questions for empty compulsory columns (template_filling/gap_search.py): asked like a person
-# would ask a search engine. {product} = '<Brand> <model code> <thing>' ('Tissot T1504103639100 watch').
+# Search questions for empty compulsory columns (template_filling/gap_search.py): one per missing field,
+# naming the field directly, in the words spec tables use (user, 2026-12-06: 'country of origin', not
+# 'where is it made'). {product} = '<Brand> <model code> <thing>' ('Tissot T1504103639100 watch').
 # Columns not listed get SEARCH_QUESTION_DEFAULT. Edit freely - one line per column.
 SEARCH_QUESTIONS = {
     "dial finish": "what is the dial finish of the {product}",
-    "dial color": "what colour is the dial of the {product}",
-    "country of origin": "where is the {product} made",
+    "dial color": "what is the dial colour of the {product}",
+    "country of origin": "what is the country of origin of the {product}",
     "watch case": "what is the case shape of the {product}",
-    "case size": "what is the case size in mm of the {product}",
-    "strap color": "what colour is the strap of the {product}",
+    "case size": "what is the case size of the {product}",
+    "strap color": "what is the strap colour of the {product}",
     "strap material": "what is the strap material of the {product}",
-    "movement": "is the {product} quartz or automatic",
-    "gender": "is the {product} for men or women",
-    "product marketing": "{product} official product description",
+    "movement": "what is the movement of the {product}",
+    "gender": "what is the gender of the {product}",
+    "product marketing": "{product} product description",
 }
 SEARCH_QUESTION_DEFAULT = "what is the {column} of the {product}"
 # the thing a product of the template is called in a question ('watch', not 'watches')

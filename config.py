@@ -368,7 +368,8 @@ GAP_SEARCH_ENGINE = "browser"          # which engine each round uses (template_
                                         #   "both"    rounds 1-2 API (brand site, questions), round 3 the same
                                         #             questions on Ecosia (Google when Ecosia rests)
 GAP_SEARCH_QUESTIONS = 4                # questions per API round (wording: temporary_rules.SEARCH_QUESTIONS)
-GAP_SEARCH_BROWSER_QUESTIONS = 2        # questions on Ecosia / Google per product (visible searches: few)
+GAP_SEARCH_BROWSER_QUESTIONS = 4        # questions on Ecosia / Google per product: one per missing compulsory
+                                        # field (user, 2026-12-06); stops early once they are filled
 GAP_SEARCH_RARE_COLUMNS = ("dial finish",)   # pages seldom state these: asked in round 1, but alone they
                                         # do not start more rounds (2026-12-06: Dial Finish kept 5 of 8 busy)
 GAP_SEARCH_PAGES = 5                    # new pages opened (plain HTTP) per round
