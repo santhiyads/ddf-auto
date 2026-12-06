@@ -39,13 +39,31 @@ def marketing_text(text) -> str:
         return ""
     if is_shop_text(t) or is_critic_note(t) or not is_latin_text(t):
         return ""
-    return t[:1500]
+    return cut_text(t, 1500)
 
 
 def is_latin_text(text) -> bool:
     """Text in Latin letters (English / European pages); Cyrillic, Arabic, CJK ... text is not used."""
     letters = [ch for ch in str(text or "") if ch.isalpha()]
     return not letters or sum(ord(ch) < 0x250 for ch in letters) / len(letters) >= 0.9
+
+
+def cut_text(text, limit) -> str:
+    """At most `limit` characters, cut at the last sentence end (or else the last word) - never mid-word."""
+    text = str(text or "")
+    if len(text) <= limit:
+        return text
+    cut = text[:limit]
+    end = max(cut.rfind(". "), cut.rfind("! "), cut.rfind("? "), cut.rfind(".\n"))
+    if end >= limit // 2:
+        return cut[:end + 1]
+    space = cut.rfind(" ")
+    return cut[:space] if space > 0 else cut
+
+
+def is_shop_sentence(sentence) -> bool:
+    """One description sentence about buying, not the product ('Processing time: 1-3 business days')."""
+    return bool(re.search(rules.SHOP_SENTENCE, str(sentence or "").strip(), re.I)) or is_shop_text(sentence)
 
 
 def is_shop_text(text) -> bool:

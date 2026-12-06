@@ -30,6 +30,8 @@ class Cache:
     def __init__(self, path=config.DB_PATH):
         path.parent.mkdir(parents=True, exist_ok=True)
         self.db = sqlite3.connect(str(path), check_same_thread=False)
+        # the readable info records of THIS database: cache/product_info for cache/cache.sqlite
+        self.info_dir = path.parent / ("product_info" if path.name == "cache.sqlite" else f"{path.stem}_product_info")
         self.lock = threading.Lock()
         try:                      # WAL: readers (report, app, tools) don't block the running pipeline
             self.db.execute("PRAGMA journal_mode=WAL")
@@ -67,23 +69,35 @@ class Cache:
             self.db.commit()
 
     # --- the clean information record of a product (info_collector): its best pages' facts,
-    # keyed by _KEY (the barcode, or ITEM_<id> when the input has no barcode). Also written as a
-    # readable JSON file cache/product_info/<key>.json.
+    # keyed by _KEY (the barcode, or ITEM_<id> when the input has no barcode).
+    # The READABLE file cache/product_info/<key>.json is the main store (open it in any editor);
+    # the sqlite row is the index and the fallback for records saved before the files existed.
+    def info_path(self, item, suffix=".json"):
+        """cache/product_info/<key>.json (suffix '.sources.txt': the lines last sent to the models)."""
+        import re as _re
+        return self.info_dir / (_re.sub(r"[^A-Za-z0-9_.-]", "_", str(item)) + suffix)
+
     def get_info(self, item):
+        path = self.info_path(item)
+        if path.exists():
+            try:
+                return json.loads(path.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                pass                       # damaged file: the sqlite copy below
         with self.lock:
             r = self.db.execute("SELECT record FROM product_info WHERE item=?", (item,)).fetchone()
         return _load(r[0]) if r else None
 
     def put_info(self, item, record):
-        import re as _re
         with self.lock:
             self.db.execute("INSERT OR REPLACE INTO product_info VALUES(?,?,?)",
                             (item, json.dumps(record, ensure_ascii=False), time.time()))
             self.db.commit()
-        folder = config.CACHE_DIR / "product_info"
-        folder.mkdir(parents=True, exist_ok=True)
-        (folder / (_re.sub(r"[^A-Za-z0-9_.-]", "_", item) + ".json")).write_text(
-            json.dumps(record, ensure_ascii=False, indent=1), encoding="utf-8")
+        path = self.info_path(item)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        tmp = path.with_name(path.name + ".tmp")
+        tmp.write_text(json.dumps(record, ensure_ascii=False, indent=1), encoding="utf-8")
+        tmp.replace(path)
 
     def all_info(self):
         with self.lock:
@@ -308,3 +322,20 @@ class Cache:
         tmp.replace(final)
         if final != p:
             p.unlink(missing_ok=True)
+        self._add_to_page_index(final.name, url)
+
+    @staticmethod
+    def _add_to_page_index(file_name, url):
+        """cache/product_pages/index.csv: which saved file is which page (file, url, saved at), so a
+        person can find a page without the database."""
+        import csv
+        index = config.PAGE_CACHE_DIR / "index.csv"
+        try:
+            new = not index.exists()
+            with open(index, "a", newline="", encoding="utf-8") as f:
+                writer = csv.writer(f)
+                if new:
+                    writer.writerow(["FILE", "URL", "SAVED"])
+                writer.writerow([file_name, url, time.strftime("%Y-%m-%d %H:%M:%S")])
+        except OSError:
+            pass                           # the index is a help for people, never needed by the run

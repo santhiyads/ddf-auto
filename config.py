@@ -377,6 +377,8 @@ API_SEARCH_TIMEOUT = 60
 TEMPLATE_FILL_STATUSES = ("DONE", "LINK_ONLY", "SEARCH_FAILED", "NO_MATCH", "NO_IMAGE_CANDIDATES",
                           "NO_SEARCH_RESULTS")   # templates are filled also without a photo (pages from the API)
 # ---- Models for the columns rules can't fill (src/template_filling/fill_by_model.py): local first, then Groq
+# The per-model numbers below (context, characters, facts, tokens, timeouts) are used through LLM_PROFILES
+# further down - that block says what each model gets.
 TEMPLATE_LLM = "groq"            # order of models to ask; "local" / "groq" / "local,groq" / "" (rules only).
                                  # "groq" for now (2026-12-04): the local Ollama step comes back once it is improved
 TRANSLATE_SOURCES = True        # non-English source lines (Arabic, German, Indonesian ...) are translated into
@@ -384,11 +386,10 @@ TRANSLATE_SOURCES = True        # non-English source lines (Arabic, German, Indo
 TRANSLATE_MAX_CHARS = 3000      # characters of not-yet-translated lines sent per product (one Groq call)
 TEMPLATE_LLM_LOCAL_MODEL = None  # None = OLLAMA_MODEL; a text model is faster, e.g. "qwen2.5:3b"
 TEMPLATE_LLM_LOCAL_CTX = 4096    # context for this call only (page facts + fields)
-TEMPLATE_LLM_LOCAL_CHARS = 3000  # source text given to the local model (small model, small window)
 TEMPLATE_LLM_LOCAL_TIMEOUT = 240
 TEMPLATE_LLM_GROQ_CHARS = 9000
 TEMPLATE_LLM_MAX_CHOICES = 40    # code lists up to this size are given to the model as allowed values
-TEMPLATE_LLM_MAX_FACTS = 15      # page facts per page given to the local model (Groq: TEMPLATE_LLM_GROQ_MAX_FACTS)
+TEMPLATE_LLM_MAX_FACTS = 15      # page facts per page when no model profile gives facts_per_page
 TEMPLATE_LLM_DESC_CHARS = 350    # page description given to a model ...
 TEMPLATE_LLM_DESC_CHARS_MARKETING = 900   # ... longer when the Product Marketing column is asked
 TEMPLATE_MAX_PAGES = 6           # saved pages of a product read for its template (besides its info record)
@@ -425,6 +426,31 @@ GEMINI_MODELS_BACKUP = ["gemini-3.5-flash", "gemini-3.5-flash-lite"]   # tried i
 GEMINI_MAX_CALLS_PER_RUN = 300       # per key
 GEMINI_MAX_OUTPUT_TOKENS = 4000
 GEMINI_TIMEOUT = 90
+# ---- One approach per model (template_filling/llm_profiles.py): each model gets what it can handle.
+# A small local model reads a SHORT, focused list (few fields per call, only the lines about them);
+# Groq / Gemini read everything in one call. Change a model's behaviour here, nowhere else.
+#   fields_per_call   0 = all empty fields in one call; n = batches of n fields
+#   source_chars      most characters of numbered source lines per call (a ceiling, not a target)
+#   facts_per_page    page facts per page (only facts whose label is about an asked field)
+#   only_field_lines  description sentences only when they mention an asked field (small models)
+#   examples          learned examples of correct answers (never from the same product)
+#   model             None = TEMPLATE_LLM_LOCAL_MODEL (else OLLAMA_MODEL) / GROQ_MODEL / GEMINI_MODEL
+#   system_prompt     file in data/llm_prompts/
+LLM_PROFILES = {
+    "local": {"model": None, "num_ctx": TEMPLATE_LLM_LOCAL_CTX,
+              "fields_per_call": 4, "source_chars": 2500, "facts_per_page": 10, "only_field_lines": True,
+              "examples": 2, "max_answer_tokens": 400, "temperature": 0, "reasoning": None,
+              "timeout": TEMPLATE_LLM_LOCAL_TIMEOUT, "system_prompt": "ollama_system.txt"},
+    "groq": {"model": None, "num_ctx": None,
+             "fields_per_call": 0, "source_chars": TEMPLATE_LLM_GROQ_CHARS, "facts_per_page": TEMPLATE_LLM_GROQ_MAX_FACTS,
+             "only_field_lines": False, "examples": 4, "max_answer_tokens": GROQ_MAX_COMPLETION_TOKENS,
+             "temperature": 0, "reasoning": GROQ_REASONING, "timeout": GROQ_TIMEOUT, "system_prompt": "groq_system.txt"},
+    "gemini": {"model": None, "num_ctx": None,
+               "fields_per_call": 0, "source_chars": TEMPLATE_LLM_GROQ_CHARS, "facts_per_page": TEMPLATE_LLM_GROQ_MAX_FACTS,
+               "only_field_lines": False, "examples": 4, "max_answer_tokens": GEMINI_MAX_OUTPUT_TOKENS,
+               "temperature": 0, "reasoning": None, "timeout": GEMINI_TIMEOUT, "system_prompt": "gemini_system.txt"},
+}
+LLM_PROMPTS_DIR = BASE_DIR / "data" / "llm_prompts"
 # ---- Template from the DESCRIPTION, for input rows with no (or an empty) Template label, e.g.
 # input\products.xlsx. A filled Template label always wins. Rules are tried in order (specific
 # before general); the first that matches gives the template. (template file, regex on the upper-

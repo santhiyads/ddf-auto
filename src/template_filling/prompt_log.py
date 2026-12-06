@@ -9,7 +9,7 @@ from datetime import datetime
 from pathlib import Path
 
 import config
-from template_filling import model_providers, prompt_files
+from template_filling import llm_profiles, model_providers, prompt_files
 
 log = logging.getLogger(__name__)
 _run_folder = {"path": None}       # this run's folder (made on first use)
@@ -29,6 +29,14 @@ def prompt_file_note(template) -> str:
     if prompt_files.load_prompt_file(name):
         return f"data/template_prompts/{name}.py (PROMPT_VERSION {prompt_files.prompt_version(template)})"
     return "built-in (src/template_filling/fill_by_model.py build_prompt)"
+
+
+def settings_line(provider) -> str:
+    """The model's settings used for this call (config.LLM_PROFILES), on one line for the log."""
+    settings = llm_profiles.profile(provider)
+    keys = ("fields_per_call", "source_chars", "facts_per_page", "only_field_lines", "examples",
+            "max_answer_tokens", "temperature", "reasoning", "num_ctx")
+    return " | ".join(f"{k}={settings.get(k)}" for k in keys)
 
 
 def log_prompt(product, template, provider, answered_by, prompt, answer, checks, usage=None):
@@ -54,7 +62,8 @@ def log_prompt(product, template, provider, answered_by, prompt, answer, checks,
                  f"===== MODEL    {answered_by} ({model_providers.model_name(provider)}) | "
                  f"{datetime.now():%Y-%m-%d %H:%M:%S} | {tokens}",
                  f"===== PROMPT FILE {prompt_file_note(template)}",
-                 f"===== SYSTEM   {'-' if provider == 'local' else model_providers.SYSTEM_TEXT}",
+                 f"===== SYSTEM   {llm_profiles.system_prompt(provider)}",
+                 f"===== SETTINGS {settings_line(provider)}",
                  "===== PROMPT", prompt,
                  "===== ANSWER", json.dumps(answer, ensure_ascii=False, indent=1),
                  f"===== CHECKED  {len(used)} of {len(checks)} field(s) used"]

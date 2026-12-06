@@ -95,15 +95,16 @@ def is_number_range(text) -> bool:
 
 
 def number_and_unit(text):
-    """('42', 'mm') from '42 mm' / '42MM' / '13,5 %', else (None, None). A range gives (None, None)."""
+    """('42', 'mm') from '42 mm' / '42MM' / '13,5 %' / '12.5 Percent', else (None, None).
+    A range gives (None, None)."""
     if is_number_range(text):
         return None, None
     # the number stands alone: '87L' in the model code 'BI5000-87L' is not 87 litres
-    m = re.search(r"(?<![A-Za-z0-9.,-])(\d+(?:[.,]\d+)?)\s*(?:(%)|(mm|cm|ml|cl|l|g|kg|oz|fl\.?\s*oz|gb|tb|mb|m|in|inch|atm|bar|ft|feet|\")\b)",
+    m = re.search(r"(?<![A-Za-z0-9.,-])(\d+(?:[.,]\d+)?)\s*(?:(%|percent\b|per\s+cent\b|pct\b)|(mm|cm|ml|cl|l|g|kg|oz|fl\.?\s*oz|gb|tb|mb|m|in|inch|atm|bar|ft|feet|\")\b)",
                   text or "", re.I)
     if not m:
         return None, None
-    unit = (m.group(2) or m.group(3)).lower().replace(" ", "").replace("fl.oz", "oz").replace("floz", "oz")
+    unit = "%" if m.group(2) else m.group(3).lower().replace(" ", "").replace("fl.oz", "oz").replace("floz", "oz")
     unit = {"\"": "in", "inch": "in", "feet": "ft"}.get(unit, unit)
     return m.group(1).replace(",", "."), unit
 

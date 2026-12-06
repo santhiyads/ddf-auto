@@ -1138,6 +1138,7 @@ assert _AC.accept_answer(_col_c, _wt, {"value": "Japan", "quote": "Made in Japan
 # fill_missing: local first, then Groq for what is still empty; fake models, answers cached
 _calls = []
 def _fake_local(prompt, cols):
+    assert len(cols) <= config.LLM_PROFILES["local"]["fields_per_call"], len(cols)   # small model: batches
     _calls.append("local"); return {"fields": {"Dial Finish": {"value": "Sunray", "quote": "Dial finish: Sunray brushed"}}}  # in the description
 def _fake_groq(prompt, cols):
     _calls.append("groq"); return {"fields": {"Watch Case": {"value": "Tonneau", "quote": "The case shape is Tonneau"}}}
@@ -1147,7 +1148,7 @@ _wr = _FR.fill_by_rules(_wp, _wt, {}, [("https://shop.example.com/ga-2100", _pag
 _FM.fill_empty_columns_with_models(_wp, _wt, [("https://shop.example.com/ga-2100", _page2)], _wr, app.cache, ["local", "groq"],
                  ask={"local": _fake_local, "groq": _fake_groq})
 _by = {c["attribute"]: _wr["values"].get(c["index"]) for c in _TFILE.required_columns(_wt)}
-assert _calls == ["local", "groq"], _calls
+assert _calls[-1] == "groq" and _calls.count("groq") == 1 and set(_calls[:-1]) == {"local"}, _calls  # Groq: one call
 assert _by["Dial Finish"]["method"] == "llm-local" and _by["Watch Case"]["method"] == "llm-groq"
 assert _by["Watch Case"]["code"] == next(c for c in _wt["columns"] if c["attribute"] == "Watch Case")["codes"]["Tonneau"]
 # templates + review written; the original template file untouched
@@ -1186,7 +1187,7 @@ _info = _IP.collect_information_pages(_ip, _irec, app.cache, fetch=False)
 _sites = [pg["site"] for pg in _info["pages"]]
 assert _sites[0] == "a.example.com" and "c.example.com" not in _sites and "d.example.com" not in _sites, _sites
 assert len(_sites) == 3 and app.cache.get_info(_bc)["pages"][0]["info_score"] >= 3
-assert (config.CACHE_DIR / "product_info" / f"{_bc}.json").exists()
+assert app.cache.info_path(_bc).exists()                                            # the readable store
 _ip2 = {**_ip, "_KEY": "ITEM_77", "BARCODE": ""}                                   # no barcode: saved by ITEM id
 _IP.collect_information_pages(_ip2, _irec, app.cache, fetch=False)
 assert app.cache.get_info("ITEM_77") is not None
@@ -1831,5 +1832,63 @@ assert _VM.number_and_unit("BI5000-87L 39 mm") == ("39", "mm")
 assert not _mkt("Shop Ladies Quartz Crystal Mother of Pearl Dial Watch - EU6062-50D by Citizen. Buy Citizen watches "
                 "online with fast shipping and friendly service from our team today, and enjoy it every day.")
 print("wrong values of 2026-12-06 stay out")
+
+# ---- one approach per model (config.LLM_PROFILES) + readable source store
+from template_filling import llm_profiles as _LP  # noqa: E402
+from storage.cache import Cache as _CacheS  # noqa: E402
+assert _LP.batches(list(range(7)), "local") == [[0, 1, 2, 3], [4, 5, 6]] and _LP.batches(list(range(7)), "groq") == [list(range(7))]
+assert "SOURCES" in _LP.system_prompt("local") and _LP.system_prompt("groq") != _LP.system_prompt("local")
+# the wine log: '12.5 Percent' is a % value, 'Contains sulphites' states the allergen Sulfites
+_wine = _TFILE.read_template("Wine")
+_abv = next(c for c in _wine["columns"] if _VM.normalize_text(c["attribute"]) == "alcohol by volume value")
+_alg = next(c for c in _wine["columns"] if _VM.normalize_text(c["attribute"]) == "allergens")
+_ws = "[1] Alcohol Percentage: 12.5 Percent\n[2] Allergens: Contains sulphites"
+_o = {}; assert _AC.accept_answer(_abv, _wine, {"value": "12.5", "line": 1}, _ws, "llm-groq", _o) == "" and _o[_abv["index"]]["value"] == "12.5"
+_o = {}; assert _AC.accept_answer(_alg, _wine, {"value": "Sulfites", "line": 2}, _ws, "llm-groq", _o) == "", _o
+# never cut mid-word; a description sentence reaches the small model only when it names an asked field
+_long = "With its eye-catching retro label, the collection evokes a typically French"
+for _n in range(20, len(_long)):
+    _cut = _FM.cut_text(_long, _n)
+    assert len(_cut) <= _n and _long.startswith(_cut) and _long[len(_cut)] == " ", (_n, _cut)   # never mid-word
+assert _FM.cut_text("One two three. Four five six.", 20) == "One two three."
+# description lines: no shop sentences, no repeats of a line already sent, no cut-off last piece
+_dl = _FM.description_lines("A bold chronograph with a grey dial. Processing time: 1-3 business days after payment. "
+                            "Buy Citizen AN8168-51H at lowest prices with EMI option. Dial: Black, Band: Silver. "
+                            "Easy Ret...", ["shop.com | Citizen watch - Dial: Black, Band: Silver, Bezel: Black"])
+assert _dl == ["A bold chronograph with a grey dial."], _dl
+_lp = {"_KEY": "lp1", "BARCODE": "4894138722111", "ITEM_DESC": "ALBA MQ AJ6299X1"}
+_lpage = {"url": "https://s.com/aj6299x1", "title": "Alba AJ6299X1 men's watch", "facts": [("Dial color", "Blue"),
+          ("Warranty", "2 years")], "description": "A classic sports watch for every day. The dial is blue with a sunray finish."}
+_dcw = next(c for c in _wt["columns"] if c["attribute"] == "Dial Color")
+_small = _FM.source_text(_lp, [_lpage], 2500, [_dcw], only_field_lines=True)
+assert "Dial color: Blue" in _small and "sunray" in _small and "classic sports" not in _small and "Warranty" not in _small, _small
+assert "classic sports" in _FM.source_text(_lp, [_lpage], 9000, [_dcw])                  # Groq: the description stays
+# an example from this product itself is never shown (it repeats the answer and costs tokens)
+_cx = _CacheS(tmp / "profiles.sqlite")
+_cx.put_llm("tplex|Watches", {"Dial Color": [["Dial color: Blue AJ6299X1", "Blue"]]})
+assert _FM.examples_for(_cx, _wt, [_dcw], 4, _small, _lp) == []
+assert _FM.examples_for(_cx, _wt, [_dcw], 4, "", {"ITEM_DESC": "ALBA OTHER AX1234X1"}) != []
+# the info record: a readable JSON file is the main store; the lines a model read are saved next to it
+_cx.put_info("lp1", {"key": "lp1", "pages": [_lpage]})
+assert _cx.info_path("lp1").exists() and _cx.get_info("lp1")["pages"][0]["url"] == _lpage["url"]
+_lres = {"values": {}, "notes": []}
+_FM.fill_empty_columns_with_models(_lp, _wt, [_lpage], _lres, _cx, ["groq"],
+                                   ask={"groq": lambda p, c: {"fields": {"Dial Color": {"value": "Blue", "line": 2}}}})
+_srcf = _cx.info_path("lp1", ".sources.txt")
+assert _srcf.exists() and "Dial color: Blue    <- https://s.com/aj6299x1" in _srcf.read_text(encoding="utf-8")
+assert _lres["values"][_dcw["index"]]["value"] == "Blue"
+_cx.put_page("https://s.com/aj6299x1", "<html>x</html>")
+assert "https://s.com/aj6299x1" in (config.PAGE_CACHE_DIR / "index.csv").read_text(encoding="utf-8")
+_cx.db.close()
+# an answer without the {"fields": ...} wrapper is still read (Groq left it out in half the calls of 2026-12-06)
+assert _FM.answer_fields({"Dial Color": {"value": "Blue", "line": 2}, "x": 1}, [_dcw]) == {"Dial Color": {"value": "Blue", "line": 2}}
+assert _FM.answer_fields({"fields": {"Dial Color": {"value": "Red"}}}, [_dcw]) == {"Dial Color": {"value": "Red"}}
+# the unit in the label's brackets: 'Water Resistance (M): 100' -> 100 Meters; a year range is not a model year
+_wrv = next(c for c in _wt["columns"] if c["attribute"] == "Water Resistance Value")
+_o = {}; assert _AC.accept_answer(_wrv, _wt, {"value": "100", "line": 1}, "[1] Water Resistance (M): 100", "llm-groq", _o) == "", _o
+assert _o[_wrv["index"]]["value"] == "100"
+_myc = next(c for c in _wt["columns"] if c["attribute"] == "Model Year")
+assert "range" in _AC.accept_answer(_myc, _wt, {"value": "2010-Now", "line": 1}, "[1] Year Manufactured:: 2010-Now", "llm-groq", {})
+print("model profiles ok")
 
 print("SMOKE PASSED")
