@@ -8,6 +8,8 @@ What it does (with --yes; without it, it only shows what would happen):
   2. copies cache\\cache.sqlite to that archive folder (a complete copy, nothing is lost)
   3. clears ONLY the per-product results in cache.sqlite: products (resume state / report rows),
      product_info (info pages), image_hashes + image_hash_users (which product uses which photo)
+  4. moves cache\\product_info\\ (the readable info records <KEY>.json + <KEY>.sources.txt, read
+     before the database) to _archive\\output_<date_time>\\product_info\\
 Kept, so the next run is fast and does not spend Groq calls again: saved searches, saved product
 pages, model answers (llm_checks), learned examples, rejected images, site memory (host_health).
 
@@ -44,7 +46,8 @@ def main():
     out_dir = config.OUTPUT_DIR
     dest = ROOT / "_archive" / f"output_{datetime.now():%Y%m%d_%H%M%S}"
     items = sorted(out_dir.iterdir()) if out_dir.is_dir() else []
-    db = sqlite3.connect(str(config.DB_PATH))
+    # no database yet: nothing to reset (connecting to a missing file would create an empty one)
+    db = sqlite3.connect(str(config.DB_PATH) if config.DB_PATH.exists() else ":memory:")
     counts = {}
     for t in RESET_TABLES:
         try:
@@ -56,6 +59,9 @@ def main():
         print("   " + it.name + ("\\" if it.is_dir() else ""))
     print(f"copy {config.DB_PATH} -> {dest / 'cache.sqlite'}")
     print("clear product results: " + ", ".join(f"{t} ({n} rows)" for t, n in counts.items()))
+    info_dir = config.CACHE_DIR / "product_info"
+    if info_dir.is_dir() and not args.full:
+        print(f"move {info_dir} -> {dest / 'product_info'} (readable info records)")
     if args.full:
         print(f"--full: move the whole {config.CACHE_DIR} -> {dest / 'cache'} (a new empty cache is made by the next run)")
     if not args.yes:
@@ -89,6 +95,13 @@ def main():
     db.commit()
     db.close()
     out_dir.mkdir(parents=True, exist_ok=True)
+    # 4. the readable info records go with the table: they are read before it (storage/cache.get_info)
+    if info_dir.is_dir() and not args.full:
+        try:
+            shutil.move(str(info_dir), str(dest / "product_info"))
+        except (PermissionError, OSError) as e:
+            print(f"\n{info_dir} NOT moved ({e}) - move it by hand, else old info records come back")
+            return 1
     if args.full:                                # everything: searches, pages, answers, Chrome profile
         try:
             shutil.move(str(config.CACHE_DIR), str(dest / "cache"))

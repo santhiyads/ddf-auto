@@ -448,11 +448,13 @@ def _ask_one_provider(product, template, pages, values, notes, cache, provider, 
         status = _ask_one_call(product, template, pages, values, notes, cache, provider, batch, ask, label)
         if status == "no sources" and number == 1:
             return False                                  # no page of this product to read at all
+        if status == "failed":
+            break                                         # model down / timed out: skip its other batches
     return True
 
 
 def _ask_one_call(product, template, pages, values, notes, cache, provider, columns, ask, label="") -> str:
-    """One question to one model: 'asked', 'no sources' or 'nothing to ask'."""
+    """One question to one model: 'asked', 'failed', 'no sources' or 'nothing to ask'."""
     local = provider == "local"
     settings = llm_profiles.profile(provider)
     sources = source_text(product, pages, settings["source_chars"], columns, cache,
@@ -481,7 +483,7 @@ def _ask_one_call(product, template, pages, values, notes, cache, provider, colu
     if fresh:
         answer, provider, key = _ask_model(product, template, notes, provider, columns, sources, prompt, ask, key)
         if answer is None:
-            return "asked"                                # this model failed: the next one may still answer
+            return "failed"                               # this model failed: the next one may still answer
         if cache:
             cache.put_llm(key, answer)
     _check_answers(product, template, values, notes, provider, columns, sources, prompt, answer, fresh)

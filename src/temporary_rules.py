@@ -362,12 +362,23 @@ WATCH_COLOURS = {"BLK": "black", "BLU": "blue", "BLUE": "blue", "WH": "white", "
                  "ORG": "orange", "CRM": "cream", "IVR": "ivory", "SILWH": "silver white", "GRNDL": "green"}
 # Colour columns take a value only when it names a colour ('Dial: Crystal Glass' is the glass, not the
 # dial colour - watch test 2026-12-06). Used by template_filling/value_matching.py for every source.
-COLOUR_CHECKED_COLUMNS = ("dial color", "strap color")
+COLOUR_CHECKED_COLUMNS = ("dial color", "strap color", "case color")
 COLOUR_WORDS = set(WATCH_COLOURS.values()) | {
     "silver", "gold", "golden", "rose", "two tone", "two-tone", "bicolor", "bi-color", "multicolour", "multicolor",
     "multi", "transparent", "clear", "bronze", "teal", "copper", "tan", "camel", "burgundy", "maroon", "khaki",
     "olive", "aqua", "lilac", "violet", "anthracite", "charcoal", "slate", "mint", "coral", "salmon", "rhodium",
     "pearl", "nude", "taupe", "cognac", "steel", "platinum", "skeleton", "gray", "midnight", "sky", "ice"}
+
+
+# A colour cell holds a colour only: 'Silver-tone stainless steel' names the material too (2026-12-06)
+MATERIAL_WORDS = {"leather", "silicone", "rubber", "stainless", "steel", "mesh",
+                     "ceramic", "nylon", "titanium", "resin", "glass", "crystal", "plastic", "metal", "brass",
+                     "alloy", "sapphire", "mineral", "acetate", "fabric", "canvas", "aluminium", "aluminum"}
+
+
+def names_a_material(text) -> bool:
+    """True when the text names a material ('stainless steel', 'leather') - not a colour value."""
+    return bool(set(re.findall(r"[a-z]+", str(text or "").lower())) & MATERIAL_WORDS)
 
 
 def is_colour_value(text) -> bool:
