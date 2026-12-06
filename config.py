@@ -358,7 +358,8 @@ GAP_SEARCH = True
 GAP_SEARCH_TEMPLATES = ("Watches",)     # one template at a time (watches first)
 GAP_SEARCH_MAX_QUERIES = 2             # queries of the first (brand site) round
 GAP_SEARCH_ROUNDS = 3                   # rounds at most; each round searches with NEW queries
-GAP_SEARCH_ENGINE = "both"             # which engine each round uses (template_filling/gap_search.py):
+GAP_SEARCH_ENGINE = "browser"          # which engine each round uses (template_filling/gap_search.py):
+                                        #   (2026-12-06: Ecosia / Google only - the API costs Groq tokens)
                                         #   "api"     rounds 1-3 web-search API (no browser, no robot checks)
                                         #   "browser" one round in the run's Ecosia / Google
                                         #   "both"    rounds 1-2 API (brand site, questions), round 3 the same
@@ -379,8 +380,10 @@ TEMPLATE_FILL_STATUSES = ("DONE", "LINK_ONLY", "SEARCH_FAILED", "NO_MATCH", "NO_
 # ---- Models for the columns rules can't fill (src/template_filling/fill_by_model.py): local first, then Groq
 # The per-model numbers below (context, characters, facts, tokens, timeouts) are used through LLM_PROFILES
 # further down - that block says what each model gets.
-TEMPLATE_LLM = "groq"            # order of models to ask; "local" / "groq" / "local,groq" / "" (rules only).
-                                 # "groq" for now (2026-12-04): the local Ollama step comes back once it is improved
+TEMPLATE_LLM = "gemini-batch"    # order of models to ask; "local" / "groq" / "local,groq" / "" (rules only).
+                                 # "gemini-batch" = what rules + search leave empty goes to ONE Gemini call per
+                                 # TEMPLATE_BATCH_SIZE products. No Ollama (2026-12-06): qwen2.5:3b gave 0 checked
+                                 # values on 39 watches - "local,gemini-batch" asks it first again
 TRANSLATE_SOURCES = True        # non-English source lines (Arabic, German, Indonesian ...) are translated into
                                  # English by Groq before a model reads them (template_filling/translate_sources.py)
 TRANSLATE_MAX_CHARS = 3000      # characters of not-yet-translated lines sent per product (one Groq call)
@@ -449,7 +452,21 @@ LLM_PROFILES = {
                "fields_per_call": 0, "source_chars": TEMPLATE_LLM_GROQ_CHARS, "facts_per_page": TEMPLATE_LLM_GROQ_MAX_FACTS,
                "only_field_lines": False, "examples": 4, "max_answer_tokens": GEMINI_MAX_OUTPUT_TOKENS,
                "temperature": 0, "reasoning": None, "timeout": GEMINI_TIMEOUT, "system_prompt": "gemini_system.txt"},
+    # one Gemini call for a GROUP of products (template_filling/batch_fill.py): same sources per product,
+    # a long answer (all products' fields) and more time
+    "gemini_batch": {"model": None, "num_ctx": None,
+                     "fields_per_call": 0, "source_chars": TEMPLATE_LLM_GROQ_CHARS,
+                     "facts_per_page": TEMPLATE_LLM_GROQ_MAX_FACTS, "only_field_lines": False, "examples": 0,
+                     "max_answer_tokens": 16000, "temperature": 0, "reasoning": None, "timeout": 180,
+                     "system_prompt": "gemini_batch_system.txt"},
 }
+# ---- Gemini batch (template_filling/batch_fill.py): TEMPLATE_LLM "...,gemini-batch" = no model call per
+# product for what is left; the products are collected and ONE Gemini call answers all their missing fields
+# (each answer checked against that product's own source lines, as always).
+TEMPLATE_BATCH_SIZE = 15             # products per Gemini call
+TEMPLATE_BATCH_MAX_CHARS = 60000     # source characters per call at most (~15k tokens): a bigger group is split
+TEMPLATE_BATCH_FALLBACK = "groq"     # Gemini failed (quota / busy / broken answer): these products ask Groq,
+                                     # one call each ("" = leave them for the next run)
 LLM_PROMPTS_DIR = BASE_DIR / "data" / "llm_prompts"
 # ---- Template from the DESCRIPTION, for input rows with no (or an empty) Template label, e.g.
 # input\products.xlsx. A filled Template label always wins. Rules are tried in order (specific
