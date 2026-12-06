@@ -458,7 +458,8 @@ LLM_PROFILES = {
                "temperature": 0, "reasoning": None, "timeout": GEMINI_TIMEOUT, "system_prompt": "gemini_system.txt"},
     # one Gemini call for a GROUP of products (template_filling/batch_fill.py): same sources per product,
     # a long answer (all products' fields) and more time
-    "gemini_batch": {"model": None, "num_ctx": None,
+    "gemini_batch": {"model": "gemini-3.5-flash-lite",   # fastest, no thinking (2026-12-06 run: 11 s
+                     # for 7 watches; 3.8-flash timed out, 3.5-flash thought 11k tokens and was cut off) "num_ctx": None,
                      "fields_per_call": 0, "source_chars": TEMPLATE_LLM_GROQ_CHARS,
                      "facts_per_page": TEMPLATE_LLM_GROQ_MAX_FACTS, "only_field_lines": False, "examples": 0,
                      "max_answer_tokens": 16000, "temperature": 0, "reasoning": None, "timeout": 180,
@@ -467,7 +468,7 @@ LLM_PROFILES = {
 # ---- Gemini batch (template_filling/batch_fill.py): TEMPLATE_LLM "...,gemini-batch" = no model call per
 # product for what is left; the products are collected and ONE Gemini call answers all their missing fields
 # (each answer checked against that product's own source lines, as always).
-TEMPLATE_BATCH_SIZE = 15             # products per Gemini call
+TEMPLATE_BATCH_SIZE = 10             # products per Gemini call (15 cut the answer off on 2026-12-06)
 TEMPLATE_BATCH_MAX_CHARS = 60000     # source characters per call at most (~15k tokens): a bigger group is split
 TEMPLATE_BATCH_FALLBACK = "groq"     # Gemini failed (quota / busy / broken answer): these products ask Groq,
                                      # one call each ("" = leave them for the next run)

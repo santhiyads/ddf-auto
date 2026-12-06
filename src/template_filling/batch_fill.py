@@ -39,15 +39,18 @@ log = logging.getLogger(__name__)
 
 # the answer's shape, enforced by Gemini (responseSchema): without it Gemini sometimes gave bare values
 # without their line (40-watch re-fill, 2026-12-06) - and a value without its line can't be checked
+# Short keys (p / n / a / f / v / l) and only the fields a line states: the answer is mostly output
+# tokens, and empty answers were half of it (delivered-watch run, 2026-12-06).
 ANSWER_SCHEMA = {
-    "type": "OBJECT", "required": ["products"],
-    "properties": {"products": {"type": "ARRAY", "items": {
-        "type": "OBJECT", "required": ["product", "answers"],
-        "properties": {"product": {"type": "INTEGER"},
-                       "answers": {"type": "ARRAY", "items": {
-                           "type": "OBJECT", "required": ["field", "value", "line"],
-                           "properties": {"field": {"type": "STRING"}, "value": {"type": "STRING"},
-                                          "line": {"type": "INTEGER"}}}}}}}}}
+    "type": "OBJECT", "required": ["p"],
+    "properties": {"p": {"type": "ARRAY", "items": {
+        "type": "OBJECT", "required": ["n", "a"],
+        "properties": {"n": {"type": "INTEGER"},
+                       "a": {"type": "ARRAY", "items": {
+                           "type": "OBJECT", "required": ["f", "v", "l"],
+                           "properties": {"f": {"type": "STRING"}, "v": {"type": "STRING"},
+                                          "l": {"type": "INTEGER"}}}}}}}}}
+BATCH_FORMAT = "2"                # part of each saved answer's key: a new answer shape asks again
 PROFILE = "gemini_batch"          # config.LLM_PROFILES entry (sizes, answer tokens, timeout, system prompt)
 PROVIDER = "gemini"               # written as method 'llm-gemini' in the review
 _batch_number = {"n": 0}
@@ -73,7 +76,8 @@ def question_of(result, cache, translate=None):
     columns = fit_token_budget(product, columns_the_pages_mention(columns, sources), sources, [], template)
     if not columns:
         return None
-    key = saved_answer_key("gemini-batch", config.GEMINI_MODEL, build_prompt(product, columns, sources, []),
+    model = llm_profiles.profile(PROFILE).get("model") or config.GEMINI_MODEL
+    key = saved_answer_key(f"gemini-batch-{BATCH_FORMAT}", model, build_prompt(product, columns, sources, []),
                            prompt_files.prompt_version(template))
     return {"result": result, "product": product, "template": template, "columns": columns, "sources": sources,
             "prompt": build_prompt(product, columns, sources, [], template=template), "key": key}
@@ -98,7 +102,7 @@ def groups(questions) -> list:
 def build_batch_prompt(questions) -> str:
     """The fields once per template, then one block per product with its own numbered lines."""
     parts = ["Fill the MISSING fields of every PRODUCT from that product's own SOURCES only; no outside "
-             "knowledge. Not stated -> value \"\".\nline = the number [n] of the line in THAT product's "
+             "knowledge. A field no line states is left out.\nl = the number [n] of the line in THAT product's "
              "SOURCES. 'one of' -> that exact value. Numbers with their unit as written (42 mm, 100 ml)."]
     templates = {}
     for q in questions:
@@ -109,10 +113,10 @@ def build_batch_prompt(questions) -> str:
     for number, q in enumerate(questions, 1):
         parts.append(f"=== PRODUCT {number} ({q['template']['name']}): {q['product'].get('ITEM_DESC', '')}\n"
                      f"MISSING: {' | '.join(c['attribute'] for c in q['columns'])}\nSOURCES:\n{q['sources']}")
-    parts.append('Answer EVERY field as {"value": "...", "line": n} - n = the line number in THAT '
-                 'product\'s SOURCES; a value without its line is thrown away.\n'
-                 'JSON: {"products":[{"product":1,"answers":[{"field":"Dial Color","value":"Blue","line":4},'
-                 '{"field":"Model Year","value":"","line":0}]},{"product":2,"answers":[...]}]}')
+    parts.append('Answer ONLY the fields a line of THAT product states: f = field, v = value, l = its line '
+                 'number in THAT product\'s SOURCES (a value without its line is thrown away), n = product number.\n'
+                 'JSON: {"p":[{"n":1,"a":[{"f":"Dial Color","v":"Blue","l":4},{"f":"Gender","v":"Women\'s","l":2}]},'
+                 '{"n":2,"a":[...]}]}')
     return "\n\n".join(parts)
 
 
@@ -120,6 +124,12 @@ def answer_of_product(answer, number):
     """The part of a batch answer for product `number` ({'<field>': {...}}), None when it is missing."""
     if not isinstance(answer, dict):
         return None
+    if isinstance(answer.get("p"), list):  # the short shape: {"p": [{"n": 1, "a": [{f, v, l}]}]}
+        found = next((x for x in answer["p"] if isinstance(x, dict) and str(x.get("n")) == str(number)), None)
+        if found is None:
+            return {}                      # left out = no line of it states a missing field
+        return {a.get("f", ""): {"value": a.get("v", ""), "line": a.get("l", 0)}
+                for a in found.get("a") or [] if isinstance(a, dict) and a.get("f")}
     products = answer.get("products", answer)
     if isinstance(products, list) and any(isinstance(x, dict) and "answers" in x for x in products):
         found = next((x for x in products if isinstance(x, dict) and str(x.get("product")) == str(number)), None)
