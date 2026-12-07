@@ -40,10 +40,37 @@ def fill_by_rules(product, template, saved_record=None, pages=()) -> dict:
             values[brand_column["index"]] = make_value(brand, source=source, note=note,
                                                        method="page" if source.startswith("http") else "auto")
     fill_from_description(product, template, values)
+    fill_watch_brand_rules(product, template, values, "country")      # the client's rule: before pages
     fill_from_pages(product, template, records, values)
     fill_from_page_titles(product, template, records, values)
+    fill_watch_brand_rules(product, template, values, "gender")       # only when no page states it
     missing = [c for c in required_columns(template) if c["index"] not in values]
     return {"values": values, "missing": missing, "notes": notes}
+
+
+def fill_watch_brand_rules(product, template, values, which):
+    """Watches only (rules.WATCH_BRAND_RULE_TEMPLATES), from the client's delivered records:
+    'country' = the brand's home country (Fossil -> US); 'gender' = the model-code prefix (Fossil ES -> Women's)."""
+    if template.get("name") not in rules.WATCH_BRAND_RULE_TEMPLATES:
+        return
+    brand_column = next((c for c in template["columns"] if normalize_text(c["header"]) == "brand name"), None)
+    brand = (values.get(brand_column["index"], {}).get("value") if brand_column else "") \
+        or item_shorthand.search_brand(product.get("ITEM_DESC", "")) or ""
+    for column in template["columns"]:
+        name = normalize_text(column["attribute"])
+        if column["index"] in values:
+            continue
+        if which == "country" and name == "country of origin":
+            label, code = rules.country_label_and_code(column, rules.brand_country(brand))
+            if code:
+                values[column["index"]] = make_value(label, code, "brand rule", "rule",
+                                                     note=f"{brand}: the brand's home country (client rule)")
+        elif which == "gender" and name == "gender":
+            label = rules.gender_from_code(brand, item_description.model_codes(product.get("ITEM_DESC", "")))
+            code = encode_value(column, label) if label else ""
+            if code:
+                values[column["index"]] = make_value(label, code, "brand rule", "rule",
+                                                     note=f"{brand} model-code prefix (client rule)")
 
 
 # ---------------------------------------------------------------- 1. what we already know
