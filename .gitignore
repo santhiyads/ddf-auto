@@ -40,3 +40,10 @@ dist/
 
 # Run data: cache, Chrome profile, saved pages (kept on disk, not in git)
 cache/
+
+# Run data and client files: never committed (2026-12-07)
+_archive/
+output/
+cache/
+logs-old/
+*.zip

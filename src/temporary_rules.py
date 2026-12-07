@@ -1031,6 +1031,9 @@ TEMPLATE_ALIASES = {
 WATCH_BRAND_RULE_TEMPLATES = ("Watches",)
 # Country of origin = the brand's home country, as the client delivery does (Fossil US 27/27,
 # Longines CH 24/24, Skagen DK 7/7). It wins over a page's 'Made in' (the client's rule).
+# PROVEN by the delivery: fossil, skagen, longines. The others are the brand company's home country -
+# TO CONFIRM with the client (e.g. Movado: US company, Swiss-made watches). A brand not listed keeps
+# the page's 'Made in' (if any) - the review note says which rule filled the cell.
 BRAND_COUNTRY = {
     "fossil": "United States", "skagen": "Denmark", "longines": "Switzerland", "tissot": "Switzerland",
     "swatch": "Switzerland", "omega": "Switzerland", "rado": "Switzerland", "mido": "Switzerland",
@@ -1042,7 +1045,7 @@ BRAND_COUNTRY = {
 # Gender from the maker's model-code prefix, used only when no page states it
 # (client delivery: Fossil ES = women 14/14, FS = men 13/13; Skagen SKW = women 7/7).
 WATCH_GENDER_BY_CODE = {
-    "fossil": {"ES": "Women's", "FS": "Men's", "BQ": "Men's"},
+    "fossil": {"ES": "Women's", "FS": "Men's"},
     "skagen": {"SKW": "Women's"},
 }
 

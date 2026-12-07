@@ -13,7 +13,6 @@ from datetime import datetime
 from pathlib import Path
 import config
 from search_queries import brand_site_learning
-from nopecha_client import NoPechaClient
 from image_search.brand_sites import BrandSiteResting
 from storage.cache import Cache
 from storage.read_input import read_products
@@ -267,8 +266,6 @@ def main():
                          "Ecosia/Google; products not found there stay open for a normal run")
     args = ap.parse_args()
     setup_logging()
-    nopecha = NoPechaClient()
-    nopecha.check_configuration()
 
     df = read_products(args.input)
     cache = Cache()

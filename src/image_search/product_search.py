@@ -5,7 +5,6 @@ import logging
 import random
 import time
 import config
-from nopecha_client import NoPechaClient
 from image_search.brand_sites import BrandSiteResting, BrandSites
 from storage.cache import Cache
 from storage.report import empty_record
@@ -38,7 +37,6 @@ def _answer_rank(rec) -> int:
 
 class App(PageScan):
     def __init__(self, need_browser=True, need_llm=True):
-        self.nopecha = NoPechaClient()
         self.cache = Cache()
         self.session = self.ecosia = self.google = None
         

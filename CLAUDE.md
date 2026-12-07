@@ -1,0 +1,105 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## What this is
+
+A Windows-only Python 3.11 pipeline (Dubai Duty Free catalogue data) with two stages:
+1. **Image search** (`src/main.py`). For each barcode in an Excel list it searches Ecosia and then Google in a visible Chrome, opens the shop pages with plain `requests`, proves each photo shows this exact product, and saves the photos to `output/images/<ITEM>_<BARCODE>/`.
+2. **DDF template filling** (`src/fill_templates.py`, also run by `main.py` per product). It fills the template of each product's category (`data/DDF_Templates/<Template>.xlsx`) from checked sources only, and writes `output/templates/<Template>.xlsx`, `output/template_review.xlsx` (every value with its source and quote) and `output/status_summary.xlsx`.
+
+Docs to read before changing a module:
+- `README.md`: the user guide.
+- `docs/README_DETAILED.md`: every source file, the workflow diagrams and the config reference.
+- `docs/SYSTEM_DESIGN_WATCHES.md`: the current template flow, with the LLM inputs, prompts and outputs.
+
+Watches is the reference category; Perfume is next.
+
+## Commands
+
+Run everything from the project root with the venv Python (`.venv\Scripts\python.exe`). There is no build step and no linter config.
+
+```bat
+python tests\tests_smoke_offline.py          :: the only test suite; must end with "SMOKE PASSED"
+python src\main.py --limit 3                 :: image search + template on a few products
+python src\main.py --input <file.xlsx>       :: a given input (resumes; --redo starts over)
+python src\main.py --item <BARCODE> --redo   :: one product, ignoring saved state
+python src\main.py --report-only             :: rebuild output\product_image_results.xlsx
+python src\fill_templates.py --input <file.xlsx> --template Watches --searched-only   :: templates from cache, no browser
+python src\collect_info.py --search --template Watches --items-file <list.txt>        :: re-collect pages + template search
+python src\ddf_product_category_mapper.py [--use-llm]  :: stand-alone: categories of every input row -> output\ddf_input_categorized.xlsx
+python tools\make_template_prompts.py        :: regenerate data/template_prompts/*.py
+python tools\show_sources.py <BARCODE>       :: the numbered source lines a model last saw for a product
+```
+
+- **The smoke test** is one script, not pytest. It sandboxes `config` paths in a temp dir and fakes the search engines, HTTP, Ollama, Groq and Gemini, so it runs offline. To test something narrower, add an assertion block to that script, or write a throwaway script with the same `sys.path[:0] = [ROOT, ROOT/"src"]` setup.
+- **Offline re-fill:** to check a change against real data without a browser, copy `cache/` (minus `chrome_profile`) to a temp dir and point the `config` paths there (cache, output, logs). Then run `fill_templates.main` with `GAP_SEARCH = False`. Compare the result with the client-delivered records, e.g. `Watches_Delivered_to_client.xlsx` (58 Fossil/Longines/Skagen watches), whose input is `input\delivered-watch-input.xlsx`.
+- **Imports are flat** (`import config`, `from template_filling import fill_by_model`). Every entry script puts the project root and `src/` on `sys.path` itself, so run scripts by path, not with `python -m`.
+- **The user launches the app and long runs in their own terminal:**
+  - `START.bat` starts the Streamlit UI (`src/frontend_app.py`, port 8501);
+  - `RUN_ALL.bat` is the bulk-run menu;
+  - `RUN_WATCH_TEST.bat` and `RUN_DELIVERED_TEST.bat` are the watch tests.
+
+  Give the user the command to run. Do not leave a background Streamlit or `main.py` running. Only one run can be active at a time (lock: `image_search/run.acquire_run_lock`, `cache/run.lock`); two runs would also break each other's Chrome profile.
+- **Patching files from a shell heredoc** turns `\b` into a backspace byte and `\n` into a real newline inside Python source. Use the Edit tool for regex or escape code. Many files use CRLF line endings.
+
+## Architecture
+
+**Config.** All settings live in `config.py`, each declared once with its comment; modules read `config.X`, with no hidden defaults. Tune behaviour there, not in the modules.
+- Hard-coded product rules and word lists are in `src/temporary_rules.py`, on purpose: temporary, kept together, edited by the user.
+- Category-specific search behaviour is data: `data/CATEGORY_SEARCH_QUERY_PROMPTS.py` and `data/CATEGORY_SEARCH_RULES.py` share block names.
+- Brand official sites come from `data/Official_Brand_Worldwide_Websites.xlsx`, read on every run. `search_queries/brand_site_learning` adds the sites it finds to it.
+
+**Image search flow.** `src/image_search/__init__.py` lists the modules in run order: `run.main` → `product_search.App.process_product` → `page_scan.PageScan.scan_pages`.
+- **`src/search_queries/`** parses `ITEM_DESC` into brand, model code, size and variant, and assigns a DDF category: Template label, then `TEMPLATE_ALIASES`, then description rules, then an Ollama fallback.
+- **`src/search_engines/`:** `ecosia_search` and `google_search` (subclasses of `search_base.BaseSearch`, on `browser_session`) run one query at a time, barcode first, brand site query (`<code> site:<brand site>`) second. The search stops at the first VERIFIED page.
+- **`image_search/`:** `rank_links` scores the links; `page_reader` and `page_images` read the pages; `verify_image` decides, cheapest check first (code rules → alt/name text → page ceiling → text LLM → vision LLM, `VISION_MODE`).
+- **More photos:** after the winner, `page_scan._photos_from_more_pages` collects HD photos up to `PHOTO_TARGET` (`HD_ONLY`, `HQ_MIN_SIDE`). No HD photo gives status `LINK_ONLY`.
+
+**Template filling** (`src/template_filling/`; its `__init__.py` shows the flow). Cheapest source first, and every value carries its source, method and evidence. Per product, in `run.py` or `fill_product.fill_all_templates`:
+1. **`info_pages`** keeps the best information pages of THIS product: 6 for watches (`INFO_PAGES_BY_TEMPLATE`). They are saved readable in `cache/product_info/<KEY>.json`.
+   - Identity gate: `page_facts.why_page_is_not_this_product` rejects another barcode, size, variant or sibling code.
+   - `ENGLISH_PAGES_ONLY`: a foreign page is read through its hreflang English version, or skipped.
+2. **`fill_by_rules`:**
+   - known columns: GTIN, brand, barcode type, fixed values;
+   - description rules: metal words in a name are colours, not materials;
+   - the Watches brand rules (`fill_watch_brand_rules`): country = the brand's home country (`BRAND_COUNTRY`); gender from the model-code prefix (`WATCH_GENDER_BY_CODE`). These follow the client's delivered records.
+   - page facts and page titles.
+3. **`fill_by_model`** asks the per-product models of `TEMPLATE_LLM`. Today that is only local Ollama (`qwen2.5:3b`), against numbered source lines (`source_text`).
+4. **`gap_search`** (templates in `GAP_SEARCH_TEMPLATES`, `GAP_SEARCH_ENGINE = "browser"`, no tokens): when compulsory cells are still empty, it searches Ecosia/Google again.
+   - Round 1: the brand-site query.
+   - Round 2: one direct question per missing field (`temporary_rules.SEARCH_QUESTIONS`, at most `GAP_SEARCH_BROWSER_QUESTIONS`). After each question, fields a new page already names are dropped.
+   - A brand page refusing plain HTTP (fossil.com 403) is opened in the visible Chrome (`BRAND_PAGE_IN_BROWSER`).
+   - New pages pass the identity gate. A filled cell is never emptied.
+5. **`batch_fill`** handles what is still empty. It waits in a queue; every `TEMPLATE_BATCH_SIZE` (10) products, ONE Gemini call answers all of them.
+   - Profile `gemini_batch`, model `gemini-3.5-flash-lite`, with `responseSchema` and short keys `{"p":[{"n","a":[{"f","v","l"}]}]}`, listing only the fields a line states.
+   - A cut-off answer is asked again in halves. If Gemini fails: `TEMPLATE_BATCH_FALLBACK` (Groq) per product.
+   - Answers are saved per product, so a re-run costs nothing.
+6. **`answer_checks.accept_answer`** drops any model answer whose quoted line isn't this product's or doesn't state the value. `template_file.encode_value()` is the only authority for codes: an invalid value becomes `''`.
+7. **`write_files`** copies the template (the original is never modified) and highlights compulsory cells left empty. `storage/status_summary` writes the per-product image/template status.
+
+- **One approach per model:** `config.LLM_PROFILES` (via `llm_profiles.py`) sets, per provider:
+  - model, fields per call, source characters, facts per page, examples, answer tokens, timeout;
+  - the system prompt file in `data/llm_prompts/`.
+- **Per-template prompt files** in `data/template_prompts/<Template>.py` are read with `ast.literal_eval`, never executed. They hold per-column `ask` texts, the fill mode and the TITLE order.
+- **Translation** of stray foreign lines is Groq only (`translate_sources`), never Ollama.
+- **Every prompt and answer is logged** under `output/logs/prompts/<run>/`, including the batch files `batch_<n>__gemini.txt`.
+
+**State and cache.**
+- `cache/cache.sqlite`: the search cache, per-product resume records, image hashes, URL/LLM checks (saved model answers) and host health.
+- `cache/product_pages/`: page HTML (gzip), with `index.csv`.
+- `cache/chrome_profile/`: the Chrome profile.
+- **Resume:** runs skip finished products. `tools/clear_product_cache.py <BARCODE> --yes` or `--redo` resets one product.
+- **Archiving:** `tools/archive_run_data.py` moves old output to `_archive/` and deletes nothing.
+
+## Rules that must hold
+
+- **No CAPTCHAs.** Never solve, bypass or click them. `nopecha_client.py` must not be used for that. On a robot check, the engine rests with an exponential cooldown; a brand page showing a robot check is skipped. Chrome is never headless.
+- **VERIFIED needs hard evidence:** a barcode or model code on the page, plus the code in the image name or a confident vision match. Uncertain matches go to `output/images/review/`.
+- **Fill nothing by guessing.**
+  - A template value needs a checked source: a page line, the description, or a written rule in `temporary_rules.py` the user approved.
+  - A model answer needs a quote that states the value.
+- **Leave Product ID and front face image EMPTY,** as in the samples in `data/DDF_Templates_Sample/`. ITEM is used only in report columns and photo names.
+- **Groq and Gemini are for template filling only.** Prompts stay small because of the free-tier limits. Never print `.env` key values.
+- **Don't stage or commit run data or client files:** `cache/`, `output/`, `_archive/`, `.env`, `input/*.xlsx` or client zips/templates. (`_archive/` and `output/` are currently tracked by mistake.) Commit on a feature branch; merge or push only when asked.
+- `SERVER_SETUP.md` covers deployment on another Windows machine.
