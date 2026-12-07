@@ -373,6 +373,10 @@ GAP_SEARCH_BROWSER_QUESTIONS = 4        # questions on Ecosia / Google per produ
 GAP_SEARCH_RARE_COLUMNS = ("dial finish",)   # pages seldom state these: asked in round 1, but alone they
                                         # do not start more rounds (2026-12-06: Dial Finish kept 5 of 8 busy)
 GAP_SEARCH_PAGES = 5                    # new pages opened (plain HTTP) per round
+BRAND_PAGE_IN_BROWSER = True            # a brand page that refuses plain downloads (fossil.com 403) is opened
+                                        # once in the visible Chrome (template search only); a robot check
+                                        # there -> the page is skipped, never solved (2026-12-07)
+BRAND_PAGE_WAIT = 4                     # seconds the brand page gets to load in Chrome
 # ---- Web-search API (search_engines/api_search.py): Groq's browser_search tool, the Groq keys of .env.
 # Only the search's own result links are used (~1,500 tokens a search); pages are fetched + checked by us.
 # (Gemini + Google Search grounding was tried 2026-12-04: not in the free tier of these keys - quota 0.)
@@ -384,14 +388,15 @@ TEMPLATE_FILL_STATUSES = ("DONE", "LINK_ONLY", "SEARCH_FAILED", "NO_MATCH", "NO_
 # ---- Models for the columns rules can't fill (src/template_filling/fill_by_model.py): local first, then Groq
 # The per-model numbers below (context, characters, facts, tokens, timeouts) are used through LLM_PROFILES
 # further down - that block says what each model gets.
-TEMPLATE_LLM = "gemini-batch"    # order of models to ask; "local" / "groq" / "local,groq" / "" (rules only).
+TEMPLATE_LLM = "local,gemini-batch"   # user 2026-12-07: Ollama first per product (cached pages), then Gemini;
+                                 # order of models to ask; "local" / "groq" / "local,groq" / "" (rules only).
                                  # "gemini-batch" = what rules + search leave empty goes to ONE Gemini call per
                                  # TEMPLATE_BATCH_SIZE products. No Ollama (2026-12-06): qwen2.5:3b gave 0 checked
                                  # values on 39 watches - "local,gemini-batch" asks it first again
 TRANSLATE_SOURCES = True        # non-English source lines (Arabic, German, Indonesian ...) are translated into
                                  # English by Groq before a model reads them (template_filling/translate_sources.py)
 TRANSLATE_MAX_CHARS = 3000      # characters of not-yet-translated lines sent per product (one Groq call)
-TEMPLATE_LLM_LOCAL_MODEL = None  # None = OLLAMA_MODEL; a text model is faster, e.g. "qwen2.5:3b"
+TEMPLATE_LLM_LOCAL_MODEL = "qwen2.5:3b"  # text model for filling (the vision model took ~2 min per product); None = OLLAMA_MODEL; a text model is faster, e.g. "qwen2.5:3b"
 TEMPLATE_LLM_LOCAL_CTX = 4096    # context for this call only (page facts + fields)
 TEMPLATE_LLM_LOCAL_TIMEOUT = 240
 TEMPLATE_LLM_GROQ_CHARS = 9000
@@ -459,7 +464,8 @@ LLM_PROFILES = {
     # one Gemini call for a GROUP of products (template_filling/batch_fill.py): same sources per product,
     # a long answer (all products' fields) and more time
     "gemini_batch": {"model": "gemini-3.5-flash-lite",   # fastest, no thinking (2026-12-06 run: 11 s
-                     # for 7 watches; 3.8-flash timed out, 3.5-flash thought 11k tokens and was cut off) "num_ctx": None,
+                     # for 7 watches; 3.8-flash timed out, 3.5-flash thought 11k tokens and was cut off)
+                     "num_ctx": None,
                      "fields_per_call": 0, "source_chars": TEMPLATE_LLM_GROQ_CHARS,
                      "facts_per_page": TEMPLATE_LLM_GROQ_MAX_FACTS, "only_field_lines": False, "examples": 0,
                      "max_answer_tokens": 16000, "temperature": 0, "reasoning": None, "timeout": 180,

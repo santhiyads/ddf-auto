@@ -189,7 +189,35 @@ def pages_already_known(info, rec) -> set:
             | {lk.get("URL") for lk in rec.get("LINKS") or [] if not str(lk.get("OUTCOME", "")).startswith("not opened")})
 
 
-def new_information_pages(p, template, ranked, known, rec, cache) -> list:
+ROBOT_WORDS = re.compile(r"captcha|unusual traffic|are you a robot|not a robot|verify you are human|access denied",
+                         re.I)
+
+
+def browser_page(app, url, cache) -> str:
+    """A BRAND page that refuses plain downloads (fossil.com: 403), opened once in the run's visible
+    Chrome as a person would (BRAND_PAGE_IN_BROWSER). '' on a robot check (never solved) or any error."""
+    engine = getattr(app, "ecosia", None) or getattr(app, "google", None)
+    driver = getattr(engine, "driver", None)
+    if not (config.BRAND_PAGE_IN_BROWSER and driver):
+        return ""
+    import time
+    try:
+        driver.get(url)
+        time.sleep(config.BRAND_PAGE_WAIT)
+        html = driver.page_source or ""
+    except Exception as e:                       # a page that won't load never stops the search
+        log.info("    brand page in Chrome failed (%s): %s", type(e).__name__, url[:100])
+        return ""
+    if ROBOT_WORDS.search(html[:20000]):
+        log.info("    brand page in Chrome shows a robot check - not used, not solved: %s", url[:100])
+        return ""
+    if cache:
+        cache.put_page(url, html)
+    log.info("    brand page opened in Chrome (plain download refused): %s", url[:100])
+    return html
+
+
+def new_information_pages(p, template, ranked, known, rec, cache, app=None) -> list:
     """Fetch up to GAP_SEARCH_PAGES new links that show our code / barcode and keep the pages of THIS
     product (identity gate). Every link tried is added to the product's LINKS with its outcome."""
     from image_search.page_images import fetch_page
@@ -200,6 +228,8 @@ def new_information_pages(p, template, ranked, known, rec, cache) -> list:
         if r["url"] in known or r.get("relevance", 0) <= 0 or r.get("is_listing") or not r.get("shows_code"):
             continue
         html = fetch_page(r["url"], cache)
+        if not html and app is not None and brand_websites.is_brand_host(r["url"], p.get("ITEM_DESC", "")):
+            html = browser_page(app, r["url"], cache)     # the brand's own page: worth one visible visit
         page, why = info_pages.checked_page(p, template, r["url"], html, cache) if html else (None, "page could not be fetched")
         outcome = "template search: information page" if page else f"template search: not used ({why})"
         log.info("    %s: %s", outcome, r["url"][:110])
@@ -287,7 +317,7 @@ def question_pages(p, app, cache, template, columns, info, rec) -> list:
         asked += 1
         ranked = search(p, app, cache, [query], "browser")
         new = new_information_pages(p, template, ranked, pages_already_known(info, rec) | {pg["url"] for pg in pages},
-                                    rec, cache)
+                                    rec, cache, app)
         pages += new
         before = len(left) - 1
         left = [c for c in left[1:] if not pages_can_help(pages, [c])]
@@ -342,7 +372,7 @@ def fill_gaps_by_search(p, app, rec, result, providers, cache=None):
             pages = question_pages(p, app, cache, template, columns, info, rec)
         else:
             ranked = search(p, app, cache, queries, engine)
-            pages = new_information_pages(p, template, ranked, pages_already_known(info, rec), rec, cache)
+            pages = new_information_pages(p, template, ranked, pages_already_known(info, rec), rec, cache, app)
         if not pages:
             log.info("  template search round %d: no new information page", round_no)
             continue

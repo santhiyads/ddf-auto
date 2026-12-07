@@ -1103,7 +1103,7 @@ assert _FR.fill_by_rules(_wp, _wt, {"IMAGE_PATH": "images/4549526322822/45495263
 config.TEMPLATE_FRONT_IMAGE_NAME = False
 assert _by["Gender"]["code"] == "1414" and _by["Movement"]["value"] == "Quartz" and _by["Model Number"]["value"] == "GA-2100-1A1DR"
 assert _by["Case Size Value"]["value"] == "48" and _by["Case Size unit"]["code"] == "598" and _by["Dial Color"]["value"] == "Black"
-assert _by["country of origin"] is None                                          # never guessed
+assert _by["country of origin"]["code"] == "JP" and _by["country of origin"]["method"] == "rule"   # brand rule (client, 2026-12-07)
 _page = ('<html><head><title>Casio G-Shock GA-2100-1A1DR Men\'s Watch</title><script type="application/ld+json">'
          '{"@type":"Product","name":"Casio G-Shock GA-2100-1A1DR","gtin13":"4549526322822","description":"The G-SHOCK '
          'GA-2100 brings a slim octagonal case with the carbon core guard structure. It is shock resistant and water '
@@ -1764,7 +1764,7 @@ _GS5 = _il.reload(_GS)
 _r1, _r2, _r3 = _GS5.gap_queries(_gp, _gcols, 1), _GS5.gap_queries(_gp, _gcols, 2), _GS5.gap_queries(_gp, _gcols, 3)
 assert _r1 and _r2 and _r3 and not (set(_r1) & set(_r2)) and not (set(_r2) & set(_r3)), (_r1, _r2, _r3)
 assert all("Tissot T1504103639100 watch" in q for q in _r2) and "what is the dial finish of the Tissot T1504103639100 watch" in _r2 + _r3, _r2
-assert any("what is the country of origin of the Tissot T1504103639100 watch" == q for q in _r2 + _r3), _r2 + _r3
+assert not any("country of origin" in q for q in _r2 + _r3), _r2 + _r3    # filled by the brand rule: never searched
 assert _GS5.gap_queries(_gp, _gcols, 4) == []
 print("questions:", _r2 + _r3)
 _asked = []
@@ -2156,6 +2156,13 @@ assert not any(i in _m1 for i in _mat), {_mat[i]: _m1[i]["value"] for i in _mat 
 _m2 = _ffd({"ITEM_DESC": "Longines 18K Yellow Gold Case L1234 Brown Leather Strap", "BARCODE": "1",
             "DDF_TEMPLATE": "Watches"}, _wt, {})
 assert {_mat[i]: _m2[i]["value"] for i in _mat if i in _m2}.get("Case Material") == "Gold"
+assert _RULES.gender_from_code("Fossil", ["ES5490"]) == "Women's" and _RULES.gender_from_code("fossil", ["FS6185"]) == "Men's"
+assert _RULES.gender_from_code("Longines", ["L38604096"]) == "" and _RULES.brand_country("Skagen") == "Denmark"
+_m3 = _ffd({"ITEM_DESC": "Fossil Everett Silver Dial 27mm ES5490 Silver", "BARCODE": "1", "DDF_TEMPLATE": "Watches"}, _wt, {})
+_r3w = _FR.fill_by_rules({"ITEM_DESC": "Fossil Everett Silver Dial 27mm ES5490 Silver", "BARCODE": "4064092408409",
+                          "DDF_TEMPLATE": "Watches", "_KEY": "4064092408409"}, _wt, {}, [])
+_b3 = {c["attribute"]: _r3w["values"].get(c["index"]) for c in _wt["columns"]}
+assert _b3["country of origin"]["code"] == "US" and _b3["Gender"]["code"] == "1415", (_b3["country of origin"], _b3["Gender"])
 print("metal colour ok")
 
 print("SMOKE PASSED")

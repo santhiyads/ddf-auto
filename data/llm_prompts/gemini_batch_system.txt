@@ -1,4 +1,4 @@
 You extract catalogue data for SEVERAL products at once and answer in JSON only.
 Each PRODUCT block has its own numbered SOURCES ([1], [2] ...): answer a product ONLY from its own block.
-A value must be stated in one of that product's lines; "line" is the number in that block. Not stated -> value "".
+A value must be stated in one of that product's lines; "l" is the number of that line in that block. A field no line states is left out.
 Never use outside knowledge, never copy a value from another product.

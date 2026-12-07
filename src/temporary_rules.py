@@ -1021,3 +1021,42 @@ TEMPLATE_ALIASES = {
     # labels whose words would fool the description rules ('STONE/BLUSH' fan, 'reading pen')
     "Powered Hand Fans & Misters": "Other Product Categories", "Reading Pen": "Other Product Categories",
 }
+
+
+# =====================================================================================================
+# TEMPORARY (hard-coded): Watches template rules from the records delivered to the client (2026-12-07).
+# Used by template_filling/fill_by_rules.fill_watch_brand_rules - only for the templates in
+# WATCH_BRAND_RULE_TEMPLATES. Edit freely.
+# =====================================================================================================
+WATCH_BRAND_RULE_TEMPLATES = ("Watches",)
+# Country of origin = the brand's home country, as the client delivery does (Fossil US 27/27,
+# Longines CH 24/24, Skagen DK 7/7). It wins over a page's 'Made in' (the client's rule).
+BRAND_COUNTRY = {
+    "fossil": "United States", "skagen": "Denmark", "longines": "Switzerland", "tissot": "Switzerland",
+    "swatch": "Switzerland", "omega": "Switzerland", "rado": "Switzerland", "mido": "Switzerland",
+    "certina": "Switzerland", "hamilton": "Switzerland", "tag heuer": "Switzerland", "breitling": "Switzerland",
+    "frederique constant": "Switzerland", "victorinox": "Switzerland", "citizen": "Japan", "seiko": "Japan",
+    "casio": "Japan", "orient": "Japan", "alba": "Japan", "michael kors": "United States",
+    "movado": "United States", "guess": "United States", "timex": "United States", "kenneth cole": "United States",
+}
+# Gender from the maker's model-code prefix, used only when no page states it
+# (client delivery: Fossil ES = women 14/14, FS = men 13/13; Skagen SKW = women 7/7).
+WATCH_GENDER_BY_CODE = {
+    "fossil": {"ES": "Women's", "FS": "Men's", "BQ": "Men's"},
+    "skagen": {"SKW": "Women's"},
+}
+
+
+def brand_country(brand) -> str:
+    """'Fossil' -> 'United States' (BRAND_COUNTRY), '' for a brand not listed."""
+    return BRAND_COUNTRY.get(re.sub(r"\s+", " ", str(brand or "").strip().lower()), "")
+
+
+def gender_from_code(brand, codes) -> str:
+    """'Fossil', ['ES5490'] -> "Women's" (WATCH_GENDER_BY_CODE), '' when no prefix rule matches."""
+    prefixes = WATCH_GENDER_BY_CODE.get(str(brand or "").strip().lower(), {})
+    for code in codes or []:
+        for prefix in sorted(prefixes, key=len, reverse=True):
+            if re.match(rf"{prefix}\d", str(code).upper()):
+                return prefixes[prefix]
+    return ""
