@@ -1,0 +1,211 @@
+===== PRODUCT  114171072 | 7612330138730 | MIDO MA COMMANDER - GRADIENT BLKDL 40MM BLKCROC M021.407.36.411.00 | template Watches
+===== MODEL    groq (saved answer) (openai/gpt-oss-120b) | 2026-12-06 18:22:06 | saved answer - no tokens
+===== PROMPT FILE data/template_prompts/Watches.py (PROMPT_VERSION 1)
+===== SYSTEM   You extract catalogue data and answer in JSON only.
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: MIDO MA COMMANDER - GRADIENT BLKDL 40MM BLKCROC M021.407.36.411.00
+FIELDS:
+- country of origin (only if a source states where it is made ('Made in ...', 'Swiss Made'))
+- Watch Case one of: Asymmetrical|Carage|Oval|Rectangle|Round|Square|Tank|Tonneau (the case outline (Round, Rectangle, Square, Tonneau ...), only if a source names it)
+- Dial Finish (dial texture/treatment (Sunray, Brushed, Mother-Of-Pearl, Textured) only if a source names it; hour markers and hands are not a finish)
+- Case Color (colour of the case as stated (not of another part))
+- Case Material one of: Ceramic|Diamond-like Carbon (DLC)|Gold|Gold Plate|PVD|Platinum|Stainless Steel|Steel|Tantalum|Titanium|Tungsten Carbide (material of the case as stated)
+- Case Thickness Value
+- Case Finish
+- Top Ring Material (material of the top ring as stated)
+- Top Ring Color (colour of the top ring as stated (not of another part))
+- Lifestyle one of: Activity Tracker|Casual|Dive|Dress|Fashion|Hybrid|Luxury|Smartwatch|Sports
+- Family / Platform
+- Lug Width Value
+- Buckle Type one of: Ardillon Buckle|Deployment Buckle|Tang Buckle
+- Strap Size Value
+- Strap Finish
+- Strap Type one of: Aviator|Bund|Contrast Stitching|Double Ridge|Engineer|Jubilee|Link|Milanese|NASA|NATO|Oyster|Perlon|President|Rally|Shark Mesh|Tropic|Tropic/Rubber|Waffle|Zulu
+- Clasp Type one of: Deployment Clasp|Deployment Clasp with Safety|Hidden (Butterfly) Clasp|Jewelry Clasp|Push Button Deployment Clasp
+- Model Year
+- Shock Resistance (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Water Resistant (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Water Resistance Value
+- Water Proof (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Alarm (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Date Display one of: Annual Calendar|Big Date|Date Window|Day-Date|Equation of Time|None|Perpetual Calendar|Pointer Date|Subsidiary Dial|Triple Calendar
+- Other Complications one of: Alarm (Reveil)|Jump Hour|Minute Repeater|Moonphase|None|Power Reverse Indicator|The Tourbillon
+- Dial Function one of: Analog|Chronograph|Digital
+- Time Zone one of: Dual Movement|Dual Time|GMT|World Time Zone
+- Other Feature
+EXAMPLES (other products):
+- line "Country of Origin:: Switzerland" -> country of origin: Switzerland
+- line "Watch Shape:: Round" -> Watch Case: Round
+- line "Case material finish: Brushed, Polished" -> Dial Finish: Brushed
+- line "Case color: Silver" -> Case Color: Silver
+SOURCES:
+[1] timemachineplus.com | Mido Commander Gradient Rose Gold Skeleton Men's Watch M0214073641100 – Time Machine Plus
+[2] Model #: M021.407.36.411.00
+[3] Case: Rose Gold PVD Stainless Steel
+[4] Case Back: See-Through
+[5] Dial Color: Transparent Acrylic Dial
+[6] Dial Features: Date Display / Luminous Hands & Markers / Applied Indexes
+[7] Clasp: Folding Clasp
+[8] Strap Color: Black
+[9] Strap Material: Embossed Calf Leather Alligator Lookalike Strap (21 mm Strap Width / 7.5 inches Strap Length)
+[10] Case Width: 40 mm (Case Thickness 10.8 mm)
+[11] Water-Resistant: 50 meters
+[12] With the Commander Gradient Swiss watch, watchmaking mechanics become visible thanks to a transparent acrylic dial - a first in this iconic collection.
+[13] The components of the Caliber 80 can be admired on the dial side as well as on the rear thanks to a transparent case back.
+[14] Adorned with an original gradated smoky effect, the dial becomes increasing
+[15] thewatchcompany.com | M021.407.36.411.00 Mido Commander II
+[16] color: black
+[17] model: Commander II
+[18] Mido Commander II M021.407.36.411.00 for sale!
+[19] ✅Official Warranty ✅Worldwide shipping ✅Authenticity guaranteed ✅ Safe &amp; reliable .
+[20] You can visit our physical shop in Tokyo Nakano or shop online!
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "fields": {
+  "country of origin": {
+   "value": "",
+   "line": 0
+  },
+  "Watch Case": {
+   "value": "",
+   "line": 0
+  },
+  "Dial Finish": {
+   "value": "",
+   "line": 0
+  },
+  "Case Color": {
+   "value": "",
+   "line": 0
+  },
+  "Case Material": {
+   "value": "",
+   "line": 0
+  },
+  "Case Thickness Value": {
+   "value": "10.8 mm",
+   "line": 10
+  },
+  "Case Finish": {
+   "value": "",
+   "line": 0
+  },
+  "Top Ring Material": {
+   "value": "",
+   "line": 0
+  },
+  "Top Ring Color": {
+   "value": "",
+   "line": 0
+  },
+  "Lifestyle": {
+   "value": "",
+   "line": 0
+  },
+  "Family / Platform": {
+   "value": "",
+   "line": 0
+  },
+  "Lug Width Value": {
+   "value": "21 mm",
+   "line": 9
+  },
+  "Buckle Type": {
+   "value": "",
+   "line": 0
+  },
+  "Strap Size Value": {
+   "value": "7.5 inches",
+   "line": 9
+  },
+  "Strap Finish": {
+   "value": "",
+   "line": 0
+  },
+  "Strap Type": {
+   "value": "",
+   "line": 0
+  },
+  "Clasp Type": {
+   "value": "",
+   "line": 0
+  },
+  "Model Year": {
+   "value": "",
+   "line": 0
+  },
+  "Shock Resistance": {
+   "value": "",
+   "line": 0
+  },
+  "Water Resistant": {
+   "value": "Yes",
+   "line": 11
+  },
+  "Water Resistance Value": {
+   "value": "50 meters",
+   "line": 11
+  },
+  "Water Proof": {
+   "value": "",
+   "line": 0
+  },
+  "Alarm": {
+   "value": "",
+   "line": 0
+  },
+  "Date Display": {
+   "value": "Date Window",
+   "line": 6
+  },
+  "Other Complications": {
+   "value": "None",
+   "line": 0
+  },
+  "Dial Function": {
+   "value": "",
+   "line": 0
+  },
+  "Time Zone": {
+   "value": "",
+   "line": 0
+  },
+  "Other Feature": {
+   "value": "",
+   "line": 0
+  }
+ }
+}
+===== CHECKED  1 of 28 field(s) used
+  country of origin = '' (line 0) -> empty (not stated)
+  Watch Case = '' (line 0) -> empty (not stated)
+  Dial Finish = '' (line 0) -> empty (not stated)
+  Case Color = '' (line 0) -> empty (not stated)
+  Case Material = '' (line 0) -> empty (not stated)
+  Case Thickness Value = '10.8 mm' (line 10) -> NOT USED: the line gives the size, not the thickness
+  Case Finish = '' (line 0) -> empty (not stated)
+  Top Ring Material = '' (line 0) -> empty (not stated)
+  Top Ring Color = '' (line 0) -> empty (not stated)
+  Lifestyle = '' (line 0) -> empty (not stated)
+  Family / Platform = '' (line 0) -> empty (not stated)
+  Lug Width Value = '21 mm' (line 9) -> NOT USED: the line is about 'Strap Material', not Lug Width Value
+  Buckle Type = '' (line 0) -> empty (not stated)
+  Strap Size Value = '7.5 inches' (line 9) -> NOT USED: the line gives the material, not the size
+  Strap Finish = '' (line 0) -> empty (not stated)
+  Strap Type = '' (line 0) -> empty (not stated)
+  Clasp Type = '' (line 0) -> empty (not stated)
+  Model Year = '' (line 0) -> empty (not stated)
+  Shock Resistance = '' (line 0) -> empty (not stated)
+  Water Resistant = 'Yes' (line 11) -> USED
+  Water Resistance Value = '50 meters' (line 11) -> NOT USED: '50 meters' has no number with an allowed unit
+  Water Proof = '' (line 0) -> empty (not stated)
+  Alarm = '' (line 0) -> empty (not stated)
+  Date Display = 'Date Window' (line 6) -> NOT USED: the line is about 'Dial Features', not Date Display
+  Other Complications = 'None' (line 0) -> NOT USED: quote not found in the sources
+  Dial Function = '' (line 0) -> empty (not stated)
+  Time Zone = '' (line 0) -> empty (not stated)
+  Other Feature = '' (line 0) -> empty (not stated)

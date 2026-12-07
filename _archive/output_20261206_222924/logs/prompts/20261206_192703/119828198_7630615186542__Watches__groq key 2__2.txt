@@ -1,0 +1,52 @@
+===== PRODUCT  119828198 | 7630615186542 | VERSACE MQ GRECA GLDDL 43 MM SSBRC VE5N00626 | template Watches
+===== MODEL    groq key 2 (openai/gpt-oss-120b) | 2026-12-06 19:48:51 | 681 in + 180 out tokens
+===== PROMPT FILE data/template_prompts/Watches.py (PROMPT_VERSION 1)
+===== SYSTEM   You extract catalogue data from the numbered SOURCES only and answer in JSON only.
+Each value must be stated by the source line you cite; if no line states it, leave it empty. No outside knowledge.
+===== SETTINGS fields_per_call=0 | source_chars=9000 | facts_per_page=40 | only_field_lines=False | examples=4 | max_answer_tokens=4000 | temperature=0 | reasoning=low | num_ctx=None
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: VERSACE MQ GRECA GLDDL 43 MM SSBRC VE5N00626
+FIELDS:
+- Watch Case one of: Asymmetrical|Carage|Oval|Rectangle|Round|Square|Tank|Tonneau (the case outline (Round, Rectangle, Square, Tonneau ...), only if a source names it)
+- Dial Finish (dial texture/treatment (Sunray, Brushed, Mother-Of-Pearl, Textured) only if a source names it; hour markers and hands are not a finish)
+EXAMPLES (other products):
+- line "Case Shape: Round" -> Watch Case: Round
+- line "Dial Pattern:: Mother of Pearl" -> Dial Finish: Mother-Of-Pearl
+SOURCES:
+[1] directluxury.com | Versace Mens Watches | Direct Luxury
+[2] DETAILSFollowing previous successful collections,Greca Reaction is an eye-catching style.
+[3] It features the fascinating chronograph movement and big date window at 6h.
+[4] This watch is further embellished with all the details related to the brand, such as the medusa head, the greca and the versace logo.
+[5] reeds.com | Versace Greca Reaction Chrono Golden Guilloche Dial Gold-Plated Stainless Steel Watch 43mm -
+[6] Watch Band Color: Gold
+[7] Watch Styles: Casual, Dress
+[8] Watch Type: Bracelet
+[9] Case Shapes: Round
+[10] Case Sizes: Large (40mm - 44mm)
+[11] Dial Color: Gold
+[12] justintime.in | Versace Greca Men Gold Chronograph Watch VE5N00626
+ – Just In Time Trading Private Limited
+[13] Discover Versace watch for men, featuring a gold dial, a gold strap made of stainless steel in a round case.
+[14] Built with sapphire and brass body to balance clarity and durability.
+[15] Dimensions include 43 mm dial size, 11 - 20 mm strap width, 10 - 14 mm profile for comfortable wear.
+[16] irenit.com | Versace Greca Reaction 43mm watch VE5N00626 | 이레닛
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "fields": {
+  "Watch Case": {
+   "value": "Round",
+   "line": 9
+  },
+  "Dial Finish": {
+   "value": "",
+   "line": 0
+  }
+ }
+}
+===== CHECKED  1 of 2 field(s) used
+  Watch Case = 'Round' (line 9) -> USED
+  Dial Finish = '' (line 0) -> empty (not stated)

@@ -1,0 +1,50 @@
+===== PRODUCT  122098294 | 4894816208714 | CERRUTI LQ CALLIANO GRNDL 29MM SSBRC CIWLG0111902 | template Watches
+===== MODEL    groq key 2 (openai/gpt-oss-120b) | 2026-12-06 20:18:37 | 584 in + 84 out tokens
+===== PROMPT FILE data/template_prompts/Watches.py (PROMPT_VERSION 1)
+===== SYSTEM   You extract catalogue data from the numbered SOURCES only and answer in JSON only.
+Each value must be stated by the source line you cite; if no line states it, leave it empty. No outside knowledge.
+===== SETTINGS fields_per_call=0 | source_chars=9000 | facts_per_page=40 | only_field_lines=False | examples=4 | max_answer_tokens=4000 | temperature=0 | reasoning=low | num_ctx=None
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: CERRUTI LQ CALLIANO GRNDL 29MM SSBRC CIWLG0111902
+FIELDS:
+- country of origin (only if a source states where it is made ('Made in ...', 'Swiss Made'))
+- Product Marketing (copy 2-4 sentences of the source's own product description; never write new text)
+- Dial Finish (dial texture/treatment (Sunray, Brushed, Mother-Of-Pearl, Textured) only if a source names it; hour markers and hands are not a finish)
+EXAMPLES (other products):
+- line "Made In: Japan" -> country of origin: Japan
+- line "Dial Pattern:: Mother of Pearl" -> Dial Finish: Mother-Of-Pearl
+SOURCES:
+[1] byedit.com | Cerruti 1881 Calliano Green Dial Women Watch
+[2] Product Code: E00886654
+[3] Dial Color: Green
+[4] ontime.com | Women Calliano Watch
+[5] Dial size: 29X35.80mm
+[6] Product label: Sold out
+[7] Gender - WomenCase Color - Strap Color - Yellow GoldDial Color - Green - DarkBuckle Type Color - Case Material - Strap Material - Stainless SteelDial, Indexes & Hands Material - Buckle Material - Glass Material - Case Diameter - Case Thinkness - Strap Width - 29.00X35.80Strap Length - Movement Features - Quartz Two HandsMovement Type - Water Resistance - Standard Pack Measures - Special Packaging - Net Weight - Item Id - CIWLG0111902
+[8] zawadis.com | CERRUTI - CIWLG0111902 | CER494
+– Zawadis.com
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "fields": {
+  "country of origin": {
+   "value": "",
+   "line": 0
+  },
+  "Product Marketing": {
+   "value": "",
+   "line": 0
+  },
+  "Dial Finish": {
+   "value": "",
+   "line": 0
+  }
+ }
+}
+===== CHECKED  0 of 3 field(s) used
+  country of origin = '' (line 0) -> empty (not stated)
+  Product Marketing = '' (line 0) -> empty (not stated)
+  Dial Finish = '' (line 0) -> empty (not stated)

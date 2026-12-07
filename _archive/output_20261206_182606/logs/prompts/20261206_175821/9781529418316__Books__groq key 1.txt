@@ -1,0 +1,69 @@
+===== PRODUCT   | 9781529418316 | BETH O'LEARY SWEPT AWAY: THE EPIC ROMANCE FROM THE SUNDAY TIMES 57 | template Books
+===== MODEL    groq key 1 (openai/gpt-oss-120b) | 2026-12-06 18:12:37 | 562 in + 254 out tokens
+===== PROMPT FILE data/template_prompts/Books.py (PROMPT_VERSION 1)
+===== SYSTEM   You extract catalogue data and answer in JSON only.
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: BETH O'LEARY SWEPT AWAY: THE EPIC ROMANCE FROM THE SUNDAY TIMES 57
+FIELDS:
+- country of origin (only if a source states where it is made ('Made in ...', 'Swiss Made'))
+- Author
+- Book Format one of: Audible Audiobook|Audio CD|Board Book|Hardcover|Kindle Edition|Large Print|Paperback
+- Book Language
+- Condition one of: Collectible|New|Used
+- Paperback Value
+EXAMPLES (other products):
+- line "Country of Origin: UK" -> country of origin: United Kingdom of Great Britain and Nort
+- line "omahonys.ie | Counting Miracles - Nicholas Sparks - 9780751585575" -> Author: Nicholas Sparks
+- line "Format: Hardcover" -> Book Format: Hardcover
+- line "Language: English" -> Book Language: English
+SOURCES:
+[1] abebooks.co.uk | Swept Away: 'I adored it, it was so romantic' MARIAN KEYES - O'Leary, Beth: 9781529418316 - AbeBooks
+[2] Language: English
+[3] Number of pages: 464
+[4] The brand new, epic romance from the bestselling author of The No-Show and The Flatshare - out now!
+[5] hachetteindia.com | Hachette India
+[6] Page Extent: 464
+[7] amazon.co.uk | Swept Away: 'I adored it, it was so romantic' MARIAN KEYES: Amazon.co.uk: O'Leary, Beth: 97815294183
+[8] Format: Kindle Edition
+[9] Format: Hardcover
+[10] Format: Paperback
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "fields": {
+  "country of origin": {
+   "value": "",
+   "line": 0
+  },
+  "Author": {
+   "value": "",
+   "line": 0
+  },
+  "Book Format": {
+   "value": "Kindle Edition",
+   "line": 8
+  },
+  "Book Language": {
+   "value": "English",
+   "line": 2
+  },
+  "Condition": {
+   "value": "",
+   "line": 0
+  },
+  "Paperback Value": {
+   "value": "",
+   "line": 0
+  }
+ }
+}
+===== CHECKED  2 of 6 field(s) used
+  country of origin = '' (line 0) -> empty (not stated)
+  Author = '' (line 0) -> empty (not stated)
+  Book Format = 'Kindle Edition' (line 8) -> USED
+  Book Language = 'English' (line 2) -> USED
+  Condition = '' (line 0) -> empty (not stated)
+  Paperback Value = '' (line 0) -> empty (not stated)

@@ -1,0 +1,427 @@
+===== PRODUCT   | 5000159559379 | TWIX MINI SALT CARAMEL POUCH 15X440GMS 409705 | template Candy & Chocolate
+===== MODEL    groq key 1 (openai/gpt-oss-120b) | 2026-12-06 18:15:27 | 1778 in + 1473 out tokens
+===== PROMPT FILE data/template_prompts/Candy & Chocolate.py (PROMPT_VERSION 1)
+===== SYSTEM   You extract catalogue data and answer in JSON only.
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: TWIX MINI SALT CARAMEL POUCH 15X440GMS 409705
+FIELDS:
+- country of origin (only if a source states where it is made ('Made in ...', 'Swiss Made'))
+- Product Marketing (copy 2-4 sentences of the source's own product description; never write new text)
+- Flavour (the flavour as stated)
+- Product Description
+- Features (features the page lists, comma-separated)
+- Quantity Per Pack
+- Portion per Pack
+- Ingredients (copy the ingredient list exactly)
+- Nutrient Portion size
+- Nutrient Energy (kcal)
+- Nutrient Fat (g)
+- Nutrient Energy (kJ)
+- Nutrient of which sugars (g)
+- Nutrient Salt Equivalent (g)
+- Nutrient Protein
+- Nutrient Carbohydrates
+- Nutrient Sodium
+- Nutrient Salt
+- Allergy Advise (Almonds)
+- Allergy Advise (Barley)
+- Allergy Advise (Brazil Nuts)
+- Allergy Advise (Carrot)
+- Allergy Advise (Cashew Nuts)
+- Allergy Advise (Celeriac)
+- Allergy Advise (Celery)
+- Allergy Advise (Cereals Containing Gluten)
+- Allergy Advise (Cocoa)
+- Allergy Advise (Coconut)
+- Allergy Advise (Coriander)
+- Allergy Advise (Corn (Maize))
+- Allergy Advise (Crustaceans)
+- Allergy Advise (Dairy)
+- Allergy Advise (Eggs)
+- Allergy Advise (Fish)
+- Allergy Advise (Gluten)
+- Allergy Advise (Hazelnuts)
+- Allergy Advise (Kamut)
+- Allergy Advise (Lactose)
+- Allergy Advise (Lupin)
+- Allergy Advise (Macadamia Nut)
+- Allergy Advise (Milk)
+- Allergy Advise (Molluscs)
+- Allergy Advise (Mustard)
+- Allergy Advise (Nuts)
+- Allergy Advise (Oats)
+- Allergy Advise (Peanuts)
+- Allergy Advise (Pecan Nuts)
+- Allergy Advise (Pine Nuts & Pine Kernels)
+- Allergy Advise (Pistachio Nuts)
+- Allergy Advise (Pod Fruits)
+- Allergy Advise (Queensland Nut)
+- Allergy Advise (Rye)
+- Allergy Advise (Seafood)
+- Allergy Advise (Sesame)
+- Allergy Advise (Shellfish)
+- Allergy Advise (Soya)
+- Allergy Advise (Spelt)
+- Allergy Advise (Sulphur Dioxide/Sulphites)
+- Allergy Advise (Tree Nuts)
+- Allergy Advise (Walnuts)
+- Allergy Advise (Wheat)
+- Preparation
+- Base one of: Card - Check Local Recycling|Card - Not Currently Recycled|Card - Widely Recycled|Degradable  compostable - Check Local Recycling|Degradable  compostable - Not Currently Recycled|Degradable  compostable - Widely Recycled|Glass - Check Local Recycling|Glass - Not Currently Recycled|Glass - Widely Recycled|Metal - Check Local Recycling|Metal - Not Currently Recycled|Metal - Widely Recycled|Mixed Material - Check Local Recycling|Mixed Material - Not Currently Recycled|Mixed Material - Widely Recycled|Not Recyclable|Paper - Check Local Recycling|Paper - Not Currently Recycled|Paper - Widely Recycled|Plastic - Check Local Recycling|Plastic - Not Currently Recycled|Plastic - Recycle with carrier bags at larger stores - Not at Kerbside|Plastic - Widely Recycled|Recyclable|Recycle with carrier bags at larger stores - Not at Kerbside|Widely Recycled at recycling points - check locally for Kerbside
+- Label - loose one of: Card - Check Local Recycling|Card - Not Currently Recycled|Card - Widely Recycled|Degradable  compostable - Check Local Recycling|Degradable  compostable - Not Currently Recycled|Degradable  compostable - Widely Recycled|Glass - Check Local Recycling|Glass - Not Currently Recycled|Glass - Widely Recycled|Metal - Check Local Recycling|Metal - Not Currently Recycled|Metal - Widely Recycled|Mixed Material - Check Local Recycling|Mixed Material - Not Currently Recycled|Mixed Material - Widely Recycled|Not Recyclable|Paper - Check Local Recycling|Paper - Not Currently Recycled|Paper - Widely Recycled|Plastic - Check Local Recycling|Plastic - Not Currently Recycled|Plastic - Recycle with carrier bags at larger stores - Not at Kerbside|Plastic - Widely Recycled|Recyclable|Recycle with carrier bags at larger stores - Not at Kerbside|Widely Recycled at recycling points - check locally for Kerbside
+- Label - glued one of: Card - Check Local Recycling|Card - Not Currently Recycled|Card - Widely Recycled|Degradable  compostable - Check Local Recycling|Degradable  compostable - Not Currently Recycled|Degradable  compostable - Widely Recycled|Glass - Check Local Recycling|Glass - Not Currently Recycled|Glass - Widely Recycled|Metal - Check Local Recycling|Metal - Not Currently Recycled|Metal - Widely Recycled|Mixed Material - Check Local Recycling|Mixed Material - Not Currently Recycled|Mixed Material - Widely Recycled|Not Recyclable|Paper - Check Local Recycling|Paper - Not Currently Recycled|Paper - Widely Recycled|Plastic - Check Local Recycling|Plastic - Not Currently Recycled|Plastic - Recycle with carrier bags at larger stores - Not at Kerbside|Plastic - Widely Recycled|Recyclable|Recycle with carrier bags at larger stores - Not at Kerbside|Widely Recycled at recycling points - check locally for Kerbside
+SOURCES:
+[1] caiyadelicious.it | Twix Salted Caramel Minis Travel Edition 440g | Caiya Delicious
+[2] Treat yourself to the perfect travel companion with these Twix Salted Caramel Minis!
+[3] This special travel pack contains about 22 pieces of delicious bite‑size treats that combine the classic Twix elements with an irresistible twist.
+[4] Each mini bar features a crunchy biscuit base with layers of salted caramel, all coated in smooth milk chocolate.
+[5] world.openfoodfacts.org | Twix Salted Caramel minis – 440g
+[6] Nutrition facts: As sold for 100 g / 100 ml
+[7] Energy: ~ 2,025.94 kJ (490 kcal)
+[8] Fat: 24 g
+[9] Saturated fat: 14 g
+[10] Carbohydrates: 64 g
+[11] Sugars: 48 g
+[12] Proteins: 0.82 g
+[13] Salt: 0.33 g
+[14] Sodium: ~ 0.132 g
+[15] Fruits, vegetables, legumes: ?
+[16] Quantity: 440g
+[17] Serving size: 100 g
+[18] Ingredients, allergens, additives, nutrition facts, labels, origins, CO2 impact and information on product Twix Salted Caramel minis – 440g
+[19] fiksuruoka.fi | 22kpl - Twix Mini Salted Caramel suklaapatukka 440g
+[20] Alkuperämaa/Valmistusmaa: Alankomaat
+[21] Tuttu Twix-suklaapatukka nyt suolaisen karamellin makuisena ja minikokoisena patukkana!
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "country of origin": {
+  "value": "Netherlands",
+  "line": 20
+ },
+ "Product Marketing": {
+  "value": "Treat yourself to the perfect travel companion with these Twix Salted Caramel Minis! This special travel pack contains about 22 pieces of delicious bite‑size treats that combine the classic Twix elements with an irresistible twist. Each mini bar features a crunchy biscuit base with layers of salted caramel, all coated in smooth milk chocolate.",
+  "line": 2
+ },
+ "Flavour": {
+  "value": "Salted Caramel",
+  "line": 1
+ },
+ "Product Description": {
+  "value": "Each mini bar features a crunchy biscuit base with layers of salted caramel, all coated in smooth milk chocolate.",
+  "line": 4
+ },
+ "Features": {
+  "value": "crunchy biscuit base, salted caramel layers, smooth milk chocolate coating, travel pack contains about 22 pieces",
+  "line": 3
+ },
+ "Quantity Per Pack": {
+  "value": "440g",
+  "line": 16
+ },
+ "Portion per Pack": {
+  "value": "100 g",
+  "line": 17
+ },
+ "Ingredients": {
+  "value": "",
+  "line": 0
+ },
+ "Nutrient Portion size": {
+  "value": "100 g",
+  "line": 17
+ },
+ "Nutrient Energy (kcal)": {
+  "value": "490",
+  "line": 7
+ },
+ "Nutrient Fat (g)": {
+  "value": "24",
+  "line": 8
+ },
+ "Nutrient Energy (kJ)": {
+  "value": "2025.94",
+  "line": 7
+ },
+ "Nutrient of which sugars (g)": {
+  "value": "48",
+  "line": 11
+ },
+ "Nutrient Salt Equivalent (g)": {
+  "value": "0.33",
+  "line": 13
+ },
+ "Nutrient Protein": {
+  "value": "0.82",
+  "line": 12
+ },
+ "Nutrient Carbohydrates": {
+  "value": "64",
+  "line": 10
+ },
+ "Nutrient Sodium": {
+  "value": "0.132",
+  "line": 14
+ },
+ "Nutrient Salt": {
+  "value": "0.33",
+  "line": 13
+ },
+ "Allergy Advise (Almonds)": {
+  "value": "",
+  "line": 0
+ },
+ "Allergy Advise (Barley)": {
+  "value": "",
+  "line": 0
+ },
+ "Allergy Advise (Brazil Nuts)": {
+  "value": "",
+  "line": 0
+ },
+ "Allergy Advise (Carrot)": {
+  "value": "",
+  "line": 0
+ },
+ "Allergy Advise (Cashew Nuts)": {
+  "value": "",
+  "line": 0
+ },
+ "Allergy Advise (Celeriac)": {
+  "value": "",
+  "line": 0
+ },
+ "Allergy Advise (Celery)": {
+  "value": "",
+  "line": 0
+ },
+ "Allergy Advise (Cereals Containing Gluten)": {
+  "value": "",
+  "line": 0
+ },
+ "Allergy Advise (Cocoa)": {
+  "value": "",
+  "line": 0
+ },
+ "Allergy Advise (Coconut)": {
+  "value": "",
+  "line": 0
+ },
+ "Allergy Advise (Coriander)": {
+  "value": "",
+  "line": 0
+ },
+ "Allergy Advise (Corn (Maize))": {
+  "value": "",
+  "line": 0
+ },
+ "Allergy Advise (Crustaceans)": {
+  "value": "",
+  "line": 0
+ },
+ "Allergy Advise (Dairy)": {
+  "value": "",
+  "line": 0
+ },
+ "Allergy Advise (Eggs)": {
+  "value": "",
+  "line": 0
+ },
+ "Allergy Advise (Fish)": {
+  "value": "",
+  "line": 0
+ },
+ "Allergy Advise (Gluten)": {
+  "value": "",
+  "line": 0
+ },
+ "Allergy Advise (Hazelnuts)": {
+  "value": "",
+  "line": 0
+ },
+ "Allergy Advise (Kamut)": {
+  "value": "",
+  "line": 0
+ },
+ "Allergy Advise (Lactose)": {
+  "value": "",
+  "line": 0
+ },
+ "Allergy Advise (Lupin)": {
+  "value": "",
+  "line": 0
+ },
+ "Allergy Advise (Macadamia Nut)": {
+  "value": "",
+  "line": 0
+ },
+ "Allergy Advise (Milk)": {
+  "value": "",
+  "line": 0
+ },
+ "Allergy Advise (Molluscs)": {
+  "value": "",
+  "line": 0
+ },
+ "Allergy Advise (Mustard)": {
+  "value": "",
+  "line": 0
+ },
+ "Allergy Advise (Nuts)": {
+  "value": "",
+  "line": 0
+ },
+ "Allergy Advise (Oats)": {
+  "value": "",
+  "line": 0
+ },
+ "Allergy Advise (Peanuts)": {
+  "value": "",
+  "line": 0
+ },
+ "Allergy Advise (Pecan Nuts)": {
+  "value": "",
+  "line": 0
+ },
+ "Allergy Advise (Pine Nuts & Pine Kernels)": {
+  "value": "",
+  "line": 0
+ },
+ "Allergy Advise (Pistachio Nuts)": {
+  "value": "",
+  "line": 0
+ },
+ "Allergy Advise (Pod Fruits)": {
+  "value": "",
+  "line": 0
+ },
+ "Allergy Advise (Queensland Nut)": {
+  "value": "",
+  "line": 0
+ },
+ "Allergy Advise (Rye)": {
+  "value": "",
+  "line": 0
+ },
+ "Allergy Advise (Seafood)": {
+  "value": "",
+  "line": 0
+ },
+ "Allergy Advise (Sesame)": {
+  "value": "",
+  "line": 0
+ },
+ "Allergy Advise (Shellfish)": {
+  "value": "",
+  "line": 0
+ },
+ "Allergy Advise (Soya)": {
+  "value": "",
+  "line": 0
+ },
+ "Allergy Advise (Spelt)": {
+  "value": "",
+  "line": 0
+ },
+ "Allergy Advise (Sulphur Dioxide/Sulphites)": {
+  "value": "",
+  "line": 0
+ },
+ "Allergy Advise (Tree Nuts)": {
+  "value": "",
+  "line": 0
+ },
+ "Allergy Advise (Walnuts)": {
+  "value": "",
+  "line": 0
+ },
+ "Allergy Advise (Wheat)": {
+  "value": "",
+  "line": 0
+ },
+ "Preparation": {
+  "value": "",
+  "line": 0
+ },
+ "Base": {
+  "value": "",
+  "line": 0
+ },
+ "Label - loose": {
+  "value": "",
+  "line": 0
+ },
+ "Label - glued": {
+  "value": "",
+  "line": 0
+ }
+}
+===== CHECKED  0 of 65 field(s) used
+  country of origin = 'None' (line -) -> empty (not stated)
+  Product Marketing = 'None' (line -) -> empty (not stated)
+  Flavour = 'None' (line -) -> empty (not stated)
+  Product Description = 'None' (line -) -> empty (not stated)
+  Features = 'None' (line -) -> empty (not stated)
+  Quantity Per Pack = 'None' (line -) -> empty (not stated)
+  Portion per Pack = 'None' (line -) -> empty (not stated)
+  Ingredients = 'None' (line -) -> empty (not stated)
+  Nutrient Portion size = 'None' (line -) -> empty (not stated)
+  Nutrient Energy (kcal) = 'None' (line -) -> empty (not stated)
+  Nutrient Fat (g) = 'None' (line -) -> empty (not stated)
+  Nutrient Energy (kJ) = 'None' (line -) -> empty (not stated)
+  Nutrient of which sugars (g) = 'None' (line -) -> empty (not stated)
+  Nutrient Salt Equivalent (g) = 'None' (line -) -> empty (not stated)
+  Nutrient Protein = 'None' (line -) -> empty (not stated)
+  Nutrient Carbohydrates = 'None' (line -) -> empty (not stated)
+  Nutrient Sodium = 'None' (line -) -> empty (not stated)
+  Nutrient Salt = 'None' (line -) -> empty (not stated)
+  Allergy Advise (Almonds) = 'None' (line -) -> empty (not stated)
+  Allergy Advise (Barley) = 'None' (line -) -> empty (not stated)
+  Allergy Advise (Brazil Nuts) = 'None' (line -) -> empty (not stated)
+  Allergy Advise (Carrot) = 'None' (line -) -> empty (not stated)
+  Allergy Advise (Cashew Nuts) = 'None' (line -) -> empty (not stated)
+  Allergy Advise (Celeriac) = 'None' (line -) -> empty (not stated)
+  Allergy Advise (Celery) = 'None' (line -) -> empty (not stated)
+  Allergy Advise (Cereals Containing Gluten) = 'None' (line -) -> empty (not stated)
+  Allergy Advise (Cocoa) = 'None' (line -) -> empty (not stated)
+  Allergy Advise (Coconut) = 'None' (line -) -> empty (not stated)
+  Allergy Advise (Coriander) = 'None' (line -) -> empty (not stated)
+  Allergy Advise (Corn (Maize)) = 'None' (line -) -> empty (not stated)
+  Allergy Advise (Crustaceans) = 'None' (line -) -> empty (not stated)
+  Allergy Advise (Dairy) = 'None' (line -) -> empty (not stated)
+  Allergy Advise (Eggs) = 'None' (line -) -> empty (not stated)
+  Allergy Advise (Fish) = 'None' (line -) -> empty (not stated)
+  Allergy Advise (Gluten) = 'None' (line -) -> empty (not stated)
+  Allergy Advise (Hazelnuts) = 'None' (line -) -> empty (not stated)
+  Allergy Advise (Kamut) = 'None' (line -) -> empty (not stated)
+  Allergy Advise (Lactose) = 'None' (line -) -> empty (not stated)
+  Allergy Advise (Lupin) = 'None' (line -) -> empty (not stated)
+  Allergy Advise (Macadamia Nut) = 'None' (line -) -> empty (not stated)
+  Allergy Advise (Milk) = 'None' (line -) -> empty (not stated)
+  Allergy Advise (Molluscs) = 'None' (line -) -> empty (not stated)
+  Allergy Advise (Mustard) = 'None' (line -) -> empty (not stated)
+  Allergy Advise (Nuts) = 'None' (line -) -> empty (not stated)
+  Allergy Advise (Oats) = 'None' (line -) -> empty (not stated)
+  Allergy Advise (Peanuts) = 'None' (line -) -> empty (not stated)
+  Allergy Advise (Pecan Nuts) = 'None' (line -) -> empty (not stated)
+  Allergy Advise (Pine Nuts & Pine Kernels) = 'None' (line -) -> empty (not stated)
+  Allergy Advise (Pistachio Nuts) = 'None' (line -) -> empty (not stated)
+  Allergy Advise (Pod Fruits) = 'None' (line -) -> empty (not stated)
+  Allergy Advise (Queensland Nut) = 'None' (line -) -> empty (not stated)
+  Allergy Advise (Rye) = 'None' (line -) -> empty (not stated)
+  Allergy Advise (Seafood) = 'None' (line -) -> empty (not stated)
+  Allergy Advise (Sesame) = 'None' (line -) -> empty (not stated)
+  Allergy Advise (Shellfish) = 'None' (line -) -> empty (not stated)
+  Allergy Advise (Soya) = 'None' (line -) -> empty (not stated)
+  Allergy Advise (Spelt) = 'None' (line -) -> empty (not stated)
+  Allergy Advise (Sulphur Dioxide/Sulphites) = 'None' (line -) -> empty (not stated)
+  Allergy Advise (Tree Nuts) = 'None' (line -) -> empty (not stated)
+  Allergy Advise (Walnuts) = 'None' (line -) -> empty (not stated)
+  Allergy Advise (Wheat) = 'None' (line -) -> empty (not stated)
+  Preparation = 'None' (line -) -> empty (not stated)
+  Base = 'None' (line -) -> empty (not stated)
+  Label - loose = 'None' (line -) -> empty (not stated)
+  Label - glued = 'None' (line -) -> empty (not stated)

@@ -1,0 +1,58 @@
+===== PRODUCT   | 7509546063515 | LADY S/STICK PRO 5 SPRAY 150ML  MN042 | template Deodorant & Anti-Perspirant
+===== MODEL    groq key 1 (openai/gpt-oss-120b) | 2026-12-06 18:16:22 | 444 in + 169 out tokens
+===== PROMPT FILE data/template_prompts/Deodorant & Anti-Perspirant.py (PROMPT_VERSION 1)
+===== SYSTEM   You extract catalogue data and answer in JSON only.
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: LADY S/STICK PRO 5 SPRAY 150ML  MN042
+FIELDS:
+- country of origin (only if a source states where it is made ('Made in ...', 'Swiss Made'))
+- Product Marketing (copy 2-4 sentences of the source's own product description; never write new text)
+- How to Use
+- Ingredients (copy the ingredient list exactly)
+- Product Series
+- Fragrance Family one of: Aromatic|Citrus|Dry Woods|Fern|Floral|Fruity|Green|Mossy Woods|Not Applicable|Spicy|Woods
+EXAMPLES (other products):
+- line "Country of Origin: United Arab Emirates" -> country of origin: United Arab Emirates
+SOURCES:
+[1] walmart.com.gt | Comprar Desodorante Antitranspirante Lady Speed Stick 24/7 Pro 5 Aerosol - 150 ml | Walmart Guatemal
+[2] Shop online | Lady Speed Stick Antiperspirant Deodorant, Pro 5, in Aerosol for Women, 91g | We have a large quantity of Hygiene and Beauty items | Variety of women's deodorant | We deliver all the products you need for your family to your doorstep
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "fields": {
+  "country of origin": {
+   "value": "",
+   "line": 0
+  },
+  "Product Marketing": {
+   "value": "",
+   "line": 0
+  },
+  "How to Use": {
+   "value": "",
+   "line": 0
+  },
+  "Ingredients": {
+   "value": "",
+   "line": 0
+  },
+  "Product Series": {
+   "value": "",
+   "line": 0
+  },
+  "Fragrance Family": {
+   "value": "",
+   "line": 0
+  }
+ }
+}
+===== CHECKED  0 of 6 field(s) used
+  country of origin = '' (line 0) -> empty (not stated)
+  Product Marketing = '' (line 0) -> empty (not stated)
+  How to Use = '' (line 0) -> empty (not stated)
+  Ingredients = '' (line 0) -> empty (not stated)
+  Product Series = '' (line 0) -> empty (not stated)
+  Fragrance Family = '' (line 0) -> empty (not stated)

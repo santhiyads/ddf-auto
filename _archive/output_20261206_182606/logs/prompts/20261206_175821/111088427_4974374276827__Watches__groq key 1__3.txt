@@ -1,0 +1,250 @@
+===== PRODUCT  111088427 | 4974374276827 | CITIZEN MQ AQ MID BI5000-87E | template Watches
+===== MODEL    groq key 1 (openai/gpt-oss-120b) | 2026-12-06 18:04:42 | 2405 in + 590 out tokens
+===== PROMPT FILE data/template_prompts/Watches.py (PROMPT_VERSION 1)
+===== SYSTEM   You extract catalogue data and answer in JSON only.
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: CITIZEN MQ AQ MID BI5000-87E
+FIELDS:
+- Dial Finish (dial texture/treatment (Sunray, Brushed, Mother-Of-Pearl, Textured) only if a source names it; hour markers and hands are not a finish)
+- Case Finish
+- Top Ring Material (material of the top ring as stated)
+- Top Ring Color (colour of the top ring as stated (not of another part))
+- Lifestyle one of: Activity Tracker|Casual|Dive|Dress|Fashion|Hybrid|Luxury|Smartwatch|Sports
+- Family / Platform
+- Lug Width Value
+- Strap Size Value
+- Strap Finish
+- Strap Type one of: Aviator|Bund|Contrast Stitching|Double Ridge|Engineer|Jubilee|Link|Milanese|NASA|NATO|Oyster|Perlon|President|Rally|Shark Mesh|Tropic|Tropic/Rubber|Waffle|Zulu
+- Model Year
+- Shock Resistance (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Water Resistant (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Water Proof (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Date Display one of: Annual Calendar|Big Date|Date Window|Day-Date|Equation of Time|None|Perpetual Calendar|Pointer Date|Subsidiary Dial|Triple Calendar
+- Other Complications one of: Alarm (Reveil)|Jump Hour|Minute Repeater|Moonphase|None|Power Reverse Indicator|The Tourbillon
+- Dial Function one of: Analog|Chronograph|Digital
+- Time Zone one of: Dual Movement|Dual Time|GMT|World Time Zone
+EXAMPLES (other products):
+- line "Case material finish: Brushed, Polished" -> Dial Finish: Brushed
+- line "Case material finish: Brushed, Polished" -> Case Finish: Brushed, Polished
+- line "Casio Edifice is a series from the Casio brand of watches designed for those who want a wa" -> Family / Platform: Edifice
+- line "Lug Width:: 20 mm" -> Lug Width Value: 20
+SOURCES:
+[1] watchfactory.in | Citizen Quartz Analog Black Dial Men's Watch-BI5000-87E
+– The Watch Factory
+[2] Case Material: Stainless Steel
+[3] Case Shape: Round
+[4] Case Size: 39
+[5] Clasp Type: Deployment Clasp
+[6] Dial Colour: Black
+[7] Dial Type: Analog
+[8] Functions: Date
+[9] Glass Material: Mineral
+[10] Model No: Bi5000-87e
+[11] Strap Colour: Silver
+[12] Strap Details: Double Locking Foldover Clasp
+[13] Strap Material: Stainless Steel
+[14] Strap Width: 22 Mm
+[15] Water Resistance (M): 50
+[16] Processing Time: Orders are usually processed within 1-2 business days.
+[17] Showcasing enduring reliability and cultivated styling, this watch is designed to keep pace with a modern lifestyle – and look good while doing it.
+[18] Powered by the dependability of a Quartz mechanism and featuring strong stainless steel construction, it is equipped with a 3 year battery life and is precise to within 20 seconds per month.
+[19] Meanwhile,
+[20] fashdirect.com | Quartz Black Dial Men`s Watch BI5000-87E by Citizen | Fash Direct
+[21] Model:: BI5000-87E
+[22] Dial Color:: Black
+[23] Band Color:: Silver-tone
+[24] Bezel Color:: Silver-tone
+[25] Color:: Black
+[26] Case Size:: 39 mm
+[27] Type:: Wristwatch
+[28] Features:: Date Hour Minute Second
+[29] Band Material:: Stainless Steel
+[30] Display:: Black
+[31] Case Material:: Stainless Steel
+[32] Water Resistance:: 50 meters / 165 feet
+[33] Caseback:: Solid
+[34] Bezel Type:: Fixed
+[35] Unit Type:: oz
+[36] Case Diameter:: 39 mm
+[37] Processing time: processing will take 1-3 business days after payment is received.
+[38] Shop Quartz Black Dial Men`s Watch BI5000-87E by Citizen.
+[39] Buy Citizen watch - Black, Dial: Black, Band: Silver-tone.
+[40] UPC: 4974374276827 - Citizen is a leading watch brand known for its innovative technology and precision craftsmanship.
+[41] Renowned for its Eco-D | Fash Direct
+[42] citywatches.co.nz | Citizen Quartz Black Dial Bracelet BI5000-87E Watch
+[43] Model: BI5000-87E
+[44] Case Size: 38-39mm
+[45] Case Thickness: 8-9.9mm
+[46] Case Back: Solid Case Back
+[47] Dial Color: Black
+[48] Dial Markers: Index
+[49] Water Resistance: 50M
+[50] Functions: Date, Hour, Minute, Second
+[51] Features: Analog Display, 50M Water Resistance
+[52] Band Color: Silver
+[53] Band Type: Bracelet
+[54] Band Material: Stainless Steel
+[55] zetawatches.com | Citizen Quartz Black Dial BI5000-87E Watch
+[56] Buy the Citizen BI5000-87E quartz casual men's watch with black dial, stainless steel bracelet and 50M water resistance at Zeta Watches.
+[57] accuratime.com | Citizen Men's Classic Black Dial Watch - BI5000-87E — Accuratime
+[58] Dial: Black
+[59] Case Diameter: 40mm
+[60] Strap or Bracelet: Bracelet
+[61] Strap or Bracelet Color: Silver
+[62] Water Resistant: Water resistant up to 5 ATM - 50 meters - 165 feet
+[63] Stainless steel case, Stainless steel bracelet, Black dial, Quartz movement, Scratch resistant mineral, Water resistant up to 5 ATM - 50 meters - 165 feet
+[64] wristbear.com | Citizen BI5000-87E Quartz Black Dial Stainless Steel – Wristbear
+[65] case color: Silver
+[66] crystal material: Mineral glass
+[67] watch display: Analog
+[68] watch features: Quartz movement, Date display
+[69] watch material: Stainless steel
+[70] Case diameter: 39 mm
+[71] Case: Stainless steel
+[72] Water resistance: 50 m
+[73] Strap / bracelet: Stainless Steel
+[74] Case: 39 mm
+[75] Water: 50 m
+[76] Case: 41 mm
+[77] Dial: White
+[78] Case: 42–45 mm
+[79] Water: 100 m
+[80] Case: —
+[81] Water: 30 m
+[82] Type: Everyday
+[83] The Citizen BI5000-87E is a refined everyday timepiece that combines minimalist styling with dependable Japanese craftsmanship.
+[84] Featuring a clean black dial paired with a polished stainless-steel case and bracelet, this watch delivers a timeless aesthetic suitable for both professional and casual settings.
+[85] Its slim profile and understated design ma
+[86] jomashop.com | Citizen Quartz Black Dial Men's Watch BI5000-87E
+[87] Shop for Quartz Black Dial Men's Watch BI5000-87E by Citizen at JOMASHOP.
+[88] strakechrono.com | Citizen BI5000-87E Classic Black Quartz Watch | STRAKE
+[89] Model reference: BI5000-87E
+[90] Case width / diameter: 39 mm
+[91] Case thickness: 8 mm
+[92] Case / bezel material: Silver-tone stainless steel
+[93] Dial / display colour: Black
+[94] Strap / bracelet: Stainless-steel bracelet
+[95] Water resistance: 50 m / 5 bar
+[96] Functions: Hours, minutes, seconds and date
+[97] Dial markers: Applied baton indexes
+[98] Case material: Silver-tone stainless steel
+[99] Bracelet or strap: Stainless-steel bracelet
+[100] Movement type: Quartz
+[101] Case width: 39 mm
+[102] Case / bezel material or finish: Silver-tone stainless steel
+[103] Strap / bracelet material: Stainless-steel bracelet
+[104] max-width: none
+[105] color: var(--sc-ink)
+[106] width: 100%
+[107] font-family: inherit
+[108] color: #fff
+[109] font-size: 12px
+[110] font-size: 11px
+[111] padding-top: 18px
+[112] color: var(--sc-muted)
+[113] font-size: clamp(19px,2vw,25px)
+[114] font-size: 30px
+[115] .sc-product-fallback:has(.strake-model-page){width:100%;max-width:none;margin-inline:0;padding:0} .sc-product-fallback:has(.strake-model-page)>h2{display:none} .strake-model-page{--sc-ink:#20211f;--sc-paper:#f5f3ed;--sc-muted:#676862;--sc-line:#d8d7ce;color:var(--sc-ink);background:var(--sc-paper);width:100%;font-family:inherit;line-height:1.65;tex
+[116] happytime.com.pl | CITIZEN BI5000-87E - ZEGAREK CLASSIC BLACK/SILVER STEEL - HappyTime.com.pl
+[117] Elegancki zegarek męski CITIZEN BI5000-87E - Gwarancja oryginalności ✓Najlepsza cena ✓Kurier gratis ✓Zwrot 30 dni ✓Negocjacje ➤Zapraszamy!
+[118] Salon ⌚Kraków
+[119] sorrentoaurumgioielli.it | Men's watch Citizen black dial stainless steel quartz BI5000-87E
+[120] Stainless steel case Stainless steel bracelet Quartz movement Caliber: G111 Mineral crystal
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "Dial Finish": {
+  "value": "",
+  "line": 0
+ },
+ "Case Finish": {
+  "value": "Polished",
+  "line": 84
+ },
+ "Top Ring Material": {
+  "value": "",
+  "line": 0
+ },
+ "Top Ring Color": {
+  "value": "",
+  "line": 0
+ },
+ "Lifestyle": {
+  "value": "Casual",
+  "line": 82
+ },
+ "Family / Platform": {
+  "value": "",
+  "line": 0
+ },
+ "Lug Width Value": {
+  "value": "",
+  "line": 0
+ },
+ "Strap Size Value": {
+  "value": "22 Mm",
+  "line": 14
+ },
+ "Strap Finish": {
+  "value": "",
+  "line": 0
+ },
+ "Strap Type": {
+  "value": "",
+  "line": 0
+ },
+ "Model Year": {
+  "value": "",
+  "line": 0
+ },
+ "Shock Resistance": {
+  "value": "",
+  "line": 0
+ },
+ "Water Resistant": {
+  "value": "Yes",
+  "line": 15
+ },
+ "Water Proof": {
+  "value": "",
+  "line": 0
+ },
+ "Date Display": {
+  "value": "Date Window",
+  "line": 8
+ },
+ "Other Complications": {
+  "value": "None",
+  "line": 0
+ },
+ "Dial Function": {
+  "value": "Analog",
+  "line": 7
+ },
+ "Time Zone": {
+  "value": "",
+  "line": 0
+ }
+}
+===== CHECKED  0 of 18 field(s) used
+  Dial Finish = 'None' (line -) -> empty (not stated)
+  Case Finish = 'None' (line -) -> empty (not stated)
+  Top Ring Material = 'None' (line -) -> empty (not stated)
+  Top Ring Color = 'None' (line -) -> empty (not stated)
+  Lifestyle = 'None' (line -) -> empty (not stated)
+  Family / Platform = 'None' (line -) -> empty (not stated)
+  Lug Width Value = 'None' (line -) -> empty (not stated)
+  Strap Size Value = 'None' (line -) -> empty (not stated)
+  Strap Finish = 'None' (line -) -> empty (not stated)
+  Strap Type = 'None' (line -) -> empty (not stated)
+  Model Year = 'None' (line -) -> empty (not stated)
+  Shock Resistance = 'None' (line -) -> empty (not stated)
+  Water Resistant = 'None' (line -) -> empty (not stated)
+  Water Proof = 'None' (line -) -> empty (not stated)
+  Date Display = 'None' (line -) -> empty (not stated)
+  Other Complications = 'None' (line -) -> empty (not stated)
+  Dial Function = 'None' (line -) -> empty (not stated)
+  Time Zone = 'None' (line -) -> empty (not stated)

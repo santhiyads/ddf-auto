@@ -1,0 +1,129 @@
+===== PRODUCT   | 7612356236052 | Longines Primaluna Green Mother-Of-Pearl Dial 30mm L81234076 Silver | template Watches
+===== MODEL    gemini key 1 batch 6 (gemini-3.8-flash) | 2026-12-07 00:47:42 | tokens not reported
+===== PROMPT FILE data/template_prompts/Watches.py (PROMPT_VERSION 1)
+===== SYSTEM   You extract catalogue data from the numbered SOURCES only and answer in JSON only.
+Each value must be stated by the source line you cite; if no line states it, leave it empty. No outside knowledge.
+===== SETTINGS fields_per_call=0 | source_chars=9000 | facts_per_page=40 | only_field_lines=False | examples=4 | max_answer_tokens=4000 | temperature=0 | reasoning=None | num_ctx=None
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: Longines Primaluna Green Mother-Of-Pearl Dial 30mm L81234076 Silver
+FIELDS:
+- country of origin (only if a source states where it is made ('Made in ...', 'Swiss Made'))
+- Dial Finish (dial texture/treatment (Sunray, Brushed, Mother-Of-Pearl, Textured) only if a source names it; hour markers and hands are not a finish)
+- Case Thickness Value
+- Top Ring Material (material of the top ring as stated)
+- Top Ring Color (colour of the top ring as stated (not of another part))
+- Lug Width Value
+- Strap Size Value
+- Strap Finish
+- Clasp Type one of: Deployment Clasp|Deployment Clasp with Safety|Hidden (Butterfly) Clasp|Jewelry Clasp|Push Button Deployment Clasp
+- Model Year
+- Shock Resistance (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Water Resistant (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Water Resistance Value
+- Water Proof (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Date Display one of: Annual Calendar|Big Date|Date Window|Day-Date|Equation of Time|None|Perpetual Calendar|Pointer Date|Subsidiary Dial|Triple Calendar
+- Other Complications one of: Alarm (Reveil)|Jump Hour|Minute Repeater|Moonphase|None|Power Reverse Indicator|The Tourbillon
+- Dial Function one of: Analog|Chronograph|Digital
+- Time Zone one of: Dual Movement|Dual Time|GMT|World Time Zone
+SOURCES:
+[1] abt.com | Longines PrimaLuna Watch 30mm in Green MOP | SS - L81234076
+[2] color: Silver
+[3] model: L81234076
+[4] Date: True
+[5] Dial Type: Analog
+[6] Origin: Swiss Made
+[7] Water Resistance: True
+[8] Water Resistance Depth: 3 Bar (30m)
+[9] Bezel Color: Silver-Tone
+[10] Bezel Material: Stainless Steel
+[11] Case Back: Exposed
+[12] Case Color: Silver-Tone
+[13] Case Finish: Polished
+[14] Case Material: Stainless Steel
+[15] Case Shape: Round
+[16] Case Size: 30
+[17] Case Thickness: 9.5
+[18] Crystal Type: Scratch-resistant sapphire crystal, with several layers of anti-reflective coating on both sides
+[19] Dial Color: Green
+[20] Dial Color Details: Vivid Green Mother-Of-Pearl
+[21] Subdial: 
+[22] Watch Band Color: Silver-Tone
+[23] Watch Band Material: Stainless Steel
+[24] Watch Band Closure Type: Triple Safety Folding Clasp With Push-Piece Opening Mechanism
+[25] Functions: Hour, Minute, Second, Date
+[26] Between Lugs: 16
+[27] Lug-to-lug: 30
+[28] Date: Yes
+[29] Water Resistance: Yes
+[30] Case Size (mm): 30
+[31] Case Thickness (mm): 9.50
+[32] Subdial: No
+[33] Model: L21424736
+[34] Model: L81134986
+[35] Longines PrimaLuna gives timeless elegance a distinctive new face, uniting feminine refinement with the technical character of an automatic watch.
+[36] The vivid green mother-of-pearl dial brings rich visual personality to the collection's lunar inspiration, while the stainless steel case and bracelet create a coordinated, sophisticated presentation.
+[37] justintime.in | Longines Primaluna Women Green Watch L81234076
+ – Just In Time Trading Private Limited
+[38] Automatic watch, Ø 30.
+[39] 00 mm, stainless steel, L8.
+[40] 123.
+[41] 6Date, self-winding mechanical movement beating at 28'800 vibrations per hour, with a monocrystalline silicon balance-spring power reserve up to 45 hours.
+[42] Water-resistant to 3 bar, scratch-resistant sapphire crystal, with several layers of anti-reflective coating on both sides.
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "Country of origin": {
+  "value": "Swiss Made",
+  "line": 6
+ },
+ "Water Resistance Value": {
+  "value": "3 Bar (30m)",
+  "line": 8
+ },
+ "Case Finish": {
+  "value": "Polished",
+  "line": 13
+ },
+ "Dial Function": {
+  "value": "Analog",
+  "line": 5
+ },
+ "Case Color": {
+  "value": "Silver-Tone",
+  "line": 12
+ },
+ "Top Ring Color": {
+  "value": "Silver-Tone",
+  "line": 9
+ },
+ "Water Resistant": {
+  "value": "Yes",
+  "line": 29
+ },
+ "Strap Color": {
+  "value": "Silver-Tone",
+  "line": 22
+ }
+}
+===== CHECKED  4 of 18 field(s) used
+  country of origin = 'Swiss Made' (line 6) -> USED
+  Dial Finish = 'None' (line -) -> empty (not stated)
+  Case Thickness Value = 'None' (line -) -> empty (not stated)
+  Top Ring Material = 'None' (line -) -> empty (not stated)
+  Top Ring Color = 'Silver-Tone' (line 9) -> USED
+  Lug Width Value = 'None' (line -) -> empty (not stated)
+  Strap Size Value = 'None' (line -) -> empty (not stated)
+  Strap Finish = 'None' (line -) -> empty (not stated)
+  Clasp Type = 'None' (line -) -> empty (not stated)
+  Model Year = 'None' (line -) -> empty (not stated)
+  Shock Resistance = 'None' (line -) -> empty (not stated)
+  Water Resistant = 'Yes' (line 29) -> USED
+  Water Resistance Value = '3 Bar (30m)' (line 8) -> NOT USED: '3 Bar (30m)' has no number with an allowed unit
+  Water Proof = 'None' (line -) -> empty (not stated)
+  Date Display = 'None' (line -) -> empty (not stated)
+  Other Complications = 'None' (line -) -> empty (not stated)
+  Dial Function = 'Analog' (line 5) -> USED
+  Time Zone = 'None' (line -) -> empty (not stated)

@@ -1,0 +1,40 @@
+===== PRODUCT  118300293 | 629095050389 | BREITLING MA NAVITIMR BLUDL 41 NM BLULTHR A17329161C1P1 | template Watches
+===== MODEL    groq key 2 (openai/gpt-oss-120b) | 2026-12-06 19:59:56 | 585 in + 43 out tokens
+===== PROMPT FILE data/template_prompts/Watches.py (PROMPT_VERSION 1)
+===== SYSTEM   You extract catalogue data from the numbered SOURCES only and answer in JSON only.
+Each value must be stated by the source line you cite; if no line states it, leave it empty. No outside knowledge.
+===== SETTINGS fields_per_call=0 | source_chars=9000 | facts_per_page=40 | only_field_lines=False | examples=4 | max_answer_tokens=4000 | temperature=0 | reasoning=low | num_ctx=None
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: BREITLING MA NAVITIMR BLUDL 41 NM BLULTHR A17329161C1P1
+FIELDS:
+- Dial Finish (dial texture/treatment (Sunray, Brushed, Mother-Of-Pearl, Textured) only if a source names it; hour markers and hands are not a finish)
+EXAMPLES (other products):
+- line "Dial Pattern:: Mother of Pearl" -> Dial Finish: Mother-Of-Pearl
+SOURCES:
+[1] breitling.com | Navitimer Automatic 41 - A17329161C1P1 | Breitling
+[2] Breitling’s most versatile Navitimer—for the journey.
+[3] The Navitimer is one of the most recognizable watches ever made.
+[4] It’s on collectors’ lists of the greatest watches of all time.
+[5] What began in 1952 as a tool for pilots has gone on to mean something profound to every single person who has had this timepiece along on their personal journey.
+[6] kamalwatch.com | Breitling Navitimer Automatic Watch | A17329161C1P1
+[7] Breitling Navitimer Automatic 41 A17329161C1P1 with a 41 mm stainless steel case, a blue dial and the automatic calibre 17.
+[8] Enquire at Kamal Watch Co.
+[9] ethoswatches.com | Breitling Navitimer Automatic Watch | A17329161C1P1
+[10] Review Anatomy Of A Skeleton Dial: Presenting The Rado Anatom Skeleton Timepieces
+[11] Anatomy Of A Skeleton Dial: Presenting The Rado Anatom Skeleton Timepieces
+[12] | A17329161C1P1
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "fields": {
+  "Dial Finish": {
+   "value": "",
+   "line": 0
+  }
+ }
+}
+===== CHECKED  0 of 1 field(s) used
+  Dial Finish = '' (line 0) -> empty (not stated)

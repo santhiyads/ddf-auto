@@ -1,0 +1,666 @@
+===== BATCH 1 | 2026-12-06 23:17:01 | 10202 in + 4962 out tokens | FAILED: ValueError: Gemini answer is not complete JSON (finish MAX_TOKENS, 14774 characters, 11023 thinking tokens)
+===== PRODUCTS
+  1. 4064092408409 Fossil Everett Silver Dial 27mm ES5490 Silver
+  2. 4064092408416 Fossil Everett Rose Gold Dial 27mm ES5491 Rose Gold
+  3. 4064092408430 Fossil Everett Yellow Gold Dial 27mm ES5492 Yellow Gold
+  4. 4064092408423 Fossil Everett Green Dial 27mm ES5493 Yellow Gold
+  5. 4064092408386 Fossil Everett Silver Dial 27mm ES5494 Yellow Gold/Silver
+  6. 4064092408393 Fossil Everett Black Dial 27mm ES5495 Yellow Gold/Silver
+  7. 4064092408324 Fossil Harlow Black Dial 22mm ES5496 Black/Yellow Gold
+  8. 4064092408331 Fossil Harlow Brown Dial 22mm ES5497 Brown/Yellow Gold
+  9. 4064092408294 Fossil Minimalist Blue Dial 44mm FS6180 Silver
+  10. 4064092408706 Fossil Everett Green Dial 44mm FS6183 Silver
+  11. 4064092409444 Fossil Machine Black Dial 41mm FS6185 Gunmetal
+  12. 4064092409451 Fossil Machine Black Dial 41mm FS6187 Brown
+  13. 4064092409499 Fossil Machine Brown Dial 44mm FS6188 Brown
+  14. 4064092408690 Fossil Neutra Olive Green Dial 44mm FS6189 Silver/Yellow Gold
+===== SYSTEM   You extract catalogue data for SEVERAL products at once and answer in JSON only.
+Each PRODUCT block has its own numbered SOURCES ([1], [2] ...): answer a product ONLY from its own block.
+A value must be stated in one of that product's lines; "line" is the number in that block. Not stated -> value "".
+Never use outside knowledge, never copy a value from another product.
+===== SETTINGS fields_per_call=0 | source_chars=9000 | facts_per_page=40 | only_field_lines=False | examples=0 | max_answer_tokens=16000 | temperature=0 | reasoning=None | num_ctx=None
+===== PROMPT
+Fill the MISSING fields of every PRODUCT from that product's own SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the line in THAT product's SOURCES. 'one of' -> that exact value. Numbers with their unit as written (42 mm, 100 ml).
+
+FIELDS (Watches):
+- country of origin (only if a source states where it is made ('Made in ...', 'Swiss Made'))
+- Gender one of: Children|Men's|Unisex|Women's (who it is for, as stated (men / women / unisex / children))
+- Watch Case one of: Asymmetrical|Carage|Oval|Rectangle|Round|Square|Tank|Tonneau (the case outline (Round, Rectangle, Square, Tonneau ...), only if a source names it)
+- Case Color (colour of the case as stated (not of another part))
+- Case Thickness Value
+- Case Finish
+- Top Ring Material (material of the top ring as stated)
+- Top Ring Color (colour of the top ring as stated (not of another part))
+- Dial Finish (dial texture/treatment (Sunray, Brushed, Mother-Of-Pearl, Textured) only if a source names it; hour markers and hands are not a finish)
+- Lug Width Value
+- Buckle Type one of: Ardillon Buckle|Deployment Buckle|Tang Buckle
+- Strap Size Value
+- Strap Finish
+- Strap Type one of: Aviator|Bund|Contrast Stitching|Double Ridge|Engineer|Jubilee|Link|Milanese|NASA|NATO|Oyster|Perlon|President|Rally|Shark Mesh|Tropic|Tropic/Rubber|Waffle|Zulu
+- Clasp Type one of: Deployment Clasp|Deployment Clasp with Safety|Hidden (Butterfly) Clasp|Jewelry Clasp|Push Button Deployment Clasp
+- Model Year
+- Shock Resistance (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Water Resistant (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Water Resistance Value
+- Water Proof (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Date Display one of: Annual Calendar|Big Date|Date Window|Day-Date|Equation of Time|None|Perpetual Calendar|Pointer Date|Subsidiary Dial|Triple Calendar
+- Other Complications one of: Alarm (Reveil)|Jump Hour|Minute Repeater|Moonphase|None|Power Reverse Indicator|The Tourbillon
+- Dial Function one of: Analog|Chronograph|Digital
+- Time Zone one of: Dual Movement|Dual Time|GMT|World Time Zone
+
+=== PRODUCT 1 (Watches): Fossil Everett Silver Dial 27mm ES5490 Silver
+MISSING: country of origin | Gender | Dial Finish | Case Finish | Top Ring Material | Top Ring Color | Strap Size Value | Strap Finish | Model Year | Shock Resistance | Water Resistant | Water Resistance Value | Water Proof | Date Display | Other Complications | Dial Function | Time Zone
+SOURCES:
+[1] hollandwatchgroup.com | Fossil ES5490 Everett Watch • EAN: 4064092408409 • hollandwatchgroup.com
+[2] Water Resistance: 5 Bar (Shower)
+[3] Time: hours - Analogue hand
+[4] Year: 2026 Fall / Winter
+[5] Display Type: Analog
+[6] Swiss Made: No
+[7] Dial color: Silver
+[8] Hand colors (h-m-s): Silver, Silver, Silver
+[9] Case code: ES5490
+[10] Case Thickness: 8 mm
+[11] Case material: Stainless steel
+[12] Case Shape: Tonneau
+[13] Case color: Silver
+[14] Back case material: Stainless steel
+[15] Back Case: Snap on
+[16] Material crystal: Mineral
+[17] Bezel Material: Stainless steel
+[18] Band material: Stainless steel
+[19] Strap Type: Solid link bracelet
+[20] Strap width: 16 mm
+[21] Band color: Silver
+[22] Clasp Type: Deployment clasp with push buttons
+[23] Clasp color: Silver
+[24] Mount type: Steel pins
+[25] Straight strap mount: No
+[26] Suitable for wrist size: 140 mm - 190 mm
+[27] Country: IN
+[28] This Fossil watch has a case made of stainless steel with a diameter of 27 mm and is fitted with a stainless steel band.
+[29] Inside the case lies a Miyota movement and the watch features a Mineral crystal.
+[30] The watch is 5 ATM.
+[31] This means the watch is suitable for showering.
+[32] The watch comes with 2 Year Warranty.
+
+=== PRODUCT 2 (Watches): Fossil Everett Rose Gold Dial 27mm ES5491 Rose Gold
+MISSING: Dial Finish | Case Thickness Value | Case Finish | Top Ring Material | Top Ring Color | Lug Width Value | Buckle Type | Strap Size Value | Strap Finish | Strap Type | Clasp Type | Model Year | Shock Resistance | Water Resistant | Water Proof | Date Display | Dial Function
+SOURCES:
+[1] watches.ae | Fossil Women's Everett 27mm Three-Hand Rose Gold-Tone Stainless Steel 
+ – The Watch House
+[2] color: Rose Gold
+[3] model: ES5491
+[4] Dial color: Rose Gold
+[5] Strap material: Stainless Steel
+[6] Case size: 27 mm
+[7] Dial Shape: Round
+[8] Case Shape: Round
+[9] Rose gold runs throughout this 27mm Everett, sized under 30mm for an easy, everyday fit.
+[10] The Fossil Women's Everett 27mm Three-Hand Rose Gold-Tone Stainless Steel Watch is effortless to style.
+[11] amazon.in | Buy Fossil Everett Rose Gold Watch ES5491 at Amazon.in
+[12] Display Type: Analog
+[13] Movement Type: Quartz
+[14] Water Resistance Depth: 50 Metres
+[15] Clasp Type: Double Press Deployant Buckle
+[16] Water Resistance Level: Water Resistant
+[17] Band Colour: Rose Gold
+[18] Dial Colour: Rose Gold
+[19] Model Name: Everett
+[20] Model Number: ES5491
+[21] Item Type Name: Watch
+[22] Band Material: Stainless Steel
+[23] Case Material1 - Case Material2: Stainless Steel
+[24] Crystal Material: Glass
+[25] Case Diameter: 27 Millimetres
+[26] Band Width: 10 Millimetres
+[27] Case Thickness: 7 Millimetres
+[28] Warranty Type: Limited
+[29] Case & Movement: 27mm case, 10mm band width, scratch resistant mineral crystal, accurate quartz movement with 3-hand analog display,
+[30] 30 days free exchange or return
+[31] labdhiwatches.in | Fossil ES5491
+ – Labdhi Watches & Premium
+[32] Watch material: Stainless steel
+[33] Material: Stainless steel
+[34] Case color: Rose gold
+[35] Band color: Rose gold
+[36] Watch display: Analog
+[37] Watch features: Quartz movement
+[38] Movement & features: Quartz movement
+[39] Everett features a rose gold-tone sunray dial with baguette stone indices, a three-hand movement, and a stainless steel case and bracelet.
+[40] Inspired by the iconic curves and chrome of vintage roadsters, the design delivers a sleek, sporty look with precise functionality and thoughtful detailing.
+
+=== PRODUCT 3 (Watches): Fossil Everett Yellow Gold Dial 27mm ES5492 Yellow Gold
+MISSING: country of origin | Dial Finish | Case Finish | Top Ring Material | Top Ring Color | Strap Size Value | Strap Finish | Model Year | Shock Resistance | Water Resistant | Water Resistance Value | Water Proof | Date Display | Other Complications | Dial Function | Time Zone
+SOURCES:
+[1] mastersintime.com | Fossil ES5492 Everett Watch • EAN: 4064092408430 • Mastersintime.com
+[2] Water Resistance: 5 Bar (Shower)
+[3] Time: hours - Analogue hand
+[4] Year: 2026 Fall / Winter
+[5] Display Type: Analog
+[6] Swiss Made: No
+[7] Dial color: Gold
+[8] Hand colors (h-m-s): Gold, Gold, Gold
+[9] Case code: ES5492
+[10] Case Thickness: 8 mm
+[11] Case material: Stainless steel
+[12] Case Shape: Tonneau
+[13] Case color: Gold
+[14] Back case material: Stainless steel
+[15] Back Case: Snap on
+[16] Material crystal: Mineral
+[17] Bezel Material: Stainless steel
+[18] Band material: Stainless steel
+[19] Strap Type: Solid link bracelet
+[20] Strap width: 16 mm
+[21] Band color: Gold
+[22] Clasp Type: Deployment clasp with push buttons
+[23] Clasp color: Gold
+[24] Mount type: Steel pins
+[25] Straight strap mount: No
+[26] Suitable for wrist size: 140 mm - 190 mm
+[27] Country: US
+[28] This Fossil watch has a case made of stainless steel with a diameter of 27 mm and is fitted with a stainless steel band.
+[29] Inside the case lies a Miyota movement and the watch features a Mineral crystal.
+[30] The watch is 5 ATM.
+[31] This means the watch is suitable for showering.
+[32] The watch comes with 2 Year Warranty.
+[33] watchnation.com | Fossil Everett 27mm Gold Dial Steel Ladies Watch ES5492
+[34] Manufacturer Warranty: Rest easy with a valid manufacturer warranty—Fossil watches include a 2-year warranty , while jewellery items are
+[35] The Fossil Everett ES5492 features a compact 27mm stainless steel case with a gold-tone finish.
+[36] Its integrated construction gives the case and bracelet a continuous profile, while the mineral crystal protects the dial.
+
+=== PRODUCT 4 (Watches): Fossil Everett Green Dial 27mm ES5493 Yellow Gold
+MISSING: country of origin | Dial Finish | Case Finish | Top Ring Material | Top Ring Color | Strap Size Value | Strap Finish | Model Year | Shock Resistance | Water Resistant | Water Resistance Value | Water Proof | Date Display | Other Complications | Dial Function | Time Zone
+SOURCES:
+[1] mastersintime.com | Fossil ES5493 Everett Watch • EAN: 4064092408423 • Mastersintime.com
+[2] Water Resistance: 5 Bar (Shower)
+[3] Time: hours - Analogue hand
+[4] Year: 2026 Fall / Winter
+[5] Display Type: Analog
+[6] Swiss Made: No
+[7] Dial color: Green
+[8] Hand colors (h-m-s): Gold, Gold, Gold
+[9] Case code: ES5493
+[10] Case Thickness: 8 mm
+[11] Case material: Stainless steel
+[12] Case Shape: Tonneau
+[13] Case color: Gold
+[14] Back case material: Stainless steel
+[15] Back Case: Snap on
+[16] Material crystal: Mineral
+[17] Bezel Material: Stainless steel
+[18] Band material: Stainless steel
+[19] Strap Type: Solid link bracelet
+[20] Strap width: 16 mm
+[21] Band color: Gold
+[22] Clasp Type: Deployment clasp with push buttons
+[23] Clasp color: Gold
+[24] Mount type: Steel pins
+[25] Straight strap mount: No
+[26] Suitable for wrist size: 140 mm - 190 mm
+[27] Country: US
+[28] This Fossil watch has a case made of stainless steel with a diameter of 27 mm and is fitted with a stainless steel band.
+[29] Inside the case lies a Miyota movement and the watch features a Mineral crystal.
+[30] The watch is 5 ATM.
+[31] This means the watch is suitable for showering.
+[32] The watch comes with 2 Year Warranty.
+[33] watchnation.com | Fossil Everett 27mm Green Dial Steel Ladies Quartz Watch ES5493
+[34] Manufacturer Warranty: Rest easy with a valid manufacturer warranty—Fossil watches include a 2-year warranty , while jewellery items are
+[35] The Fossil Everett ES5493 features a 27mm stainless steel case with a gold-tone finish.
+[36] The compact case is protected by mineral crystal and has a 5 ATM water resistance rating.
+
+=== PRODUCT 5 (Watches): Fossil Everett Silver Dial 27mm ES5494 Yellow Gold/Silver
+MISSING: country of origin | Gender | Dial Finish | Case Finish | Top Ring Material | Top Ring Color | Strap Size Value | Strap Finish | Model Year | Shock Resistance | Water Resistant | Water Resistance Value | Water Proof | Date Display | Other Complications | Dial Function | Time Zone
+SOURCES:
+[1] hollandwatchgroup.com | Fossil ES5494 Everett Watch • EAN: 4064092408386 • hollandwatchgroup.com
+[2] Water Resistance: 5 Bar (Shower)
+[3] Time: hours - Analogue hand
+[4] Year: 2026 Fall / Winter
+[5] Display Type: Analog
+[6] Swiss Made: No
+[7] Dial color: Silver
+[8] Hand colors (h-m-s): Gold, Gold, Gold
+[9] Case code: ES5494
+[10] Case Thickness: 8 mm
+[11] Case material: Stainless steel
+[12] Case Shape: Tonneau
+[13] Case color: Bicolor
+[14] Back case material: Stainless steel
+[15] Back Case: Snap on
+[16] Material crystal: Mineral
+[17] Bezel Material: Stainless steel
+[18] Band material: Stainless steel
+[19] Strap Type: Solid link bracelet
+[20] Strap width: 16 mm
+[21] Band color: Bicolor
+[22] Clasp Type: Deployment clasp with push buttons
+[23] Clasp color: Silver
+[24] Mount type: Steel pins
+[25] Straight strap mount: No
+[26] Suitable for wrist size: 140 mm - 190 mm
+[27] Country: IN
+[28] This Fossil watch has a case made of stainless steel with a diameter of 27 mm and is fitted with a stainless steel band.
+[29] Inside the case lies a Miyota movement and the watch features a Mineral crystal.
+[30] The watch is 5 ATM.
+[31] This means the watch is suitable for showering.
+[32] The watch comes with 2 Year Warranty.
+
+=== PRODUCT 6 (Watches): Fossil Everett Black Dial 27mm ES5495 Yellow Gold/Silver
+MISSING: country of origin | Case Finish | Top Ring Material | Top Ring Color | Buckle Type | Strap Size Value | Strap Finish | Model Year | Shock Resistance | Water Resistant | Water Proof | Date Display | Other Complications | Dial Function | Time Zone
+SOURCES:
+[1] timezonecenter.com | Fossil Everett women's watch ES5495 | TimeZone Center
+[2] Movement origin: Japanese
+[3] Battery type: SR621SW
+[4] Case diameter: 27 mm
+[5] Case thickness: 8 mm
+[6] Case shape: Round
+[7] Case material: Stainless steel
+[8] Case colour: Gold, Silver
+[9] Case back: Closed
+[10] Water resistance: 5 atm (50m) (highly splash-resistant)
+[11] Display / dial: Analog
+[12] Dial: Black
+[13] Dial finish: Sunray
+[14] Strap material: Stainless steel
+[15] Strap color: Gold, Silver
+[16] Strap type: Link bracelet
+[17] Strap width: 12 mm
+[18] Wrist size: 140–190 mm
+[19] Quick-release strap: No
+[20] Buckle type: Deployant clasp with push buttons
+[21] Buckle color: Silver
+[22] Manufacturer part number: ES5495
+[23] Type: three-hand
+[24] The Fossil Everett 27 mm three-hand women's watch has a black sunray dial and baguette stone hour markers.Its design takes cues from the curves and chrome of vintage roadsters, sleek and sporty at once.The two-tone case is paired with a gold and silver bracelet of slim links, closing with a double-press deployant clasp.
+[25] uhrenschmuck24.ch | ES5495 | Fossil Everett 27mm
+[26] Water resistance: 50m
+[27] Case diameter: 27mm
+[28] Strap: Stainless steel
+[29] Strap colour: Two-tone
+[30] Clasp type: Deployment buckle
+[31] Functions: Luminescent hands / indexes
+[32] Country: Shipping costs
+[33] Switzerland: free of charge
+[34] Determine size in advance: It's best to order our free ring sizer before you buy to determine your exact size.
+[35] The Everett model features a sunray dial with baguette hour markers, a three-hand quartz movement and a stainless steel case.
+[36] Inspired by the characteristic curves and chrome elements of classic roadsters, the design captivates with its elegant, sporty look, combined with precise functionality and well-thought-out details.
+[37] joyeriapato.com | Fossil Everett ES5495 - Two-tone Black Dial Baguette Indexes 27 mm
+[38] Functions: Hours, minutes, seconds
+[39] Case: Two-tone silver and gold stainless steel, round, 27 mm diameter, 8 mm thickness
+[40] Dial: Black with sunray effect and baguette stone indices
+[41] Water resistance: 5 ATM (50 meters)
+[42] Product type:: Watch
+[43] Display: Analog
+[44] Case Diameter: 27.00 mm
+[45] Case thickness: 8.00 mm
+[46] Box Material: Golden Steel Steel
+[47] Crystal type: Mineral
+[48] Crown Type: Pull type crown
+[49] Water Resistance: 5 ATM (50 m)
+[50] Dial Color: Black
+[51] Color Needles: Golden
+[52] Strap Material: Gold-tone steel Steel
+[53] Bracelet Color: Golden Steel
+[54] Watch strap mounting type: Double push-button closure
+[55] Case included?: Yes Oficial Presentation Box
+[56] Case diameter: 27 mm Thickness: 8 mm Bracelet width: 10 mm Deployment clasp
+[57] Two-tone 27mm watch with black dial, baguette indexes, integrated steel bracelet and 5 ATM.
+[58] Free 24h shipping.
+[59] Official warranty.
+[60] hollandwatchgroup.com | Fossil ES5495 Everett Watch • EAN: 4064092408393 • hollandwatchgroup.com
+[61] Water Resistance: 5 Bar (Shower)
+[62] Time: hours - Analogue hand
+[63] Year: 2026 Fall / Winter
+[64] Display Type: Analog
+[65] Swiss Made: No
+[66] Hand colors (h-m-s): Gold, Gold, Gold
+[67] Case code: ES5495
+[68] Case Shape: Tonneau
+[69] Case color: Bicolor
+[70] Back case material: Stainless steel
+[71] Back Case: Snap on
+[72] Material crystal: Mineral
+[73] Bezel Material: Stainless steel
+[74] Band material: Stainless steel
+[75] Strap Type: Solid link bracelet
+[76] Strap width: 16 mm
+[77] Band color: Bicolor
+[78] Clasp Type: Deployment clasp with push buttons
+[79] Clasp color: Silver
+[80] Mount type: Steel pins
+[81] Straight strap mount: No
+[82] Suitable for wrist size: 140 mm - 190 mm
+[83] Country: US
+[84] This Fossil watch has a case made of stainless steel with a diameter of 27 mm and is fitted with a stainless steel band.
+[85] Inside the case lies a Miyota movement and the watch features a Mineral crystal.
+[86] The watch is 5 ATM.
+[87] This means the watch is suitable for showering.
+[88] The watch comes with 2 Year Warranty.
+[89] mastersintime.com | Fossil ES5495 Everett Watch • EAN: 4064092408393 • Mastersintime.com
+[90] Country: IN
+
+=== PRODUCT 7 (Watches): Fossil Harlow Black Dial 22mm ES5496 Black/Yellow Gold
+MISSING: country of origin | Gender | Watch Case | Dial Finish | Case Finish | Top Ring Material | Top Ring Color | Buckle Type | Strap Size Value | Strap Finish | Strap Type | Clasp Type | Model Year | Shock Resistance | Water Resistant | Water Resistance Value | Water Proof | Date Display | Other Complications | Dial Function | Time Zone
+SOURCES:
+[1] mastersintime.com | Fossil ES5496 Harlow Watch • EAN: 4064092408324 • Mastersintime.com
+[2] Water Resistance: 3 Bar (Wash hands)
+[3] Time: hours - Analogue hand
+[4] Year: 2026 Fall / Winter
+[5] Display Type: Analog
+[6] Swiss Made: No
+[7] Dial color: Black
+[8] Hand colors (h-m-s): Gold, Gold, Gold
+[9] Case code: ES5496
+[10] Case Thickness: 8 mm
+[11] Case material: Stainless steel
+[12] Case Shape: Octagonal
+[13] Case color: Gold
+[14] Back case material: Stainless steel
+[15] Back Case: Snap on
+[16] Material crystal: Mineral
+[17] Band material: Leather
+[18] Strap width: 8 mm
+[19] Band width at clasp: 8 mm
+[20] Band color: Black
+[21] Clasp Type: Buckle
+[22] Clasp color: Gold
+[23] Mount type: Steel pins
+[24] Straight strap mount: No
+[25] Suitable for wrist size: 140 mm - 190 mm
+[26] Country: US
+[27] This Fossil watch has a case made of stainless steel with a diameter of 22 mm and is fitted with a leather band.
+[28] Inside the case lies a Seiko Instruments Inc.
+[29] movement and the watch features a Mineral crystal.
+[30] The watch is 3 ATM.
+[31] This means the watch is splash waterproof.
+[32] The watch comes with 2 Year Warranty.
+[33] hollandwatchgroup.com | Fossil ES5496 Harlow Watch • EAN: 4064092408324 • hollandwatchgroup.com
+[34] Country: IN
+
+=== PRODUCT 8 (Watches): Fossil Harlow Brown Dial 22mm ES5497 Brown/Yellow Gold
+MISSING: country of origin | Watch Case | Dial Finish | Case Finish | Top Ring Material | Top Ring Color | Buckle Type | Strap Size Value | Strap Finish | Strap Type | Clasp Type | Model Year | Shock Resistance | Water Resistant | Water Resistance Value | Water Proof | Date Display | Other Complications | Dial Function | Time Zone
+SOURCES:
+[1] hollandwatchgroup.com | Fossil ES5497 Harlow Watch • EAN: 4064092408331 • hollandwatchgroup.com
+[2] Water Resistance: 3 Bar (Wash hands)
+[3] Time: hours - Analogue hand
+[4] Year: 2026 Fall / Winter
+[5] Display Type: Analog
+[6] Swiss Made: No
+[7] Dial color: Brown
+[8] Hand colors (h-m-s): Gold, Gold, Gold
+[9] Case code: ES5497
+[10] Case Thickness: 8 mm
+[11] Case material: Stainless steel
+[12] Case Shape: Octagonal
+[13] Case color: Gold
+[14] Back case material: Stainless steel
+[15] Back Case: Snap on
+[16] Material crystal: Mineral
+[17] Band material: Leather
+[18] Strap width: 8 mm
+[19] Band width at clasp: 8 mm
+[20] Band color: Brown
+[21] Clasp Type: Buckle
+[22] Clasp color: Gold
+[23] Mount type: Steel pins
+[24] Straight strap mount: No
+[25] Suitable for wrist size: 140 mm - 190 mm
+[26] Country: US
+[27] This Fossil watch has a case made of stainless steel with a diameter of 22 mm and is fitted with a leather band.
+[28] Inside the case lies a Seiko Instruments Inc.
+[29] movement and the watch features a Mineral crystal.
+[30] The watch is 3 ATM.
+[31] This means the watch is splash waterproof.
+[32] The watch comes with 2 Year Warranty.
+[33] ae.ontime.com | Women Harlow Watch
+[34] Beauty Copy - A Petite Octagonal Case Is Paired With Leather-And-Chain Links, Featuring A Signature Textured Connector At The Center.
+[35] The Simple Cardinal Roman Numeral Dial Is Available In Brown Matched To Gold-Tone.
+[36] The Brown Leather And Gold-Tone Chain Links Complete The Look, Secured With A Single-Prong Buckle.
+
+=== PRODUCT 9 (Watches): Fossil Minimalist Blue Dial 44mm FS6180 Silver
+MISSING: country of origin | Dial Finish | Case Finish | Top Ring Material | Top Ring Color | Strap Size Value | Strap Finish | Model Year | Shock Resistance | Water Resistant | Water Resistance Value | Water Proof | Date Display | Other Complications | Dial Function | Time Zone
+SOURCES:
+[1] hollandwatchgroup.com | Fossil FS6180 The Minimalist Watch • EAN: 4064092408294 • hollandwatchgroup.com
+[2] Water Resistance: 5 Bar (Shower)
+[3] Time: hours - Analogue hand
+[4] Year: 2026 Fall / Winter
+[5] Display Type: Analog
+[6] Swiss Made: No
+[7] Dial color: Blue
+[8] Hand colors (h-m-s): Silver, Silver, Silver
+[9] Case code: FS6180
+[10] Case Thickness: 7.5 mm
+[11] Case material: Stainless steel
+[12] Case Shape: Round
+[13] Case color: Silver
+[14] Back case material: Stainless steel
+[15] Back Case: Snap on
+[16] Material crystal: Mineral
+[17] Band material: Stainless steel
+[18] Strap Type: Solid link bracelet
+[19] Strap width: 22 mm
+[20] Band color: Silver
+[21] Clasp Type: Deployment clasp with push buttons
+[22] Clasp color: Silver
+[23] Mount type: Quick release pushpins
+[24] Straight strap mount: Yes
+[25] Suitable for wrist size: 160 mm - 210 mm
+[26] Country: IN
+[27] This Fossil watch has a case made of stainless steel with a diameter of 44 mm and is fitted with a stainless steel band.
+[28] Inside the case lies a Seiko Instruments Inc.
+[29] movement and the watch features a Mineral crystal.
+[30] The watch is 5 ATM.
+[31] This means the watch is suitable for showering.
+[32] The watch comes with 2 Year Warranty.
+[33] watchnation.com | Fossil Minimalist 44mm Blue Dial Steel Mens Watch FS6180
+[34] Manufacturer Warranty: Rest easy with a valid manufacturer warranty—Fossil watches include a 2-year warranty , while jewellery items are
+[35] The Fossil Minimalist FS6180 features a 44mm stainless steel case in a silver-tone finish, paired with a slim profile and mineral crystal.
+[36] The case is rated to 5 ATM water resistance, while the blue sunray dial provides a contrasting centre to the silver-tone construction.Blue Sunray DialThe blue sunray dial uses a straightforward three-hand
+[37] citywatches.co.nz | Fossil Minimalist Stainless Steel Blue Sunray Dial Quartz FS6180 Men's Watch
+[38] Model: FS6180
+[39] Functions: Hour, Minute, Second
+
+=== PRODUCT 10 (Watches): Fossil Everett Green Dial 44mm FS6183 Silver
+MISSING: country of origin | Gender | Dial Finish | Case Finish | Top Ring Material | Top Ring Color | Strap Size Value | Strap Finish | Strap Type | Model Year | Shock Resistance | Water Resistant | Water Resistance Value | Water Proof | Date Display | Other Complications | Dial Function | Time Zone
+SOURCES:
+[1] hollandwatchgroup.com | Fossil FS6183 Everett Watch • EAN: 4064092408706 • hollandwatchgroup.com
+[2] Water Resistance: 5 Bar (Shower)
+[3] Time: hours - Analogue hand
+[4] Chronograph and timers: Stopwatch /Chronograph - 1/1 seconds, 30 minutes
+[5] Year: 2026 Fall / Winter
+[6] Display Type: Analog
+[7] Swiss Made: No
+[8] Dial color: Green
+[9] Hand colors (h-m-s): Gold, Gold, Gold
+[10] Case code: FS6183
+[11] Case Thickness: 11 mm
+[12] Case material: Stainless steel
+[13] Case Shape: Round
+[14] Case color: Silver
+[15] Back case material: Stainless steel
+[16] Back Case: Snap on
+[17] Material crystal: Mineral
+[18] Band material: Stainless steel
+[19] Strap width: 25 mm
+[20] Band color: Silver
+[21] Clasp Type: Deployment clasp with push buttons
+[22] Clasp color: Silver
+[23] Mount type: Steel pins
+[24] Straight strap mount: No
+[25] Suitable for wrist size: 160 mm - 220 mm
+[26] Stopwatch /Chronograph: 1/1 seconds, 30 minutes
+[27] Country: US
+[28] This Fossil watch has a case made of stainless steel with a diameter of 44 mm and is fitted with a stainless steel band.
+[29] Inside the case lies a Seiko Instruments Inc.
+[30] movement and the watch features a Mineral crystal.
+[31] The watch is 5 ATM.
+[32] This means the watch is suitable for showering.
+[33] The watch comes with 2 Year Warranty.
+
+=== PRODUCT 11 (Watches): Fossil Machine Black Dial 41mm FS6185 Gunmetal
+MISSING: country of origin | Gender | Dial Finish | Case Finish | Top Ring Material | Top Ring Color | Strap Size Value | Strap Finish | Strap Type | Model Year | Shock Resistance | Water Resistant | Water Resistance Value | Water Proof | Date Display | Other Complications | Dial Function | Time Zone
+SOURCES:
+[1] hollandwatchgroup.com | Fossil FS6185 Machine Watch • EAN: 4064092409444 • hollandwatchgroup.com
+[2] Water Resistance: 5 Bar (Shower)
+[3] Time: hours - Analogue hand
+[4] Year: 2026 Fall / Winter
+[5] Display Type: Analog
+[6] Swiss Made: No
+[7] Dial color: Black
+[8] Hand colors (h-m-s): Grey, Grey, White
+[9] Case code: FS6185
+[10] Case Thickness: 13 mm
+[11] Case material: Stainless steel
+[12] Case Shape: Round
+[13] Case color: Grey
+[14] Back case material: Stainless steel
+[15] Back Case: Closed with screws
+[16] Material crystal: Mineral
+[17] Band material: Stainless steel
+[18] Strap width: 22 mm
+[19] Band color: Grey
+[20] Clasp Type: Deployment clasp with push buttons
+[21] Clasp color: Grey
+[22] Mount type: Quick release pushpins
+[23] Straight strap mount: Yes
+[24] Date: Window
+[25] Country: US
+[26] This Fossil watch has a case made of stainless steel with a diameter of 41 mm and is fitted with a stainless steel band.
+[27] Inside the case lies a Miyota movement and the watch features a Mineral crystal.
+[28] The watch is 5 ATM.
+[29] This means the watch is suitable for showering.
+[30] The watch comes with 2 Year Warranty.
+[31] mastersintime.com | Fossil FS6185 Machine Watch • EAN: 4064092409444 • Mastersintime.com
+[32] Country: IN
+
+=== PRODUCT 12 (Watches): Fossil Machine Black Dial 41mm FS6187 Brown
+MISSING: country of origin | Gender | Dial Finish | Case Finish | Top Ring Material | Top Ring Color | Buckle Type | Strap Size Value | Strap Finish | Strap Type | Clasp Type | Model Year | Shock Resistance | Water Resistant | Water Resistance Value | Water Proof | Date Display | Other Complications | Dial Function | Time Zone
+SOURCES:
+[1] hollandwatchgroup.com | Fossil FS6187 Machine Watch • EAN: 4064092409451 • hollandwatchgroup.com
+[2] Water Resistance: 5 Bar (Shower)
+[3] Time: hours - Analogue hand
+[4] Year: 2026 Fall / Winter
+[5] Display Type: Analog
+[6] Swiss Made: No
+[7] Dial color: Dark brown
+[8] Hand colors (h-m-s): Beige, Beige, Beige
+[9] Case code: FS6187
+[10] Case Thickness: 13 mm
+[11] Case material: Stainless steel
+[12] Case Shape: Round
+[13] Case color: Black
+[14] Back case material: Stainless steel
+[15] Back Case: Closed with screws
+[16] Material crystal: Mineral
+[17] Band material: Leather
+[18] Strap width: 22 mm
+[19] Band width at clasp: 22 mm
+[20] Band color: Dark brown
+[21] Color stitching: Dark brown
+[22] Clasp Type: Buckle
+[23] Clasp color: Black
+[24] Mount type: Quick release pushpins
+[25] Straight strap mount: Yes
+[26] Date: Window
+[27] Country: US
+[28] This Fossil watch has a case made of stainless steel with a diameter of 41 mm and is fitted with a leather band.
+[29] Inside the case lies a Miyota movement and the watch features a Mineral crystal.
+[30] The watch is 5 ATM.
+[31] This means the watch is suitable for showering.
+[32] The watch comes with 2 Year Warranty.
+[33] mastersintime.com | Fossil FS6187 Machine Watch • EAN: 4064092409451 • Mastersintime.com
+[34] Country: IN
+
+=== PRODUCT 13 (Watches): Fossil Machine Brown Dial 44mm FS6188 Brown
+MISSING: country of origin | Gender | Dial Finish | Case Finish | Top Ring Material | Top Ring Color | Buckle Type | Strap Size Value | Strap Finish | Strap Type | Clasp Type | Model Year | Shock Resistance | Water Resistant | Water Resistance Value | Water Proof | Date Display | Other Complications | Dial Function | Time Zone
+SOURCES:
+[1] hollandwatchgroup.com | Fossil FS6188 Machine Watch • EAN: 4064092409499 • hollandwatchgroup.com
+[2] Water Resistance: 5 Bar (Shower)
+[3] Time: hours - Analogue hand
+[4] Chronograph and timers: Stopwatch /Chronograph - 1/1 seconds, 30 minutes
+[5] Year: 2026 Fall / Winter
+[6] Display Type: Analog
+[7] Swiss Made: No
+[8] Dial color: Brown
+[9] Hand colors (h-m-s): White, White, Gold
+[10] Case code: FS6188
+[11] Case Thickness: 13 mm
+[12] Case material: Stainless steel
+[13] Case material finish: Brushed
+[14] Case Shape: Round
+[15] Case color: Gold
+[16] Back case material: Stainless steel
+[17] Back case material finish: Brushed
+[18] Back Case: Screwed case back
+[19] Material crystal: Mineral
+[20] Band material: Leather
+[21] Strap width: 22 mm
+[22] Band width at clasp: 20 mm
+[23] Band color: Dark brown
+[24] Color stitching: Dark brown
+[25] Clasp Type: Buckle
+[26] Clasp color: Gold
+[27] Mount type: Quick release pushpins
+[28] Straight strap mount: Yes
+[29] Suitable for wrist size: 165 mm - 220 mm
+[30] Stopwatch /Chronograph: 1/1 seconds, 30 minutes
+[31] Country: US
+[32] This Fossil watch has a case made of stainless steel with a diameter of 44 mm and is fitted with a leather band.
+[33] Inside the case lies a Miyota movement and the watch features a Mineral crystal.
+[34] The watch is 5 ATM.
+[35] This means the watch is suitable for showering.
+[36] The watch comes with 2 Year Warranty.
+[37] mastersintime.com | Fossil FS6188 Machine Watch • EAN: 4064092409499 • Mastersintime.com
+[38] Country: IN
+[39] watchnation.com | Fossil Machine 44mm Chronograph Brown Dial Leather Watch FS6188
+[40] Manufacturer Warranty: Rest easy with a valid manufacturer warranty—Fossil watches include a 2-year warranty , while jewellery items are
+[41] The Fossil Machine FS6188 features a 44mm stainless steel case with a gold-tone finish and a knurled top ring.
+[42] The brushed brown dial includes textured detailing and is protected by mineral crystal, while the case provides 5 ATM water resistance.Brushed Brown Chronograph DialThe brown dial features a chronograph layout for additional timing
+
+=== PRODUCT 14 (Watches): Fossil Neutra Olive Green Dial 44mm FS6189 Silver/Yellow Gold
+MISSING: Dial Finish | Case Color | Case Thickness Value | Case Finish | Top Ring Material | Top Ring Color | Lug Width Value | Buckle Type | Strap Size Value | Strap Finish | Strap Type | Clasp Type | Model Year | Shock Resistance | Water Resistant | Water Proof | Date Display | Other Complications | Dial Function | Time Zone
+SOURCES:
+[1] amazon.in | Buy Fossil Neutra Multicolor Quartz Stainless Steel Watch FS6189 at Amazon.in
+[2] Display Type: Analog
+[3] Movement Type: Quartz
+[4] Special Feature(s)1 - Special Feature(s)3: Water Resistant, Chronograph
+[5] Strap Type: metal bracelet
+[6] Water Resistance Depth: 50 Metres
+[7] Clasp Type: Buckle
+[8] Water Resistance Level: Water Resistant
+[9] Case Shape: Round
+[10] Band Colour: Multicolor
+[11] Dial Colour: green
+[12] Model Name: FS6189
+[13] Model Number: ES3020
+[14] Item Type Name: Watch
+[15] Band Material: Stainless Steel
+[16] Case Material1 - Case Material2: Stainless Steel
+[17] Crystal Material: mineral
+[18] Case Diameter: 44 Millimetres
+[19] Band Width: 22 Millimetres
+[20] Case Thickness: 11 Millimetres
+[21] Warranty Type: Manufacturer
+[22] Case & Movement: 44mm case, 22mm band width, scratch resistant mineral crystal, accurate quartz movement with chronogrpah analog
+[23] Dial: Round silver stainless steel case, with a sunray green dial.
+[24] Water Resistant: Up to 50m (165ft): Wearable for short periods of recreational swimming and showering, but not diving or snorkeling; 5
+[25] Warranty type: Manufacturer; 2 Years Warranty
+[26] 30 days free exchange or return
+[27] watchnation.com | Fossil Neutra 44mm Chronograph Green Dial Steel Mens Watch FS6189
+[28] The Fossil Neutra FS6189 features a 44mm stainless steel case with a silver-tone finish and a two-tone bracelet combining silver- and gold-tone elements.
+[29] The case is paired with a mineral crystal and has a 5 ATM water resistance rating, while the 22mm construction allows the bracelet to be changed with compatible options.Olive Green Sunray DialThe
+[30] justintime.in | Fossil Neutra Men Green Chronograph Watch FS6189
+ – Just In Time Trading Private Limited
+[31] Strap Material: Stainless Steel
+[32] Water Resistance: 5 ATM
+[33] Neutra strikes a sophisticated balance of form and function.
+[34] This two-tone stainless steel chronograph features a bold 44mm case with a sleek olive green sunray dial.
+[35] Designed with minimalist elegance and an extra-thin profile, while quartz movement ensures uncompromising performance.
+[36] Timeless yet modern, it's an instant classic.
+
+Answer EVERY field as {"value": "...", "line": n} - n = the line number in THAT product's SOURCES; a value without its line is thrown away.
+JSON: {"products":[{"product":1,"answers":[{"field":"Dial Color","value":"Blue","line":4},{"field":"Model Year","value":"","line":0}]},{"product":2,"answers":[...]}]}
+===== ANSWER
+null

@@ -1,0 +1,159 @@
+===== PRODUCT  121218183 | 7611608330838 | TISSOT MA SEASTAR BLUDL 44MM CERM BLURUB T1209073704100 | template Watches
+===== MODEL    groq key 2 (openai/gpt-oss-120b) | 2026-12-06 19:43:56 | 1178 in + 447 out tokens
+===== PROMPT FILE data/template_prompts/Watches.py (PROMPT_VERSION 1)
+===== SYSTEM   You extract catalogue data from the numbered SOURCES only and answer in JSON only.
+Each value must be stated by the source line you cite; if no line states it, leave it empty. No outside knowledge.
+===== SETTINGS fields_per_call=0 | source_chars=9000 | facts_per_page=40 | only_field_lines=False | examples=4 | max_answer_tokens=4000 | temperature=0 | reasoning=low | num_ctx=None
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: TISSOT MA SEASTAR BLUDL 44MM CERM BLURUB T1209073704100
+FIELDS:
+- Dial Finish (dial texture/treatment (Sunray, Brushed, Mother-Of-Pearl, Textured) only if a source names it; hour markers and hands are not a finish)
+- Case Color (colour of the case as stated (not of another part))
+- Case Finish
+- Top Ring Material (material of the top ring as stated)
+- Top Ring Color (colour of the top ring as stated (not of another part))
+- Buckle Type one of: Ardillon Buckle|Deployment Buckle|Tang Buckle
+- Strap Size Value
+- Strap Finish
+- Strap Type one of: Aviator|Bund|Contrast Stitching|Double Ridge|Engineer|Jubilee|Link|Milanese|NASA|NATO|Oyster|Perlon|President|Rally|Shark Mesh|Tropic|Tropic/Rubber|Waffle|Zulu
+- Clasp Type one of: Deployment Clasp|Deployment Clasp with Safety|Hidden (Butterfly) Clasp|Jewelry Clasp|Push Button Deployment Clasp
+- Model Year
+- Shock Resistance (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Water Resistant (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Water Proof (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Date Display one of: Annual Calendar|Big Date|Date Window|Day-Date|Equation of Time|None|Perpetual Calendar|Pointer Date|Subsidiary Dial|Triple Calendar
+- Other Complications one of: Alarm (Reveil)|Jump Hour|Minute Repeater|Moonphase|None|Power Reverse Indicator|The Tourbillon
+- Dial Function one of: Analog|Chronograph|Digital
+- Time Zone one of: Dual Movement|Dual Time|GMT|World Time Zone
+EXAMPLES (other products):
+- line "Dial Pattern:: Mother of Pearl" -> Dial Finish: Mother-Of-Pearl
+- line "CASE COLOR: Silver" -> Case Color: Silver
+- line "Case / bezel material or finish: Silver-tone stainless steel" -> Case Finish: Silver-tone stainless steel
+- line "Strap Width: 22 Mm" -> Strap Size Value: 22
+SOURCES:
+[1] ethoswatches.com | Tissot T-Sport Automatic Watch | T120.907.37.041.00
+[2] material: Steel & Black PVD
+[3] model: T120.907.37.041.00
+[4] Features: Date
+[5] Case Size: 44 mm
+[6] Case Thickness: 15.29 mm
+[7] Case Shape: Round
+[8] Case Material: Steel & Black PVD
+[9] Case Back: See-through Case Back
+[10] Glass Material: Sapphire Crystal
+[11] Strap Material: Rubber
+[12] Strap Colour: Blue
+[13] Interchangeable Strap: Yes
+[14] Clasp Type: Pin Buckle
+[15] Buckle/Clasp Material: Steel & Black PVD
+[16] Water Resistance (M): 600
+[17] Display: Analog
+[18] Review Anatomy Of A Skeleton Dial: Presenting The Rado Anatom Skeleton Timepieces
+[19] Anatomy Of A Skeleton Dial: Presenting The Rado Anatom Skeleton Timepieces
+[20] Tissot Tissot Seastar 2000 44mm - Buy Switzerland made watch in Round shape with Date feature online/in-store at great price in India.
+[21] kamalwatch.com | Tissot Seastar Automatic Watch | T120.907.37.041.00
+[22] FEATURES: Anti-reflective coating on the inside of the crystal Unidirectional rotating bezel Screw-down crown and case back
+[23] FUNCTIONS: Hours, Minutes, Seconds, Date
+[24] DISPLAY: Analogue
+[25] CASE MATERIAL: Stainless Steel
+[26] CASE BACK: Screw-down
+[27] WATER RESISTANCE: 600 m
+[28] The Tissot Seastar 2000 Professional T120.907.37.041.00 combines a blue gradient dial with a 44 mm stainless steel case and the self-winding Powermatic 80.111 movement, with an 80-hour power reserve and a date display.
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "Dial Finish": {
+  "value": "",
+  "line": 0
+ },
+ "Case Color": {
+  "value": "",
+  "line": 0
+ },
+ "Case Finish": {
+  "value": "Steel & Black PVD",
+  "line": 8
+ },
+ "Top Ring Material": {
+  "value": "",
+  "line": 0
+ },
+ "Top Ring Color": {
+  "value": "",
+  "line": 0
+ },
+ "Buckle Type": {
+  "value": "",
+  "line": 0
+ },
+ "Strap Size Value": {
+  "value": "",
+  "line": 0
+ },
+ "Strap Finish": {
+  "value": "",
+  "line": 0
+ },
+ "Strap Type": {
+  "value": "",
+  "line": 0
+ },
+ "Clasp Type": {
+  "value": "",
+  "line": 0
+ },
+ "Model Year": {
+  "value": "",
+  "line": 0
+ },
+ "Shock Resistance": {
+  "value": "",
+  "line": 0
+ },
+ "Water Resistant": {
+  "value": "Yes",
+  "line": 16
+ },
+ "Water Proof": {
+  "value": "",
+  "line": 0
+ },
+ "Date Display": {
+  "value": "Date Window",
+  "line": 4
+ },
+ "Other Complications": {
+  "value": "",
+  "line": 0
+ },
+ "Dial Function": {
+  "value": "Analog",
+  "line": 17
+ },
+ "Time Zone": {
+  "value": "",
+  "line": 0
+ }
+}
+===== CHECKED  1 of 18 field(s) used
+  Dial Finish = '' (line 0) -> empty (not stated)
+  Case Color = '' (line 0) -> empty (not stated)
+  Case Finish = 'Steel & Black PVD' (line 8) -> NOT USED: the line gives the material, not the finish
+  Top Ring Material = '' (line 0) -> empty (not stated)
+  Top Ring Color = '' (line 0) -> empty (not stated)
+  Buckle Type = '' (line 0) -> empty (not stated)
+  Strap Size Value = '' (line 0) -> empty (not stated)
+  Strap Finish = '' (line 0) -> empty (not stated)
+  Strap Type = '' (line 0) -> empty (not stated)
+  Clasp Type = '' (line 0) -> empty (not stated)
+  Model Year = '' (line 0) -> empty (not stated)
+  Shock Resistance = '' (line 0) -> empty (not stated)
+  Water Resistant = 'Yes' (line 16) -> USED
+  Water Proof = '' (line 0) -> empty (not stated)
+  Date Display = 'Date Window' (line 4) -> NOT USED: the line is about 'Features', not Date Display
+  Other Complications = '' (line 0) -> empty (not stated)
+  Dial Function = 'Analog' (line 17) -> NOT USED: the line is about 'Display', not Dial Function
+  Time Zone = '' (line 0) -> empty (not stated)

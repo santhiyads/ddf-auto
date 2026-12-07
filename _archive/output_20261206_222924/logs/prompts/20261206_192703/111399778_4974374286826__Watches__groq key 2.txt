@@ -1,0 +1,59 @@
+===== PRODUCT  111399778 | 4974374286826 | CITIZEN MQ CHRONO AN8168-51H | template Watches
+===== MODEL    groq key 2 (openai/gpt-oss-120b) | 2026-12-06 19:37:19 | 939 in + 62 out tokens
+===== PROMPT FILE data/template_prompts/Watches.py (PROMPT_VERSION 1)
+===== SYSTEM   You extract catalogue data from the numbered SOURCES only and answer in JSON only.
+Each value must be stated by the source line you cite; if no line states it, leave it empty. No outside knowledge.
+===== SETTINGS fields_per_call=0 | source_chars=9000 | facts_per_page=40 | only_field_lines=False | examples=4 | max_answer_tokens=4000 | temperature=0 | reasoning=low | num_ctx=None
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: CITIZEN MQ CHRONO AN8168-51H
+FIELDS:
+- Dial Finish (dial texture/treatment (Sunray, Brushed, Mother-Of-Pearl, Textured) only if a source names it; hour markers and hands are not a finish)
+EXAMPLES (other products):
+- line "Dial Pattern:: Mother of Pearl" -> Dial Finish: Mother-Of-Pearl
+SOURCES:
+[1] nitinwatchcompany.com | Citizen AN8168-51H Quartz Grey Dial Chronograph for Men – Price in India | Nitin Watch Co.
+[2] Dial Color: Grey
+[3] Dial Shape: Round
+[4] Dial size: The dial measures 44 mm for an elegant profile.
+[5] Dial colour: The grey dial enhances visual appeal.
+[6] Discover Citizen watch for men, featuring a grey dial, a silver strap made of stainless steel in a round case.
+[7] Built with mineral glass and stainless steel body to balance clarity and durability.
+[8] Dimensions include 44 mm dial size, 22 mm strap width, 12 mm profile for comfortable wear.
+[9] swisstimehouse.com | Buy Citizen AN8168-51H Watch in India I Swiss Time House
+[10] Dial Colour: Grey
+[11] fashdirect.com | Men`s Sports Chronograph Quartz Stainless Steel Watch - AN8168-51H by Citizen | Fash Direct
+[12] Dial Color:: Black
+[13] Case Finish:: Gloss
+[14] Citizen watch  - Dial: Black, Band: Silver, Bezel: Black
+[15] Dial: Black, Band: Silver, Bezel: Black
+[16] Dial: Black, Band: Silver, Bezel: Black. UPC:
+[17] UPC: - Citizen is a leading watch brand known for its innovative technology and precision craftsmanship.
+[18] Renowned for its Eco-D | Fash Direct
+[19] justintime.in | Citizen Men Silver Chronograph Watch AN8168-51H
+ – Just In Time Trading Private Limited
+[20] What glass protects the dial?: It has mineral glass.
+[21] amazon.sa | Citizen Mens watch-AN8168-51H : Buy Online at Best Price in KSA - Souq is now Amazon.sa: Fashion
+[22] Dial Case Diameter Size: 40 millimeters
+[23] monawatch.com | Citizen AN8168-51H Quartz Chronograph 44mm Watch – MonaWatch
+[24] The Citizen AN8168-51H is a versatile sports chronograph that balances athletic functionality with a sleek, modern industrial aesthetic.
+[25] This model features a sophisticated Grey Dial (often described as gunmetal or charcoal) which offers a softer, more refined alternative to standard black dials while maintaining high contrast and legibility.
+[26] jomashop.com | Citizen Chronograph Quartz Black Dial Men's Watch AN8168-51H
+[27] shoppersstop.com | Buy Citizen Black Men's Black Dial Metallic Chronograph Watch - AN8168-51H | Shoppers Stop
+[28] Dial Color: Black
+[29] Now you can tell the time with a dash of style and elegance, with the help of this classy chronograph watch from Citizen.
+[30] The trendy bracelet strap of this watch is crafted from metal and it comes along the 50 m water resistant capacity which gives it long durability, while its round dial up the style quotient.
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "fields": {
+  "Dial Finish": {
+   "value": "",
+   "line": 0
+  }
+ }
+}
+===== CHECKED  0 of 1 field(s) used
+  Dial Finish = '' (line 0) -> empty (not stated)

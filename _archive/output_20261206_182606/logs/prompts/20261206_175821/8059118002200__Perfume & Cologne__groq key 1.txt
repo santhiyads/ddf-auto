@@ -1,0 +1,108 @@
+===== PRODUCT   | 8059118002200 | TRUSSARDI PRIMO EDP 100ML F80AA003 | template Perfume & Cologne
+===== MODEL    groq key 1 (openai/gpt-oss-120b) | 2026-12-06 18:17:49 | 748 in + 338 out tokens
+===== PROMPT FILE data/template_prompts/Perfume & Cologne.py (PROMPT_VERSION 1)
+===== SYSTEM   You extract catalogue data and answer in JSON only.
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: TRUSSARDI PRIMO EDP 100ML F80AA003
+FIELDS:
+- country of origin (only if a source states where it is made ('Made in ...', 'Swiss Made'))
+- Fragrance Family one of: Floral|Fresh|Fruity|Gourmand|Spicy|Warm|Warm & Spicy|Woody
+- Gender one of: Children|Men's|Unisex|Women's (who it is for, as stated (men / women / unisex / children))
+- Fragrance Range
+- Ingredients (copy the ingredient list exactly)
+- Alcohol By Volume Value
+- Scent Intensity one of: Light|Moderate|Strong
+- Scent Longevity one of: Light|Long|Medium
+- Fragrance Top Note
+- Fragrance Middle Note
+- Fragrance Base Note
+- Weight Value (product weight number as stated (not shipping weight))
+EXAMPLES (other products):
+- line "Eden Juicy Apple 01 Perfume from Kayali resembles a fresh red fruit nestled among vibrant " -> Fragrance Family: Fruity
+- line "Gender: Unisex" -> Gender: Unisex
+- line "Ingredients: Top NotesGrapefruit, Blackcurrant, Lychee, Red AppleMiddle NotesMay Rose, Jas" -> Ingredients: Top NotesGrapefruit, Blackcurrant, Lyche
+- line "It offers a soft, elegant, and long-lasting fragrance suitable for any occasion." -> Scent Longevity: Long
+SOURCES:
+[1] fresh-store.eu | Trussardi Primo EDP M 100ml
+[2] Volume: 100ml
+[3] Fragrance Type: Eau de Parfum
+[4] Gender: Masculine
+[5] Longevity: Long-lasting scent for all-day wear
+[6] lojaglamourosa.com | TRUSSARDI Primo EDP - 100ml India
+[7] weight: 330
+[8] Primo EDP by Trussardi is a refined and sophisticated fragrance, created for modern and elegant men who seek a unique olfactory identity.
+[9] Launched by the Italian house Trussardi, this eau de parfum stands out for its elegant combination of fresh and woody notes, creating an enveloping and long-lasting perfume.
+[10] The fragrance is a tribute to Trussard
+[11] epharmadora.com | Trussardi Primo Edp x 100ml | Epharmadora
+[12] Trussardi Primo is a modern fragrance created for men who want to express their determination and courage.
+[13] Launched in 2024 and created by the talented perfumer Violaine Collas, it offers an innovativ …
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "fields": {
+  "country of origin": {
+   "value": "",
+   "line": 0
+  },
+  "Fragrance Family": {
+   "value": "Fresh",
+   "line": 9
+  },
+  "Gender": {
+   "value": "Men's",
+   "line": 4
+  },
+  "Fragrance Range": {
+   "value": "",
+   "line": 0
+  },
+  "Ingredients": {
+   "value": "",
+   "line": 0
+  },
+  "Alcohol By Volume Value": {
+   "value": "",
+   "line": 0
+  },
+  "Scent Intensity": {
+   "value": "",
+   "line": 0
+  },
+  "Scent Longevity": {
+   "value": "Long",
+   "line": 5
+  },
+  "Fragrance Top Note": {
+   "value": "",
+   "line": 0
+  },
+  "Fragrance Middle Note": {
+   "value": "",
+   "line": 0
+  },
+  "Fragrance Base Note": {
+   "value": "",
+   "line": 0
+  },
+  "Weight Value": {
+   "value": "330",
+   "line": 7
+  }
+ }
+}
+===== CHECKED  2 of 12 field(s) used
+  country of origin = '' (line 0) -> empty (not stated)
+  Fragrance Family = 'Fresh' (line 9) -> USED
+  Gender = "Men's" (line 4) -> NOT USED: the quote does not say 'Men's'
+  Fragrance Range = '' (line 0) -> empty (not stated)
+  Ingredients = '' (line 0) -> empty (not stated)
+  Alcohol By Volume Value = '' (line 0) -> empty (not stated)
+  Scent Intensity = '' (line 0) -> empty (not stated)
+  Scent Longevity = 'Long' (line 5) -> USED
+  Fragrance Top Note = '' (line 0) -> empty (not stated)
+  Fragrance Middle Note = '' (line 0) -> empty (not stated)
+  Fragrance Base Note = '' (line 0) -> empty (not stated)
+  Weight Value = '330' (line 7) -> NOT USED: '330' has no number with an allowed unit

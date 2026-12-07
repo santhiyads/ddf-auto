@@ -1,0 +1,77 @@
+===== PRODUCT  112303252 | 4974374299505 | CITIZEN MQ ECO-DRIVE 30MM WHTDL SS BRC FE1220-89A | template Watches
+===== MODEL    groq key 2 (openai/gpt-oss-120b) | 2026-12-06 19:39:34 | 997 in + 119 out tokens
+===== PROMPT FILE data/template_prompts/Watches.py (PROMPT_VERSION 1)
+===== SYSTEM   You extract catalogue data from the numbered SOURCES only and answer in JSON only.
+Each value must be stated by the source line you cite; if no line states it, leave it empty. No outside knowledge.
+===== SETTINGS fields_per_call=0 | source_chars=9000 | facts_per_page=40 | only_field_lines=False | examples=4 | max_answer_tokens=4000 | temperature=0 | reasoning=low | num_ctx=None
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: CITIZEN MQ ECO-DRIVE 30MM WHTDL SS BRC FE1220-89A
+FIELDS:
+- country of origin (only if a source states where it is made ('Made in ...', 'Swiss Made'))
+- Watch Case one of: Asymmetrical|Carage|Oval|Rectangle|Round|Square|Tank|Tonneau (the case outline (Round, Rectangle, Square, Tonneau ...), only if a source names it)
+- Dial Finish (dial texture/treatment (Sunray, Brushed, Mother-Of-Pearl, Textured) only if a source names it; hour markers and hands are not a finish)
+EXAMPLES (other products):
+- line "Made In: Japan" -> country of origin: Japan
+- line "Case Shape: Round" -> Watch Case: Round
+- line "Dial Pattern:: Mother of Pearl" -> Dial Finish: Mother-Of-Pearl
+SOURCES:
+[1] zamels.com.au | CITIZEN Dress Eco-Drive White Dial Watch FE1220-89A
+[2] Case Size (mm): 30 - 34mm
+[3] Case Material: Stainless Steel
+[4] Dial Colour: White
+[5] A popular design, this simple and elegant women business/dress style will take you from day to evening.
+[6] Characterised by a simple and clean design, the band is brushed stainless steel bracelet surrounding a 30mm silver stainless steel case and a stunning white brass dial finish providing an elegant touch.
+[7] Topped with mineral crystal glass.
+[8] hajsabbagh.ae | Citizen FE1220-89A Eco-Drive White Dial Ladies Watch - Hajsabbagh
+[9] pa_by-dials: Analog
+[10] pa_dial-color: White
+[11] By Dials: Analog
+[12] By Dial Color: White
+[13] Original price was: 887.25 AED.
+[14] Original price was: 900.00 AED.
+[15] Original price was: 1,050.08 AED.
+[16] Original price was: 1,060.00 AED.
+[17] Original price was: 849.00 AED.
+[18] Original price was: 940.00 AED.
+[19] Stainless steel case with a stainless steel bracelet.
+[20] Fixed stainless steel bezel.
+[21] White dial with silver-tone hands and index hour markers.
+[22] Roman numerals appear at the 3, 6, 9 and 12 o'clock positions.
+[23] Minute markers around the outer rim.
+[24] Dial Type: Analog.
+[25] Date display at the 3 o'clock position.
+[26] zegarek.net | Citizen FE1220-89A - Zegarek.net
+[27] Powyższy model został wyposażony w mechanizm typu solarnego.
+[28] To innowacyjne rozwiązanie technologiczne stosowane tylko przez wybrane marki zegarkowe.
+[29] Specjalne panele na taczy czerpią energię ze światła słonecznego lub sztucznego.
+[30] Energia ta zostaje następnie wykorzystana przez mechanizm do odmierzania czasu.
+[31] citizen.com.hk | CITIZEN WATCH
+[32] Watch Lineup: Watch Search
+[33] CITIZEN WATCH is a true manufacture d'horlogerie with a comprehensive manufacturing process that extends from creating a watch's individual components to its final assembly.
+[34] The company operates in more than 140 countries and regions around the world.
+[35] jomashop.com | Citizen Eco-Drive White Dial Ladies Watch FE1220-89A
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "fields": {
+  "country of origin": {
+   "value": "",
+   "line": 0
+  },
+  "Watch Case": {
+   "value": "",
+   "line": 0
+  },
+  "Dial Finish": {
+   "value": "",
+   "line": 0
+  }
+ }
+}
+===== CHECKED  0 of 3 field(s) used
+  country of origin = '' (line 0) -> empty (not stated)
+  Watch Case = '' (line 0) -> empty (not stated)
+  Dial Finish = '' (line 0) -> empty (not stated)

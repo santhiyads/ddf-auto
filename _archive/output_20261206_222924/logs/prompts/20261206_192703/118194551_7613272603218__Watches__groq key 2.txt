@@ -1,0 +1,54 @@
+===== PRODUCT  118194551 | 7613272603218 | MOVADO MA MUSEUM CLSSC BLKDL 40MM LTHR 608025 | template Watches
+===== MODEL    groq key 2 (openai/gpt-oss-120b) | 2026-12-06 20:33:45 | 712 in + 107 out tokens
+===== PROMPT FILE data/template_prompts/Watches.py (PROMPT_VERSION 1)
+===== SYSTEM   You extract catalogue data from the numbered SOURCES only and answer in JSON only.
+Each value must be stated by the source line you cite; if no line states it, leave it empty. No outside knowledge.
+===== SETTINGS fields_per_call=0 | source_chars=9000 | facts_per_page=40 | only_field_lines=False | examples=4 | max_answer_tokens=4000 | temperature=0 | reasoning=low | num_ctx=None
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: MOVADO MA MUSEUM CLSSC BLKDL 40MM LTHR 608025
+FIELDS:
+- Dial Finish (dial texture/treatment (Sunray, Brushed, Mother-Of-Pearl, Textured) only if a source names it; hour markers and hands are not a finish)
+- Strap Color (colour of the strap as stated (not of another part))
+EXAMPLES (other products):
+- line "Dial Pattern:: Mother of Pearl" -> Dial Finish: Mother-Of-Pearl
+- line "Band Color: Silver" -> Strap Color: Silver
+SOURCES:
+[1] movado.com | Museum Classic | Movado
+[2] color: black/gold
+[3] Dial: black Museum with concave dot
+[4] Strap: strap black leather
+[5] Bracelet: strap
+[6] The Museum Classic is the purest interpretation of Movado's Museum Dial—an icon of modern design seen in art institutions around the world.
+[7] A Swiss made self-winding movement drives this watch, powered by the motion of your wrist.
+[8] cjwatchstore.com | Movado Museum Classic Automatic Watch 608025
+[9] Strap: Black leather
+[10] Movado Museum Watch 608025 The Movado Museum Classic 608025 captures the pure essence of the iconic Museum Dial—an enduring symbol of modern design showcased in art institutions worldwide.
+[11] This refined automatic timepiece blends minimalism with rich materials, creating a statement of elegance that transcends trends.
+[12] marquise-jewelers.com | Movado Museum Classic
+ – Marquise Jewelers
+[13] Dial Color: Black
+[14] The Museum Classic is the purest interpretation of Movado's Museum Dial - an icon of modern design seen in art institutions around the world.
+[15] movado.com | Museum Classic | Movado
+[16] Bracelet souple: bracelet cuir noir
+[17] Bracelet: bracelet
+[18] La Museum Classic est la plus pure interprétation du cadran Museum de Movado, un emblème du design moderne exposé dans les établissements d'art de par le monde.<br /><br />Un mouvement suisse à remontage automatique fait fonctionner cette montre alimentée par le mouvement de votre poignet.<br /><br />Cette montre de 40 mm est dotée d'un cadran
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "fields": {
+  "Dial Finish": {
+   "value": "",
+   "line": 0
+  },
+  "Strap Color": {
+   "value": "black",
+   "line": 4
+  }
+ }
+}
+===== CHECKED  1 of 2 field(s) used
+  Dial Finish = '' (line 0) -> empty (not stated)
+  Strap Color = 'black' (line 4) -> USED

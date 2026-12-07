@@ -1,0 +1,66 @@
+===== PRODUCT  114530223 | 4894138716072 | ALBA LQ 24V1 FAS BRC YG 3HD 32MM CHMPNEDL AH7DD4X1 | template Watches
+===== MODEL    groq key 2 (openai/gpt-oss-120b) | 2026-12-06 20:25:22 | 728 in + 105 out tokens
+===== PROMPT FILE data/template_prompts/Watches.py (PROMPT_VERSION 1)
+===== SYSTEM   You extract catalogue data from the numbered SOURCES only and answer in JSON only.
+Each value must be stated by the source line you cite; if no line states it, leave it empty. No outside knowledge.
+===== SETTINGS fields_per_call=0 | source_chars=9000 | facts_per_page=40 | only_field_lines=False | examples=4 | max_answer_tokens=4000 | temperature=0 | reasoning=low | num_ctx=None
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: ALBA LQ 24V1 FAS BRC YG 3HD 32MM CHMPNEDL AH7DD4X1
+FIELDS:
+- country of origin (only if a source states where it is made ('Made in ...', 'Swiss Made'))
+- Product Marketing (copy 2-4 sentences of the source's own product description; never write new text)
+- Dial Finish (dial texture/treatment (Sunray, Brushed, Mother-Of-Pearl, Textured) only if a source names it; hour markers and hands are not a finish)
+- Strap Color (colour of the strap as stated (not of another part))
+EXAMPLES (other products):
+- line "Made In: Japan" -> country of origin: Japan
+- line "Dial Pattern:: Mother of Pearl" -> Dial Finish: Mother-Of-Pearl
+- line "Band Color: Silver" -> Strap Color: Silver
+SOURCES:
+[1] jacobsjewelsandwatches.com | ALBA Fashion Women's Gold Dial Watch AH7DD4X1 | UAE
+– Jacobs Jewels and Watches
+[2] Band: Bracelet
+[3] Strap Material: Stainless steel
+[4] Gender Ladies Case Shape Round Case Size 32mm Case Material Stainless Steel Band Bracelet Strap Material Stainless steel Movement Alba VJ22 Movement Function 3 hands with date Water Resistance 5 ATM Warranty 1 Year International
+[5] albawatches.com | AH7DD4X1 - ALBA
+[6] Dial: Light champagne dial
+[7] Band: Stainless steel side wrapped bracelet
+[8] timetech.mv | ALBA WATCH AH7DD4X1 – TimeTech
+[9] Dial Color: Light champagne
+[10] Strap / Bracelet: Stainless steel
+[11] meetthetime.com | ALBA Women's Fashion Quartz Watch AH7DD4X1 - Discover Your Perfect Timepiece
+[12] Original price was: $105.00.
+[13] Original price was: $129.99.
+[14] Original price was: $139.00.
+[15] Original price was: $280.99.
+[16] Search Product Search for: Search
+[17] Watch technical specs GenderLadies Case ShapeRound Case Size32mm Case MaterialStainless Steel BandBracelet Strap MaterialStainless steel MovementAlba VJ22 Movement Function3 hands with date Water Resistance5 ATM Warranty1 Year International
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "fields": {
+  "country of origin": {
+   "value": "",
+   "line": 0
+  },
+  "Product Marketing": {
+   "value": "",
+   "line": 0
+  },
+  "Dial Finish": {
+   "value": "",
+   "line": 0
+  },
+  "Strap Color": {
+   "value": "",
+   "line": 0
+  }
+ }
+}
+===== CHECKED  0 of 4 field(s) used
+  country of origin = '' (line 0) -> empty (not stated)
+  Product Marketing = '' (line 0) -> empty (not stated)
+  Dial Finish = '' (line 0) -> empty (not stated)
+  Strap Color = '' (line 0) -> empty (not stated)

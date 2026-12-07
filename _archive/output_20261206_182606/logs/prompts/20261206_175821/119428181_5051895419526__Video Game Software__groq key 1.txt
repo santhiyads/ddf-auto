@@ -1,0 +1,32 @@
+===== PRODUCT  119428181 | 5051895419526 | LEGO BATMAN: LEGACY OF THE DARK KNIGHT NMA PS5 GAME GD | template Video Game Software
+===== MODEL    groq key 1 (openai/gpt-oss-120b) | 2026-12-06 18:14:32 | 447 in + 76 out tokens
+===== PROMPT FILE data/template_prompts/Video Game Software.py (PROMPT_VERSION 1)
+===== SYSTEM   You extract catalogue data and answer in JSON only.
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: LEGO BATMAN: LEGACY OF THE DARK KNIGHT NMA PS5 GAME GD
+FIELDS:
+- country of origin (only if a source states where it is made ('Made in ...', 'Swiss Made'))
+SOURCES:
+[1] playstation.com | LEGO® Batman™: Legacy of the Dark Knight - PS5 Games | PlayStation (India)
+[2] Buy LEGO® Batman™: Legacy of the Dark Knight on PlayStation Store.
+[3] Celebrate the legacy of the character - explore an open world, unlock over 100 suits and drive iconic Batmobiles from all eras, and thwart Gotham City's greatest villains.
+[4] 3dgameshop.com | Buy LEGO Batman: Legacy of the Dark Knight [PS5, Russian subtitles] [BU]
+[5] Online store for selling video games and computer accessories
+[6] legogamessupport.wbgames.com | LEGO Batman: Legacy of the Dark Knight | July 2026 Update – LEGO Games Support
+[7] This update includes several stability, performance, and quality of life fixes.
+[8] PlayStation 5, XBOX Series X|S, PC (Steam & Epic Games Store) Fixed issues related to the “On the Prowl” mission...
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "fields": {
+  "country of origin": {
+   "value": "",
+   "line": 0
+  }
+ }
+}
+===== CHECKED  0 of 1 field(s) used
+  country of origin = '' (line 0) -> empty (not stated)

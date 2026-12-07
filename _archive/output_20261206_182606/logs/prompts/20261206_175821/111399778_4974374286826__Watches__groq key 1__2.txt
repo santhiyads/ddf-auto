@@ -1,0 +1,229 @@
+===== PRODUCT  111399778 | 4974374286826 | CITIZEN MQ CHRONO AN8168-51H | template Watches
+===== MODEL    groq key 1 (openai/gpt-oss-120b) | 2026-12-06 18:11:13 | 2156 in + 596 out tokens
+===== PROMPT FILE data/template_prompts/Watches.py (PROMPT_VERSION 1)
+===== SYSTEM   You extract catalogue data and answer in JSON only.
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: CITIZEN MQ CHRONO AN8168-51H
+FIELDS:
+- Dial Finish (dial texture/treatment (Sunray, Brushed, Mother-Of-Pearl, Textured) only if a source names it; hour markers and hands are not a finish)
+- Case Finish
+- Top Ring Material (material of the top ring as stated)
+- Top Ring Color (colour of the top ring as stated (not of another part))
+- Lug Width Value
+- Buckle Type one of: Ardillon Buckle|Deployment Buckle|Tang Buckle
+- Strap Size Value
+- Strap Finish
+- Strap Type one of: Aviator|Bund|Contrast Stitching|Double Ridge|Engineer|Jubilee|Link|Milanese|NASA|NATO|Oyster|Perlon|President|Rally|Shark Mesh|Tropic|Tropic/Rubber|Waffle|Zulu
+- Clasp Type one of: Deployment Clasp|Deployment Clasp with Safety|Hidden (Butterfly) Clasp|Jewelry Clasp|Push Button Deployment Clasp
+- Model Year
+- Shock Resistance (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Water Resistant (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Water Proof (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Date Display one of: Annual Calendar|Big Date|Date Window|Day-Date|Equation of Time|None|Perpetual Calendar|Pointer Date|Subsidiary Dial|Triple Calendar
+- Other Complications one of: Alarm (Reveil)|Jump Hour|Minute Repeater|Moonphase|None|Power Reverse Indicator|The Tourbillon
+- Dial Function one of: Analog|Chronograph|Digital
+- Time Zone one of: Dual Movement|Dual Time|GMT|World Time Zone
+EXAMPLES (other products):
+- line "Case material finish: Brushed, Polished" -> Dial Finish: Brushed
+- line "Case material finish: Brushed, Polished" -> Case Finish: Brushed, Polished
+- line "Punctuated by gold tone case with elegant mother of pearl dial, the bezel is resplendent w" -> Top Ring Color: Gold
+- line "Lug Width:: 20 mm" -> Lug Width Value: 20
+SOURCES:
+[1] swisstimehouse.com | Buy Citizen AN8168-51H Watch in India I Swiss Time House
+[2] Watch Type: Analog
+[3] Glass Material: Mineral
+[4] Water Resistance (M): Water Resistant 5 Bar
+[5] Movement Model: 0520-C0A
+[6] Dial Colour: Grey
+[7] Case Colour: Silver
+[8] Case Material: Stainless Steel
+[9] Case Shape: Round
+[10] Case Size: 44
+[11] Case Thickness: 12 mm
+[12] Band Colour: Silver
+[13] Band Material: Stainless Steel Band
+[14] Band Size: 22 mm
+[15] Band Buckle: Fold Over Clasp with Push Button
+[16] Buy Citizen AN8168-51H watch at lowest prices from Authorized Retailer in India - Swiss Time House with EMI option, Cash on Delivery, Free Shipping.
+[17] Easy Ret...
+[18] amazon.in | Citizen Quartz Analog Silver Dial Men's Watch-AN8168-51H : Amazon.in: Fashion
+[19] Display Type: chronograph
+[20] Movement Type: Quartz
+[21] Special Feature(s)1 - Special Feature(s)3: Chronograph, Second Hand
+[22] Power Source Type: Battery Powered
+[23] Strap Type: Stainless Steel Strap
+[24] Water Resistance Depth: 50 Metres
+[25] Clasp Type: Foldover Clasp With Push Button
+[26] Water Resistance Level: Water Resistant
+[27] Embellishment Feature: Crystal
+[28] Closure Type: Push-Button
+[29] Dial Colour: black
+[30] Model Name: Citizen Analog Quartz Chronograph Men's Watch - AN8168-51H
+[31] Model Number: AN8168-51H
+[32] Model Series: Citizen AN Series
+[33] Item Type Name: Dress Watch
+[34] Band Material: Stainless Steel
+[35] Case Material1 - Case Material2: Stainless Steel
+[36] Crystal Material: Mineral
+[37] Case Diameter: 44 Millimetres
+[38] Band Width: 22 Millimetres
+[39] Case Thickness: 12 Millimetres
+[40] Warranty Type: Manufacturer
+[41] Strap Material: Metallic
+[42] Strap Color: Silver
+[43] Dial Color: Black
+[44] Citizen Quartz Analog Silver Dial Men's Watch-AN8168-51H : Amazon.in: Fashion
+[45] justintime.in | Citizen Men Silver Chronograph Watch AN8168-51H
+ – Just In Time Trading Private Limited
+[46] Is the Citizen water-resistant?: Yes. It is rated 5 ATM.
+[47] What glass protects the dial?: It has mineral glass.
+[48] What is the case size?: Case size: 39 - 48 mm.
+[49] What strap does it have?: A silver stainless steel strap.
+[50] Case size: 39 - 48 mm.
+[51] Case shape: It features a round case for a refined look.
+[52] Strap type: Crafted from stainless steel for durability and comfort.
+[53] Dial size: The dial measures 44 mm for an elegant profile.
+[54] Strap width: The strap width ranges from 22 mm for a secure fit.
+[55] Case thickness: The 12 mm profile offers a sleek design.
+[56] Dial colour: The grey dial enhances visual appeal.
+[57] Strap colour: The silver strap complements the dial beautifully.
+[58] Buckle: The folding clasp ensures reliable fastening.
+[59] Display: The chronograph display ensures easy time reading.
+[60] Body material: Made from stainless steel for strength and shine.
+[61] Water resistance: Rated 5 ATM for everyday protection.
+[62] Discover Citizen watch for men, featuring a grey dial, a silver strap made of stainless steel in a round case.
+[63] Built with mineral glass and stainless steel body to balance clarity and durability.
+[64] Dimensions include 44 mm dial size, 22 mm strap width, 12 mm profile for comfortable wear.
+[65] Key features: quartz movement, chronograph display, 5 atm water
+[66] onlywatches.in | Citizen Quartz Men 44 mm Grey Dial Watch AN8168-51H
+ – Only Watches
+[67] Dial color: Grey
+[68] Dial Shape: Round
+[69] Dial Size in mm: 44 mm
+[70] Strap Type: Stainless Steel
+[71] Watch Movement Type: Quartz
+[72] Water Resistance Depth: 50 m
+[73] Warranty Type: Brand Warranty
+[74] Strap Width: 22 mm
+[75] Dial Glass Material: Mineral Glass
+[76] Display Type: Analog
+[77] Special Features: Water Resistant
+[78] The Citizen AN8168-51H is a bold chronograph designed for those who appreciate sporty styling and dependable performance.
+[79] Featuring a striking grey-black dial, stainless steel construction, and precision Japanese quartz movement, this timepiece combines everyday functionality with a commanding wrist presence.
+[80] Its chron
+[81] watchdirect.com.au | Citizen AN8168-51H Chronograph Watch
+[82] Functions: Day Display
+[83] Strap: Stainless Steel
+[84] Model/Item Number: AN8168-51H (Chronograph Collection)
+[85] Dial Colour: Black, with Multi Dial display
+[86] Band Material: Stainless Steel Bracelet
+[87] Functions: 1/1 second Chronograph (up to 60 minutes), Date display
+[88] Case Size: 44 mm (4.4 cm)
+[89] Water Resistance: 50 metres (WR50/5Bar, suitable for still water swimming)
+[90] Citizen AN8168-51H Chronograph Watch blends a timeless silhouette with modern simplicity for everyday refinement.
+[91] Powered by precise quartz Calibre 0520, it offers a 2-year battery life and a 44 mm stainless steel case with a scratch-resistant mineral glass.
+[92] The sleek black dial features a practical date display and a 1/1...
+[93] shoppersstop.com | Buy Citizen Black Men's Black Dial Metallic Chronograph Watch - AN8168-51H | Shoppers Stop
+[94] color: Black
+[95] Now you can tell the time with a dash of style and elegance, with the help of this classy chronograph watch from Citizen.
+[96] The trendy bracelet strap of this watch is crafted from metal and it comes along the 50 m water resistant capacity which gives it long durability, while its round dial up the style quotient.
+[97] jomashop.com | Citizen Chronograph Quartz Black Dial Men's Watch AN8168-51H
+[98] Shop for Chronograph Quartz Black Dial Men's Watch AN8168-51H by Citizen at JOMASHOP.
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "Dial Finish": {
+  "value": "",
+  "line": 0
+ },
+ "Case Finish": {
+  "value": "",
+  "line": 0
+ },
+ "Top Ring Material": {
+  "value": "",
+  "line": 0
+ },
+ "Top Ring Color": {
+  "value": "",
+  "line": 0
+ },
+ "Lug Width Value": {
+  "value": "",
+  "line": 0
+ },
+ "Buckle Type": {
+  "value": "",
+  "line": 0
+ },
+ "Strap Size Value": {
+  "value": "22 mm",
+  "line": 14
+ },
+ "Strap Finish": {
+  "value": "",
+  "line": 0
+ },
+ "Strap Type": {
+  "value": "",
+  "line": 0
+ },
+ "Clasp Type": {
+  "value": "",
+  "line": 0
+ },
+ "Model Year": {
+  "value": "",
+  "line": 0
+ },
+ "Shock Resistance": {
+  "value": "",
+  "line": 0
+ },
+ "Water Resistant": {
+  "value": "Yes",
+  "line": 4
+ },
+ "Water Proof": {
+  "value": "",
+  "line": 0
+ },
+ "Date Display": {
+  "value": "Date Window",
+  "line": 87
+ },
+ "Other Complications": {
+  "value": "None",
+  "line": 0
+ },
+ "Dial Function": {
+  "value": "Chronograph",
+  "line": 19
+ },
+ "Time Zone": {
+  "value": "",
+  "line": 0
+ }
+}
+===== CHECKED  0 of 18 field(s) used
+  Dial Finish = 'None' (line -) -> empty (not stated)
+  Case Finish = 'None' (line -) -> empty (not stated)
+  Top Ring Material = 'None' (line -) -> empty (not stated)
+  Top Ring Color = 'None' (line -) -> empty (not stated)
+  Lug Width Value = 'None' (line -) -> empty (not stated)
+  Buckle Type = 'None' (line -) -> empty (not stated)
+  Strap Size Value = 'None' (line -) -> empty (not stated)
+  Strap Finish = 'None' (line -) -> empty (not stated)
+  Strap Type = 'None' (line -) -> empty (not stated)
+  Clasp Type = 'None' (line -) -> empty (not stated)
+  Model Year = 'None' (line -) -> empty (not stated)
+  Shock Resistance = 'None' (line -) -> empty (not stated)
+  Water Resistant = 'None' (line -) -> empty (not stated)
+  Water Proof = 'None' (line -) -> empty (not stated)
+  Date Display = 'None' (line -) -> empty (not stated)
+  Other Complications = 'None' (line -) -> empty (not stated)
+  Dial Function = 'None' (line -) -> empty (not stated)
+  Time Zone = 'None' (line -) -> empty (not stated)

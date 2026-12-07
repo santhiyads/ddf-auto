@@ -1,0 +1,121 @@
+===== PRODUCT   | 7612356235529 | Longines Master Blue Dial 30mm L24494976 Silver | template Watches
+===== MODEL    gemini key 1 batch 6 (gemini-3.8-flash) | 2026-12-07 00:47:42 | tokens not reported
+===== PROMPT FILE data/template_prompts/Watches.py (PROMPT_VERSION 1)
+===== SYSTEM   You extract catalogue data from the numbered SOURCES only and answer in JSON only.
+Each value must be stated by the source line you cite; if no line states it, leave it empty. No outside knowledge.
+===== SETTINGS fields_per_call=0 | source_chars=9000 | facts_per_page=40 | only_field_lines=False | examples=4 | max_answer_tokens=4000 | temperature=0 | reasoning=None | num_ctx=None
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: Longines Master Blue Dial 30mm L24494976 Silver
+FIELDS:
+- Dial Finish (dial texture/treatment (Sunray, Brushed, Mother-Of-Pearl, Textured) only if a source names it; hour markers and hands are not a finish)
+- Case Color (colour of the case as stated (not of another part))
+- Case Finish
+- Top Ring Material (material of the top ring as stated)
+- Top Ring Color (colour of the top ring as stated (not of another part))
+- Buckle Type one of: Ardillon Buckle|Deployment Buckle|Tang Buckle
+- Strap Size Value
+- Strap Finish
+- Strap Type one of: Aviator|Bund|Contrast Stitching|Double Ridge|Engineer|Jubilee|Link|Milanese|NASA|NATO|Oyster|Perlon|President|Rally|Shark Mesh|Tropic|Tropic/Rubber|Waffle|Zulu
+- Clasp Type one of: Deployment Clasp|Deployment Clasp with Safety|Hidden (Butterfly) Clasp|Jewelry Clasp|Push Button Deployment Clasp
+- Model Year
+- Shock Resistance (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Water Resistant (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Water Proof (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Date Display one of: Annual Calendar|Big Date|Date Window|Day-Date|Equation of Time|None|Perpetual Calendar|Pointer Date|Subsidiary Dial|Triple Calendar
+- Other Complications one of: Alarm (Reveil)|Jump Hour|Minute Repeater|Moonphase|None|Power Reverse Indicator|The Tourbillon
+- Dial Function one of: Analog|Chronograph|Digital
+- Time Zone one of: Dual Movement|Dual Time|GMT|World Time Zone
+SOURCES:
+[1] ethoswatches.com | Longines Master Automatic Watch | L2.449.4.97.6
+[2] material: Steel
+[3] model: L2.449.4.97.6
+[4] Features: Date
+[5] Case Size: 30 mm
+[6] Case Thickness: 9.10 mm
+[7] Case Shape: Round
+[8] Case Material: Steel
+[9] Case Back: See-through Case Back
+[10] Glass Material: Sapphire Crystal
+[11] Strap Material: Steel
+[12] Strap Colour: Silver
+[13] Clasp Type: Triple Folding Clasp With Push Buttons
+[14] Buckle/Clasp Material: Steel
+[15] Water Resistance (M): 30
+[16] Display: Analog
+[17] Review Anatomy Of A Skeleton Dial: Presenting The Rado Anatom Skeleton Timepieces
+[18] Anatomy Of A Skeleton Dial: Presenting The Rado Anatom Skeleton Timepieces
+[19] Longines The Longines Master Collection - Buy Switzerland made watch in Round shape with Date feature online/in-store at great price in India.
+[20] | L2.449.4.97.6
+[21] kamalwatch.com | Longines Master Collection Automatic Watch | L2.449.4.97.6
+[22] FEATURES: Sapphire display case back Anti-reflective coating on both sides of the crystal
+[23] FUNCTIONS: Hours, Minutes, Seconds, Date
+[24] DISPLAY: Analogue
+[25] CASE THICKNESS: 9.1 mm
+[26] CASE MATERIAL: Stainless Steel
+[27] CASE BACK: Sapphire Display
+[28] DIAL COLOUR: Blue
+[29] DIAL MATERIAL: Sunray, Frosted
+[30] WATER RESISTANCE: 30 m
+[31] STRAP MATERIAL: Stainless Steel
+[32] CLASP TYPE: Folding Clasp
+[33] The Longines Master Collection L2.449.4.97.6 pairs a 30 mm stainless steel case with a frosted blue sunray dial set with 11 diamond indexes, worn on a stainless steel bracelet.
+[34] Details include diamond indexes and silvered polished hands.
+[35] It runs on the self-winding calibre L592.5 with a power reserve of up to 45 hours.
+[36] Kamal Watch Co.
+[37] gioielleriacola.it | LONGINES MASTER COLLECTION WATCH, automatic ice blue dial, diamond cer
+– Gioielleria Cola
+[38] HIGHLIGHTSAutomatic watch, Ø 30.00 mm, Stainless steel, L2.449.4.97.6Date, self-winding mechanical movement with a frequency of 28,800 vibrations per hour and a power reserve of approximately 45 hours, monocrystalline silicon balance wheel and hairspring.Water-resistant to 3 bar, scratch-resistant sapphire crystal with multi-layer anti-reflective
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "Case Thickness Value": {
+  "value": "9.10 mm",
+  "line": 6
+ },
+ "Water Resistance Value": {
+  "value": "30 m",
+  "line": 15
+ },
+ "Dial Function": {
+  "value": "Analog",
+  "line": 16
+ },
+ "Case Color": {
+  "value": "Blue",
+  "line": 28
+ },
+ "Dial Finish": {
+  "value": "Sunray",
+  "line": 29
+ },
+ "Water Resistant": {
+  "value": "Yes",
+  "line": 30
+ },
+ "Strap Color": {
+  "value": "Silver",
+  "line": 12
+ }
+}
+===== CHECKED  2 of 18 field(s) used
+  Dial Finish = 'Sunray' (line 29) -> NOT USED: the line gives the material, not the finish
+  Case Color = 'Blue' (line 28) -> USED
+  Case Finish = 'None' (line -) -> empty (not stated)
+  Top Ring Material = 'None' (line -) -> empty (not stated)
+  Top Ring Color = 'None' (line -) -> empty (not stated)
+  Buckle Type = 'None' (line -) -> empty (not stated)
+  Strap Size Value = 'None' (line -) -> empty (not stated)
+  Strap Finish = 'None' (line -) -> empty (not stated)
+  Strap Type = 'None' (line -) -> empty (not stated)
+  Clasp Type = 'None' (line -) -> empty (not stated)
+  Model Year = 'None' (line -) -> empty (not stated)
+  Shock Resistance = 'None' (line -) -> empty (not stated)
+  Water Resistant = 'Yes' (line 30) -> USED
+  Water Proof = 'None' (line -) -> empty (not stated)
+  Date Display = 'None' (line -) -> empty (not stated)
+  Other Complications = 'None' (line -) -> empty (not stated)
+  Dial Function = 'Analog' (line 16) -> NOT USED: the line is about 'Display', not Dial Function
+  Time Zone = 'None' (line -) -> empty (not stated)

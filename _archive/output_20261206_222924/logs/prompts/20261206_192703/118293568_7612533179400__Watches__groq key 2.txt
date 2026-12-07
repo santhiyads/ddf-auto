@@ -1,0 +1,148 @@
+===== PRODUCT  118293568 | 7612533179400 | TAG HEUER MA F1 SENNA BLKDL SE CHRON 44MM YELWRUB CBZ2081.FT8092 | template Watches
+===== MODEL    groq key 2 (openai/gpt-oss-120b) | 2026-12-06 20:03:16 | 941 in + 504 out tokens
+===== PROMPT FILE data/template_prompts/Watches.py (PROMPT_VERSION 1)
+===== SYSTEM   You extract catalogue data from the numbered SOURCES only and answer in JSON only.
+Each value must be stated by the source line you cite; if no line states it, leave it empty. No outside knowledge.
+===== SETTINGS fields_per_call=0 | source_chars=9000 | facts_per_page=40 | only_field_lines=False | examples=4 | max_answer_tokens=4000 | temperature=0 | reasoning=low | num_ctx=None
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: TAG HEUER MA F1 SENNA BLKDL SE CHRON 44MM YELWRUB CBZ2081.FT8092
+FIELDS:
+- country of origin (only if a source states where it is made ('Made in ...', 'Swiss Made'))
+- Watch Case one of: Asymmetrical|Carage|Oval|Rectangle|Round|Square|Tank|Tonneau (the case outline (Round, Rectangle, Square, Tonneau ...), only if a source names it)
+- Dial Finish (dial texture/treatment (Sunray, Brushed, Mother-Of-Pearl, Textured) only if a source names it; hour markers and hands are not a finish)
+- Strap Color (colour of the strap as stated (not of another part))
+- Case Color (colour of the case as stated (not of another part))
+- Case Thickness Value
+- Case Finish
+- Top Ring Material (material of the top ring as stated)
+- Top Ring Color (colour of the top ring as stated (not of another part))
+- Strap Size Value
+- Strap Finish
+- Strap Type one of: Aviator|Bund|Contrast Stitching|Double Ridge|Engineer|Jubilee|Link|Milanese|NASA|NATO|Oyster|Perlon|President|Rally|Shark Mesh|Tropic|Tropic/Rubber|Waffle|Zulu
+- Shock Resistance (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Water Resistant (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Water Resistance Value
+- Water Proof (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Date Display one of: Annual Calendar|Big Date|Date Window|Day-Date|Equation of Time|None|Perpetual Calendar|Pointer Date|Subsidiary Dial|Triple Calendar
+- Other Complications one of: Alarm (Reveil)|Jump Hour|Minute Repeater|Moonphase|None|Power Reverse Indicator|The Tourbillon
+- Dial Function one of: Analog|Chronograph|Digital
+EXAMPLES (other products):
+- line "Made In: Japan" -> country of origin: Japan
+- line "Case Shape: Round" -> Watch Case: Round
+- line "Dial Pattern:: Mother of Pearl" -> Dial Finish: Mother-Of-Pearl
+- line "Band Color: Silver" -> Strap Color: Silver
+SOURCES:
+[1] kapoorwatch.com | TAG Heuer Formula 1 CBZ2081.FT8092 Men's watch | Kapoor Watch Company
+[2] Dial: Black
+[3] Case Material: Titanium & Black DLC
+[4] Case Size: 44 mm
+[5] Functions: Hours, Minutes, Chronograph : 1/4 second, 30 minutes counter, 12 hours counter, Date
+[6] Water Resistance: 20 Bar (200 meters)
+[7] Strap Type: Rubber
+[8] The Tag Heuer Formula 1 Chronograph x Senna CBZ2081.FT8092 comes with a Automatic movement with 20 Bar (200 meters) of water resistance, Titanium & Black DLC case material, Rubber Strap with Black dial color.
+[9] TAG Heuer pays tribute to one of its most iconic partnerships with the TAG Heuer Formula 1 Chronograph x Senna.
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "fields": {
+  "country of origin": {
+   "value": "",
+   "line": 0
+  },
+  "Watch Case": {
+   "value": "",
+   "line": 0
+  },
+  "Dial Finish": {
+   "value": "",
+   "line": 0
+  },
+  "Strap Color": {
+   "value": "",
+   "line": 0
+  },
+  "Case Color": {
+   "value": "",
+   "line": 0
+  },
+  "Case Thickness Value": {
+   "value": "",
+   "line": 0
+  },
+  "Case Finish": {
+   "value": "",
+   "line": 0
+  },
+  "Top Ring Material": {
+   "value": "",
+   "line": 0
+  },
+  "Top Ring Color": {
+   "value": "",
+   "line": 0
+  },
+  "Strap Size Value": {
+   "value": "",
+   "line": 0
+  },
+  "Strap Finish": {
+   "value": "",
+   "line": 0
+  },
+  "Strap Type": {
+   "value": "",
+   "line": 0
+  },
+  "Shock Resistance": {
+   "value": "",
+   "line": 0
+  },
+  "Water Resistant": {
+   "value": "Yes",
+   "line": 6
+  },
+  "Water Resistance Value": {
+   "value": "20 Bar (200 meters)",
+   "line": 6
+  },
+  "Water Proof": {
+   "value": "",
+   "line": 0
+  },
+  "Date Display": {
+   "value": "Date Window",
+   "line": 5
+  },
+  "Other Complications": {
+   "value": "None",
+   "line": 0
+  },
+  "Dial Function": {
+   "value": "Chronograph",
+   "line": 5
+  }
+ }
+}
+===== CHECKED  1 of 19 field(s) used
+  country of origin = '' (line 0) -> empty (not stated)
+  Watch Case = '' (line 0) -> empty (not stated)
+  Dial Finish = '' (line 0) -> empty (not stated)
+  Strap Color = '' (line 0) -> empty (not stated)
+  Case Color = '' (line 0) -> empty (not stated)
+  Case Thickness Value = '' (line 0) -> empty (not stated)
+  Case Finish = '' (line 0) -> empty (not stated)
+  Top Ring Material = '' (line 0) -> empty (not stated)
+  Top Ring Color = '' (line 0) -> empty (not stated)
+  Strap Size Value = '' (line 0) -> empty (not stated)
+  Strap Finish = '' (line 0) -> empty (not stated)
+  Strap Type = '' (line 0) -> empty (not stated)
+  Shock Resistance = '' (line 0) -> empty (not stated)
+  Water Resistant = 'Yes' (line 6) -> USED
+  Water Resistance Value = '20 Bar (200 meters)' (line 6) -> NOT USED: '20 Bar (200 meters)' has no number with an allowed unit
+  Water Proof = '' (line 0) -> empty (not stated)
+  Date Display = 'Date Window' (line 5) -> NOT USED: the line is about 'Functions', not Date Display
+  Other Complications = 'None' (line 0) -> NOT USED: quote not found in the sources
+  Dial Function = 'Chronograph' (line 5) -> NOT USED: the line is about 'Functions', not Dial Function

@@ -1,0 +1,149 @@
+===== PRODUCT   | 7612356236069 | Longines Primaluna Silver Dial 30mm L81234716 Silver | template Watches
+===== MODEL    gemini key 1 batch 6 (gemini-3.8-flash) | 2026-12-07 00:47:42 | tokens not reported
+===== PROMPT FILE data/template_prompts/Watches.py (PROMPT_VERSION 1)
+===== SYSTEM   You extract catalogue data from the numbered SOURCES only and answer in JSON only.
+Each value must be stated by the source line you cite; if no line states it, leave it empty. No outside knowledge.
+===== SETTINGS fields_per_call=0 | source_chars=9000 | facts_per_page=40 | only_field_lines=False | examples=4 | max_answer_tokens=4000 | temperature=0 | reasoning=None | num_ctx=None
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: Longines Primaluna Silver Dial 30mm L81234716 Silver
+FIELDS:
+- country of origin (only if a source states where it is made ('Made in ...', 'Swiss Made'))
+- Dial Finish (dial texture/treatment (Sunray, Brushed, Mother-Of-Pearl, Textured) only if a source names it; hour markers and hands are not a finish)
+- Case Finish
+- Top Ring Material (material of the top ring as stated)
+- Top Ring Color (colour of the top ring as stated (not of another part))
+- Lug Width Value
+- Buckle Type one of: Ardillon Buckle|Deployment Buckle|Tang Buckle
+- Strap Size Value
+- Strap Finish
+- Strap Type one of: Aviator|Bund|Contrast Stitching|Double Ridge|Engineer|Jubilee|Link|Milanese|NASA|NATO|Oyster|Perlon|President|Rally|Shark Mesh|Tropic|Tropic/Rubber|Waffle|Zulu
+- Clasp Type one of: Deployment Clasp|Deployment Clasp with Safety|Hidden (Butterfly) Clasp|Jewelry Clasp|Push Button Deployment Clasp
+- Model Year
+- Shock Resistance (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Water Resistant (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Water Proof (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Date Display one of: Annual Calendar|Big Date|Date Window|Day-Date|Equation of Time|None|Perpetual Calendar|Pointer Date|Subsidiary Dial|Triple Calendar
+- Other Complications one of: Alarm (Reveil)|Jump Hour|Minute Repeater|Moonphase|None|Power Reverse Indicator|The Tourbillon
+- Dial Function one of: Analog|Chronograph|Digital
+- Time Zone one of: Dual Movement|Dual Time|GMT|World Time Zone
+SOURCES:
+[1] abt.com | Longines PrimaLuna 30mm Watch in Silver | SS - L81234716
+[2] color: Silver
+[3] model: L81234716
+[4] Date: True
+[5] Dial Type: Analog
+[6] Origin: Swiss Made
+[7] Water Resistance: True
+[8] Water Resistance Depth: 3 Bar (30m)
+[9] Case Back: Exposed
+[10] Case Color: Silver-Tone
+[11] Case Material: Stainless Steel
+[12] Case Shape: Round
+[13] Case Size: 30
+[14] Case Thickness: 9.5
+[15] Crystal Type: Scratch-resistant sapphire crystal, with several layers of anti-reflective coating on both sides
+[16] Dial Color: Silver
+[17] Dial Color Details: Sunray
+[18] Subdial: 
+[19] Watch Band Color: Silver-Tone
+[20] Watch Band Material: Stainless Steel
+[21] Watch Band Closure Type: Triple Safety Folding Clasp & Push-Piece Opening Mechanism
+[22] Functions: Hours, Minutes, Seconds, Date
+[23] Between Lugs: 16
+[24] Lug-to-lug: 37
+[25] Date: Yes
+[26] Water Resistance: Yes
+[27] Case Size (mm): 30
+[28] Case Thickness (mm): 9.50
+[29] Subdial: No
+[30] Model: L55125707
+[31] Model: L81424876
+[32] Model: L4209237E
+[33] Model: L52004712
+[34] Timeless elegance has a new face in the Longines PrimaLuna, a collection shaped by celestial inspiration and an expression of femininity.
+[35] Graceful curves, delicate lines and meticulous attention to detail give this small-format automatic women's watch a character designed to outlast passing trends.
+[36] luxurytime.in | Longines Primaluna Sunray Silver Dial Women's Watch L81234716
+
+        – Luxury Time
+[37] Movement Type: Automatic
+[38] Function: Hours, minutes, seconds and date
+[39] Case Thickness: 9 mm
+[40] Case Dimension: 30 mm
+[41] Lug-to-lug: 37 mm
+[42] Case Materials: Stainless Steel
+[43] Case Glass Material: Scratch resistant sapphire crystal, with several layers of anti reflective coating on both sides
+[44] Case Gender: Women
+[45] Case Caseback: Transparent case back with sapphire crystal
+[46] Case Water Resistance: 3 Atm
+[47] Strap Material: Stainless Steel
+[48] Strap Color: Silver
+[49] Lugs Distance: 16 mm
+[50] Buckle Type: With triple safety folding clasp and push-piece opening mechanism
+[51] Luxury Time is India's authorised destination for fine horology — a place where heritage maisons, master servicing and unhurried counsel have met since 2009.
+[52] justintime.in | Longines Primaluna Women Silver Watch L81234716
+ – Just In Time Trading Private Limited
+[53] Discover Longines watch for women, featuring a silver dial, a silver strap made of stainless steel in a round case.
+[54] Built with sapphire and stainless steel body to balance clarity and durability.
+[55] Dimensions include 30 mm dial size for comfortable wear.
+[56] Key features: automatic movement, 3 atm water resistance.
+[57] tgtluxe.com | Longines Primaluna Silver Dial Automatic Ladies Watch L81234716
+[58] Features a 30mm stainless steel case, sunray silver dial with blued steel hands, automatic movement, and sapphire crystal back.
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "Country of origin": {
+  "value": "Swiss Made",
+  "line": 6
+ },
+ "Case Thickness Value": {
+  "value": "9.5",
+  "line": 14
+ },
+ "Water Resistance Value": {
+  "value": "3 Bar (30m)",
+  "line": 8
+ },
+ "Dial Function": {
+  "value": "Analog",
+  "line": 5
+ },
+ "Case Color": {
+  "value": "Silver-Tone",
+  "line": 10
+ },
+ "Dial Finish": {
+  "value": "Sunray",
+  "line": 17
+ },
+ "Water Resistant": {
+  "value": "Yes",
+  "line": 26
+ },
+ "Strap Color": {
+  "value": "Silver-Tone",
+  "line": 19
+ }
+}
+===== CHECKED  3 of 19 field(s) used
+  country of origin = 'Swiss Made' (line 6) -> USED
+  Dial Finish = 'Sunray' (line 17) -> NOT USED: the line gives the colour, not the finish
+  Case Finish = 'None' (line -) -> empty (not stated)
+  Top Ring Material = 'None' (line -) -> empty (not stated)
+  Top Ring Color = 'None' (line -) -> empty (not stated)
+  Lug Width Value = 'None' (line -) -> empty (not stated)
+  Buckle Type = 'None' (line -) -> empty (not stated)
+  Strap Size Value = 'None' (line -) -> empty (not stated)
+  Strap Finish = 'None' (line -) -> empty (not stated)
+  Strap Type = 'None' (line -) -> empty (not stated)
+  Clasp Type = 'None' (line -) -> empty (not stated)
+  Model Year = 'None' (line -) -> empty (not stated)
+  Shock Resistance = 'None' (line -) -> empty (not stated)
+  Water Resistant = 'Yes' (line 26) -> USED
+  Water Proof = 'None' (line -) -> empty (not stated)
+  Date Display = 'None' (line -) -> empty (not stated)
+  Other Complications = 'None' (line -) -> empty (not stated)
+  Dial Function = 'Analog' (line 5) -> USED
+  Time Zone = 'None' (line -) -> empty (not stated)

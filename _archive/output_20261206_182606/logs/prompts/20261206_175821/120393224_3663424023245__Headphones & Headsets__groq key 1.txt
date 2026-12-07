@@ -1,0 +1,49 @@
+===== PRODUCT  120393224 | 3663424023245 | DEVIALET GEMINI II ANC TWS EARBUDS DEEP BLACK FOREST | template Headphones & Headsets
+===== MODEL    groq key 1 (openai/gpt-oss-120b) | 2026-12-06 18:15:06 | 648 in + 91 out tokens
+===== PROMPT FILE data/template_prompts/Headphones & Headsets.py (PROMPT_VERSION 1)
+===== SYSTEM   You extract catalogue data and answer in JSON only.
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: DEVIALET GEMINI II ANC TWS EARBUDS DEEP BLACK FOREST
+FIELDS:
+- country of origin (only if a source states where it is made ('Made in ...', 'Swiss Made'))
+- Noise Cancellation (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Noise Isolation (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+EXAMPLES (other products):
+- line "Country of Origin: China" -> country of origin: China
+SOURCES:
+[1] store.shopping.yahoo.co.jp | DEVIALET (Devialet) Active Noise Cancelling function equipped Fully wireless earphones GEMINI2 DEEPFOREST : KANJITSU DIRECT - Online shopping - Yahoo! Shopping
+[2] If you get KANJITSU DIRECT's Devialet Devialet Active Noise Cancelling function equipped Fully wireless earphones GEMINI2 DEEPFOREST:3663424023245 on Yahoo! Shopping! A net shop with abundant rankings and reviews. With LINE account linking you can earn up to 5% PayPay points daily (payment method specified, conditions and limits apply). The smartphone app is also full-featured, allowing you to purchase the products you’re interested in from anywhere every day on the spot.
+[3] magnumsound.nz | Devialet Gemini II
+– Magnum Sound and Vision
+[4] Devialet signature sound on-the-go.
+[5] Next-generation earbuds, next-level sound.
+[6] Devialet Gemini II packs a suite of enhanced tech to take you even deeper into pure sound.
+[7] With Devialet Adaptive Noise Cancellation™, you are protected from the ambient chaos and transported to a place that’s harmonious and pure.
+[8] Enhanced universal design.Devialet Gemin
+[9] fillion.ca | Devialet Gemini II - ÉCOUTEURS DANS L'OREILLE – Fillion Électronique
+[10] Devialet Gemini II - Paris Opera - wireless earphones with microphone - in-ear - Bluetooth - Active noise suppressor - gold - Devialet - Gemini II IN-EAR EARPHONES
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "fields": {
+  "country of origin": {
+   "value": "",
+   "line": 0
+  },
+  "Noise Cancellation": {
+   "value": "Yes",
+   "line": 7
+  },
+  "Noise Isolation": {
+   "value": "",
+   "line": 0
+  }
+ }
+}
+===== CHECKED  1 of 3 field(s) used
+  country of origin = '' (line 0) -> empty (not stated)
+  Noise Cancellation = 'Yes' (line 7) -> USED
+  Noise Isolation = '' (line 0) -> empty (not stated)

@@ -1,0 +1,185 @@
+===== PRODUCT   | 4064092408294 | Fossil Minimalist Blue Dial 44mm FS6180 Silver | template Watches
+===== MODEL    gemini key 1 batch 3 (gemini-3.8-flash) | 2026-12-06 23:22:04 | tokens not reported
+===== PROMPT FILE data/template_prompts/Watches.py (PROMPT_VERSION 1)
+===== SYSTEM   You extract catalogue data from the numbered SOURCES only and answer in JSON only.
+Each value must be stated by the source line you cite; if no line states it, leave it empty. No outside knowledge.
+===== SETTINGS fields_per_call=0 | source_chars=9000 | facts_per_page=40 | only_field_lines=False | examples=4 | max_answer_tokens=4000 | temperature=0 | reasoning=None | num_ctx=None
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: Fossil Minimalist Blue Dial 44mm FS6180 Silver
+FIELDS:
+- country of origin (only if a source states where it is made ('Made in ...', 'Swiss Made'))
+- Dial Finish (dial texture/treatment (Sunray, Brushed, Mother-Of-Pearl, Textured) only if a source names it; hour markers and hands are not a finish)
+- Case Finish
+- Top Ring Material (material of the top ring as stated)
+- Top Ring Color (colour of the top ring as stated (not of another part))
+- Strap Size Value
+- Strap Finish
+- Model Year
+- Shock Resistance (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Water Resistant (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Water Resistance Value
+- Water Proof (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Date Display one of: Annual Calendar|Big Date|Date Window|Day-Date|Equation of Time|None|Perpetual Calendar|Pointer Date|Subsidiary Dial|Triple Calendar
+- Other Complications one of: Alarm (Reveil)|Jump Hour|Minute Repeater|Moonphase|None|Power Reverse Indicator|The Tourbillon
+- Dial Function one of: Analog|Chronograph|Digital
+- Time Zone one of: Dual Movement|Dual Time|GMT|World Time Zone
+SOURCES:
+[1] hollandwatchgroup.com | Fossil FS6180 The Minimalist Watch • EAN: 4064092408294 • hollandwatchgroup.com
+[2] Water Resistance: 5 Bar (Shower)
+[3] Time: hours - Analogue hand
+[4] Year: 2026 Fall / Winter
+[5] Display Type: Analog
+[6] Swiss Made: No
+[7] Dial color: Blue
+[8] Hand colors (h-m-s): Silver, Silver, Silver
+[9] Case code: FS6180
+[10] Case Thickness: 7.5 mm
+[11] Case material: Stainless steel
+[12] Case Shape: Round
+[13] Case color: Silver
+[14] Back case material: Stainless steel
+[15] Back Case: Snap on
+[16] Material crystal: Mineral
+[17] Band material: Stainless steel
+[18] Strap Type: Solid link bracelet
+[19] Strap width: 22 mm
+[20] Band color: Silver
+[21] Clasp Type: Deployment clasp with push buttons
+[22] Clasp color: Silver
+[23] Mount type: Quick release pushpins
+[24] Straight strap mount: Yes
+[25] Suitable for wrist size: 160 mm - 210 mm
+[26] Country: IN
+[27] This Fossil watch has a case made of stainless steel with a diameter of 44 mm and is fitted with a stainless steel band.
+[28] Inside the case lies a Seiko Instruments Inc.
+[29] movement and the watch features a Mineral crystal.
+[30] The watch is 5 ATM.
+[31] This means the watch is suitable for showering.
+[32] The watch comes with 2 Year Warranty.
+[33] watchnation.com | Fossil Minimalist 44mm Blue Dial Steel Mens Watch FS6180
+[34] Manufacturer Warranty: Rest easy with a valid manufacturer warranty—Fossil watches include a 2-year warranty , while jewellery items are
+[35] The Fossil Minimalist FS6180 features a 44mm stainless steel case in a silver-tone finish, paired with a slim profile and mineral crystal.
+[36] The case is rated to 5 ATM water resistance, while the blue sunray dial provides a contrasting centre to the silver-tone construction.Blue Sunray DialThe blue sunray dial uses a straightforward three-hand
+[37] citywatches.co.nz | Fossil Minimalist Stainless Steel Blue Sunray Dial Quartz FS6180 Men's Watch
+[38] Model: FS6180
+[39] Functions: Hour, Minute, Second
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "country of origin": {
+  "value": "",
+  "line": 0
+ },
+ "Gender": {
+  "value": "Men's",
+  "line": 33
+ },
+ "Watch Case": {
+  "value": "Round",
+  "line": 12
+ },
+ "Case Color": {
+  "value": "Silver",
+  "line": 13
+ },
+ "Case Thickness Value": {
+  "value": "7.5 mm",
+  "line": 10
+ },
+ "Case Finish": {
+  "value": "",
+  "line": 0
+ },
+ "Top Ring Material": {
+  "value": "",
+  "line": 0
+ },
+ "Top Ring Color": {
+  "value": "",
+  "line": 0
+ },
+ "Dial Finish": {
+  "value": "Sunray",
+  "line": 36
+ },
+ "Lug Width Value": {
+  "value": "22 mm",
+  "line": 19
+ },
+ "Buckle Type": {
+  "value": "",
+  "line": 0
+ },
+ "Strap Size Value": {
+  "value": "",
+  "line": 0
+ },
+ "Strap Finish": {
+  "value": "",
+  "line": 0
+ },
+ "Strap Type": {
+  "value": "Link",
+  "line": 18
+ },
+ "Clasp Type": {
+  "value": "Push Button Deployment Clasp",
+  "line": 21
+ },
+ "Model Year": {
+  "value": "",
+  "line": 0
+ },
+ "Shock Resistance": {
+  "value": "",
+  "line": 0
+ },
+ "Water Resistant": {
+  "value": "Yes",
+  "line": 31
+ },
+ "Water Resistance Value": {
+  "value": "5 Bar",
+  "line": 2
+ },
+ "Water Proof": {
+  "value": "",
+  "line": 0
+ },
+ "Date Display": {
+  "value": "None",
+  "line": 0
+ },
+ "Other Complications": {
+  "value": "None",
+  "line": 0
+ },
+ "Dial Function": {
+  "value": "Analog",
+  "line": 5
+ },
+ "Time Zone": {
+  "value": "",
+  "line": 0
+ }
+}
+===== CHECKED  1 of 16 field(s) used
+  country of origin = '' (line 0) -> empty (not stated)
+  Dial Finish = 'Sunray' (line 36) -> USED
+  Case Finish = '' (line 0) -> empty (not stated)
+  Top Ring Material = '' (line 0) -> empty (not stated)
+  Top Ring Color = '' (line 0) -> empty (not stated)
+  Strap Size Value = '' (line 0) -> empty (not stated)
+  Strap Finish = '' (line 0) -> empty (not stated)
+  Model Year = '' (line 0) -> empty (not stated)
+  Shock Resistance = '' (line 0) -> empty (not stated)
+  Water Resistant = 'Yes' (line 31) -> NOT USED: the quote does not say the product has Water Resistant
+  Water Resistance Value = '5 Bar' (line 2) -> NOT USED: '5 Bar' has no number with an allowed unit
+  Water Proof = '' (line 0) -> empty (not stated)
+  Date Display = 'None' (line 0) -> NOT USED: quote not found in the sources
+  Other Complications = 'None' (line 0) -> NOT USED: quote not found in the sources
+  Dial Function = 'Analog' (line 5) -> NOT USED: the line is about 'Display Type', not Dial Function
+  Time Zone = '' (line 0) -> empty (not stated)

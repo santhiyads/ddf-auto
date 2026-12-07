@@ -1,0 +1,72 @@
+===== PRODUCT  114098866 | 5700303030814 | PANDORA MARVEL SNAKE CHAIN SLV BRACELET WITH MARVEL CLASP AND WHITE ENM 592561C01-20 | template Bracelets
+===== MODEL    groq key 1 (openai/gpt-oss-120b) | 2026-12-06 18:19:54 | 564 in + 168 out tokens
+===== PROMPT FILE data/template_prompts/Bracelets.py (PROMPT_VERSION 1)
+===== SYSTEM   You extract catalogue data and answer in JSON only.
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: PANDORA MARVEL SNAKE CHAIN SLV BRACELET WITH MARVEL CLASP AND WHITE ENM 592561C01-20
+FIELDS:
+- country of origin (only if a source states where it is made ('Made in ...', 'Swiss Made'))
+- Gender one of: Men|Unisex|Women (who it is for, as stated (men / women / unisex / children))
+- Product Marketing (copy 2-4 sentences of the source's own product description; never write new text)
+- Occasions one of: Anniversary|Baptism|Bar Mitzvah|Birthday|Christening|Christmas|Engagement|Fathers Day|Graduation|Hanukkah|Holiday|Kwanzaa|Mothers Day|Promise Ring|Valentines Day|Wedding
+- Color (the product's colour as stated)
+- Bracelet one of: Bangle Bracelets|Bracelet Sets|Chain Bracelets|Charm Bracelets|Cuff Bracelets|Golf Bracelets|Identification Bracelets|Link Bracelets|Tennis Bracelet Jackets|Tennis Bracelets
+- Bracelet Size
+- Carat
+EXAMPLES (other products):
+- line "Color: No color" -> Color: No color
+- line "douxjoaillier.com | Achat Bracelet jonc Chopard Happy Hearts en or rose, nacre et diamant," -> Bracelet Size: M
+- line "Ce bracelet jonc Chopard en or rose 18 carats, sertie de diamants et ornée de nacre incarn" -> Carat: 18
+SOURCES:
+[1] jacobtime.com | Pandora Moments Marvel Logo Clasp Snake Chain Bracelet 592561C01-20 - Jacob Time Inc
+[2] Authentic, brand new, apparel & accessories at wholesale prices
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "fields": {
+  "country of origin": {
+   "value": "",
+   "line": 0
+  },
+  "Gender": {
+   "value": "",
+   "line": 0
+  },
+  "Product Marketing": {
+   "value": "",
+   "line": 0
+  },
+  "Occasions": {
+   "value": "",
+   "line": 0
+  },
+  "Color": {
+   "value": "",
+   "line": 0
+  },
+  "Bracelet": {
+   "value": "",
+   "line": 0
+  },
+  "Bracelet Size": {
+   "value": "",
+   "line": 0
+  },
+  "Carat": {
+   "value": "",
+   "line": 0
+  }
+ }
+}
+===== CHECKED  0 of 8 field(s) used
+  country of origin = '' (line 0) -> empty (not stated)
+  Gender = '' (line 0) -> empty (not stated)
+  Product Marketing = '' (line 0) -> empty (not stated)
+  Occasions = '' (line 0) -> empty (not stated)
+  Color = '' (line 0) -> empty (not stated)
+  Bracelet = '' (line 0) -> empty (not stated)
+  Bracelet Size = '' (line 0) -> empty (not stated)
+  Carat = '' (line 0) -> empty (not stated)
