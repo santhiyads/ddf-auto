@@ -50,14 +50,14 @@ input xlsx
    |   Watches brand rules: country = brand's home country; gender = model-code prefix
    |   page facts ('Case material: Stainless steel'), page titles
    v
-[5] template search          template_filling/gap_search.py  (compulsory cells still empty)
+[5] Ollama per product       template_filling/fill_by_model.py (profile "local", qwen2.5:3b)
+   |   ONCE per product: empty fields in groups of 4, only lines about them, from the CACHED pages
+   v
+[6] template search          template_filling/gap_search.py  (compulsory cells still empty)
    |   round 1: '<code> site:<brand site>' (skipped when the brand page is already read)
    |   round 2: one direct question per missing field, Ecosia/Google, max 4, stops early
-   |   a brand page that refuses plain download (403) -> opened once in the visible Chrome
-   |   new pages -> identity gate -> rules again
-   v
-[6] Ollama per product       template_filling/fill_by_model.py (profile "local", qwen2.5:3b)
-   |   empty fields in groups of 4, only lines about them, from the CACHED pages
+   |   a brand page that refuses plain download (403) -> at most 1 English page per product
+   |   opened in the visible Chrome; new pages -> identity gate -> RULES again (no model call)
    v
 [7] Gemini batch             template_filling/batch_fill.py (profile "gemini_batch")
    |   every 10 products ONE call for all their still-empty fields
@@ -90,8 +90,8 @@ input xlsx
 | 4 | Description | `item_description` + `temporary_rules` | `27mm` -> Case Size 27 / Millimeters |
 | 5 | Watch brand rules | `temporary_rules.BRAND_COUNTRY`, `WATCH_GENDER_BY_CODE` | Fossil -> `US`; `ES` -> Women's `1415` |
 | 6 | Page facts | spec tables / JSON-LD of identity-checked pages | `Case Shape: Round`, `Band material: Stainless steel` |
-| 7 | Template search | Ecosia/Google questions; brand page in Chrome | `what is the dial finish of the Fossil ES5490 watch` |
-| 8 | Ollama | reads numbered lines of the cached pages | `[12] Case Shape: Round` -> Watch Case Round |
+| 8 | Template search | Ecosia/Google questions; brand page in Chrome | `what is the dial finish of the Fossil ES5490 watch` |
+| 7 | Ollama | reads numbered lines of the cached pages | `[12] Case Shape: Round` -> Watch Case Round |
 | 9 | Gemini batch | the same numbered lines, 10 products per call | `[5] Display Type: Analog` -> Dial Function Analog |
 
 **Page records.**

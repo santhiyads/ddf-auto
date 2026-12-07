@@ -2165,4 +2165,25 @@ _b3 = {c["attribute"]: _r3w["values"].get(c["index"]) for c in _wt["columns"]}
 assert _b3["country of origin"]["code"] == "US" and _b3["Gender"]["code"] == "1415", (_b3["country of origin"], _b3["Gender"])
 print("metal colour ok")
 
+# ---- review fixes (2026-12-07): one English brand page in Chrome, no NopeCHA, no unproven gender prefix
+from template_filling import gap_search as _GS7  # noqa: E402
+assert _GS7.english_locale("https://www.fossil.com/en-us/products/a/ES5490.html")
+assert not _GS7.english_locale("https://www.fossil.com/de-de/products/a") and _GS7.english_locale("https://x.com/p/1")
+_opened = []
+_GS7.browser_page = lambda app, url, cache: (_opened.append(url), "")[1]
+_GS7.fetch_page = None
+_brand = [{"url": f"https://www.tissotwatches.com/{loc}/t1504103639100.html", "relevance": 1, "shows_code": True}
+          for loc in ("de-de", "en-us", "en-gb", "fr-fr")]
+import image_search.page_images as _PIG  # noqa: E402
+_saved_fetch = _PIG.fetch_page
+_PIG.fetch_page = lambda url, cache: None
+_GS7._browser_pages.clear()
+_GS7.new_information_pages(dict(_gp, _KEY="k7"), None, _brand, set(), {"LINKS": []}, None, app=object())
+_GS7.new_information_pages(dict(_gp, _KEY="k7"), None, _brand, set(), {"LINKS": []}, None, app=object())
+_PIG.fetch_page = _saved_fetch
+assert _opened == ["https://www.tissotwatches.com/en-us/t1504103639100.html"], _opened
+assert "nopecha" not in open(ROOT / "src" / "image_search" / "run.py", encoding="utf-8").read().lower()
+assert "BQ" not in _RULES.WATCH_GENDER_BY_CODE["fossil"]
+print("review fixes 2 ok")
+
 print("SMOKE PASSED")
