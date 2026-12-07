@@ -5,7 +5,7 @@ import csv
 import logging
 from datetime import datetime
 import config
-from image_search.download_image import remove_product_images, saved_form
+from image_search.download_image import original_format, remove_product_images, saved_form
 
 log = logging.getLogger("main")
 
@@ -41,7 +41,8 @@ def gallery_files(main_path, img, gallery):
         data, ext = saved_form(g) if g.get("bytes") else (b"", g.get("ext", ""))   # as save_final wrote it
         out.append({"file": f"{stem}_{len(out) + 1:02d}{ext}", "url": g["url"],
                     "main": g["sha256"] == img["sha256"], "width": g.get("width", ""),
-                    "height": g.get("height", ""), "kb": len(data) // 1024})
+                    "height": g.get("height", ""), "kb": len(data) // 1024,
+                    "format": original_format(g) + ("" if ext == g.get("ext") else " -> " + ext[1:].upper())})
     return out
 
 
