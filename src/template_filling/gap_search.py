@@ -193,6 +193,16 @@ ROBOT_WORDS = re.compile(r"captcha|unusual traffic|are you a robot|not a robot|v
                          re.I)
 
 
+_browser_pages = {}             # product key -> brand pages opened in Chrome this run
+
+
+def english_locale(url) -> bool:
+    """False for a link of another language edition ('/de-de/', '/ja-jp/', '/fr/'); True for '/en-us/',
+    '/en/' or a link without a language part. Only an English brand page is worth a visit in Chrome."""
+    m = re.search(r"/([a-z]{2})(?:[-_][a-z]{2})?/", url.lower().split("?")[0][8:])
+    return not m or m.group(1) == "en"
+
+
 def browser_page(app, url, cache) -> str:
     """A BRAND page that refuses plain downloads (fossil.com: 403), opened once in the run's visible
     Chrome as a person would (BRAND_PAGE_IN_BROWSER). '' on a robot check (never solved) or any error."""
@@ -228,7 +238,9 @@ def new_information_pages(p, template, ranked, known, rec, cache, app=None) -> l
         if r["url"] in known or r.get("relevance", 0) <= 0 or r.get("is_listing") or not r.get("shows_code"):
             continue
         html = fetch_page(r["url"], cache)
-        if not html and app is not None and brand_websites.is_brand_host(r["url"], p.get("ITEM_DESC", "")):
+        if (not html and app is not None and brand_websites.is_brand_host(r["url"], p.get("ITEM_DESC", ""))
+                and english_locale(r["url"]) and _browser_pages.get(p["_KEY"], 0) < config.BRAND_PAGES_IN_BROWSER):
+            _browser_pages[p["_KEY"]] = _browser_pages.get(p["_KEY"], 0) + 1
             html = browser_page(app, r["url"], cache)     # the brand's own page: worth one visible visit
         page, why = info_pages.checked_page(p, template, r["url"], html, cache) if html else (None, "page could not be fetched")
         outcome = "template search: information page" if page else f"template search: not used ({why})"
@@ -294,7 +306,9 @@ def fill_with_pages(p, cache, providers, rec, info, pages, current, columns, rou
     trial["notes"] = list(info.get("notes") or []) + [
         f"template search round {round_no} ({engine}): {len(pages)} page(s) added"]
     empty = {c["index"] for c in current.get("missing", [])}
-    again = fill_product_template(p, cache, providers, rec, info=trial, only=empty)
+    # rules only: the per-product model was asked once before the search; the Gemini batch reads
+    # the new pages later (a model call per round cost ~25 s and added ~nothing, 2026-12-07)
+    again = fill_product_template(p, cache, [], rec, info=trial, only=empty)
     merged = merge_new_values(current, again)
     added = merged.pop("_added")
     if added or len(info.get("pages") or []) < info_pages.pages_wanted(p):

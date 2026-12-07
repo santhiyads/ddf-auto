@@ -469,7 +469,7 @@ def _ask_one_call(product, template, pages, values, notes, cache, provider, colu
     local = provider == "local"
     settings = llm_profiles.profile(provider)
     sources = source_text(product, pages, settings["source_chars"], columns, cache,
-                          max_facts=settings["facts_per_page"], translate=ask.get("groq"),
+                          max_facts=settings["facts_per_page"], translate=None if local else ask.get("groq"),
                           only_field_lines=bool(settings.get("only_field_lines")))
     if not sources:
         notes.append(f"{provider}: no page of this product to read - model not asked")

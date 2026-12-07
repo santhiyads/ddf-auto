@@ -377,6 +377,7 @@ BRAND_PAGE_IN_BROWSER = True            # a brand page that refuses plain downlo
                                         # once in the visible Chrome (template search only); a robot check
                                         # there -> the page is skipped, never solved (2026-12-07)
 BRAND_PAGE_WAIT = 4                     # seconds the brand page gets to load in Chrome
+BRAND_PAGES_IN_BROWSER = 1              # brand pages opened in Chrome per product at most (English only)
 # ---- Web-search API (search_engines/api_search.py): Groq's browser_search tool, the Groq keys of .env.
 # Only the search's own result links are used (~1,500 tokens a search); pages are fetched + checked by us.
 # (Gemini + Google Search grounding was tried 2026-12-04: not in the free tier of these keys - quota 0.)
