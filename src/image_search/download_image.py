@@ -1,5 +1,5 @@
-"""Download + validate images. Saved as PNG (lossless, config.IMAGE_SAVE_FORMAT = "png") or, with
-"original", byte-for-byte. Hashes (dedupe, ALSO_USED_BY) are always of the downloaded bytes."""
+"""Download + validate images. Saved per config.IMAGE_SAVE_FORMAT: "editable" (an editable format
+kept byte-for-byte, any other turned into a lossless PNG), "png" or "original" (byte-for-byte). Hashes (dedupe, ALSO_USED_BY) are always of the downloaded bytes."""
 import hashlib
 import io
 import logging
@@ -17,7 +17,8 @@ import config
 from storage import http_health
 
 log = logging.getLogger(__name__)
-EXT = {"JPEG": ".jpg", "PNG": ".png", "WEBP": ".webp", "AVIF": ".avif"}
+EXT = {"JPEG": ".jpg", "PNG": ".png", "WEBP": ".webp", "AVIF": ".avif",
+       "TIFF": ".tif", "BMP": ".bmp", "GIF": ".gif"}
 
 
 class DownloadError(Exception):
@@ -188,21 +189,37 @@ def validate_image(data: bytes, url: str) -> dict:
         raise DownloadError(f"too small ({w}x{h})")
     if max(w, h) / min(w, h) > 4:
         raise DownloadError(f"extreme aspect ratio ({w}x{h})")
-    return {"bytes": data, "sha256": hashlib.sha256(data).hexdigest(), "ext": EXT[fmt],
+    return {"bytes": data, "sha256": hashlib.sha256(data).hexdigest(), "ext": EXT[fmt], "format": fmt,
             "width": w, "height": h, "url": url, "dhash": dhash(data)}
+
+
+def original_format(g: dict) -> str:
+    """'JPEG', 'WEBP' ... of the downloaded bytes (read from the file itself, not from the link:
+    shops often serve a WEBP under a '.jpg' name)."""
+    return g.get("format") or {v: k for k, v in EXT.items()}.get(g.get("ext", ""), "")
+
+
+def kept_as_downloaded(g: dict) -> bool:
+    """True when the photo is written byte-for-byte (no conversion) under IMAGE_SAVE_FORMAT."""
+    mode = str(config.IMAGE_SAVE_FORMAT or "original").lower()
+    if mode == "editable":
+        return original_format(g) in config.EDITABLE_FORMATS
+    if mode == "png":
+        return g["ext"] == ".png"
+    return True
 
 
 def saved_form(g: dict):
     """(bytes, ext) written to disk for a downloaded image. config.IMAGE_SAVE_FORMAT:
-    "png" (default) = lossless PNG of the decoded picture (EXIF rotation applied, colour profile
-    and transparency kept, CMYK turned into RGB); a PNG download is kept as it is.
-    "original" = the downloaded bytes untouched. Cached on the dict (per sha256)."""
+    "editable" (default) = an editable format (EDITABLE_FORMATS: JPEG, PNG, TIFF, BMP) is kept
+    byte-for-byte, so no quality is lost before editing; any other (WEBP, AVIF, GIF) becomes a
+    lossless PNG. "png" = every photo a lossless PNG. "original" = the downloaded bytes untouched.
+    The PNG keeps EXIF rotation, colour profile and transparency (CMYK -> RGB). Cached per sha256."""
     got = g.get("_saved")
     if got and got[0] == g["sha256"]:
         return got[1], got[2]
-    fmt = str(config.IMAGE_SAVE_FORMAT or "original").lower()
     data, ext = g["bytes"], g["ext"]
-    if fmt == "png" and ext != ".png":
+    if not kept_as_downloaded(g):
         try:
             im = Image.open(io.BytesIO(g["bytes"]))
             icc = im.info.get("icc_profile")

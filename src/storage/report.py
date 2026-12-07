@@ -128,7 +128,7 @@ def product_details(df, recs, rows):
             img.append({"PRODUCT_ID": row.get("ITEM", ""), "BARCODE": row.get("BARCODE", ""),
                         "ITEM_DESC": row.get("ITEM_DESC", ""), "VERIFICATION_STATUS": rec.get("VERIFICATION_STATUS", ""),
                         "NO": n, "FILE": f.get("file", ""), "MAIN": "YES" if f.get("main") else "",
-                        "WIDTH": f.get("width", ""), "HEIGHT": f.get("height", ""), "SIZE_KB": f.get("kb", ""),
+                        "WIDTH": f.get("width", ""), "HEIGHT": f.get("height", ""), "SIZE_KB": f.get("kb", ""), "FORMAT": f.get("format", ""),
                         "FILE_PATH": str(Path(folder) / f["file"]) if folder and f.get("file") else "",
                         "IMAGE_URL": f.get("url", ""), "SOURCE_LINK": rec.get("SOURCE_PAGE", "")})
     return pd.DataFrame(det, columns=DETAIL_COLS), pd.DataFrame(img, columns=IMAGE_COLS)
