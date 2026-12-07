@@ -192,13 +192,13 @@ app.url_validator = UrlValidator(FakeLLM(), app.cache)
 p = df.iloc[0].to_dict()
 rec = app.process_product(p); print(rec)
 assert rec["VERIFICATION_STATUS"] == "VERIFIED" and Path(rec["IMAGE_PATH"]).exists()
-assert Path(rec["IMAGE_PATH"]).name == "122628210_7612586366222_01.png"   # saved by product id + barcode, as PNG
-assert Image.open(rec["IMAGE_PATH"]).format == "PNG" and Image.open(rec["IMAGE_PATH"]).size == (1000, 1000)
+assert Path(rec["IMAGE_PATH"]).name == "122628210_7612586366222_01.jpg"   # saved by product id + barcode, JPEG kept as downloaded
+assert Image.open(rec["IMAGE_PATH"]).format == "JPEG" and Image.open(rec["IMAGE_PATH"]).size == (1000, 1000)
 folder = Path(rec["IMAGE_FOLDER"]); files = sorted(x.name for x in folder.iterdir())
 print("gallery folder:", folder.name, files)
 # the image named with our barcode ranks first and is the main image; the gallery holds our
 # barcode-named photos (_2, _3); related products, size duplicates and the generic a.jpg are left out
-assert folder.name == "122628210_7612586366222" and files == ["122628210_7612586366222_01.png", "122628210_7612586366222_02.png"], files
+assert folder.name == "122628210_7612586366222" and files == ["122628210_7612586366222_01.jpg", "122628210_7612586366222_02.jpg"], files
 assert rec["IMAGE_URL"].rsplit("/", 1)[-1].startswith("7612586366222_2"), rec["IMAGE_URL"]
 assert rec["TRUSTED_SOURCE"] == "YES" and rec["URL_LLM_VERDICT"].startswith("OK")
 assert goo.calls == [], goo.calls                     # Ecosia answer VERIFIED -> Google not used
@@ -238,7 +238,7 @@ assert _d0["PRODUCT_ID"] == "122628210" and _d0["MAIN_IMAGE_SIZE"] == "1000x1000
 assert "TOP_LINK_5" in _det.columns and int(_d0["PAGES_OPENED"]) >= 1 and _d0["IMAGES_SAVED"] == "2"
 assert int(_d0["IMAGES_FOUND_ON_PAGE"]) >= 2 and len(_det) < len(out)          # not the whole input
 _i0 = _img[_img["BARCODE"] == "7612586366222"]
-assert list(_i0["FILE"]) == ["122628210_7612586366222_01.png", "122628210_7612586366222_02.png"]
+assert list(_i0["FILE"]) == ["122628210_7612586366222_01.jpg", "122628210_7612586366222_02.jpg"]
 assert _i0.iloc[0]["MAIN"] == "YES" and _i0.iloc[0]["WIDTH"] == "1000" and _i0.iloc[0]["SIZE_KB"] != ""
 assert out.loc[0, "ALSO_USED_BY"] == "7612586366239"
 assert out.loc[2, "PROCESSING_STATUS"].startswith("DUPLICATE_BARCODE")
@@ -289,7 +289,7 @@ assert FakeLLM.inspect_calls == 0                                     # no visio
 assert rec_l["VERIFICATION_STATUS"] == "VERIFIED" and rec_l["MATCH_REASON"].startswith("no vision")
 assert rec_l["SEARCH_ENGINE"] == "brandsite" and rec_l["IMAGE_COUNT"] == 2   # other product skipped
 assert sorted(x.name for x in Path(rec_l["IMAGE_FOLDER"]).iterdir()) == \
-    ["1_3570677003231_01.png", "1_3570677003231_02.png"]    # <product id>_<barcode>
+    ["1_3570677003231_01.jpg", "1_3570677003231_02.jpg"]    # <product id>_<barcode>
 # brand page without the code in image names -> vision model IS used
 lac_html2 = lac_html.replace("L1212_F9F_20", "img_main").replace("L1212_F9F_21", "img_2")
 _PS.fetch_page = lambda url, cache: lac_html2 if url.endswith("L1212-00-F9F.html") else None
@@ -1247,9 +1247,10 @@ assert (_old_dir / "77_8712345678920_01.jpg").read_bytes() == b"old"         # o
 assert not list(config.IMAGES_DIR.glob(".77_8712345678920.saving"))           # staging removed
 _main = download_image.save_final("8712345678920", _good_img, name="77_8712345678920")
 assert _main.parent == _old_dir and _main.read_bytes() == download_image.saved_form(_good_img)[0]
-assert sorted(x.name for x in _old_dir.iterdir()) == ["77_8712345678920_01.png"]   # replaced whole
-# PNG is lossless: the saved pixels are the downloaded picture's pixels
+assert sorted(x.name for x in _old_dir.iterdir()) == ["77_8712345678920_01.jpg"]   # replaced whole
+# kept byte for byte: the saved pixels are the downloaded picture's pixels
 assert list(Image.open(_main).convert("RGB").getdata()) == list(Image.open(io.BytesIO(_good_img["bytes"])).convert("RGB").getdata())
+config.IMAGE_SAVE_FORMAT = "png"
 # CMYK JPEG -> RGB PNG; a PNG download is kept byte for byte; "original" = untouched bytes
 _b = io.BytesIO(); Image.new("CMYK", (400, 400), (0, 255, 255, 0)).save(_b, "JPEG")
 _cm = download_image.validate_image(_b.getvalue(), "https://x.com/cmyk.jpg")
@@ -1260,7 +1261,20 @@ assert download_image.saved_form(_pn) == (_pn["bytes"], ".png")
 config.IMAGE_SAVE_FORMAT = "original"
 _or = download_image.validate_image(jpg("pink"), "https://x.com/o.jpg")
 assert download_image.saved_form(_or) == (_or["bytes"], ".jpg")
+# "editable" (default since 2026-12-08): JPEG / PNG kept byte for byte, WEBP / GIF -> lossless PNG;
+# the format comes from the bytes (a WEBP served as '.jpg')
+config.IMAGE_SAVE_FORMAT = "editable"
+_ej = download_image.validate_image(jpg("pink"), "https://x.com/e.jpg")
+assert download_image.saved_form(_ej) == (_ej["bytes"], ".jpg") and _ej["format"] == "JPEG"
+_b = io.BytesIO(); Image.new("RGB", (400, 400), (9, 99, 199)).save(_b, "WEBP", lossless=True)
+_ew = download_image.validate_image(_b.getvalue(), "https://x.com/looks-like.jpg")
+_ewd, _ewx = download_image.saved_form(_ew)
+assert _ew["format"] == "WEBP" and _ewx == ".png" and Image.open(io.BytesIO(_ewd)).format == "PNG"
+assert Image.open(io.BytesIO(_ewd)).getpixel((5, 5)) == (9, 99, 199)        # lossless
+_b = io.BytesIO(); Image.new("P", (400, 400), 3).save(_b, "GIF")
+assert download_image.saved_form(download_image.validate_image(_b.getvalue(), "https://x.com/g.gif"))[1] == ".png"
 config.IMAGE_SAVE_FORMAT = "png"
+print("editable format ok")
 
 # a listing page that proved the product: the link to its own page (same site, our code, one page only)
 _lst = ('<html><body><a href="/products/aj6219x1">AJ6219X1</a><a href="/products/aj6219x1?variant=1">x</a>'

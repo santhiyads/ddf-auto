@@ -267,14 +267,18 @@ PAGE_HEADERS = {
     "Upgrade-Insecure-Requests": "1",
 }
 IMAGE_HEADERS = {
-    "Accept": "image/webp,image/jpeg,image/png,image/*;q=0.8,*/*;q=0.5",   # no AVIF: hard to use downstream
+    "Accept": "image/jpeg,image/png,image/webp;q=0.8,image/*;q=0.5,*/*;q=0.3",   # editable formats first; no AVIF
     "Accept-Language": ACCEPT_LANGUAGE,
 }
 IMAGE_FETCH_DELAY = (0.3, 1.2)  # random pause (s) before each image download
-# How photos are written to output\images: "png" = every photo as a lossless PNG (EXIF rotation
-# applied, colour profile kept; about 5-20x larger than the shop's JPG/WebP); "original" = the
-# downloaded bytes untouched (.jpg / .webp / .png as the shop serves them).
-IMAGE_SAVE_FORMAT = "png"
+# How photos are written to output\images (user 2026-12-08: the photos are edited later, so keep
+# the shop's original file when an editor can open it):
+#   "editable" = a format in EDITABLE_FORMATS is saved byte-for-byte (no quality lost); any other
+#                (WEBP, AVIF, GIF) is converted once to a lossless PNG;
+#   "png"      = every photo a lossless PNG (EXIF rotation applied, colour profile kept);
+#   "original" = the downloaded bytes untouched, whatever the format.
+IMAGE_SAVE_FORMAT = "editable"
+EDITABLE_FORMATS = ("JPEG", "PNG", "TIFF", "BMP")   # formats (as Pillow names them) kept as downloaded
 
 # ---- Gallery: all product photos (front/back/side...) -> images/<BARCODE>/<BARCODE>_NN.ext
 GALLERY_ENABLED = True
