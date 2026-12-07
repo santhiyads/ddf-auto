@@ -1,0 +1,106 @@
+===== PRODUCT   | 3616301785583 | CHLOE ADF EXT NAT EDP 150ML IRIS 99350145462 | template Perfume & Cologne
+===== MODEL    groq key 1 (openai/gpt-oss-120b) | 2026-12-06 18:15:40 | 846 in + 287 out tokens
+===== PROMPT FILE data/template_prompts/Perfume & Cologne.py (PROMPT_VERSION 1)
+===== SYSTEM   You extract catalogue data and answer in JSON only.
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: CHLOE ADF EXT NAT EDP 150ML IRIS 99350145462
+FIELDS:
+- country of origin (only if a source states where it is made ('Made in ...', 'Swiss Made'))
+- Fragrance Family one of: Floral|Fresh|Fruity|Gourmand|Spicy|Warm|Warm & Spicy|Woody
+- Fragrance Range
+- Ingredients (copy the ingredient list exactly)
+- Alcohol By Volume Value
+- Scent Intensity one of: Light|Moderate|Strong
+- Scent Longevity one of: Light|Long|Medium
+- Fragrance Top Note
+- Fragrance Middle Note
+- Fragrance Base Note
+- Weight Value (product weight number as stated (not shipping weight))
+EXAMPLES (other products):
+- line "Eden Juicy Apple 01 Perfume from Kayali resembles a fresh red fruit nestled among vibrant " -> Fragrance Family: Fruity
+- line "Ingredients: Top NotesGrapefruit, Blackcurrant, Lychee, Red AppleMiddle NotesMay Rose, Jas" -> Ingredients: Top NotesGrapefruit, Blackcurrant, Lyche
+- line "It offers a soft, elegant, and long-lasting fragrance suitable for any occasion." -> Scent Longevity: Long
+- line "A blend of apple juice, berries, and refreshing fruity notes that awakens your senses and " -> Fragrance Top Note: Apple
+SOURCES:
+[1] 11perfumes.ae | Chloe Atelier Des Fleurs Iris Perfume for Men & Women EDP 150ml
+ – 11 Perfumes LLC
+[2] Chloe Atelier Des Fleurs Iris is a beautiful complex floral scent from the root of the Iris x germanica found on the slopes of Morocco’s Atlas Mountain range.
+[3] The unique plant is a sun worshipper that dots the mountain slopes and highlands with its blue-violet hue.
+[4] Once gathered, its roots are dried for months in large jute bags, exuding soft, capt
+[5] amazon.ae | Chloe Atelier Des Fleurs Iris Eau de Parfum for Unisex 150 ml : Amazon.ae: Beauty
+[6] Item volume: 150 Milliliters
+[7] Scent: Floral
+[8] Scent Name: Floral
+[9] Fragrance Concentration: Eau de Parfum
+[10] Item Weight: 300 Grams
+[11] Age Range Description: Adult
+[12] Item Type Name: Men's Eau de Parfum
+[13] Chloe Atelier Des Fleurs Iris Eau de Parfum for Unisex 150 ml : Amazon.ae: Beauty
+[14] samawa.ae | Chloe Atelier Des Fleurs Iris Perfume For Unisex EDP 150ml
+ – samawa perfumes
+[15] Chloe Atelier Des Fleurs Iris is a beautiful complex floral scent from the root of the Iris x germanica found on the slopes of Morocco’s Atlas Mountain range.
+[16] The unique plant is a sun worshipper that dots the mountain slopes and highlands with its blue-violet hue.
+[17] Once gathered, its roots are dried for months in large
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "country of origin": {
+  "value": "",
+  "line": 0
+ },
+ "Fragrance Family": {
+  "value": "Floral",
+  "line": 7
+ },
+ "Fragrance Range": {
+  "value": "",
+  "line": 0
+ },
+ "Ingredients": {
+  "value": "",
+  "line": 0
+ },
+ "Alcohol By Volume Value": {
+  "value": "",
+  "line": 0
+ },
+ "Scent Intensity": {
+  "value": "",
+  "line": 0
+ },
+ "Scent Longevity": {
+  "value": "",
+  "line": 0
+ },
+ "Fragrance Top Note": {
+  "value": "",
+  "line": 0
+ },
+ "Fragrance Middle Note": {
+  "value": "",
+  "line": 0
+ },
+ "Fragrance Base Note": {
+  "value": "",
+  "line": 0
+ },
+ "Weight Value": {
+  "value": "300 Grams",
+  "line": 10
+ }
+}
+===== CHECKED  0 of 11 field(s) used
+  country of origin = 'None' (line -) -> empty (not stated)
+  Fragrance Family = 'None' (line -) -> empty (not stated)
+  Fragrance Range = 'None' (line -) -> empty (not stated)
+  Ingredients = 'None' (line -) -> empty (not stated)
+  Alcohol By Volume Value = 'None' (line -) -> empty (not stated)
+  Scent Intensity = 'None' (line -) -> empty (not stated)
+  Scent Longevity = 'None' (line -) -> empty (not stated)
+  Fragrance Top Note = 'None' (line -) -> empty (not stated)
+  Fragrance Middle Note = 'None' (line -) -> empty (not stated)
+  Fragrance Base Note = 'None' (line -) -> empty (not stated)
+  Weight Value = 'None' (line -) -> empty (not stated)

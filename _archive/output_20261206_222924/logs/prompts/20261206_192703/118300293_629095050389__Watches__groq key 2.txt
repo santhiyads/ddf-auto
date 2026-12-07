@@ -1,0 +1,166 @@
+===== PRODUCT  118300293 | 629095050389 | BREITLING MA NAVITIMR BLUDL 41 NM BLULTHR A17329161C1P1 | template Watches
+===== MODEL    groq key 2 (openai/gpt-oss-120b) | 2026-12-06 19:59:37 | 1274 in + 488 out tokens
+===== PROMPT FILE data/template_prompts/Watches.py (PROMPT_VERSION 1)
+===== SYSTEM   You extract catalogue data from the numbered SOURCES only and answer in JSON only.
+Each value must be stated by the source line you cite; if no line states it, leave it empty. No outside knowledge.
+===== SETTINGS fields_per_call=0 | source_chars=9000 | facts_per_page=40 | only_field_lines=False | examples=4 | max_answer_tokens=4000 | temperature=0 | reasoning=low | num_ctx=None
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: BREITLING MA NAVITIMR BLUDL 41 NM BLULTHR A17329161C1P1
+FIELDS:
+- Dial Finish (dial texture/treatment (Sunray, Brushed, Mother-Of-Pearl, Textured) only if a source names it; hour markers and hands are not a finish)
+- Case Color (colour of the case as stated (not of another part))
+- Case Finish
+- Top Ring Material (material of the top ring as stated)
+- Top Ring Color (colour of the top ring as stated (not of another part))
+- Buckle Type one of: Ardillon Buckle|Deployment Buckle|Tang Buckle
+- Strap Size Value
+- Strap Finish
+- Strap Type one of: Aviator|Bund|Contrast Stitching|Double Ridge|Engineer|Jubilee|Link|Milanese|NASA|NATO|Oyster|Perlon|President|Rally|Shark Mesh|Tropic|Tropic/Rubber|Waffle|Zulu
+- Clasp Type one of: Deployment Clasp|Deployment Clasp with Safety|Hidden (Butterfly) Clasp|Jewelry Clasp|Push Button Deployment Clasp
+- Model Year
+- Shock Resistance (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Water Resistant (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Water Proof (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Date Display one of: Annual Calendar|Big Date|Date Window|Day-Date|Equation of Time|None|Perpetual Calendar|Pointer Date|Subsidiary Dial|Triple Calendar
+- Other Complications one of: Alarm (Reveil)|Jump Hour|Minute Repeater|Moonphase|None|Power Reverse Indicator|The Tourbillon
+- Dial Function one of: Analog|Chronograph|Digital
+- Time Zone one of: Dual Movement|Dual Time|GMT|World Time Zone
+EXAMPLES (other products):
+- line "Dial Pattern:: Mother of Pearl" -> Dial Finish: Mother-Of-Pearl
+- line "CASE COLOR: Silver" -> Case Color: Silver
+- line "Case / bezel material or finish: Silver-tone stainless steel" -> Case Finish: Silver-tone stainless steel
+- line "Strap Width: 22 Mm" -> Strap Size Value: 22
+SOURCES:
+[1] breitling.com | Navitimer Automatic 41 - A17329161C1P1 | Breitling
+[2] Strap Material: Alligator leather
+[3] Strap Colour: Blue
+[4] Strap Type: Straight
+[5] Buckle Material: Stainless steel
+[6] Buckle Type: Folding clasp
+[7] Buckle Size: 18 mm
+[8] Breitling’s most versatile Navitimer—for the journey.
+[9] The Navitimer is one of the most recognizable watches ever made.
+[10] It’s on collectors’ lists of the greatest watches of all time.
+[11] What began in 1952 as a tool for pilots has gone on to mean something profound to every single person who has had this timepiece along on their personal journey.
+[12] kamalwatch.com | Breitling Navitimer Automatic Watch | A17329161C1P1
+[13] FEATURES: Anti-reflective coating on both sides of the crystal
+[14] FUNCTIONS: Hours, Minutes, Seconds
+[15] DISPLAY: Analogue
+[16] CASE SIZE: 41 mm
+[17] CASE THICKNESS: 11.65 mm
+[18] CASE SHAPE: Round
+[19] CASE MATERIAL: Stainless Steel
+[20] CASE BACK: Screw-down Solid
+[21] GLASS MATERIAL: Sapphire Crystal
+[22] WATER RESISTANCE: 30 m
+[23] CLASP TYPE: Folding Clasp
+[24] BUCKLE/CLASP MATERIAL: Stainless Steel
+[25] Breitling Navitimer Automatic 41 A17329161C1P1 with a 41 mm stainless steel case, a blue dial and the automatic calibre 17.
+[26] Enquire at Kamal Watch Co.
+[27] ethoswatches.com | Breitling Navitimer Automatic Watch | A17329161C1P1
+[28] material: Steel
+[29] model: A17329161C1P1
+[30] Review Anatomy Of A Skeleton Dial: Presenting The Rado Anatom Skeleton Timepieces
+[31] Anatomy Of A Skeleton Dial: Presenting The Rado Anatom Skeleton Timepieces
+[32] | A17329161C1P1
+[33] zimsonwatches.com | Breitling Navitimer Automatic 41 DIAL MEN 41mm A17329161C1P1
+[34] SIZE CASE: 41mm
+[35] WATER RESISTANCE (M): 30.0
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "Dial Finish": {
+  "value": "",
+  "line": ""
+ },
+ "Case Color": {
+  "value": "",
+  "line": ""
+ },
+ "Case Finish": {
+  "value": "Stainless Steel",
+  "line": "19"
+ },
+ "Top Ring Material": {
+  "value": "",
+  "line": ""
+ },
+ "Top Ring Color": {
+  "value": "",
+  "line": ""
+ },
+ "Buckle Type": {
+  "value": "",
+  "line": ""
+ },
+ "Strap Size Value": {
+  "value": "",
+  "line": ""
+ },
+ "Strap Finish": {
+  "value": "",
+  "line": ""
+ },
+ "Strap Type": {
+  "value": "",
+  "line": ""
+ },
+ "Clasp Type": {
+  "value": "",
+  "line": ""
+ },
+ "Model Year": {
+  "value": "",
+  "line": ""
+ },
+ "Shock Resistance": {
+  "value": "",
+  "line": ""
+ },
+ "Water Resistant": {
+  "value": "Yes",
+  "line": "22"
+ },
+ "Water Proof": {
+  "value": "",
+  "line": ""
+ },
+ "Date Display": {
+  "value": "",
+  "line": ""
+ },
+ "Other Complications": {
+  "value": "",
+  "line": ""
+ },
+ "Dial Function": {
+  "value": "Analog",
+  "line": "15"
+ },
+ "Time Zone": {
+  "value": "",
+  "line": ""
+ }
+}
+===== CHECKED  1 of 18 field(s) used
+  Dial Finish = '' (line ) -> empty (not stated)
+  Case Color = '' (line ) -> empty (not stated)
+  Case Finish = 'Stainless Steel' (line 19) -> NOT USED: the line gives the material, not the finish
+  Top Ring Material = '' (line ) -> empty (not stated)
+  Top Ring Color = '' (line ) -> empty (not stated)
+  Buckle Type = '' (line ) -> empty (not stated)
+  Strap Size Value = '' (line ) -> empty (not stated)
+  Strap Finish = '' (line ) -> empty (not stated)
+  Strap Type = '' (line ) -> empty (not stated)
+  Clasp Type = '' (line ) -> empty (not stated)
+  Model Year = '' (line ) -> empty (not stated)
+  Shock Resistance = '' (line ) -> empty (not stated)
+  Water Resistant = 'Yes' (line 22) -> USED
+  Water Proof = '' (line ) -> empty (not stated)
+  Date Display = '' (line ) -> empty (not stated)
+  Other Complications = '' (line ) -> empty (not stated)
+  Dial Function = 'Analog' (line 15) -> NOT USED: the line is about 'DISPLAY', not Dial Function
+  Time Zone = '' (line ) -> empty (not stated)

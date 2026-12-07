@@ -1,0 +1,75 @@
+===== PRODUCT   | 773602742035 | MAC LUSTREGLASS LIPSTICK SIGNATURE MOVE SMXF95 | template Lipstick
+===== MODEL    groq key 1 (openai/gpt-oss-120b) | 2026-12-06 18:16:45 | 583 in + 182 out tokens
+===== PROMPT FILE data/template_prompts/Lipstick.py (PROMPT_VERSION 1)
+===== SYSTEM   You extract catalogue data and answer in JSON only.
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: MAC LUSTREGLASS LIPSTICK SIGNATURE MOVE SMXF95
+FIELDS:
+- country of origin (only if a source states where it is made ('Made in ...', 'Swiss Made'))
+- Skin Type one of: Combination|Dry|Normal|Oily|Sensitive (skin types the page names)
+- Gender one of: Men|Unisex|Women (who it is for, as stated (men / women / unisex / children))
+- Color (the product's colour as stated)
+- Size Value (net size number (unit separately))
+- Free From one of: Parabens|Phthalates|Sulfates
+- How to Apply (copy the page's directions)
+- Ingredients (copy the ingredient list exactly)
+EXAMPLES (other products):
+- line "heinemann.com.au | MAC Lustreglass Lipstick N° 95 Signature Move | Heinemann Duty Free" -> Color: Signature Move
+- line "elleshop.it | Lipsticks  Mac lustreglass lipstick 3g - 571 uncensored  | ELLE SPA" -> Size Value: 3
+- line "Experience glamour in a glide with our revamped sheer and shiny Lipstick formula." -> How to Apply: Glide
+SOURCES:
+[1] heinemann.com.au | MAC Lustreglass Lipstick N° 95 Signature Move | Heinemann Duty Free
+[2] Manufacturer information: Estée Lauder B.V.,Nijverheidstraat 15,2260 Oevel,BE
+[3] Experience glamour in a glide with our revamped sheer and shiny Lipstick formula.
+[4] Our original Lustre Lipstick has been upgraded to deliver the same effortlessly translucent and glossy colour in a stick you love – now with a luscious blend of good-for-lips ingredients.
+[5] A creamy combination of jojoba, raspberry seed, coconut and organic extra-virgin
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "fields": {
+  "country of origin": {
+   "value": "",
+   "line": 0
+  },
+  "Skin Type": {
+   "value": "",
+   "line": 0
+  },
+  "Gender": {
+   "value": "",
+   "line": 0
+  },
+  "Color": {
+   "value": "",
+   "line": 0
+  },
+  "Size Value": {
+   "value": "",
+   "line": 0
+  },
+  "Free From": {
+   "value": "",
+   "line": 0
+  },
+  "How to Apply": {
+   "value": "",
+   "line": 0
+  },
+  "Ingredients": {
+   "value": "",
+   "line": 0
+  }
+ }
+}
+===== CHECKED  0 of 8 field(s) used
+  country of origin = '' (line 0) -> empty (not stated)
+  Skin Type = '' (line 0) -> empty (not stated)
+  Gender = '' (line 0) -> empty (not stated)
+  Color = '' (line 0) -> empty (not stated)
+  Size Value = '' (line 0) -> empty (not stated)
+  Free From = '' (line 0) -> empty (not stated)
+  How to Apply = '' (line 0) -> empty (not stated)
+  Ingredients = '' (line 0) -> empty (not stated)

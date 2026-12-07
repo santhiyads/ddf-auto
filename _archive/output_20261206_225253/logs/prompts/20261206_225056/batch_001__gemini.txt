@@ -1,0 +1,576 @@
+===== BATCH 1 | 2026-12-06 22:50:56 | 2683 in + 989 out tokens
+===== PRODUCTS
+  1. 4064092408409 Fossil Everett Silver Dial 27mm ES5490 Silver
+  2. 4064092408416 Fossil Everett Rose Gold Dial 27mm ES5491 Rose Gold
+  3. 4064092408430 Fossil Everett Yellow Gold Dial 27mm ES5492 Yellow Gold
+  4. 4064092408423 Fossil Everett Green Dial 27mm ES5493 Yellow Gold
+  5. 4064092408393 Fossil Everett Black Dial 27mm ES5495 Yellow Gold/Silver
+===== SYSTEM   You extract catalogue data for SEVERAL products at once and answer in JSON only.
+Each PRODUCT block has its own numbered SOURCES ([1], [2] ...): answer a product ONLY from its own block.
+A value must be stated in one of that product's lines; "line" is the number in that block. Not stated -> value "".
+Never use outside knowledge, never copy a value from another product.
+===== SETTINGS fields_per_call=0 | source_chars=9000 | facts_per_page=40 | only_field_lines=False | examples=0 | max_answer_tokens=16000 | temperature=0 | reasoning=None | num_ctx=None
+===== PROMPT
+Fill the MISSING fields of every PRODUCT from that product's own SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the line in THAT product's SOURCES. 'one of' -> that exact value. Numbers with their unit as written (42 mm, 100 ml).
+
+FIELDS (Watches):
+- country of origin (only if a source states where it is made ('Made in ...', 'Swiss Made'))
+- Product Marketing (copy 2-4 sentences of the source's own product description; never write new text)
+- Gender one of: Children|Men's|Unisex|Women's (who it is for, as stated (men / women / unisex / children))
+- Movement
+- Watch Case one of: Asymmetrical|Carage|Oval|Rectangle|Round|Square|Tank|Tonneau (the case outline (Round, Rectangle, Square, Tonneau ...), only if a source names it)
+- Case Color (colour of the case as stated (not of another part))
+- Case Thickness Value
+- Case Finish
+- Top Ring Material (material of the top ring as stated)
+- Top Ring Color (colour of the top ring as stated (not of another part))
+- Dial Finish (dial texture/treatment (Sunray, Brushed, Mother-Of-Pearl, Textured) only if a source names it; hour markers and hands are not a finish)
+- Lug Width Value
+- Buckle Type one of: Ardillon Buckle|Deployment Buckle|Tang Buckle
+- Strap Color (colour of the strap as stated (not of another part))
+- Strap Size Value
+- Strap Material (the strap/bracelet material, e.g. Stainless Steel, Leather, Rubber, Silicone)
+- Strap Finish
+- Clasp Type one of: Deployment Clasp|Deployment Clasp with Safety|Hidden (Butterfly) Clasp|Jewelry Clasp|Push Button Deployment Clasp
+- Model Year
+- Shock Resistance (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Water Resistant (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Water Resistance Value
+- Water Proof (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Date Display one of: Annual Calendar|Big Date|Date Window|Day-Date|Equation of Time|None|Perpetual Calendar|Pointer Date|Subsidiary Dial|Triple Calendar
+- Other Complications one of: Alarm (Reveil)|Jump Hour|Minute Repeater|Moonphase|None|Power Reverse Indicator|The Tourbillon
+- Dial Function one of: Analog|Chronograph|Digital
+- Time Zone one of: Dual Movement|Dual Time|GMT|World Time Zone
+
+=== PRODUCT 1 (Watches): Fossil Everett Silver Dial 27mm ES5490 Silver
+MISSING: country of origin | Gender | Dial Finish | Case Finish | Top Ring Material | Top Ring Color | Strap Size Value | Strap Finish | Model Year | Shock Resistance | Water Resistant | Water Resistance Value | Water Proof | Date Display | Other Complications | Dial Function | Time Zone
+SOURCES:
+[1] hollandwatchgroup.com | Fossil ES5490 Everett Watch • EAN: 4064092408409 • hollandwatchgroup.com
+[2] Water Resistance: 5 Bar (Shower)
+[3] Time: hours - Analogue hand
+[4] Year: 2026 Fall / Winter
+[5] Display Type: Analog
+[6] Swiss Made: No
+[7] Dial color: Silver
+[8] Hand colors (h-m-s): Silver, Silver, Silver
+[9] Case code: ES5490
+[10] Case Thickness: 8 mm
+[11] Case material: Stainless steel
+[12] Case Shape: Tonneau
+[13] Case color: Silver
+[14] Back case material: Stainless steel
+[15] Back Case: Snap on
+[16] Material crystal: Mineral
+[17] Bezel Material: Stainless steel
+[18] Band material: Stainless steel
+[19] Strap Type: Solid link bracelet
+[20] Strap width: 16 mm
+[21] Band color: Silver
+[22] Clasp Type: Deployment clasp with push buttons
+[23] Clasp color: Silver
+[24] Mount type: Steel pins
+[25] Straight strap mount: No
+[26] Suitable for wrist size: 140 mm - 190 mm
+[27] Country: US
+[28] This Fossil watch has a case made of stainless steel with a diameter of 27 mm and is fitted with a stainless steel band.
+[29] Inside the case lies a Miyota movement and the watch features a Mineral crystal.
+[30] The watch is 5 ATM.
+[31] This means the watch is suitable for showering.
+[32] The watch comes with 2 Year Warranty.
+
+=== PRODUCT 2 (Watches): Fossil Everett Rose Gold Dial 27mm ES5491 Rose Gold
+MISSING: Dial Finish | Case Color | Case Thickness Value | Case Finish | Top Ring Material | Top Ring Color | Lug Width Value | Buckle Type | Strap Size Value | Clasp Type | Model Year | Shock Resistance | Water Resistant | Water Proof | Date Display | Dial Function | Time Zone
+SOURCES:
+[1] amazon.in | Buy Fossil Everett Rose Gold Watch ES5491 at Amazon.in
+[2] Display Type: Analog
+[3] Movement Type: Quartz
+[4] Water Resistance Depth: 50 Metres
+[5] Clasp Type: Double Press Deployant Buckle
+[6] Water Resistance Level: Water Resistant
+[7] Case Shape: Round
+[8] Band Colour: Rose Gold
+[9] Dial Colour: Rose Gold
+[10] Model Name: Everett
+[11] Model Number: ES5491
+[12] Item Type Name: Watch
+[13] Band Material: Stainless Steel
+[14] Case Material1 - Case Material2: Stainless Steel
+[15] Crystal Material: Glass
+[16] Case Diameter: 27 Millimetres
+[17] Band Width: 10 Millimetres
+[18] Case Thickness: 7 Millimetres
+[19] Warranty Type: Limited
+[20] Case & Movement: 27mm case, 10mm band width, scratch resistant mineral crystal, accurate quartz movement with 3-hand analog display,
+[21] 30 days free exchange or return
+[22] justintime.in | Fossil Everett Women Rose Gold Stainless Steel Watch ES5491
+ – Just In Time Trading Private Limited
+[23] Everett features a rose gold-tone sunray dial with baguette stone indices, a three-hand movement, and a stainless steel case and bracelet.
+[24] Inspired by the iconic curves and chrome of vintage roadsters, the design delivers a sleek, sporty look with precise functionality and thoughtful detailing.
+[25] en.aboutyou.de | FOSSIL Analog Watch 'EVERETT' in Rose Gold | ABOUT YOU
+[26] color: Rose gold
+[27] size: One size
+
+=== PRODUCT 3 (Watches): Fossil Everett Yellow Gold Dial 27mm ES5492 Yellow Gold
+MISSING: country of origin | Gender | Dial Finish | Case Finish | Top Ring Material | Top Ring Color | Strap Size Value | Strap Finish | Model Year | Shock Resistance | Water Resistant | Water Resistance Value | Water Proof | Date Display | Other Complications | Dial Function | Time Zone
+SOURCES:
+[1] hollandwatchgroup.com | Fossil ES5492 Everett Watch • EAN: 4064092408430 • hollandwatchgroup.com
+[2] Water Resistance: 5 Bar (Shower)
+[3] Time: hours - Analogue hand
+[4] Year: 2026 Fall / Winter
+[5] Display Type: Analog
+[6] Swiss Made: No
+[7] Dial color: Gold
+[8] Hand colors (h-m-s): Gold, Gold, Gold
+[9] Case code: ES5492
+[10] Case Thickness: 8 mm
+[11] Case material: Stainless steel
+[12] Case Shape: Tonneau
+[13] Case color: Gold
+[14] Back case material: Stainless steel
+[15] Back Case: Snap on
+[16] Material crystal: Mineral
+[17] Bezel Material: Stainless steel
+[18] Band material: Stainless steel
+[19] Strap Type: Solid link bracelet
+[20] Strap width: 16 mm
+[21] Band color: Gold
+[22] Clasp Type: Deployment clasp with push buttons
+[23] Clasp color: Gold
+[24] Mount type: Steel pins
+[25] Straight strap mount: No
+[26] Suitable for wrist size: 140 mm - 190 mm
+[27] Country: US
+[28] This Fossil watch has a case made of stainless steel with a diameter of 27 mm and is fitted with a stainless steel band.
+[29] Inside the case lies a Miyota movement and the watch features a Mineral crystal.
+[30] The watch is 5 ATM.
+[31] This means the watch is suitable for showering.
+[32] The watch comes with 2 Year Warranty.
+
+=== PRODUCT 4 (Watches): Fossil Everett Green Dial 27mm ES5493 Yellow Gold
+MISSING: country of origin | Movement | Watch Case | Dial Finish | Strap Color | Case Color | Case Thickness Value | Case Finish | Top Ring Color | Strap Size Value | Water Resistant | Water Resistance Value | Water Proof | Other Complications | Dial Function | Time Zone
+SOURCES:
+[1] swisstimehouse.com | Buy Fossil Fossil ES5493 Watch in India I Swiss Time House
+[2] myer.com.au | Fossil Fossil ES5493 Everett Analogue Watch | MYER
+[3] color: Gold
+[4] Colour: Gold
+[5] Meet the Everett Gold Watch from Fossil , your new go-to accessory that effortlessly blends classic style with a modern touch.
+[6] This beautiful timepiece in a stunning gold tone is perfect for adding a touch of everyday luxury to any outfit.
+[7] poshmark.com | Fossil | Jewelry | Fossil Womens Everett Green Dial Watch Es5493 | Poshmark
+[8] Size: No-Size
+[9] Description: Stainless steel case, Stainless steel bracelet, Green dial, Scratch resistant Mineral, Water resistant up to 5 ATM - 50 meters - 165 feet.
+[10] Sold by watchoutlet.
+[11] Fast delivery, full service customer support.
+
+=== PRODUCT 5 (Watches): Fossil Everett Black Dial 27mm ES5495 Yellow Gold/Silver
+MISSING: country of origin | Product Marketing | Movement | Watch Case | Dial Finish | Strap Color | Strap Material | Dial Function
+SOURCES:
+[1] amazon.in | Watch Fossil Everett Two Tone Watch ES5495 on Amazon Live
+
+Answer EVERY field as {"value": "...", "line": n} - n = the line number in THAT product's SOURCES; a value without its line is thrown away.
+JSON: {"products":[{"product":1,"answers":[{"field":"Dial Color","value":"Blue","line":4},{"field":"Model Year","value":"","line":0}]},{"product":2,"answers":[...]}]}
+===== ANSWER
+{
+ "products": [
+  {
+   "product": 1,
+   "answers": [
+    {
+     "field": "country of origin",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Gender",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Dial Finish",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Case Finish",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Top Ring Material",
+     "value": "Stainless steel",
+     "line": 17
+    },
+    {
+     "field": "Top Ring Color",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Strap Size Value",
+     "value": "140 mm - 190 mm",
+     "line": 26
+    },
+    {
+     "field": "Strap Finish",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Model Year",
+     "value": "2026",
+     "line": 4
+    },
+    {
+     "field": "Shock Resistance",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Water Resistant",
+     "value": "Yes",
+     "line": 2
+    },
+    {
+     "field": "Water Resistance Value",
+     "value": "5 Bar",
+     "line": 2
+    },
+    {
+     "field": "Water Proof",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Date Display",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Other Complications",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Dial Function",
+     "value": "Analog",
+     "line": 5
+    },
+    {
+     "field": "Time Zone",
+     "value": "",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "product": 2,
+   "answers": [
+    {
+     "field": "Dial Finish",
+     "value": "Sunray",
+     "line": 23
+    },
+    {
+     "field": "Case Color",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Case Thickness Value",
+     "value": "7 Millimetres",
+     "line": 18
+    },
+    {
+     "field": "Case Finish",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Top Ring Material",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Top Ring Color",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Lug Width Value",
+     "value": "10 Millimetres",
+     "line": 17
+    },
+    {
+     "field": "Buckle Type",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Strap Size Value",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Clasp Type",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Model Year",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Shock Resistance",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Water Resistant",
+     "value": "Yes",
+     "line": 6
+    },
+    {
+     "field": "Water Proof",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Date Display",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Dial Function",
+     "value": "Analog",
+     "line": 2
+    },
+    {
+     "field": "Time Zone",
+     "value": "",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "product": 3,
+   "answers": [
+    {
+     "field": "country of origin",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Gender",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Dial Finish",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Case Finish",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Top Ring Material",
+     "value": "Stainless steel",
+     "line": 17
+    },
+    {
+     "field": "Top Ring Color",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Strap Size Value",
+     "value": "140 mm - 190 mm",
+     "line": 26
+    },
+    {
+     "field": "Strap Finish",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Model Year",
+     "value": "2026",
+     "line": 4
+    },
+    {
+     "field": "Shock Resistance",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Water Resistant",
+     "value": "Yes",
+     "line": 2
+    },
+    {
+     "field": "Water Resistance Value",
+     "value": "5 Bar",
+     "line": 2
+    },
+    {
+     "field": "Water Proof",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Date Display",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Other Complications",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Dial Function",
+     "value": "Analog",
+     "line": 5
+    },
+    {
+     "field": "Time Zone",
+     "value": "",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "product": 4,
+   "answers": [
+    {
+     "field": "country of origin",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Movement",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Watch Case",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Dial Finish",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Strap Color",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Case Color",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Case Thickness Value",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Case Finish",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Top Ring Color",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Strap Size Value",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Water Resistant",
+     "value": "Yes",
+     "line": 9
+    },
+    {
+     "field": "Water Resistance Value",
+     "value": "5 ATM - 50 meters - 165 feet",
+     "line": 9
+    },
+    {
+     "field": "Water Proof",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Other Complications",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Dial Function",
+     "value": "Analog",
+     "line": 2
+    },
+    {
+     "field": "Time Zone",
+     "value": "",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "product": 5,
+   "answers": [
+    {
+     "field": "country of origin",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Product Marketing",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Movement",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Watch Case",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Dial Finish",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Strap Color",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Strap Material",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Dial Function",
+     "value": "",
+     "line": 0
+    }
+   ]
+  }
+ ]
+}

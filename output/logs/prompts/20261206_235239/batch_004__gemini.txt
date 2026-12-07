@@ -1,0 +1,966 @@
+===== BATCH 4 | 2026-12-07 00:24:09 | 8037 in + 1401 out tokens
+===== PRODUCTS
+  1. 4064092409741 Skagen Hagen Micro Green Mother-Of-Pearl Dial 16mm SKW3186 Yellow Gold
+  2. 4064092409734 Skagen Mellem Micro Green Mother-Of-Pearl Dial 20mm SKW3187 Silver/Yellow Gold
+  3. 4064092409918 Skagen Freja Lille Green Dial 26mm SKW3188 Silver
+  4. 4064092409901 Skagen Anita Oval White Mother-Of-Pearl Dial 20mm SKW3184 Silver/Rose Gold
+  5. 7612356235338 Longines Conquest Green Dial 41mm L38604096 Silver
+  6. 7612356235345 Longines Conquest White Dial 41mm L38604126 Silver
+  7. 7612356235291 Longines Conquest White Dial 30mm L33504186 Silver
+  8. 7612356235284 Longines Conquest White Dial 30mm L33504126 Silver
+  9. 7612356235734 Longines Master Blue Dial 41mm L29504996 Silver
+  10. 7612356235109 Longines Conquest Lavender Dial 34mm L34604026 Silver
+===== SYSTEM   You extract catalogue data for SEVERAL products at once and answer in JSON only.
+Each PRODUCT block has its own numbered SOURCES ([1], [2] ...): answer a product ONLY from its own block.
+A value must be stated in one of that product's lines; "line" is the number in that block. Not stated -> value "".
+Never use outside knowledge, never copy a value from another product.
+===== SETTINGS fields_per_call=0 | source_chars=9000 | facts_per_page=40 | only_field_lines=False | examples=0 | max_answer_tokens=16000 | temperature=0 | reasoning=None | num_ctx=None
+===== PROMPT
+Fill the MISSING fields of every PRODUCT from that product's own SOURCES only; no outside knowledge. A field no line states is left out.
+l = the number [n] of the line in THAT product's SOURCES. 'one of' -> that exact value. Numbers with their unit as written (42 mm, 100 ml).
+
+FIELDS (Watches):
+- country of origin (only if a source states where it is made ('Made in ...', 'Swiss Made'))
+- Gender one of: Children|Men's|Unisex|Women's (who it is for, as stated (men / women / unisex / children))
+- Movement
+- Watch Case one of: Asymmetrical|Carage|Oval|Rectangle|Round|Square|Tank|Tonneau (the case outline (Round, Rectangle, Square, Tonneau ...), only if a source names it)
+- Case Color (colour of the case as stated (not of another part))
+- Case Material one of: Ceramic|Diamond-like Carbon (DLC)|Gold|Gold Plate|PVD|Platinum|Stainless Steel|Steel|Tantalum|Titanium|Tungsten Carbide (material of the case as stated)
+- Case Thickness Value
+- Case Finish
+- Top Ring Material (material of the top ring as stated)
+- Top Ring Color (colour of the top ring as stated (not of another part))
+- Dial Color (colour of the dial as stated (not of another part))
+- Dial Finish (dial texture/treatment (Sunray, Brushed, Mother-Of-Pearl, Textured) only if a source names it; hour markers and hands are not a finish)
+- Lug Width Value
+- Buckle Type one of: Ardillon Buckle|Deployment Buckle|Tang Buckle
+- Strap Color (colour of the strap as stated (not of another part))
+- Strap Size Value
+- Strap Finish
+- Strap Type one of: Aviator|Bund|Contrast Stitching|Double Ridge|Engineer|Jubilee|Link|Milanese|NASA|NATO|Oyster|Perlon|President|Rally|Shark Mesh|Tropic|Tropic/Rubber|Waffle|Zulu
+- Clasp Type one of: Deployment Clasp|Deployment Clasp with Safety|Hidden (Butterfly) Clasp|Jewelry Clasp|Push Button Deployment Clasp
+- Model Year
+- Shock Resistance (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Water Resistant (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Water Resistance Value
+- Water Proof (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Date Display one of: Annual Calendar|Big Date|Date Window|Day-Date|Equation of Time|None|Perpetual Calendar|Pointer Date|Subsidiary Dial|Triple Calendar
+- Other Complications one of: Alarm (Reveil)|Jump Hour|Minute Repeater|Moonphase|None|Power Reverse Indicator|The Tourbillon
+- Dial Function one of: Analog|Chronograph|Digital
+- Time Zone one of: Dual Movement|Dual Time|GMT|World Time Zone
+
+=== PRODUCT 1 (Watches): Skagen Hagen Micro Green Mother-Of-Pearl Dial 16mm SKW3186 Yellow Gold
+MISSING: country of origin | Watch Case | Dial Finish | Case Finish | Top Ring Material | Top Ring Color | Strap Size Value | Strap Finish | Clasp Type | Model Year | Shock Resistance | Water Resistant | Water Resistance Value | Water Proof | Date Display | Other Complications | Dial Function | Time Zone
+SOURCES:
+[1] hollandwatchgroup.com | Skagen SKW3186 Hagen Micro Watch • EAN: 4064092409741 • hollandwatchgroup.com
+[2] Water Resistance: 3 Bar (Wash hands)
+[3] Time: hours - Analogue hand
+[4] Year: 2026 Fall / Winter
+[5] Display Type: Analog
+[6] Swiss Made: No
+[7] Dial color: Green
+[8] Hand colors (h-m-s): Gold, Gold
+[9] Case code: SKW3186
+[10] Case Thickness: 7 mm
+[11] Case material: Stainless steel
+[12] Case Shape: Rectangular
+[13] Case color: Gold
+[14] Back case material: Stainless steel
+[15] Back Case: Snap on
+[16] Material crystal: Mineral
+[17] Band material: Stainless steel
+[18] Strap Type: Mesh bracelet (Milanese)
+[19] Strap width: 8 mm
+[20] Band width at clasp: 8 mm
+[21] Band color: Gold
+[22] Clasp Type: Milanese clasp
+[23] Clasp color: Gold
+[24] Mount type: Pushpins
+[25] Straight strap mount: Yes
+[26] Suitable for wrist size: 140 mm - 185 mm
+[27] Country: IN
+[28] Watch case size: Width=15.5mm, Height=24mm (lug to lug=30mm)
+[29] ✔ Always quality checked before shipping ✔ Fast world wide delivery ✔ 1 year free extended warranty
+[30] mastersintime.com | Skagen SKW3186 Hagen Micro Watch • EAN: 4064092409741 • Mastersintime.com
+[31] Country: US
+[32] tictacarea.com | Skagen Hagen Micro Watch SKW3186
+[33] Case Made of: Stainless Steel
+[34] Case Size (Diameter): 30 mm
+[35] Case Shape: Rect/North-South
+[36] Strap made of: Stainless Steel
+[37] Strap Color: Gold
+[38] Made for: Women
+[39] Skagen Hagen Micro, quiet elegance with a golden glow Designed for women who like their style refined, modern, and effortlessly polished.
+[40] The Skagen Hagen Micro SKW3186 brings a slender profile and a warm gold-tone finish that feels made for crisp white shirts, tailored coats, and evening plans that begin at sunset.
+[41] ippojapanwatch.com | SKAGEN SKW3186 Hagen Micro Gold Elegant Design Minimalist | IPPO Japan
+ – IPPO JAPAN WATCH
+[42] Dial: Analog
+[43] Other Features: Teal color on the mother of pearl dial Gold accents
+[44] Product Type: SKAGEN
+[45] Product HighlightsThis watch features a trendy teal color that beautifully contrasts with the gold accents.
+[46] The mother of pearl dial evokes the brilliance of the rich sea surrounding Skagen.
+[47] myer.com.au | Skagen Skagen SKW3186 Hagen Micro Analogue Watch | MYER
+[48] color: Gold
+[49] Colour: Gold
+[50] Meet the Skagen Hagen Micro Analogue Watch, a petite timepiece that's big on style.
+[51] With its radiant gold tone and sleek design, this watch brings a touch of Danish minimalism and sophistication to your wrist.
+[52] The eye-catching green dial adds a unique pop of colour, making it a perfect statement piece or an elegant everyday accessory.
+
+=== PRODUCT 2 (Watches): Skagen Mellem Micro Green Mother-Of-Pearl Dial 20mm SKW3187 Silver/Yellow Gold
+MISSING: country of origin | Dial Finish | Case Thickness Value | Case Finish | Top Ring Material | Top Ring Color | Lug Width Value | Strap Size Value | Strap Finish | Strap Type | Clasp Type | Shock Resistance | Water Resistant | Water Resistance Value | Water Proof | Date Display | Other Complications | Dial Function | Time Zone
+SOURCES:
+[1] firstclasswatches.co.uk | Skagen Mellem Micro Quartz (22mm) Teal Mother-of-Pearl Dial / Two-Tone Stainless Steel SKW3187 -
+[2] Features: Glowing Hands
+[3] Strap Material: Stainless Steel
+[4] Case Material: Stainless Steel
+[5] Case Shape: Rectangle
+[6] Display Type: Analog
+[7] Dial Colour: Mother of Pearl, Green
+[8] Strap Colour: Gold, Silver
+[9] Case Width: 22 mm
+[10] Clasp Type: Folding Clasp
+[11] Crown Type: Standard
+[12] Strap Width: 8 mm
+[13] Water Resistance: Splash Resistant
+[14] Skagen SKW3187 - .
+[15] Skagen, founded by Henrik and Charlotte Jorst in 1989, is renowned for its Danish-inspired design philosophy that emphasizes simplicity, functionality, and elegance.
+[16] tictacarea.com | Skagen Mellem Micro Watch SKW3187
+[17] Case Made of: Stainless Steel
+[18] Case Size (Diameter): 20 mm
+[19] Case Color: Silver
+[20] Case Shape: Other
+[21] Strap made of: Stainless Steel
+[22] Strap Color: Two-tone
+[23] Made for: Women
+[24] Skagen SKW3187, a small detail with a luminous presence Some watches do more than tell the time.
+[25] They set the tone.
+[26] The Skagen SKW3187 belongs to those rare pieces that feel both effortless and refined, with a compact silhouette inspired by clean Danish design and a dial that catches the eye in a quiet, elegant way.
+[27] myer.com.au | Skagen Skagen SKW3187 Mellem Micro Analogue Watch | MYER
+[28] color: Silver
+[29] Colour: Silver
+[30] Add a touch of refined elegance to your everyday with the Skagen Mellem Micro Two Tone Watch.
+[31] This stunning timepiece effortlessly blends classic sophistication with a modern edge, making it the perfect accessory for any occasion.
+
+=== PRODUCT 3 (Watches): Skagen Freja Lille Green Dial 26mm SKW3188 Silver
+MISSING: country of origin | Movement | Watch Case | Dial Finish | Strap Color | Case Color | Case Material | Case Thickness Value | Case Finish | Top Ring Material | Strap Size Value | Strap Finish | Strap Type | Model Year | Time Zone
+SOURCES:
+[1] classicwatches.bg | Women's watch Skagen SKW3188
+[2] Type :: Women's watch
+[3] Case size :: up to 32 mm
+[4] Strap material :: Stainless steel
+[5] Watches, jewellery and accessories online from boutique CLASSIC.
+[6] 0% interest instalments, 2-year international warranty.
+[7] Men's and women's watches.
+[8] Official representative of world-famous brands.
+[9] Only original products.
+[10] mytime.mk | Skagen Freja Lille SKW3188 women's watch | MY:TIME
+[11] Material of watch: Steel
+[12] Material of strap: Steel
+[13] Manufacturer code: FREJA LILLE
+[14] Skagen Freja Lille SKW3188 women's watch features a steel case and a steel strap.
+[15] A genuine product and a perfect gift.
+
+=== PRODUCT 4 (Watches): Skagen Anita Oval White Mother-Of-Pearl Dial 20mm SKW3184 Silver/Rose Gold
+MISSING: country of origin | Gender | Dial Finish | Case Finish | Top Ring Material | Top Ring Color | Strap Size Value | Strap Finish | Model Year | Shock Resistance | Water Resistant | Water Resistance Value | Water Proof | Date Display | Other Complications | Dial Function | Time Zone
+SOURCES:
+[1] hollandwatchgroup.com | Skagen SKW3184 Anita Oval Watch • EAN: 4064092409901 • hollandwatchgroup.com
+[2] Water Resistance: 3 Bar (Wash hands)
+[3] Time: hours - Analogue hand
+[4] Year: 2026 Fall / Winter
+[5] Display Type: Analog
+[6] Swiss Made: No
+[7] Dial color: Mother of pearl
+[8] Hand colors (h-m-s): Rose gold, Rose gold
+[9] Case code: SKW3184
+[10] Case Thickness: 7 mm
+[11] Case material: Stainless steel
+[12] Case Shape: Oval
+[13] Case color: Silver
+[14] Back case material: Stainless steel
+[15] Back Case: Snap on
+[16] Material crystal: Mineral
+[17] Band material: Stainless steel
+[18] Strap Type: Link bracelet
+[19] Strap width: 8 mm
+[20] Band color: Bicolor rose
+[21] Clasp Type: Deployment clasp with push buttons
+[22] Clasp color: Silver
+[23] Mount type: Pushpins
+[24] Straight strap mount: Yes
+[25] Suitable for wrist size: 140 mm - 180 mm
+[26] Country: IN
+[27] This Skagen watch has a case made of stainless steel with a diameter of 20 mm and is fitted with a stainless steel band.
+[28] Inside the case lies a Seiko Instruments Inc.
+[29] movement and the watch features a Mineral crystal.
+[30] The watch is 3 ATM.
+[31] This means the watch is splash waterproof.
+[32] The watch comes with 2 Year Warranty.
+[33] mastersintime.com | Skagen SKW3184 Anita Oval Watch • EAN: 4064092409901 • Mastersintime.com
+[34] Country: US
+
+=== PRODUCT 5 (Watches): Longines Conquest Green Dial 41mm L38604096 Silver
+MISSING: Dial Finish | Case Color | Case Finish | Top Ring Material | Top Ring Color | Buckle Type | Strap Size Value | Strap Finish | Strap Type | Clasp Type | Model Year | Shock Resistance | Water Resistant | Water Proof | Date Display | Other Complications | Dial Function | Time Zone
+SOURCES:
+[1] ethoswatches.com | Longines Conquest Quartz Watch | L3.860.4.09.6
+[2] material: Steel
+[3] model: L3.860.4.09.6
+[4] Case Size: 41 mm
+[5] Case Thickness: 9.5 mm
+[6] Case Shape: Round
+[7] Case Material: Steel
+[8] Glass Material: Sapphire Crystal
+[9] Strap Material: Steel
+[10] Strap Colour: Silver
+[11] Clasp Type: Triple Folding Clasp With Push Buttons
+[12] Buckle/Clasp Material: Steel
+[13] Water Resistance (M): 100
+[14] Review Anatomy Of A Skeleton Dial: Presenting The Rado Anatom Skeleton Timepieces
+[15] Anatomy Of A Skeleton Dial: Presenting The Rado Anatom Skeleton Timepieces
+[16] Longines Conquest - Buy Switzerland made watch in Round shape with Date feature online/in-store at great price in India.
+[17] | L3.860.4.09.6
+[18] kamalwatch.com | Longines Conquest Quartz Watch | L3.860.4.09.6
+[19] FEATURES: Anti-reflective coating on both sides of the crystal
+[20] FUNCTIONS: Hours, Minutes, Seconds, Date
+[21] DISPLAY: Analogue
+[22] CASE MATERIAL: Stainless Steel
+[23] DIAL COLOUR: Green
+[24] DIAL MATERIAL: Sunray
+[25] WATER RESISTANCE: 100 m
+[26] STRAP MATERIAL: Stainless Steel
+[27] CLASP TYPE: Folding Clasp
+[28] The Longines Conquest L3.860.4.09.6 pairs a 41 mm stainless steel case with a sunray green dial, worn on a stainless steel bracelet.
+[29] Details include applied indexes and silvered polished hands.
+[30] It runs on the quartz calibre L157.3.
+[31] Kamal Watch Co.
+[32] is an authorised retailer of Longines watches.
+[33] rivolishop.com | Longines Conquest  | RivoliShop.com
+[34] Without sacrificing elegance, the Conquest line perpetuates the spirit of conquest of all those who have dared to go further than others in their quest for new horizons.
+[35] The same spirit has been behind the models in the Conquest collection since 1954.
+
+=== PRODUCT 6 (Watches): Longines Conquest White Dial 41mm L38604126 Silver
+MISSING: Dial Finish | Case Color | Case Finish | Top Ring Material | Top Ring Color | Buckle Type | Strap Size Value | Strap Finish | Strap Type | Clasp Type | Model Year | Shock Resistance | Water Resistant | Water Proof | Date Display | Other Complications | Dial Function | Time Zone
+SOURCES:
+[1] ethoswatches.com | Longines Conquest Quartz Watch | L3.860.4.12.6
+[2] material: Steel
+[3] model: L3.860.4.12.6
+[4] Case Size: 41 mm
+[5] Case Thickness: 9.5 mm
+[6] Case Shape: Round
+[7] Case Material: Steel
+[8] Glass Material: Sapphire Crystal
+[9] Strap Material: Steel
+[10] Strap Colour: Silver
+[11] Clasp Type: Triple Folding Clasp With Push Buttons
+[12] Buckle/Clasp Material: Steel
+[13] Water Resistance (M): 100
+[14] Review Anatomy Of A Skeleton Dial: Presenting The Rado Anatom Skeleton Timepieces
+[15] Anatomy Of A Skeleton Dial: Presenting The Rado Anatom Skeleton Timepieces
+[16] Longines Conquest - Buy Switzerland made watch in Round shape with Date feature online/in-store at great price in India.
+[17] | L3.860.4.12.6
+[18] firstclasswatches.co.uk | LONGINES Conquest Quartz (41mm) White Sandblasted Dial / Stainless Steel Bracelet L38604126 - First
+[19] Features: Date Display, Sapphire Glass
+[20] Strap Material: Stainless Steel
+[21] Case Material: Stainless Steel
+[22] Case Shape: Circle
+[23] Display Type: Analog
+[24] Dial Colour: White
+[25] Case Width: 41 mm
+[26] Case Depth: 9.5 mm
+[27] Clasp Type: Folding Clasp
+[28] Strap Width: 21 mm
+[29] Water Resistance: 100 metres
+[30] LONGINES L38604126 - .
+[31] Longines, established in 1832 in Saint-Imier, Switzerland, is renowned for its dedication to tradition, elegance, and performance.
+[32] With a legacy of innovation, including pioneering features like the GMT function and flyback chronograph, Longines has maintained its reputation for horological excellence.
+[33] luxurytime.in | Longines Conquest White Sandblasted Dial 41mm Watch L38604126
+
+        – Luxury Time
+[34] Movement Type: Quartz
+[35] Function: Hours, minutes, seconds and date
+[36] Case Thickness: 9 mm
+[37] Case Dimension: 41 mm
+[38] Case Materials: Stainless Steel
+[39] Case Glass Material: Scratch resistant sapphire crystal, with several layers of anti reflective coating on both sides
+[40] Case Water Resistance: 10 Atm
+[41] Strap Color: Silver
+[42] Buckle Type: With triple safety folding clasp and push-piece opening mechanism
+[43] Luxury Time is India's authorised destination for fine horology — a place where heritage maisons, master servicing and unhurried counsel have met since 2009.
+[44] rivolishop.com | Longines Conquest  | RivoliShop.com
+[45] Without sacrificing elegance, the Conquest line perpetuates the spirit of conquest of all those who have dared to go further than others in their quest for new horizons.
+[46] The same spirit has been behind the models in the Conquest collection since 1954.
+[47] justintime.in | Longines Conquest Men White Stainless Steel Watch L38604126
+ – Just In Time Trading Private Limited
+[48] Quartz watch, Ø 41.00 mm, Stainless steel, L3.860.4.12.6 Date.
+[49] Water-resistant to 10 bar, scratch-resistant sapphire crystal, with several layers of anti-reflective coating on both sides.White sandblasted dial.Stainless steel bracelet, with triple safety folding clasp and push-piece opening mechanism.
+[50] theembassystore.ad | Longines Conquest 41 mm Quartz Watch with White Sandblasted Dial and Steel Bracelet
+[51] The Longines Conquest combines contemporary elegance, durability and Swiss precision in a versatile timepiece designed for everyday performance.
+[52] This iconic collection reflects Longines’ commitment to refined design and reliable watchmaking.Its 41 mm stainless steel round case offers a balanced and
+
+=== PRODUCT 7 (Watches): Longines Conquest White Dial 30mm L33504186 Silver
+MISSING: Movement | Dial Finish | Case Color | Case Finish | Top Ring Material | Top Ring Color | Buckle Type | Strap Size Value | Strap Finish | Strap Type | Clasp Type | Model Year | Shock Resistance | Water Resistant | Water Resistance Value | Water Proof | Date Display | Other Complications | Dial Function | Time Zone
+SOURCES:
+[1] ethoswatches.com | Longines Conquest Quartz Watch | L3.350.4.18.6
+[2] material: Steel
+[3] model: L3.350.4.18.6
+[4] Case Size: 30 mm
+[5] Case Thickness: 8.3 mm
+[6] Case Shape: Round
+[7] Case Material: Steel
+[8] Glass Material: Sapphire Crystal
+[9] Strap Material: Steel
+[10] Strap Colour: Silver
+[11] Clasp Type: Triple Folding Clasp With Push Buttons
+[12] Buckle/Clasp Material: Steel
+[13] Water Resistance (M): 100
+[14] Review Anatomy Of A Skeleton Dial: Presenting The Rado Anatom Skeleton Timepieces
+[15] Anatomy Of A Skeleton Dial: Presenting The Rado Anatom Skeleton Timepieces
+[16] Longines Conquest - Buy Switzerland made watch in Round shape with Date feature online/in-store at great price in India.
+[17] | L3.350.4.18.6
+[18] justintime.in | Longines Conquest Women White Watch L33504186
+ – Just In Time Trading Private Limited
+[19] Quartz watch, Ø 30.00 mm, stainless steel, L3.350.4.18.6.Date.Water-resistant to 10 bar, scratch-resistant sapphire crystal, with several layers of anti-reflective coating on both sides.White sandblasted dial.Stainless steel bracelet, with triple safety folding clasp and push-piece opening mechanism.
+[20] exclusivelinesindia.com | Longines Conquest L33504186
+[21] The Longines Conquest features a 30 mm stainless steel case and a white sandblasted dial with applied indexes and pink hands.
+[22] Completed with a stainless steel bracelet featuring a triple safety folding clasp, it is powered by a quartz movement with date display and offers 10 bar water resistance.
+
+=== PRODUCT 8 (Watches): Longines Conquest White Dial 30mm L33504126 Silver
+MISSING: Dial Finish | Case Color | Case Finish | Top Ring Material | Top Ring Color | Buckle Type | Strap Size Value | Strap Finish | Strap Type | Clasp Type | Model Year | Shock Resistance | Water Resistant | Water Proof | Date Display | Other Complications | Dial Function | Time Zone
+SOURCES:
+[1] ethoswatches.com | Longines Conquest Quartz Watch | L3.350.4.12.6
+[2] material: Steel
+[3] model: L3.350.4.12.6
+[4] Case Size: 30 mm
+[5] Case Thickness: 8.30 mm
+[6] Case Shape: Round
+[7] Case Material: Steel
+[8] Glass Material: Sapphire Crystal
+[9] Strap Material: Steel
+[10] Strap Colour: Silver
+[11] Clasp Type: Triple Folding Clasp
+[12] Buckle/Clasp Material: Steel
+[13] Water Resistance (M): 100
+[14] Review Anatomy Of A Skeleton Dial: Presenting The Rado Anatom Skeleton Timepieces
+[15] Anatomy Of A Skeleton Dial: Presenting The Rado Anatom Skeleton Timepieces
+[16] Longines Conquest - Buy Switzerland made watch in Round shape with Date feature online/in-store at great price in India.
+[17] | L3.350.4.12.6
+[18] francisandgaye.co.uk | Longines Ladies Conquest 30mm Steel Quartz Watch L33504126
+ | Francis & Gaye
+[19] Special Features:: Date Display
+[20] Case Diameter:: 30 mm
+[21] Case Thickness:: 8.3mm
+[22] Dial Colour:: Silver with Gold Markers
+[23] Case Material:: Stainless Steel
+[24] Glass Type:: Scratch-resistant Sapphire Crystal with Several Layers of Anti-reflective Coating on Both Sides
+[25] Bracelet Material:: Stainless Steel
+[26] Bracelet Colour:: Silver
+[27] Water Resistance:: 100m (10ATM)
+[28] The Longines Conquest L3.350.4.12.6 is a refined Swiss-made quartz watch designed to combine everyday practicality with timeless elegance.
+[29] Featuring a 30mm stainless steel case, a striking white sandblasted dial, and a convenient date display, this versatile timepiece offers a clean, contemporary aesthetic that transitions effortlessly from casual
+[30] kamalwatch.com | Longines Conquest Quartz Watch | L3.350.4.12.6
+[31] FEATURES: Anti-reflective coating on both sides of the crystal
+[32] FUNCTIONS: Hours, Minutes, Seconds, Date
+[33] DISPLAY: Analogue
+[34] CASE THICKNESS: 8.3 mm
+[35] CASE MATERIAL: Stainless Steel
+[36] DIAL COLOUR: White
+[37] DIAL MATERIAL: Sandblasted
+[38] WATER RESISTANCE: 100 m
+[39] STRAP MATERIAL: Stainless Steel
+[40] CLASP TYPE: Folding Clasp
+[41] The Longines Conquest L3.350.4.12.6 pairs a 30 mm stainless steel case with a white sandblasted dial, worn on a stainless steel bracelet.
+[42] Details include applied indexes and gilt hands.
+[43] It runs on the quartz calibre L152.3.
+[44] Kamal Watch Co.
+[45] is an authorised retailer of Longines watches.
+[46] rivolishop.com | Longines Conquest  | RivoliShop.com
+[47] Without sacrificing elegance, the Conquest line perpetuates the spirit of conquest of all those who have dared to go further than others in their quest for new horizons.
+[48] The same spirit has been behind the models in the Conquest collection since 1954.
+
+=== PRODUCT 9 (Watches): Longines Master Blue Dial 41mm L29504996 Silver
+MISSING: Dial Finish | Case Color | Case Finish | Top Ring Material | Top Ring Color | Buckle Type | Strap Size Value | Strap Finish | Strap Type | Clasp Type | Model Year | Shock Resistance | Water Resistant | Water Proof | Date Display | Other Complications | Dial Function | Time Zone
+SOURCES:
+[1] ethoswatches.com | Longines Master Automatic Watch | L2.950.4.99.6
+[2] material: Steel
+[3] model: L2.950.4.99.6
+[4] Features: Date
+[5] Case Size: 41 mm
+[6] Case Thickness: 9.50 mm
+[7] Case Shape: Round
+[8] Case Material: Steel
+[9] Case Back: See-through Case Back
+[10] Glass Material: Sapphire Crystal
+[11] Strap Material: Steel
+[12] Strap Colour: Silver
+[13] Clasp Type: Triple Folding Clasp With Push Buttons
+[14] Buckle/Clasp Material: Steel
+[15] Water Resistance (M): 30
+[16] Display: Analog
+[17] Review Anatomy Of A Skeleton Dial: Presenting The Rado Anatom Skeleton Timepieces
+[18] Anatomy Of A Skeleton Dial: Presenting The Rado Anatom Skeleton Timepieces
+[19] Longines The Longines Master Collection - Buy Switzerland made watch in Round shape with Date feature online/in-store at great price in India.
+[20] | L2.950.4.99.6
+[21] kamalwatch.com | Longines Master Collection Automatic Watch | L2.950.4.99.6
+[22] FEATURES: Sapphire display case back Anti-reflective coating on both sides of the crystal
+[23] FUNCTIONS: Hours, Minutes, Seconds, Date
+[24] DISPLAY: Analogue
+[25] CASE THICKNESS: 9.5 mm
+[26] CASE MATERIAL: Stainless Steel
+[27] CASE BACK: Sapphire Display
+[28] DIAL COLOUR: Blue
+[29] DIAL MATERIAL: Barleycorn Pattern
+[30] WATER RESISTANCE: 30 m
+[31] STRAP MATERIAL: Stainless Steel
+[32] CLASP TYPE: Folding Clasp
+[33] The Longines Master Collection L2.950.4.99.6 pairs a 41 mm stainless steel case with a light blue barleycorn dial, worn on a stainless steel bracelet.
+[34] Details include applied Arabic numerals and silvered polished hands.
+[35] It runs on the self-winding calibre L888.5 with a power reserve of up to 72 hours.
+[36] Kamal Watch Co.
+[37] everywatch.com | Longines Master Collection Stainless steel Blue United States | Dealer | EveryWatch
+[38] Year of Production: -
+[39] Case Size: 41mm
+[40] Dial Color: Blue
+[41] Bracelet Material: Stainless steel
+[42] This Longines Master Collection is currently available for sale at eBay in United States priced 2500.3999 USD.
+[43] There are currently 10000 Longines Master Collection available for sale by 536 dealers worldwide such as Chrono24 and eBay with the price ranging from 292.7 to 144356.69 USD.
+
+=== PRODUCT 10 (Watches): Longines Conquest Lavender Dial 34mm L34604026 Silver
+MISSING: Movement | Dial Color | Dial Finish | Case Color | Case Finish | Top Ring Material | Top Ring Color | Buckle Type | Strap Size Value | Strap Finish | Strap Type | Clasp Type | Model Year | Shock Resistance | Water Resistant | Water Resistance Value | Water Proof | Date Display | Other Complications | Dial Function | Time Zone
+SOURCES:
+[1] ethoswatches.com | Longines Conquest Quartz Watch | L3.460.4.02.6
+[2] material: Steel
+[3] model: L3.460.4.02.6
+[4] Case Size: 34 mm
+[5] Case Thickness: 8.80 mm
+[6] Case Shape: Round
+[7] Case Material: Steel
+[8] Glass Material: Sapphire Crystal
+[9] Strap Material: Steel
+[10] Strap Colour: Silver
+[11] Clasp Type: Triple Folding Clasp
+[12] Buckle/Clasp Material: Steel
+[13] Water Resistance (M): 100
+[14] Review Anatomy Of A Skeleton Dial: Presenting The Rado Anatom Skeleton Timepieces
+[15] Anatomy Of A Skeleton Dial: Presenting The Rado Anatom Skeleton Timepieces
+[16] Longines Conquest - Buy Switzerland made watch in Round shape with Date feature online/in-store at great price in India.
+[17] | L3.460.4.02.6
+[18] rivolishop.com | Longines Conquest  | RivoliShop.com
+[19] Without sacrificing elegance, the Conquest line perpetuates the spirit of conquest of all those who have dared to go further than others in their quest for new horizons.
+[20] The same spirit has been behind the models in the Conquest collection since 1954.
+[21] justintime.in | Longines Conquest Women Lavender Watch L34604026
+ – Just In Time Trading Private Limited
+[22] Quartz watch, Ø 34.00 mm, stainless steel, L3.460.4.02.6.
+[23] Date.
+[24] Water-resistant to 10 bar, scratch-resistant sapphire crystal, with several layers of anti-reflective coating on both sides.
+[25] Lavender mauve sandblasted dial.
+[26] Stainless steel bracelet, with triple safety folding clasp and push-piece opening mechanism.
+[27] exclusivelinesindia.com | Longines Conquest L34604026
+[28] The Longines Conquest features a 34 mm stainless steel case and a distinctive lavender mauve sandblasted dial with applied indexes and silvered polished hands.
+[29] Finished with a stainless steel bracelet featuring a triple safety folding clasp, it is powered by a quartz movement with date display and offers 10 bar water resistance.
+
+Answer ONLY the fields a line of THAT product states: f = field, v = value, l = its line number in THAT product's SOURCES (a value without its line is thrown away), n = product number.
+JSON: {"p":[{"n":1,"a":[{"f":"Dial Color","v":"Blue","l":4},{"f":"Gender","v":"Women's","l":2}]},{"n":2,"a":[...]}]}
+===== ANSWER
+{
+ "p": [
+  {
+   "n": 1,
+   "a": [
+    {
+     "f": "Gender",
+     "v": "Women's",
+     "l": 38
+    },
+    {
+     "f": "Watch Case",
+     "v": "Rectangle",
+     "l": 12
+    },
+    {
+     "f": "Case Color",
+     "v": "Gold",
+     "l": 13
+    },
+    {
+     "f": "Case Material",
+     "v": "Stainless Steel",
+     "l": 11
+    },
+    {
+     "f": "Case Thickness Value",
+     "v": "7 mm",
+     "l": 10
+    },
+    {
+     "f": "Dial Color",
+     "v": "Green",
+     "l": 7
+    },
+    {
+     "f": "Lug Width Value",
+     "v": "8 mm",
+     "l": 19
+    },
+    {
+     "f": "Strap Color",
+     "v": "Gold",
+     "l": 21
+    },
+    {
+     "f": "Strap Type",
+     "v": "Milanese",
+     "l": 18
+    },
+    {
+     "f": "Water Resistant",
+     "v": "Yes",
+     "l": 2
+    },
+    {
+     "f": "Water Resistance Value",
+     "v": "3 Bar",
+     "l": 2
+    },
+    {
+     "f": "Water Proof",
+     "v": "Yes",
+     "l": 31
+    },
+    {
+     "f": "Dial Function",
+     "v": "Analog",
+     "l": 5
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "a": [
+    {
+     "f": "Gender",
+     "v": "Women's",
+     "l": 23
+    },
+    {
+     "f": "Watch Case",
+     "v": "Rectangle",
+     "l": 5
+    },
+    {
+     "f": "Case Material",
+     "v": "Stainless Steel",
+     "l": 4
+    },
+    {
+     "f": "Dial Color",
+     "v": "Green",
+     "l": 7
+    },
+    {
+     "f": "Strap Color",
+     "v": "Two-tone",
+     "l": 22
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "a": [
+    {
+     "f": "Gender",
+     "v": "Women's",
+     "l": 2
+    },
+    {
+     "f": "Strap Material",
+     "v": "Stainless steel",
+     "l": 4
+    },
+    {
+     "f": "Case Material",
+     "v": "Steel",
+     "l": 11
+    },
+    {
+     "f": "Strap Material",
+     "v": "Steel",
+     "l": 12
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "a": [
+    {
+     "f": "Watch Case",
+     "v": "Oval",
+     "l": 12
+    },
+    {
+     "f": "Case Color",
+     "v": "Silver",
+     "l": 13
+    },
+    {
+     "f": "Case Material",
+     "v": "Stainless steel",
+     "l": 11
+    },
+    {
+     "f": "Case Thickness Value",
+     "v": "7 mm",
+     "l": 10
+    },
+    {
+     "f": "Dial Color",
+     "v": "Mother of pearl",
+     "l": 7
+    },
+    {
+     "f": "Lug Width Value",
+     "v": "8 mm",
+     "l": 19
+    },
+    {
+     "f": "Strap Color",
+     "v": "Bicolor rose",
+     "l": 20
+    },
+    {
+     "f": "Clasp Type",
+     "v": "Push Button Deployment Clasp",
+     "l": 21
+    },
+    {
+     "f": "Water Resistant",
+     "v": "Yes",
+     "l": 2
+    },
+    {
+     "f": "Water Resistance Value",
+     "v": "3 Bar",
+     "l": 2
+    },
+    {
+     "f": "Water Proof",
+     "v": "Yes",
+     "l": 31
+    },
+    {
+     "f": "Dial Function",
+     "v": "Analog",
+     "l": 5
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "a": [
+    {
+     "f": "Gender",
+     "v": "Men's",
+     "l": 1
+    },
+    {
+     "f": "Case Thickness Value",
+     "v": "9.5 mm",
+     "l": 5
+    },
+    {
+     "f": "Watch Case",
+     "v": "Round",
+     "l": 6
+    },
+    {
+     "f": "Case Material",
+     "v": "Steel",
+     "l": 7
+    },
+    {
+     "f": "Dial Color",
+     "v": "Green",
+     "l": 23
+    },
+    {
+     "f": "Water Resistant",
+     "v": "Yes",
+     "l": 13
+    },
+    {
+     "f": "Water Resistance Value",
+     "v": "100 m",
+     "l": 13
+    },
+    {
+     "f": "Dial Function",
+     "v": "Analog",
+     "l": 21
+    },
+    {
+     "f": "Date Display",
+     "v": "Date Window",
+     "l": 16
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "a": [
+    {
+     "f": "Gender",
+     "v": "Men's",
+     "l": 1
+    },
+    {
+     "f": "Case Thickness Value",
+     "v": "9.5 mm",
+     "l": 5
+    },
+    {
+     "f": "Watch Case",
+     "v": "Round",
+     "l": 6
+    },
+    {
+     "f": "Case Material",
+     "v": "Steel",
+     "l": 7
+    },
+    {
+     "f": "Dial Color",
+     "v": "White",
+     "l": 24
+    },
+    {
+     "f": "Strap Color",
+     "v": "Silver",
+     "l": 10
+    },
+    {
+     "f": "Water Resistant",
+     "v": "Yes",
+     "l": 13
+    },
+    {
+     "f": "Water Resistance Value",
+     "v": "100 metres",
+     "l": 29
+    },
+    {
+     "f": "Dial Function",
+     "v": "Analog",
+     "l": 23
+    },
+    {
+     "f": "Date Display",
+     "v": "Date Window",
+     "l": 19
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "a": [
+    {
+     "f": "Gender",
+     "v": "Women's",
+     "l": 18
+    },
+    {
+     "f": "Case Thickness Value",
+     "v": "8.3 mm",
+     "l": 5
+    },
+    {
+     "f": "Watch Case",
+     "v": "Round",
+     "l": 6
+    },
+    {
+     "f": "Case Material",
+     "v": "Steel",
+     "l": 7
+    },
+    {
+     "f": "Dial Color",
+     "v": "White",
+     "l": 21
+    },
+    {
+     "f": "Strap Color",
+     "v": "Silver",
+     "l": 10
+    },
+    {
+     "f": "Water Resistant",
+     "v": "Yes",
+     "l": 13
+    },
+    {
+     "f": "Water Resistance Value",
+     "v": "10 bar",
+     "l": 19
+    },
+    {
+     "f": "Date Display",
+     "v": "Date Window",
+     "l": 21
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "a": [
+    {
+     "f": "Gender",
+     "v": "Women's",
+     "l": 18
+    },
+    {
+     "f": "Case Thickness Value",
+     "v": "8.30 mm",
+     "l": 5
+    },
+    {
+     "f": "Watch Case",
+     "v": "Round",
+     "l": 6
+    },
+    {
+     "f": "Case Material",
+     "v": "Steel",
+     "l": 7
+    },
+    {
+     "f": "Dial Color",
+     "v": "White",
+     "l": 36
+    },
+    {
+     "f": "Strap Color",
+     "v": "Silver",
+     "l": 10
+    },
+    {
+     "f": "Water Resistant",
+     "v": "Yes",
+     "l": 13
+    },
+    {
+     "f": "Water Resistance Value",
+     "v": "100m",
+     "l": 27
+    },
+    {
+     "f": "Dial Function",
+     "v": "Analog",
+     "l": 33
+    },
+    {
+     "f": "Date Display",
+     "v": "Date Window",
+     "l": 19
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "a": [
+    {
+     "f": "Gender",
+     "v": "Men's",
+     "l": 1
+    },
+    {
+     "f": "Case Thickness Value",
+     "v": "9.50 mm",
+     "l": 6
+    },
+    {
+     "f": "Watch Case",
+     "v": "Round",
+     "l": 7
+    },
+    {
+     "f": "Case Material",
+     "v": "Steel",
+     "l": 8
+    },
+    {
+     "f": "Dial Color",
+     "v": "Blue",
+     "l": 28
+    },
+    {
+     "f": "Strap Color",
+     "v": "Silver",
+     "l": 12
+    },
+    {
+     "f": "Water Resistant",
+     "v": "Yes",
+     "l": 15
+    },
+    {
+     "f": "Water Resistance Value",
+     "v": "30 m",
+     "l": 30
+    },
+    {
+     "f": "Dial Function",
+     "v": "Analog",
+     "l": 16
+    },
+    {
+     "f": "Date Display",
+     "v": "Date Window",
+     "l": 4
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "a": [
+    {
+     "f": "Gender",
+     "v": "Women's",
+     "l": 21
+    },
+    {
+     "f": "Case Thickness Value",
+     "v": "8.80 mm",
+     "l": 5
+    },
+    {
+     "f": "Watch Case",
+     "v": "Round",
+     "l": 6
+    },
+    {
+     "f": "Case Material",
+     "v": "Steel",
+     "l": 7
+    },
+    {
+     "f": "Strap Color",
+     "v": "Silver",
+     "l": 10
+    },
+    {
+     "f": "Water Resistant",
+     "v": "Yes",
+     "l": 13
+    },
+    {
+     "f": "Water Resistance Value",
+     "v": "10 bar",
+     "l": 24
+    },
+    {
+     "f": "Date Display",
+     "v": "Date Window",
+     "l": 23
+    }
+   ]
+  }
+ ]
+}

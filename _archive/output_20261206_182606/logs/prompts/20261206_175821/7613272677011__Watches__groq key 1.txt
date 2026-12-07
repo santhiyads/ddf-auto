@@ -1,0 +1,135 @@
+===== PRODUCT   | 7613272677011 | TOMMY HILFIGER MQ BRUCE BLKDL 42MM YG SSBRC 1792241 | template Watches
+===== MODEL    groq key 1 (openai/gpt-oss-120b) | 2026-12-06 18:18:27 | 984 in + 584 out tokens
+===== PROMPT FILE data/template_prompts/Watches.py (PROMPT_VERSION 1)
+===== SYSTEM   You extract catalogue data and answer in JSON only.
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: TOMMY HILFIGER MQ BRUCE BLKDL 42MM YG SSBRC 1792241
+FIELDS:
+- country of origin (only if a source states where it is made ('Made in ...', 'Swiss Made'))
+- Watch Case one of: Asymmetrical|Carage|Oval|Rectangle|Round|Square|Tank|Tonneau (the case outline (Round, Rectangle, Square, Tonneau ...), only if a source names it)
+- Dial Finish (dial texture/treatment (Sunray, Brushed, Mother-Of-Pearl, Textured) only if a source names it; hour markers and hands are not a finish)
+- Strap Color (colour of the strap as stated (not of another part))
+- Case Color (colour of the case as stated (not of another part))
+- Case Thickness Value
+- Case Finish
+- Top Ring Color (colour of the top ring as stated (not of another part))
+- Lug Width Value
+- Strap Size Value
+- Strap Finish
+- Strap Type one of: Aviator|Bund|Contrast Stitching|Double Ridge|Engineer|Jubilee|Link|Milanese|NASA|NATO|Oyster|Perlon|President|Rally|Shark Mesh|Tropic|Tropic/Rubber|Waffle|Zulu
+- Model Year
+- Date Display one of: Annual Calendar|Big Date|Date Window|Day-Date|Equation of Time|None|Perpetual Calendar|Pointer Date|Subsidiary Dial|Triple Calendar
+- Other Complications one of: Alarm (Reveil)|Jump Hour|Minute Repeater|Moonphase|None|Power Reverse Indicator|The Tourbillon
+- Dial Function one of: Analog|Chronograph|Digital
+EXAMPLES (other products):
+- line "Country of Origin:: Switzerland" -> country of origin: Switzerland
+- line "Watch Shape:: Round" -> Watch Case: Round
+- line "Case material finish: Brushed, Polished" -> Dial Finish: Brushed
+- line "Band Color:: Grey / Silver" -> Strap Color: Grey / Silver
+SOURCES:
+[1] fetch.com.cy | Tommy Hilfiger Bruce Men's Watch 1792241 | Fetch Cyprus
+[2] Model: 1792241
+[3] Type: wrist watch
+[4] The Tommy Hilfiger Bruce Men's Watch 1792241 is a wrist watch for men from Tommy Hilfiger.
+[5] This Tommy Hilfiger watch has a case made of stainless steel with a diameter of 43 mm and is fitted with a stainless steel band.
+[6] Inside the case lies a Seiko movement and the watch features a Mineral crystal.
+[7] The watch is 3 ATM.
+[8] This means the watch is splash
+[9] euro-gold-berlin.de | Tommy Hilfiger 1792241 Men's wristwatch gold-colored; 42mm
+[10] Bracelet :: stainless steel matte-polished gold-colored, strap width 22mm
+[11] PRODUCT DESCRIPTION  Manufacturer : TOMMY HILFIGER Gender : Men's wristwatch Article number: 1792241 max.
+[12] Wrist circumference: 21.5cm Movement: quartz movement Function: hours, minutes, seconds Dial: black, gold-colored indexes and hands Date: at 6 o'clock Glass: mineral glass Case: stainless steel matte-gloss gold-colored bezel:
+[13] siebeljuweliers.nl | Herenhorloge Bruce - TH1792241
+[14] De Tommy Hilfiger Bruce is een stijlvol herenhorloge met een minimalistische en moderne uitstraling.
+[15] The round case of 43 mm is made of gold-colored stainless steel and gives the watch a luxurious character.
+[16] De zwarte wijzerplaat met subtiele structuur…
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "fields": {
+  "country of origin": {
+   "value": "",
+   "line": 0
+  },
+  "Watch Case": {
+   "value": "Round",
+   "line": 15
+  },
+  "Dial Finish": {
+   "value": "",
+   "line": 0
+  },
+  "Strap Color": {
+   "value": "gold-colored",
+   "line": 10
+  },
+  "Case Color": {
+   "value": "gold-colored",
+   "line": 12
+  },
+  "Case Thickness Value": {
+   "value": "",
+   "line": 0
+  },
+  "Case Finish": {
+   "value": "matte-gloss",
+   "line": 12
+  },
+  "Top Ring Color": {
+   "value": "",
+   "line": 0
+  },
+  "Lug Width Value": {
+   "value": "",
+   "line": 0
+  },
+  "Strap Size Value": {
+   "value": "22mm",
+   "line": 10
+  },
+  "Strap Finish": {
+   "value": "matte-polished",
+   "line": 10
+  },
+  "Strap Type": {
+   "value": "",
+   "line": 0
+  },
+  "Model Year": {
+   "value": "",
+   "line": 0
+  },
+  "Date Display": {
+   "value": "Date Window",
+   "line": 12
+  },
+  "Other Complications": {
+   "value": "None",
+   "line": 12
+  },
+  "Dial Function": {
+   "value": "Analog",
+   "line": 12
+  }
+ }
+}
+===== CHECKED  2 of 16 field(s) used
+  country of origin = '' (line 0) -> empty (not stated)
+  Watch Case = 'Round' (line 15) -> USED
+  Dial Finish = '' (line 0) -> empty (not stated)
+  Strap Color = 'gold-colored' (line 10) -> USED
+  Case Color = 'gold-colored' (line 12) -> NOT USED: the line is about 'Wrist circumference', not Case Color
+  Case Thickness Value = '' (line 0) -> empty (not stated)
+  Case Finish = 'matte-gloss' (line 12) -> NOT USED: the line is about 'Wrist circumference', not Case Finish
+  Top Ring Color = '' (line 0) -> empty (not stated)
+  Lug Width Value = '' (line 0) -> empty (not stated)
+  Strap Size Value = '22mm' (line 10) -> NOT USED: the line is about 'Bracelet', not Strap Size Value
+  Strap Finish = 'matte-polished' (line 10) -> NOT USED: the line is about 'Bracelet', not Strap Finish
+  Strap Type = '' (line 0) -> empty (not stated)
+  Model Year = '' (line 0) -> empty (not stated)
+  Date Display = 'Date Window' (line 12) -> NOT USED: the line is about 'Wrist circumference', not Date Display
+  Other Complications = 'None' (line 12) -> NOT USED: the line is about 'Wrist circumference', not Other Complications
+  Dial Function = 'Analog' (line 12) -> NOT USED: the line is about 'Wrist circumference', not Dial Function

@@ -1,0 +1,1207 @@
+===== BATCH 3 | 2026-12-06 23:22:04 | 5249 in + 5220 out tokens
+===== PRODUCTS
+  1. 4064092408331 Fossil Harlow Brown Dial 22mm ES5497 Brown/Yellow Gold
+  2. 4064092408294 Fossil Minimalist Blue Dial 44mm FS6180 Silver
+  3. 4064092408706 Fossil Everett Green Dial 44mm FS6183 Silver
+  4. 4064092409444 Fossil Machine Black Dial 41mm FS6185 Gunmetal
+  5. 4064092409451 Fossil Machine Black Dial 41mm FS6187 Brown
+  6. 4064092409499 Fossil Machine Brown Dial 44mm FS6188 Brown
+  7. 4064092408690 Fossil Neutra Olive Green Dial 44mm FS6189 Silver/Yellow Gold
+===== SYSTEM   You extract catalogue data for SEVERAL products at once and answer in JSON only.
+Each PRODUCT block has its own numbered SOURCES ([1], [2] ...): answer a product ONLY from its own block.
+A value must be stated in one of that product's lines; "line" is the number in that block. Not stated -> value "".
+Never use outside knowledge, never copy a value from another product.
+===== SETTINGS fields_per_call=0 | source_chars=9000 | facts_per_page=40 | only_field_lines=False | examples=0 | max_answer_tokens=16000 | temperature=0 | reasoning=None | num_ctx=None
+===== PROMPT
+Fill the MISSING fields of every PRODUCT from that product's own SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the line in THAT product's SOURCES. 'one of' -> that exact value. Numbers with their unit as written (42 mm, 100 ml).
+
+FIELDS (Watches):
+- country of origin (only if a source states where it is made ('Made in ...', 'Swiss Made'))
+- Gender one of: Children|Men's|Unisex|Women's (who it is for, as stated (men / women / unisex / children))
+- Watch Case one of: Asymmetrical|Carage|Oval|Rectangle|Round|Square|Tank|Tonneau (the case outline (Round, Rectangle, Square, Tonneau ...), only if a source names it)
+- Case Color (colour of the case as stated (not of another part))
+- Case Thickness Value
+- Case Finish
+- Top Ring Material (material of the top ring as stated)
+- Top Ring Color (colour of the top ring as stated (not of another part))
+- Dial Finish (dial texture/treatment (Sunray, Brushed, Mother-Of-Pearl, Textured) only if a source names it; hour markers and hands are not a finish)
+- Lug Width Value
+- Buckle Type one of: Ardillon Buckle|Deployment Buckle|Tang Buckle
+- Strap Size Value
+- Strap Finish
+- Strap Type one of: Aviator|Bund|Contrast Stitching|Double Ridge|Engineer|Jubilee|Link|Milanese|NASA|NATO|Oyster|Perlon|President|Rally|Shark Mesh|Tropic|Tropic/Rubber|Waffle|Zulu
+- Clasp Type one of: Deployment Clasp|Deployment Clasp with Safety|Hidden (Butterfly) Clasp|Jewelry Clasp|Push Button Deployment Clasp
+- Model Year
+- Shock Resistance (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Water Resistant (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Water Resistance Value
+- Water Proof (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Date Display one of: Annual Calendar|Big Date|Date Window|Day-Date|Equation of Time|None|Perpetual Calendar|Pointer Date|Subsidiary Dial|Triple Calendar
+- Other Complications one of: Alarm (Reveil)|Jump Hour|Minute Repeater|Moonphase|None|Power Reverse Indicator|The Tourbillon
+- Dial Function one of: Analog|Chronograph|Digital
+- Time Zone one of: Dual Movement|Dual Time|GMT|World Time Zone
+
+=== PRODUCT 1 (Watches): Fossil Harlow Brown Dial 22mm ES5497 Brown/Yellow Gold
+MISSING: country of origin | Watch Case | Dial Finish | Case Finish | Top Ring Material | Top Ring Color | Buckle Type | Strap Size Value | Strap Finish | Strap Type | Clasp Type | Model Year | Shock Resistance | Water Resistant | Water Resistance Value | Water Proof | Date Display | Other Complications | Dial Function | Time Zone
+SOURCES:
+[1] hollandwatchgroup.com | Fossil ES5497 Harlow Watch • EAN: 4064092408331 • hollandwatchgroup.com
+[2] Water Resistance: 3 Bar (Wash hands)
+[3] Time: hours - Analogue hand
+[4] Year: 2026 Fall / Winter
+[5] Display Type: Analog
+[6] Swiss Made: No
+[7] Dial color: Brown
+[8] Hand colors (h-m-s): Gold, Gold, Gold
+[9] Case code: ES5497
+[10] Case Thickness: 8 mm
+[11] Case material: Stainless steel
+[12] Case Shape: Octagonal
+[13] Case color: Gold
+[14] Back case material: Stainless steel
+[15] Back Case: Snap on
+[16] Material crystal: Mineral
+[17] Band material: Leather
+[18] Strap width: 8 mm
+[19] Band width at clasp: 8 mm
+[20] Band color: Brown
+[21] Clasp Type: Buckle
+[22] Clasp color: Gold
+[23] Mount type: Steel pins
+[24] Straight strap mount: No
+[25] Suitable for wrist size: 140 mm - 190 mm
+[26] Country: US
+[27] This Fossil watch has a case made of stainless steel with a diameter of 22 mm and is fitted with a leather band.
+[28] Inside the case lies a Seiko Instruments Inc.
+[29] movement and the watch features a Mineral crystal.
+[30] The watch is 3 ATM.
+[31] This means the watch is splash waterproof.
+[32] The watch comes with 2 Year Warranty.
+[33] ae.ontime.com | Women Harlow Watch
+[34] Beauty Copy - A Petite Octagonal Case Is Paired With Leather-And-Chain Links, Featuring A Signature Textured Connector At The Center.
+[35] The Simple Cardinal Roman Numeral Dial Is Available In Brown Matched To Gold-Tone.
+[36] The Brown Leather And Gold-Tone Chain Links Complete The Look, Secured With A Single-Prong Buckle.
+
+=== PRODUCT 2 (Watches): Fossil Minimalist Blue Dial 44mm FS6180 Silver
+MISSING: country of origin | Dial Finish | Case Finish | Top Ring Material | Top Ring Color | Strap Size Value | Strap Finish | Model Year | Shock Resistance | Water Resistant | Water Resistance Value | Water Proof | Date Display | Other Complications | Dial Function | Time Zone
+SOURCES:
+[1] hollandwatchgroup.com | Fossil FS6180 The Minimalist Watch • EAN: 4064092408294 • hollandwatchgroup.com
+[2] Water Resistance: 5 Bar (Shower)
+[3] Time: hours - Analogue hand
+[4] Year: 2026 Fall / Winter
+[5] Display Type: Analog
+[6] Swiss Made: No
+[7] Dial color: Blue
+[8] Hand colors (h-m-s): Silver, Silver, Silver
+[9] Case code: FS6180
+[10] Case Thickness: 7.5 mm
+[11] Case material: Stainless steel
+[12] Case Shape: Round
+[13] Case color: Silver
+[14] Back case material: Stainless steel
+[15] Back Case: Snap on
+[16] Material crystal: Mineral
+[17] Band material: Stainless steel
+[18] Strap Type: Solid link bracelet
+[19] Strap width: 22 mm
+[20] Band color: Silver
+[21] Clasp Type: Deployment clasp with push buttons
+[22] Clasp color: Silver
+[23] Mount type: Quick release pushpins
+[24] Straight strap mount: Yes
+[25] Suitable for wrist size: 160 mm - 210 mm
+[26] Country: IN
+[27] This Fossil watch has a case made of stainless steel with a diameter of 44 mm and is fitted with a stainless steel band.
+[28] Inside the case lies a Seiko Instruments Inc.
+[29] movement and the watch features a Mineral crystal.
+[30] The watch is 5 ATM.
+[31] This means the watch is suitable for showering.
+[32] The watch comes with 2 Year Warranty.
+[33] watchnation.com | Fossil Minimalist 44mm Blue Dial Steel Mens Watch FS6180
+[34] Manufacturer Warranty: Rest easy with a valid manufacturer warranty—Fossil watches include a 2-year warranty , while jewellery items are
+[35] The Fossil Minimalist FS6180 features a 44mm stainless steel case in a silver-tone finish, paired with a slim profile and mineral crystal.
+[36] The case is rated to 5 ATM water resistance, while the blue sunray dial provides a contrasting centre to the silver-tone construction.Blue Sunray DialThe blue sunray dial uses a straightforward three-hand
+[37] citywatches.co.nz | Fossil Minimalist Stainless Steel Blue Sunray Dial Quartz FS6180 Men's Watch
+[38] Model: FS6180
+[39] Functions: Hour, Minute, Second
+
+=== PRODUCT 3 (Watches): Fossil Everett Green Dial 44mm FS6183 Silver
+MISSING: country of origin | Gender | Dial Finish | Case Finish | Top Ring Material | Top Ring Color | Strap Size Value | Strap Finish | Strap Type | Model Year | Shock Resistance | Water Resistant | Water Resistance Value | Water Proof | Date Display | Other Complications | Dial Function | Time Zone
+SOURCES:
+[1] hollandwatchgroup.com | Fossil FS6183 Everett Watch • EAN: 4064092408706 • hollandwatchgroup.com
+[2] Water Resistance: 5 Bar (Shower)
+[3] Time: hours - Analogue hand
+[4] Chronograph and timers: Stopwatch /Chronograph - 1/1 seconds, 30 minutes
+[5] Year: 2026 Fall / Winter
+[6] Display Type: Analog
+[7] Swiss Made: No
+[8] Dial color: Green
+[9] Hand colors (h-m-s): Gold, Gold, Gold
+[10] Case code: FS6183
+[11] Case Thickness: 11 mm
+[12] Case material: Stainless steel
+[13] Case Shape: Round
+[14] Case color: Silver
+[15] Back case material: Stainless steel
+[16] Back Case: Snap on
+[17] Material crystal: Mineral
+[18] Band material: Stainless steel
+[19] Strap width: 25 mm
+[20] Band color: Silver
+[21] Clasp Type: Deployment clasp with push buttons
+[22] Clasp color: Silver
+[23] Mount type: Steel pins
+[24] Straight strap mount: No
+[25] Suitable for wrist size: 160 mm - 220 mm
+[26] Stopwatch /Chronograph: 1/1 seconds, 30 minutes
+[27] Country: US
+[28] This Fossil watch has a case made of stainless steel with a diameter of 44 mm and is fitted with a stainless steel band.
+[29] Inside the case lies a Seiko Instruments Inc.
+[30] movement and the watch features a Mineral crystal.
+[31] The watch is 5 ATM.
+[32] This means the watch is suitable for showering.
+[33] The watch comes with 2 Year Warranty.
+
+=== PRODUCT 4 (Watches): Fossil Machine Black Dial 41mm FS6185 Gunmetal
+MISSING: country of origin | Gender | Dial Finish | Case Finish | Top Ring Material | Top Ring Color | Strap Size Value | Strap Finish | Strap Type | Model Year | Shock Resistance | Water Resistant | Water Resistance Value | Water Proof | Date Display | Other Complications | Dial Function | Time Zone
+SOURCES:
+[1] hollandwatchgroup.com | Fossil FS6185 Machine Watch • EAN: 4064092409444 • hollandwatchgroup.com
+[2] Water Resistance: 5 Bar (Shower)
+[3] Time: hours - Analogue hand
+[4] Year: 2026 Fall / Winter
+[5] Display Type: Analog
+[6] Swiss Made: No
+[7] Dial color: Black
+[8] Hand colors (h-m-s): Grey, Grey, White
+[9] Case code: FS6185
+[10] Case Thickness: 13 mm
+[11] Case material: Stainless steel
+[12] Case Shape: Round
+[13] Case color: Grey
+[14] Back case material: Stainless steel
+[15] Back Case: Closed with screws
+[16] Material crystal: Mineral
+[17] Band material: Stainless steel
+[18] Strap width: 22 mm
+[19] Band color: Grey
+[20] Clasp Type: Deployment clasp with push buttons
+[21] Clasp color: Grey
+[22] Mount type: Quick release pushpins
+[23] Straight strap mount: Yes
+[24] Date: Window
+[25] Country: US
+[26] This Fossil watch has a case made of stainless steel with a diameter of 41 mm and is fitted with a stainless steel band.
+[27] Inside the case lies a Miyota movement and the watch features a Mineral crystal.
+[28] The watch is 5 ATM.
+[29] This means the watch is suitable for showering.
+[30] The watch comes with 2 Year Warranty.
+[31] mastersintime.com | Fossil FS6185 Machine Watch • EAN: 4064092409444 • Mastersintime.com
+[32] Country: IN
+
+=== PRODUCT 5 (Watches): Fossil Machine Black Dial 41mm FS6187 Brown
+MISSING: country of origin | Gender | Dial Finish | Case Finish | Top Ring Material | Top Ring Color | Buckle Type | Strap Size Value | Strap Finish | Strap Type | Clasp Type | Model Year | Shock Resistance | Water Resistant | Water Resistance Value | Water Proof | Date Display | Other Complications | Dial Function | Time Zone
+SOURCES:
+[1] hollandwatchgroup.com | Fossil FS6187 Machine Watch • EAN: 4064092409451 • hollandwatchgroup.com
+[2] Water Resistance: 5 Bar (Shower)
+[3] Time: hours - Analogue hand
+[4] Year: 2026 Fall / Winter
+[5] Display Type: Analog
+[6] Swiss Made: No
+[7] Dial color: Dark brown
+[8] Hand colors (h-m-s): Beige, Beige, Beige
+[9] Case code: FS6187
+[10] Case Thickness: 13 mm
+[11] Case material: Stainless steel
+[12] Case Shape: Round
+[13] Case color: Black
+[14] Back case material: Stainless steel
+[15] Back Case: Closed with screws
+[16] Material crystal: Mineral
+[17] Band material: Leather
+[18] Strap width: 22 mm
+[19] Band width at clasp: 22 mm
+[20] Band color: Dark brown
+[21] Color stitching: Dark brown
+[22] Clasp Type: Buckle
+[23] Clasp color: Black
+[24] Mount type: Quick release pushpins
+[25] Straight strap mount: Yes
+[26] Date: Window
+[27] Country: US
+[28] This Fossil watch has a case made of stainless steel with a diameter of 41 mm and is fitted with a leather band.
+[29] Inside the case lies a Miyota movement and the watch features a Mineral crystal.
+[30] The watch is 5 ATM.
+[31] This means the watch is suitable for showering.
+[32] The watch comes with 2 Year Warranty.
+[33] mastersintime.com | Fossil FS6187 Machine Watch • EAN: 4064092409451 • Mastersintime.com
+[34] Country: IN
+
+=== PRODUCT 6 (Watches): Fossil Machine Brown Dial 44mm FS6188 Brown
+MISSING: country of origin | Gender | Dial Finish | Case Finish | Top Ring Material | Top Ring Color | Buckle Type | Strap Size Value | Strap Finish | Strap Type | Clasp Type | Model Year | Shock Resistance | Water Resistant | Water Resistance Value | Water Proof | Date Display | Other Complications | Dial Function | Time Zone
+SOURCES:
+[1] hollandwatchgroup.com | Fossil FS6188 Machine Watch • EAN: 4064092409499 • hollandwatchgroup.com
+[2] Water Resistance: 5 Bar (Shower)
+[3] Time: hours - Analogue hand
+[4] Chronograph and timers: Stopwatch /Chronograph - 1/1 seconds, 30 minutes
+[5] Year: 2026 Fall / Winter
+[6] Display Type: Analog
+[7] Swiss Made: No
+[8] Dial color: Brown
+[9] Hand colors (h-m-s): White, White, Gold
+[10] Case code: FS6188
+[11] Case Thickness: 13 mm
+[12] Case material: Stainless steel
+[13] Case material finish: Brushed
+[14] Case Shape: Round
+[15] Case color: Gold
+[16] Back case material: Stainless steel
+[17] Back case material finish: Brushed
+[18] Back Case: Screwed case back
+[19] Material crystal: Mineral
+[20] Band material: Leather
+[21] Strap width: 22 mm
+[22] Band width at clasp: 20 mm
+[23] Band color: Dark brown
+[24] Color stitching: Dark brown
+[25] Clasp Type: Buckle
+[26] Clasp color: Gold
+[27] Mount type: Quick release pushpins
+[28] Straight strap mount: Yes
+[29] Suitable for wrist size: 165 mm - 220 mm
+[30] Stopwatch /Chronograph: 1/1 seconds, 30 minutes
+[31] Country: US
+[32] This Fossil watch has a case made of stainless steel with a diameter of 44 mm and is fitted with a leather band.
+[33] Inside the case lies a Miyota movement and the watch features a Mineral crystal.
+[34] The watch is 5 ATM.
+[35] This means the watch is suitable for showering.
+[36] The watch comes with 2 Year Warranty.
+[37] mastersintime.com | Fossil FS6188 Machine Watch • EAN: 4064092409499 • Mastersintime.com
+[38] Country: IN
+[39] watchnation.com | Fossil Machine 44mm Chronograph Brown Dial Leather Watch FS6188
+[40] Manufacturer Warranty: Rest easy with a valid manufacturer warranty—Fossil watches include a 2-year warranty , while jewellery items are
+[41] The Fossil Machine FS6188 features a 44mm stainless steel case with a gold-tone finish and a knurled top ring.
+[42] The brushed brown dial includes textured detailing and is protected by mineral crystal, while the case provides 5 ATM water resistance.Brushed Brown Chronograph DialThe brown dial features a chronograph layout for additional timing
+
+=== PRODUCT 7 (Watches): Fossil Neutra Olive Green Dial 44mm FS6189 Silver/Yellow Gold
+MISSING: Dial Finish | Case Color | Case Thickness Value | Case Finish | Top Ring Material | Top Ring Color | Lug Width Value | Buckle Type | Strap Size Value | Strap Finish | Strap Type | Clasp Type | Model Year | Shock Resistance | Water Resistant | Water Proof | Date Display | Other Complications | Dial Function | Time Zone
+SOURCES:
+[1] amazon.in | Buy Fossil Neutra Multicolor Quartz Stainless Steel Watch FS6189 at Amazon.in
+[2] Display Type: Analog
+[3] Movement Type: Quartz
+[4] Special Feature(s)1 - Special Feature(s)3: Water Resistant, Chronograph
+[5] Strap Type: metal bracelet
+[6] Water Resistance Depth: 50 Metres
+[7] Clasp Type: Buckle
+[8] Water Resistance Level: Water Resistant
+[9] Case Shape: Round
+[10] Band Colour: Multicolor
+[11] Dial Colour: green
+[12] Model Name: FS6189
+[13] Model Number: ES3020
+[14] Item Type Name: Watch
+[15] Band Material: Stainless Steel
+[16] Case Material1 - Case Material2: Stainless Steel
+[17] Crystal Material: mineral
+[18] Case Diameter: 44 Millimetres
+[19] Band Width: 22 Millimetres
+[20] Case Thickness: 11 Millimetres
+[21] Warranty Type: Manufacturer
+[22] Case & Movement: 44mm case, 22mm band width, scratch resistant mineral crystal, accurate quartz movement with chronogrpah analog
+[23] Dial: Round silver stainless steel case, with a sunray green dial.
+[24] Water Resistant: Up to 50m (165ft): Wearable for short periods of recreational swimming and showering, but not diving or snorkeling; 5
+[25] Warranty type: Manufacturer; 2 Years Warranty
+[26] 30 days free exchange or return
+[27] watchnation.com | Fossil Neutra 44mm Chronograph Green Dial Steel Mens Watch FS6189
+[28] The Fossil Neutra FS6189 features a 44mm stainless steel case with a silver-tone finish and a two-tone bracelet combining silver- and gold-tone elements.
+[29] The case is paired with a mineral crystal and has a 5 ATM water resistance rating, while the 22mm construction allows the bracelet to be changed with compatible options.Olive Green Sunray DialThe
+[30] justintime.in | Fossil Neutra Men Green Chronograph Watch FS6189
+ – Just In Time Trading Private Limited
+[31] Strap Material: Stainless Steel
+[32] Water Resistance: 5 ATM
+[33] Neutra strikes a sophisticated balance of form and function.
+[34] This two-tone stainless steel chronograph features a bold 44mm case with a sleek olive green sunray dial.
+[35] Designed with minimalist elegance and an extra-thin profile, while quartz movement ensures uncompromising performance.
+[36] Timeless yet modern, it's an instant classic.
+
+Answer EVERY field as {"value": "...", "line": n} - n = the line number in THAT product's SOURCES; a value without its line is thrown away.
+JSON: {"products":[{"product":1,"answers":[{"field":"Dial Color","value":"Blue","line":4},{"field":"Model Year","value":"","line":0}]},{"product":2,"answers":[...]}]}
+===== ANSWER
+{
+ "products": [
+  {
+   "product": 1,
+   "answers": [
+    {
+     "field": "country of origin",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Gender",
+     "value": "Women's",
+     "line": 33
+    },
+    {
+     "field": "Watch Case",
+     "value": "Octagonal",
+     "line": 12
+    },
+    {
+     "field": "Case Color",
+     "value": "Gold",
+     "line": 13
+    },
+    {
+     "field": "Case Thickness Value",
+     "value": "8 mm",
+     "line": 10
+    },
+    {
+     "field": "Case Finish",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Top Ring Material",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Top Ring Color",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Dial Finish",
+     "value": "Textured",
+     "line": 34
+    },
+    {
+     "field": "Lug Width Value",
+     "value": "8 mm",
+     "line": 18
+    },
+    {
+     "field": "Buckle Type",
+     "value": "Tang Buckle",
+     "line": 36
+    },
+    {
+     "field": "Strap Size Value",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Strap Finish",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Strap Type",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Clasp Type",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Model Year",
+     "value": "2026",
+     "line": 4
+    },
+    {
+     "field": "Shock Resistance",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Water Resistant",
+     "value": "Yes",
+     "line": 31
+    },
+    {
+     "field": "Water Resistance Value",
+     "value": "3 Bar",
+     "line": 2
+    },
+    {
+     "field": "Water Proof",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Date Display",
+     "value": "None",
+     "line": 0
+    },
+    {
+     "field": "Other Complications",
+     "value": "None",
+     "line": 0
+    },
+    {
+     "field": "Dial Function",
+     "value": "Analog",
+     "line": 5
+    },
+    {
+     "field": "Time Zone",
+     "value": "",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "product": 2,
+   "answers": [
+    {
+     "field": "country of origin",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Gender",
+     "value": "Men's",
+     "line": 33
+    },
+    {
+     "field": "Watch Case",
+     "value": "Round",
+     "line": 12
+    },
+    {
+     "field": "Case Color",
+     "value": "Silver",
+     "line": 13
+    },
+    {
+     "field": "Case Thickness Value",
+     "value": "7.5 mm",
+     "line": 10
+    },
+    {
+     "field": "Case Finish",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Top Ring Material",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Top Ring Color",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Dial Finish",
+     "value": "Sunray",
+     "line": 36
+    },
+    {
+     "field": "Lug Width Value",
+     "value": "22 mm",
+     "line": 19
+    },
+    {
+     "field": "Buckle Type",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Strap Size Value",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Strap Finish",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Strap Type",
+     "value": "Link",
+     "line": 18
+    },
+    {
+     "field": "Clasp Type",
+     "value": "Push Button Deployment Clasp",
+     "line": 21
+    },
+    {
+     "field": "Model Year",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Shock Resistance",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Water Resistant",
+     "value": "Yes",
+     "line": 31
+    },
+    {
+     "field": "Water Resistance Value",
+     "value": "5 Bar",
+     "line": 2
+    },
+    {
+     "field": "Water Proof",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Date Display",
+     "value": "None",
+     "line": 0
+    },
+    {
+     "field": "Other Complications",
+     "value": "None",
+     "line": 0
+    },
+    {
+     "field": "Dial Function",
+     "value": "Analog",
+     "line": 5
+    },
+    {
+     "field": "Time Zone",
+     "value": "",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "product": 3,
+   "answers": [
+    {
+     "field": "country of origin",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Gender",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Watch Case",
+     "value": "Round",
+     "line": 13
+    },
+    {
+     "field": "Case Color",
+     "value": "Silver",
+     "line": 14
+    },
+    {
+     "field": "Case Thickness Value",
+     "value": "11 mm",
+     "line": 11
+    },
+    {
+     "field": "Case Finish",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Top Ring Material",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Top Ring Color",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Dial Finish",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Lug Width Value",
+     "value": "25 mm",
+     "line": 19
+    },
+    {
+     "field": "Buckle Type",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Strap Size Value",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Strap Finish",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Strap Type",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Clasp Type",
+     "value": "Push Button Deployment Clasp",
+     "line": 21
+    },
+    {
+     "field": "Model Year",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Shock Resistance",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Water Resistant",
+     "value": "Yes",
+     "line": 32
+    },
+    {
+     "field": "Water Resistance Value",
+     "value": "5 Bar",
+     "line": 2
+    },
+    {
+     "field": "Water Proof",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Date Display",
+     "value": "None",
+     "line": 0
+    },
+    {
+     "field": "Other Complications",
+     "value": "None",
+     "line": 0
+    },
+    {
+     "field": "Dial Function",
+     "value": "Chronograph",
+     "line": 4
+    },
+    {
+     "field": "Time Zone",
+     "value": "",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "product": 4,
+   "answers": [
+    {
+     "field": "country of origin",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Gender",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Watch Case",
+     "value": "Round",
+     "line": 12
+    },
+    {
+     "field": "Case Color",
+     "value": "Grey",
+     "line": 13
+    },
+    {
+     "field": "Case Thickness Value",
+     "value": "13 mm",
+     "line": 10
+    },
+    {
+     "field": "Case Finish",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Top Ring Material",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Top Ring Color",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Dial Finish",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Lug Width Value",
+     "value": "22 mm",
+     "line": 18
+    },
+    {
+     "field": "Buckle Type",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Strap Size Value",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Strap Finish",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Strap Type",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Clasp Type",
+     "value": "Push Button Deployment Clasp",
+     "line": 20
+    },
+    {
+     "field": "Model Year",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Shock Resistance",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Water Resistant",
+     "value": "Yes",
+     "line": 29
+    },
+    {
+     "field": "Water Resistance Value",
+     "value": "5 Bar",
+     "line": 2
+    },
+    {
+     "field": "Water Proof",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Date Display",
+     "value": "Date Window",
+     "line": 24
+    },
+    {
+     "field": "Other Complications",
+     "value": "None",
+     "line": 0
+    },
+    {
+     "field": "Dial Function",
+     "value": "Analog",
+     "line": 5
+    },
+    {
+     "field": "Time Zone",
+     "value": "",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "product": 5,
+   "answers": [
+    {
+     "field": "country of origin",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Gender",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Watch Case",
+     "value": "Round",
+     "line": 12
+    },
+    {
+     "field": "Case Color",
+     "value": "Black",
+     "line": 13
+    },
+    {
+     "field": "Case Thickness Value",
+     "value": "13 mm",
+     "line": 10
+    },
+    {
+     "field": "Case Finish",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Top Ring Material",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Top Ring Color",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Dial Finish",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Lug Width Value",
+     "value": "22 mm",
+     "line": 18
+    },
+    {
+     "field": "Buckle Type",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Strap Size Value",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Strap Finish",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Strap Type",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Clasp Type",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Model Year",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Shock Resistance",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Water Resistant",
+     "value": "Yes",
+     "line": 31
+    },
+    {
+     "field": "Water Resistance Value",
+     "value": "5 Bar",
+     "line": 2
+    },
+    {
+     "field": "Water Proof",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Date Display",
+     "value": "Date Window",
+     "line": 26
+    },
+    {
+     "field": "Other Complications",
+     "value": "None",
+     "line": 0
+    },
+    {
+     "field": "Dial Function",
+     "value": "Analog",
+     "line": 5
+    },
+    {
+     "field": "Time Zone",
+     "value": "",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "product": 6,
+   "answers": [
+    {
+     "field": "country of origin",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Gender",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Watch Case",
+     "value": "Round",
+     "line": 14
+    },
+    {
+     "field": "Case Color",
+     "value": "Gold",
+     "line": 15
+    },
+    {
+     "field": "Case Thickness Value",
+     "value": "13 mm",
+     "line": 11
+    },
+    {
+     "field": "Case Finish",
+     "value": "Brushed",
+     "line": 13
+    },
+    {
+     "field": "Top Ring Material",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Top Ring Color",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Dial Finish",
+     "value": "Brushed",
+     "line": 42
+    },
+    {
+     "field": "Lug Width Value",
+     "value": "22 mm",
+     "line": 21
+    },
+    {
+     "field": "Buckle Type",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Strap Size Value",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Strap Finish",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Strap Type",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Clasp Type",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Model Year",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Shock Resistance",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Water Resistant",
+     "value": "Yes",
+     "line": 35
+    },
+    {
+     "field": "Water Resistance Value",
+     "value": "5 Bar",
+     "line": 2
+    },
+    {
+     "field": "Water Proof",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Date Display",
+     "value": "None",
+     "line": 0
+    },
+    {
+     "field": "Other Complications",
+     "value": "None",
+     "line": 0
+    },
+    {
+     "field": "Dial Function",
+     "value": "Chronograph",
+     "line": 4
+    },
+    {
+     "field": "Time Zone",
+     "value": "",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "product": 7,
+   "answers": [
+    {
+     "field": "country of origin",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Gender",
+     "value": "Men's",
+     "line": 27
+    },
+    {
+     "field": "Watch Case",
+     "value": "Round",
+     "line": 9
+    },
+    {
+     "field": "Case Color",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Case Thickness Value",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Case Finish",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Top Ring Material",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Top Ring Color",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Dial Finish",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Lug Width Value",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Buckle Type",
+     "value": "Tang Buckle",
+     "line": 7
+    },
+    {
+     "field": "Strap Size Value",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Strap Finish",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Strap Type",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Clasp Type",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Model Year",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Shock Resistance",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Water Resistant",
+     "value": "Yes",
+     "line": 4
+    },
+    {
+     "field": "Water Resistance Value",
+     "value": "50 Metres",
+     "line": 6
+    },
+    {
+     "field": "Water Proof",
+     "value": "",
+     "line": 0
+    },
+    {
+     "field": "Date Display",
+     "value": "None",
+     "line": 0
+    },
+    {
+     "field": "Other Complications",
+     "value": "None",
+     "line": 0
+    },
+    {
+     "field": "Dial Function",
+     "value": "Chronograph",
+     "line": 4
+    },
+    {
+     "field": "Time Zone",
+     "value": "",
+     "line": 0
+    }
+   ]
+  }
+ ]
+}

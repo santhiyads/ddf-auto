@@ -1,0 +1,187 @@
+===== PRODUCT  121783236 | 4064092408690 | FOSSIL MQ NEUTRA GRNDL SSL 44MM FS6189 | template Watches
+===== MODEL    groq key 2 (openai/gpt-oss-120b) | 2026-12-06 19:50:37 | 1639 in + 593 out tokens
+===== PROMPT FILE data/template_prompts/Watches.py (PROMPT_VERSION 1)
+===== SYSTEM   You extract catalogue data from the numbered SOURCES only and answer in JSON only.
+Each value must be stated by the source line you cite; if no line states it, leave it empty. No outside knowledge.
+===== SETTINGS fields_per_call=0 | source_chars=9000 | facts_per_page=40 | only_field_lines=False | examples=4 | max_answer_tokens=4000 | temperature=0 | reasoning=low | num_ctx=None
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: FOSSIL MQ NEUTRA GRNDL SSL 44MM FS6189
+FIELDS:
+- Dial Finish (dial texture/treatment (Sunray, Brushed, Mother-Of-Pearl, Textured) only if a source names it; hour markers and hands are not a finish)
+- Case Finish
+- Top Ring Material (material of the top ring as stated)
+- Top Ring Color (colour of the top ring as stated (not of another part))
+- Lug Width Value
+- Buckle Type one of: Ardillon Buckle|Deployment Buckle|Tang Buckle
+- Strap Size Value
+- Strap Finish
+- Strap Type one of: Aviator|Bund|Contrast Stitching|Double Ridge|Engineer|Jubilee|Link|Milanese|NASA|NATO|Oyster|Perlon|President|Rally|Shark Mesh|Tropic|Tropic/Rubber|Waffle|Zulu
+- Model Year
+- Shock Resistance (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Water Resistant (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Water Proof (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Date Display one of: Annual Calendar|Big Date|Date Window|Day-Date|Equation of Time|None|Perpetual Calendar|Pointer Date|Subsidiary Dial|Triple Calendar
+- Other Complications one of: Alarm (Reveil)|Jump Hour|Minute Repeater|Moonphase|None|Power Reverse Indicator|The Tourbillon
+- Dial Function one of: Analog|Chronograph|Digital
+- Time Zone one of: Dual Movement|Dual Time|GMT|World Time Zone
+EXAMPLES (other products):
+- line "Dial Pattern:: Mother of Pearl" -> Dial Finish: Mother-Of-Pearl
+- line "Case / bezel material or finish: Silver-tone stainless steel" -> Case Finish: Silver-tone stainless steel
+- line "Lug Width: 16mm" -> Lug Width Value: 16
+- line "Strap Width: 22 Mm" -> Strap Size Value: 22
+SOURCES:
+[1] rameshwatch.com | Fossil Neutra Green Dial Quartz Men's Watch, 44mm FS6189 – Ramesh Watch Co
+[2] Case Material: Stainless Steel
+[3] Case Shape: Round
+[4] Case Size: 44 mm
+[5] Case Thickness: 11 mm
+[6] Case Color: Two-Tone (Silver and Gold)
+[7] Crystal / Glass Material: Mineral
+[8] Battery Type: SR621SW
+[9] Chronograph Function: Yes (Sub-dials for 24-hour, 30-minute, and chronograph seconds)
+[10] Dial Color: Green
+[11] Strap Color: Two-Tone (Silver and Gold)
+[12] Strap Material: Stainless Steel
+[13] Clasp Type: 2 Pusher Foldover Clasp
+[14] Strap Width: 22 mm
+[15] Strap Interchangeability: Yes (Compatible with 22 mm straps)
+[16] Water Resistance: 5 ATM / 50 m
+[17] Water Resistent: 50m
+[18] Functional or manufacturing issue: request a return within 10 days of delivery .
+[19] The Fossil Neutra Chronograph updates a classic mid-century design language with a striking, contemporary aesthetic for the modern gentleman.
+[20] It features an elegant olive green sunray dial housed within a robust 44mm two-tone stainless steel case paired with a matching multi-link bracelet.
+[21] nitinwatchcompany.com | Fossil FS6189 Neutra Quartz Green Dial for Men – Price in India | Nitin Watch Co.
+[22] color: Green
+[23] Display Type: Chronograph
+[24] Dial Shape: Round
+[25] Strap Color: Dual Tone
+[26] Water Resistance: 5 ATM
+[27] Glass Material: Mineral
+[28] Clasp Type: Deployment Clasp
+[29] Case Diameter: 44 mm
+[30] Neutra strikes a sophisticated balance of form and function.
+[31] This two-tone stainless steel chronograph features a bold 44mm case with a sleek olive green sunray dial.
+[32] Designed with minimalist elegance and an extra-thin profile, while quartz movement ensures uncompromising performance.
+[33] Timeless yet modern, it's an instant classic.
+[34] amazon.in | Buy Fossil Neutra Multicolor Quartz Stainless Steel Watch FS6189 at Amazon.in
+[35] Display Type: Analog
+[36] Movement Type: Quartz
+[37] Special Feature(s)1 - Special Feature(s)3: Water Resistant, Chronograph
+[38] Strap Type: metal bracelet
+[39] Water Resistance Depth: 50 Metres
+[40] Clasp Type: Buckle
+[41] Water Resistance Level: Water Resistant
+[42] Band Colour: Multicolor
+[43] Dial Colour: green
+[44] Model Name: FS6189
+[45] Model Number: ES3020
+[46] Item Type Name: Watch
+[47] Band Material: Stainless Steel
+[48] Case Material1 - Case Material2: Stainless Steel
+[49] Crystal Material: mineral
+[50] Case Diameter: 44 Millimetres
+[51] Band Width: 22 Millimetres
+[52] Case Thickness: 11 Millimetres
+[53] Warranty Type: Manufacturer
+[54] Case & Movement: 44mm case, 22mm band width, scratch resistant mineral crystal, accurate quartz movement with chronogrpah analog
+[55] Dial: Round silver stainless steel case, with a sunray green dial.
+[56] Water Resistant: Up to 50m (165ft): Wearable for short periods of recreational swimming and showering, but not diving or snorkeling; 5
+[57] Warranty type: Manufacturer; 2 Years Warranty
+[58] 30 days free exchange or return
+[59] flipkart.com | FOSSIL Neutra Neutra Analog Watch  - For Men - Buy FOSSIL Neutra Neutra Analog Watch  - For Men
+[60] Top Stories: Brand Directory
+[61] FOSSIL Neutra Neutra Analog Watch - For Men - Buy FOSSIL Neutra Neutra Analog Watch - For Men FS6189 Online at Rs.14495.0 in India Only at Flipkart.com.
+[62] Water Resistant: Up to 50m (165ft): Wearable for short periods of recreational swimming and showering, but not diving or snorkeling; 5 ATM.
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "Dial Finish": {
+  "value": "Sunray",
+  "line": 20
+ },
+ "Case Finish": {
+  "value": "Two-Tone stainless steel",
+  "line": 20
+ },
+ "Top Ring Material": {
+  "value": "",
+  "line": 0
+ },
+ "Top Ring Color": {
+  "value": "",
+  "line": 0
+ },
+ "Lug Width Value": {
+  "value": "",
+  "line": 0
+ },
+ "Buckle Type": {
+  "value": "Deployment Buckle",
+  "line": 28
+ },
+ "Strap Size Value": {
+  "value": "22 mm",
+  "line": 14
+ },
+ "Strap Finish": {
+  "value": "",
+  "line": 0
+ },
+ "Strap Type": {
+  "value": "Link",
+  "line": 38
+ },
+ "Model Year": {
+  "value": "",
+  "line": 0
+ },
+ "Shock Resistance": {
+  "value": "",
+  "line": 0
+ },
+ "Water Resistant": {
+  "value": "Yes",
+  "line": 16
+ },
+ "Water Proof": {
+  "value": "",
+  "line": 0
+ },
+ "Date Display": {
+  "value": "",
+  "line": 0
+ },
+ "Other Complications": {
+  "value": "",
+  "line": 0
+ },
+ "Dial Function": {
+  "value": "Chronograph",
+  "line": 23
+ },
+ "Time Zone": {
+  "value": "",
+  "line": 0
+ }
+}
+===== CHECKED  4 of 17 field(s) used
+  Dial Finish = 'Sunray' (line 20) -> USED
+  Case Finish = 'Two-Tone stainless steel' (line 20) -> USED
+  Top Ring Material = '' (line 0) -> empty (not stated)
+  Top Ring Color = '' (line 0) -> empty (not stated)
+  Lug Width Value = '' (line 0) -> empty (not stated)
+  Buckle Type = 'Deployment Buckle' (line 28) -> NOT USED: the line is about 'Clasp Type', not Buckle Type
+  Strap Size Value = '22 mm' (line 14) -> USED
+  Strap Finish = '' (line 0) -> empty (not stated)
+  Strap Type = 'Link' (line 38) -> NOT USED: the quote does not say 'Link'
+  Model Year = '' (line 0) -> empty (not stated)
+  Shock Resistance = '' (line 0) -> empty (not stated)
+  Water Resistant = 'Yes' (line 16) -> USED
+  Water Proof = '' (line 0) -> empty (not stated)
+  Date Display = '' (line 0) -> empty (not stated)
+  Other Complications = '' (line 0) -> empty (not stated)
+  Dial Function = 'Chronograph' (line 23) -> NOT USED: the line is about 'Display Type', not Dial Function
+  Time Zone = '' (line 0) -> empty (not stated)

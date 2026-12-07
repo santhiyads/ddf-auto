@@ -1,0 +1,149 @@
+===== PRODUCT   | 4064092409482 | Fossil Pearson Green Dial 42mm FS6197 Yellow Gold/Silver | template Watches
+===== MODEL    gemini key 1 batch 2 (gemini-3.8-flash) | 2026-12-07 00:01:10 | tokens not reported
+===== PROMPT FILE data/template_prompts/Watches.py (PROMPT_VERSION 1)
+===== SYSTEM   You extract catalogue data from the numbered SOURCES only and answer in JSON only.
+Each value must be stated by the source line you cite; if no line states it, leave it empty. No outside knowledge.
+===== SETTINGS fields_per_call=0 | source_chars=9000 | facts_per_page=40 | only_field_lines=False | examples=4 | max_answer_tokens=4000 | temperature=0 | reasoning=None | num_ctx=None
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: Fossil Pearson Green Dial 42mm FS6197 Yellow Gold/Silver
+FIELDS:
+- country of origin (only if a source states where it is made ('Made in ...', 'Swiss Made'))
+- Dial Finish (dial texture/treatment (Sunray, Brushed, Mother-Of-Pearl, Textured) only if a source names it; hour markers and hands are not a finish)
+- Case Finish
+- Top Ring Material (material of the top ring as stated)
+- Top Ring Color (colour of the top ring as stated (not of another part))
+- Strap Size Value
+- Strap Finish
+- Model Year
+- Shock Resistance (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Water Resistant (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Water Resistance Value
+- Water Proof (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Date Display one of: Annual Calendar|Big Date|Date Window|Day-Date|Equation of Time|None|Perpetual Calendar|Pointer Date|Subsidiary Dial|Triple Calendar
+- Other Complications one of: Alarm (Reveil)|Jump Hour|Minute Repeater|Moonphase|None|Power Reverse Indicator|The Tourbillon
+- Dial Function one of: Analog|Chronograph|Digital
+- Time Zone one of: Dual Movement|Dual Time|GMT|World Time Zone
+SOURCES:
+[1] hollandwatchgroup.com | Fossil FS6197 Pearson Watch • EAN: 4064092409482 • hollandwatchgroup.com
+[2] Water Resistance: 5 Bar (Shower)
+[3] Time: hours - Analogue hand
+[4] Year: 2026 Fall / Winter
+[5] Display Type: Analog
+[6] Swiss Made: No
+[7] Dial color: Green
+[8] Hand colors (h-m-s): Gold, Gold, Gold
+[9] Case code: FS6197
+[10] Case Thickness: 12 mm
+[11] Case material: Stainless steel
+[12] Case Shape: Round
+[13] Case color: Bicolor
+[14] Back case material: Stainless steel
+[15] Back Case: Screwed case back
+[16] Material crystal: Mineral
+[17] Bezel Material: Stainless steel
+[18] Band material: Stainless steel
+[19] Strap Type: Link bracelet
+[20] Strap width: 22 mm
+[21] Band color: Bicolor
+[22] Clasp Type: Deployment clasp with push buttons
+[23] Clasp color: Silver
+[24] Mount type: Quick release pushpins
+[25] Straight strap mount: Yes
+[26] Suitable for wrist size: 160 mm - 210 mm
+[27] Date: Dial
+[28] Country: US
+[29] This Fossil watch has a case made of stainless steel with a diameter of 42 mm and is fitted with a stainless steel band.
+[30] Inside the case lies a Miyota movement and the watch features a Mineral crystal.
+[31] The watch is 5 ATM.
+[32] This means the watch is suitable for showering.
+[33] The watch comes with 2 Year Warranty.
+[34] mastersintime.com | Fossil FS6197 Pearson Watch • EAN: 4064092409482 • Mastersintime.com
+[35] Country: IN
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "country of origin": {
+  "value": "IN",
+  "line": 35
+ },
+ "Gender": {
+  "value": "Men's",
+  "line": 1
+ },
+ "Case Color": {
+  "value": "Bicolor",
+  "line": 13
+ },
+ "Case Material": {
+  "value": "Stainless Steel",
+  "line": 11
+ },
+ "Case Thickness Value": {
+  "value": "12 mm",
+  "line": 10
+ },
+ "Top Ring Material": {
+  "value": "Stainless steel",
+  "line": 17
+ },
+ "Lug Width Value": {
+  "value": "22 mm",
+  "line": 20
+ },
+ "Buckle Type": {
+  "value": "Deployment Buckle",
+  "line": 22
+ },
+ "Clasp Type": {
+  "value": "Push Button Deployment Clasp",
+  "line": 22
+ },
+ "Model Year": {
+  "value": "2026 Fall / Winter",
+  "line": 4
+ },
+ "Water Resistant": {
+  "value": "Yes",
+  "line": 2
+ },
+ "Water Resistance Value": {
+  "value": "5 Bar",
+  "line": 2
+ },
+ "Date Display": {
+  "value": "Date Window",
+  "line": 27
+ },
+ "Other Complications": {
+  "value": "None",
+  "line": 3
+ },
+ "Dial Function": {
+  "value": "Analog",
+  "line": 5
+ },
+ "Time Zone": {
+  "value": "Dual Time",
+  "line": 3
+ }
+}
+===== CHECKED  3 of 16 field(s) used
+  country of origin = 'IN' (line 35) -> NOT USED: the quote does not say 'IN'
+  Dial Finish = 'None' (line -) -> empty (not stated)
+  Case Finish = 'None' (line -) -> empty (not stated)
+  Top Ring Material = 'Stainless steel' (line 17) -> USED
+  Top Ring Color = 'None' (line -) -> empty (not stated)
+  Strap Size Value = 'None' (line -) -> empty (not stated)
+  Strap Finish = 'None' (line -) -> empty (not stated)
+  Model Year = '2026 Fall / Winter' (line 4) -> USED
+  Shock Resistance = 'None' (line -) -> empty (not stated)
+  Water Resistant = 'Yes' (line 2) -> USED
+  Water Resistance Value = '5 Bar' (line 2) -> NOT USED: '5 Bar' has no number with an allowed unit
+  Water Proof = 'None' (line -) -> empty (not stated)
+  Date Display = 'Date Window' (line 27) -> NOT USED: the quote does not say 'Date Window'
+  Other Complications = 'None' (line 3) -> NOT USED: the line is about 'Time', not Other Complications
+  Dial Function = 'Analog' (line 5) -> NOT USED: the line is about 'Display Type', not Dial Function
+  Time Zone = 'Dual Time' (line 3) -> NOT USED: the quote does not say 'Dual Time'

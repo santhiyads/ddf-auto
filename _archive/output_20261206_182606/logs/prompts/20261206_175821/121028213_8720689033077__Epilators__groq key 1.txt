@@ -1,0 +1,93 @@
+===== PRODUCT  121028213 | 8720689033077 | PHILIPS EPILATOR WET & DRY 8000 SERIES BRE709/00 | template Epilators
+===== MODEL    groq key 1 (openai/gpt-oss-120b) | 2026-12-06 18:18:03 | 686 in + 339 out tokens
+===== PROMPT FILE data/template_prompts/Epilators.py (PROMPT_VERSION 1)
+===== SYSTEM   You extract catalogue data and answer in JSON only.
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: PHILIPS EPILATOR WET & DRY 8000 SERIES BRE709/00
+FIELDS:
+- Manufacturer Name (the maker named on the page)
+- Shaving System
+- Automatic Voltage
+- Battery Type
+- Max Power Consumption
+- Stand-by Power
+- Shaving Time Value
+- Charging Time Value
+- Weight Value (product weight number as stated (not shipping weight))
+SOURCES:
+[1] jbhifi.com.au | Philips Epilator Series 8000 - JB Hi-Fi
+[2] Shaver/Trimmer type: Women's shavers & epilators
+[3] Manufacturer's warranty: 2 Years
+[4] Power: Longer run time with 1 hour Lithium Ion Battery
+[5] Key FeaturesNEW ProGlide to gently stretch your skin to reduce skin pullingCordless & Wet/Dry Use 3 x light modes to help spot even the finest hairs Super speedy catching as short as 0.5mm hairs to stay smooth for weeksLonger run time with 1 hour Lithium Ion Battery4 x accessories incl a shaving head
+[6] amazon.com.be | Philips Epilator Series 8000 – Cordless Electric Hair Remover, Use on Wet or Dry Skin, Leg and Body 
+[7] Power source: Battery Powered
+[8] Item weight: 0.27 Kilograms
+[9] Voltage: 5 Volts
+[10] Charging time: 3 Hours
+[11] Model name: BRE709/00
+[12] Operating time: 60 Minutes
+[13] Brand Name: PHILIPS
+[14] Manufacturer: Philips
+[15] Manufacturer Part Number: BRE709/00
+[16] Set name: BRE709/00
+[17] Shaving head designed for smoothness: less irritation, less redness and even more comfort for your skin³. No more small scratches with gentle shaving.
+[18] Set name: BRE719/00
+[19] One-time purchase: €74.99 ( €74.99 / count)          38% Savings
+[20] One-time purchase: €74.99
+[21] Philips Epilator Series 8000 – Cordless Electric Hair Remover, Use on Wet or Dry Skin, Leg and Body Hair Removal, with ProGuide, 5 Accessories, 60 min Battery Life Model BRE709/00 : Amazon.com.be: Beauty
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "fields": {
+  "Manufacturer Name": {
+   "value": "Philips",
+   "line": 14
+  },
+  "Shaving System": {
+   "value": "Wet & Dry",
+   "line": 6
+  },
+  "Automatic Voltage": {
+   "value": "5 Volts",
+   "line": 9
+  },
+  "Battery Type": {
+   "value": "Lithium Ion Battery",
+   "line": 4
+  },
+  "Max Power Consumption": {
+   "value": "",
+   "line": 0
+  },
+  "Stand-by Power": {
+   "value": "",
+   "line": 0
+  },
+  "Shaving Time Value": {
+   "value": "60 Minutes",
+   "line": 12
+  },
+  "Charging Time Value": {
+   "value": "3 Hours",
+   "line": 10
+  },
+  "Weight Value": {
+   "value": "0.27 Kilograms",
+   "line": 8
+  }
+ }
+}
+===== CHECKED  3 of 9 field(s) used
+  Manufacturer Name = 'Philips' (line 14) -> USED
+  Shaving System = 'Wet & Dry' (line 6) -> USED
+  Automatic Voltage = '5 Volts' (line 9) -> USED
+  Battery Type = 'Lithium Ion Battery' (line 4) -> NOT USED: the line is about 'Power', not Battery Type
+  Max Power Consumption = '' (line 0) -> empty (not stated)
+  Stand-by Power = '' (line 0) -> empty (not stated)
+  Shaving Time Value = '60 Minutes' (line 12) -> NOT USED: '60 Minutes' has no number with an allowed unit
+  Charging Time Value = '3 Hours' (line 10) -> NOT USED: '3 Hours' has no number with an allowed unit
+  Weight Value = '0.27 Kilograms' (line 8) -> NOT USED: '0.27 Kilograms' has no number with an allowed unit

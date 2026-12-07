@@ -1,0 +1,144 @@
+===== PRODUCT  119828198 | 7630615186542 | VERSACE MQ GRECA GLDDL 43 MM SSBRC VE5N00626 | template Watches
+===== MODEL    gemini key 1 batch 1 (gemini-3.8-flash) | 2026-12-06 22:27:32 | tokens not reported
+===== PROMPT FILE data/template_prompts/Watches.py (PROMPT_VERSION 1)
+===== SYSTEM   You extract catalogue data from the numbered SOURCES only and answer in JSON only.
+Each value must be stated by the source line you cite; if no line states it, leave it empty. No outside knowledge.
+===== SETTINGS fields_per_call=0 | source_chars=9000 | facts_per_page=40 | only_field_lines=False | examples=4 | max_answer_tokens=4000 | temperature=0 | reasoning=None | num_ctx=None
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: VERSACE MQ GRECA GLDDL 43 MM SSBRC VE5N00626
+FIELDS:
+- Watch Case one of: Asymmetrical|Carage|Oval|Rectangle|Round|Square|Tank|Tonneau (the case outline (Round, Rectangle, Square, Tonneau ...), only if a source names it)
+- Dial Finish (dial texture/treatment (Sunray, Brushed, Mother-Of-Pearl, Textured) only if a source names it; hour markers and hands are not a finish)
+- Case Color (colour of the case as stated (not of another part))
+- Case Thickness Value
+- Case Finish
+- Top Ring Material (material of the top ring as stated)
+- Top Ring Color (colour of the top ring as stated (not of another part))
+- Lug Width Value
+- Strap Size Value
+- Strap Finish
+- Strap Type one of: Aviator|Bund|Contrast Stitching|Double Ridge|Engineer|Jubilee|Link|Milanese|NASA|NATO|Oyster|Perlon|President|Rally|Shark Mesh|Tropic|Tropic/Rubber|Waffle|Zulu
+- Water Resistant (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Water Resistance Value
+- Water Proof (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Date Display one of: Annual Calendar|Big Date|Date Window|Day-Date|Equation of Time|None|Perpetual Calendar|Pointer Date|Subsidiary Dial|Triple Calendar
+- Other Complications one of: Alarm (Reveil)|Jump Hour|Minute Repeater|Moonphase|None|Power Reverse Indicator|The Tourbillon
+- Dial Function one of: Analog|Chronograph|Digital
+- Time Zone one of: Dual Movement|Dual Time|GMT|World Time Zone
+SOURCES:
+[1] directluxury.com | Versace Mens Watches | Direct Luxury
+[2] DETAILSFollowing previous successful collections,Greca Reaction is an eye-catching style.
+[3] It features the fascinating chronograph movement and big date window at 6h.
+[4] This watch is further embellished with all the details related to the brand, such as the medusa head, the greca and the versace logo.
+[5] reeds.com | Versace Greca Reaction Chrono Golden Guilloche Dial Gold-Plated Stainless Steel Watch 43mm -
+[6] Watch Band Color: Gold
+[7] Watch Styles: Casual, Dress
+[8] Watch Type: Bracelet
+[9] Case Shapes: Round
+[10] Case Sizes: Large (40mm - 44mm)
+[11] Band Materials: Gold Tone
+[12] Dial Color: Gold
+[13] Features: Calendar/Date, Chronograph, Luminous, Water Resistant
+[14] justintime.in | Versace Greca Men Gold Chronograph Watch VE5N00626
+ – Just In Time Trading Private Limited
+[15] Discover Versace watch for men, featuring a gold dial, a gold strap made of stainless steel in a round case.
+[16] Built with sapphire and brass body to balance clarity and durability.
+[17] Dimensions include 43 mm dial size, 11 - 20 mm strap width, 10 - 14 mm profile for comfortable wear.
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "Watch Case": {
+  "value": "Round",
+  "line": 9
+ },
+ "Dial Finish": {
+  "value": "",
+  "line": 0
+ },
+ "Case Color": {
+  "value": "Gold",
+  "line": 5
+ },
+ "Case Thickness Value": {
+  "value": "10 - 14 mm",
+  "line": 17
+ },
+ "Case Finish": {
+  "value": "",
+  "line": 0
+ },
+ "Top Ring Material": {
+  "value": "",
+  "line": 0
+ },
+ "Top Ring Color": {
+  "value": "",
+  "line": 0
+ },
+ "Lug Width Value": {
+  "value": "11 - 20 mm",
+  "line": 17
+ },
+ "Strap Size Value": {
+  "value": "",
+  "line": 0
+ },
+ "Strap Finish": {
+  "value": "",
+  "line": 0
+ },
+ "Strap Type": {
+  "value": "",
+  "line": 0
+ },
+ "Water Resistant": {
+  "value": "Yes",
+  "line": 13
+ },
+ "Water Resistance Value": {
+  "value": "",
+  "line": 0
+ },
+ "Water Proof": {
+  "value": "",
+  "line": 0
+ },
+ "Date Display": {
+  "value": "Date Window",
+  "line": 3
+ },
+ "Other Complications": {
+  "value": "",
+  "line": 0
+ },
+ "Dial Function": {
+  "value": "Chronograph",
+  "line": 3
+ },
+ "Time Zone": {
+  "value": "",
+  "line": 0
+ }
+}
+===== CHECKED  4 of 18 field(s) used
+  Watch Case = 'Round' (line 9) -> USED
+  Dial Finish = '' (line 0) -> empty (not stated)
+  Case Color = 'Gold' (line 5) -> USED
+  Case Thickness Value = '10 - 14 mm' (line 17) -> NOT USED: '10 - 14 mm' has no number with an allowed unit
+  Case Finish = '' (line 0) -> empty (not stated)
+  Top Ring Material = '' (line 0) -> empty (not stated)
+  Top Ring Color = '' (line 0) -> empty (not stated)
+  Lug Width Value = '11 - 20 mm' (line 17) -> NOT USED: '11 - 20 mm' has no number with an allowed unit
+  Strap Size Value = '' (line 0) -> empty (not stated)
+  Strap Finish = '' (line 0) -> empty (not stated)
+  Strap Type = '' (line 0) -> empty (not stated)
+  Water Resistant = 'Yes' (line 13) -> NOT USED: the line is about 'Features', not Water Resistant
+  Water Resistance Value = '' (line 0) -> empty (not stated)
+  Water Proof = '' (line 0) -> empty (not stated)
+  Date Display = 'Date Window' (line 3) -> USED
+  Other Complications = '' (line 0) -> empty (not stated)
+  Dial Function = 'Chronograph' (line 3) -> USED
+  Time Zone = '' (line 0) -> empty (not stated)

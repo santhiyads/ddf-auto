@@ -1,0 +1,43 @@
+===== PRODUCT  110515340 | 4974374261861 | CITIZEN LQ AQ MID EU6062-50D | template Watches
+===== MODEL    groq key 1 (openai/gpt-oss-120b) | 2026-12-06 19:33:16 | 584 in + 115 out tokens
+===== PROMPT FILE data/template_prompts/Watches.py (PROMPT_VERSION 1)
+===== SYSTEM   You extract catalogue data from the numbered SOURCES only and answer in JSON only.
+Each value must be stated by the source line you cite; if no line states it, leave it empty. No outside knowledge.
+===== SETTINGS fields_per_call=0 | source_chars=9000 | facts_per_page=40 | only_field_lines=False | examples=4 | max_answer_tokens=4000 | temperature=0 | reasoning=low | num_ctx=None
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: CITIZEN LQ AQ MID EU6062-50D
+FIELDS:
+- Dial Finish (dial texture/treatment (Sunray, Brushed, Mother-Of-Pearl, Textured) only if a source names it; hour markers and hands are not a finish)
+SOURCES:
+[1] fashdirect.com | Ladies Quartz Crystal Mother of Pearl Dial Watch - EU6062-50D by Citizen | Fash Direct
+[2] Dial Color:: White
+[3] Dial Pattern:: Mother of Pearl
+[4] Citizen watch Dress - Dial: White, Band: Gold, Bezel: Gold
+[5] Dial: White, Band: Gold, Bezel: Gold
+[6] Dial: White, Band: Gold, Bezel: Gold. UPC:
+[7] UPC: - Citizen is a leading watch brand known for its innovative technology and precision craftsmanship.
+[8] Renowned for its Eco-D | Fash Direct
+[9] citizenwatches.com.au | Elegant Luxury Gold Ladies Dress Watch
+      
+        – Citizen Watches Australia
+[10] Spectacular in appearance and masterfully crafted, this watch is the embodiment of style.
+[11] Punctuated by gold tone case with elegant mother of pearl dial, the bezel is resplendent with sparkling crystal elements.
+[12] Offering sophisticated beauty for women looking for something special versatile enough to be worn daily.
+[13] walmart.com | Citizen, Women's Watch, Pearl Mother of Pearl, 26 mm, Gold - Walmart.com
+[14] Enjoy elegant style with this gold stainless steel Citizen women's watch featuring a mother of pearl dial and Swarovski crystal bezel, measuring 26 mm in size.
+[15] jomashop.com | Citizen Quartz Crystal Ladies Watch EU6062-50D
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "fields": {
+  "Dial Finish": {
+   "value": "Mother-Of-Pearl",
+   "line": 3
+  }
+ }
+}
+===== CHECKED  1 of 1 field(s) used
+  Dial Finish = 'Mother-Of-Pearl' (line 3) -> USED

@@ -1,0 +1,181 @@
+===== PRODUCT   | 4064092409499 | Fossil Machine Brown Dial 44mm FS6188 Brown | template Watches
+===== MODEL    gemini key 1 batch 2 (gemini-3.8-flash) | 2026-12-07 00:01:10 | tokens not reported
+===== PROMPT FILE data/template_prompts/Watches.py (PROMPT_VERSION 1)
+===== SYSTEM   You extract catalogue data from the numbered SOURCES only and answer in JSON only.
+Each value must be stated by the source line you cite; if no line states it, leave it empty. No outside knowledge.
+===== SETTINGS fields_per_call=0 | source_chars=9000 | facts_per_page=40 | only_field_lines=False | examples=4 | max_answer_tokens=4000 | temperature=0 | reasoning=None | num_ctx=None
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: Fossil Machine Brown Dial 44mm FS6188 Brown
+FIELDS:
+- country of origin (only if a source states where it is made ('Made in ...', 'Swiss Made'))
+- Dial Finish (dial texture/treatment (Sunray, Brushed, Mother-Of-Pearl, Textured) only if a source names it; hour markers and hands are not a finish)
+- Case Finish
+- Top Ring Material (material of the top ring as stated)
+- Top Ring Color (colour of the top ring as stated (not of another part))
+- Buckle Type one of: Ardillon Buckle|Deployment Buckle|Tang Buckle
+- Strap Size Value
+- Strap Finish
+- Strap Type one of: Aviator|Bund|Contrast Stitching|Double Ridge|Engineer|Jubilee|Link|Milanese|NASA|NATO|Oyster|Perlon|President|Rally|Shark Mesh|Tropic|Tropic/Rubber|Waffle|Zulu
+- Clasp Type one of: Deployment Clasp|Deployment Clasp with Safety|Hidden (Butterfly) Clasp|Jewelry Clasp|Push Button Deployment Clasp
+- Model Year
+- Shock Resistance (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Water Resistant (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Water Proof (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Date Display one of: Annual Calendar|Big Date|Date Window|Day-Date|Equation of Time|None|Perpetual Calendar|Pointer Date|Subsidiary Dial|Triple Calendar
+- Other Complications one of: Alarm (Reveil)|Jump Hour|Minute Repeater|Moonphase|None|Power Reverse Indicator|The Tourbillon
+- Dial Function one of: Analog|Chronograph|Digital
+- Time Zone one of: Dual Movement|Dual Time|GMT|World Time Zone
+SOURCES:
+[1] uhrenschmuck24.ch | FS6188 | Fossil Machine Chronograph 44mm Gold / Brown
+[2] Water resistance: 50m
+[3] Case shape: Round
+[4] Case diameter: 44mm
+[5] Case material: Stainless steel
+[6] Dial: Brown
+[7] Strap: Leather
+[8] Strap colour: Brown
+[9] Clasp type: Strap buckle
+[10] Functions: Chronograph , Luminescent hands / indexes
+[11] Country: Shipping costs
+[12] Switzerland: free of charge
+[13] top service: Review by roger hottinger (Posted on 24.01.2026) for Fossil Machine Chronograph 44mm Gunmetal / Black, FS6098 0 |
+[14] Determine size in advance: It's best to order our free ring sizer before you buy to determine your exact size.
+[15] The stainless steel Machine men's watch from Fossil has a high-quality finish, a stainless steel case and a matching elegant bracelet.
+[16] The dial gives it a fresh, modern look.
+[17] hollandwatchgroup.com | Fossil FS6188 Machine Watch • EAN: 4064092409499 • hollandwatchgroup.com
+[18] Water Resistance: 5 Bar (Shower)
+[19] Time: hours - Analogue hand
+[20] Chronograph and timers: Stopwatch /Chronograph - 1/1 seconds, 30 minutes
+[21] Year: 2026 Fall / Winter
+[22] Display Type: Analog
+[23] Swiss Made: No
+[24] Dial color: Brown
+[25] Hand colors (h-m-s): White, White, Gold
+[26] Case code: FS6188
+[27] Case Thickness: 13 mm
+[28] Case material finish: Brushed
+[29] Case color: Gold
+[30] Back case material: Stainless steel
+[31] Back case material finish: Brushed
+[32] Back Case: Screwed case back
+[33] Material crystal: Mineral
+[34] Band material: Leather
+[35] Strap width: 22 mm
+[36] Band width at clasp: 20 mm
+[37] Band color: Dark brown
+[38] Color stitching: Dark brown
+[39] Clasp Type: Buckle
+[40] Clasp color: Gold
+[41] Mount type: Quick release pushpins
+[42] Straight strap mount: Yes
+[43] Suitable for wrist size: 165 mm - 220 mm
+[44] Stopwatch /Chronograph: 1/1 seconds, 30 minutes
+[45] Country: US
+[46] This Fossil watch has a case made of stainless steel with a diameter of 44 mm and is fitted with a leather band.
+[47] Inside the case lies a Miyota movement and the watch features a Mineral crystal.
+[48] The watch is 5 ATM.
+[49] This means the watch is suitable for showering.
+[50] The watch comes with 2 Year Warranty.
+[51] lemode.net | Fossil Machine men's watch FS6188 - Le Mode
+[52] Dial colour :: Brown
+[53] Case colour :: Golden
+[54] Case material :: Stainless steel
+[55] Case size :: 44
+[56] Strap colour :: Brown
+[57] Strap material :: Leather
+[58] Crystal type :: Mineral
+[59] Mov´t type :: Quartz
+[60] Water resistance :: 50 m (5 ATM)
+[61] Functions :: Chronograph
+[62] Dial shape :: Round
+[63] Time display :: Analogues
+[64] Replaceable strap :: Yes
+[65] Manufacturing company :: Fossil Group Inc.
+[66] EU representative of the manufacturer :: Fossil Europe BV
+[67] Time display: Analogue
+[68] Case colour: gold
+[69] Case size: 44 mm
+[70] Features and design: chronograph
+[71] Fossil Machine FS6188 men's watch with a brown dial, quartz movement and leather strap.
+[72] watchnation.com | Fossil Machine 44mm Chronograph Brown Dial Leather Watch FS6188
+[73] Manufacturer Warranty: Rest easy with a valid manufacturer warranty—Fossil watches include a 2-year warranty , while jewellery items are
+[74] The Fossil Machine FS6188 features a 44mm stainless steel case with a gold-tone finish and a knurled top ring.
+[75] The brushed brown dial includes textured detailing and is protected by mineral crystal, while the case provides 5 ATM water resistance.Brushed Brown Chronograph DialThe brown dial features a chronograph layout for additional timing
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "country of origin": {
+  "value": "US",
+  "line": 45
+ },
+ "Gender": {
+  "value": "Men's",
+  "line": 15
+ },
+ "Case Color": {
+  "value": "Gold",
+  "line": 29
+ },
+ "Case Material": {
+  "value": "Stainless Steel",
+  "line": 5
+ },
+ "Case Thickness Value": {
+  "value": "13 mm",
+  "line": 27
+ },
+ "Case Finish": {
+  "value": "Brushed",
+  "line": 28
+ },
+ "Lug Width Value": {
+  "value": "22 mm",
+  "line": 35
+ },
+ "Model Year": {
+  "value": "2026 Fall / Winter",
+  "line": 21
+ },
+ "Water Resistant": {
+  "value": "Yes",
+  "line": 2
+ },
+ "Water Resistance Value": {
+  "value": "5 Bar",
+  "line": 18
+ },
+ "Other Complications": {
+  "value": "None",
+  "line": 19
+ },
+ "Dial Function": {
+  "value": "Chronograph",
+  "line": 10
+ },
+ "Time Zone": {
+  "value": "Dual Time",
+  "line": 19
+ }
+}
+===== CHECKED  3 of 18 field(s) used
+  country of origin = 'US' (line 45) -> NOT USED: the quote does not say 'US'
+  Dial Finish = 'None' (line -) -> empty (not stated)
+  Case Finish = 'Brushed' (line 28) -> USED
+  Top Ring Material = 'None' (line -) -> empty (not stated)
+  Top Ring Color = 'None' (line -) -> empty (not stated)
+  Buckle Type = 'None' (line -) -> empty (not stated)
+  Strap Size Value = 'None' (line -) -> empty (not stated)
+  Strap Finish = 'None' (line -) -> empty (not stated)
+  Strap Type = 'None' (line -) -> empty (not stated)
+  Clasp Type = 'None' (line -) -> empty (not stated)
+  Model Year = '2026 Fall / Winter' (line 21) -> USED
+  Shock Resistance = 'None' (line -) -> empty (not stated)
+  Water Resistant = 'Yes' (line 2) -> USED
+  Water Proof = 'None' (line -) -> empty (not stated)
+  Date Display = 'None' (line -) -> empty (not stated)
+  Other Complications = 'None' (line 19) -> NOT USED: the line is about 'Time', not Other Complications
+  Dial Function = 'Chronograph' (line 10) -> NOT USED: the line is about 'Functions', not Dial Function
+  Time Zone = 'Dual Time' (line 19) -> NOT USED: the quote does not say 'Dual Time'

@@ -1,0 +1,159 @@
+===== PRODUCT   | 4064092409741 | Skagen Hagen Micro Green Mother-Of-Pearl Dial 16mm SKW3186 Yellow Gold | template Watches
+===== MODEL    gemini key 1 batch 4 (gemini-3.8-flash) | 2026-12-07 00:24:09 | tokens not reported
+===== PROMPT FILE data/template_prompts/Watches.py (PROMPT_VERSION 1)
+===== SYSTEM   You extract catalogue data from the numbered SOURCES only and answer in JSON only.
+Each value must be stated by the source line you cite; if no line states it, leave it empty. No outside knowledge.
+===== SETTINGS fields_per_call=0 | source_chars=9000 | facts_per_page=40 | only_field_lines=False | examples=4 | max_answer_tokens=4000 | temperature=0 | reasoning=None | num_ctx=None
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: Skagen Hagen Micro Green Mother-Of-Pearl Dial 16mm SKW3186 Yellow Gold
+FIELDS:
+- country of origin (only if a source states where it is made ('Made in ...', 'Swiss Made'))
+- Watch Case one of: Asymmetrical|Carage|Oval|Rectangle|Round|Square|Tank|Tonneau (the case outline (Round, Rectangle, Square, Tonneau ...), only if a source names it)
+- Dial Finish (dial texture/treatment (Sunray, Brushed, Mother-Of-Pearl, Textured) only if a source names it; hour markers and hands are not a finish)
+- Case Finish
+- Top Ring Material (material of the top ring as stated)
+- Top Ring Color (colour of the top ring as stated (not of another part))
+- Strap Size Value
+- Strap Finish
+- Clasp Type one of: Deployment Clasp|Deployment Clasp with Safety|Hidden (Butterfly) Clasp|Jewelry Clasp|Push Button Deployment Clasp
+- Model Year
+- Shock Resistance (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Water Resistant (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Water Resistance Value
+- Water Proof (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Date Display one of: Annual Calendar|Big Date|Date Window|Day-Date|Equation of Time|None|Perpetual Calendar|Pointer Date|Subsidiary Dial|Triple Calendar
+- Other Complications one of: Alarm (Reveil)|Jump Hour|Minute Repeater|Moonphase|None|Power Reverse Indicator|The Tourbillon
+- Dial Function one of: Analog|Chronograph|Digital
+- Time Zone one of: Dual Movement|Dual Time|GMT|World Time Zone
+SOURCES:
+[1] hollandwatchgroup.com | Skagen SKW3186 Hagen Micro Watch • EAN: 4064092409741 • hollandwatchgroup.com
+[2] Water Resistance: 3 Bar (Wash hands)
+[3] Time: hours - Analogue hand
+[4] Year: 2026 Fall / Winter
+[5] Display Type: Analog
+[6] Swiss Made: No
+[7] Dial color: Green
+[8] Hand colors (h-m-s): Gold, Gold
+[9] Case code: SKW3186
+[10] Case Thickness: 7 mm
+[11] Case material: Stainless steel
+[12] Case Shape: Rectangular
+[13] Case color: Gold
+[14] Back case material: Stainless steel
+[15] Back Case: Snap on
+[16] Material crystal: Mineral
+[17] Band material: Stainless steel
+[18] Strap Type: Mesh bracelet (Milanese)
+[19] Strap width: 8 mm
+[20] Band width at clasp: 8 mm
+[21] Band color: Gold
+[22] Clasp Type: Milanese clasp
+[23] Clasp color: Gold
+[24] Mount type: Pushpins
+[25] Straight strap mount: Yes
+[26] Suitable for wrist size: 140 mm - 185 mm
+[27] Country: IN
+[28] Watch case size: Width=15.5mm, Height=24mm (lug to lug=30mm)
+[29] ✔ Always quality checked before shipping ✔ Fast world wide delivery ✔ 1 year free extended warranty
+[30] mastersintime.com | Skagen SKW3186 Hagen Micro Watch • EAN: 4064092409741 • Mastersintime.com
+[31] Country: US
+[32] tictacarea.com | Skagen Hagen Micro Watch SKW3186
+[33] Case Made of: Stainless Steel
+[34] Case Size (Diameter): 30 mm
+[35] Case Shape: Rect/North-South
+[36] Strap made of: Stainless Steel
+[37] Strap Color: Gold
+[38] Made for: Women
+[39] Skagen Hagen Micro, quiet elegance with a golden glow Designed for women who like their style refined, modern, and effortlessly polished.
+[40] The Skagen Hagen Micro SKW3186 brings a slender profile and a warm gold-tone finish that feels made for crisp white shirts, tailored coats, and evening plans that begin at sunset.
+[41] ippojapanwatch.com | SKAGEN SKW3186 Hagen Micro Gold Elegant Design Minimalist | IPPO Japan
+ – IPPO JAPAN WATCH
+[42] Dial: Analog
+[43] Other Features: Teal color on the mother of pearl dial Gold accents
+[44] Product Type: SKAGEN
+[45] Product HighlightsThis watch features a trendy teal color that beautifully contrasts with the gold accents.
+[46] The mother of pearl dial evokes the brilliance of the rich sea surrounding Skagen.
+[47] myer.com.au | Skagen Skagen SKW3186 Hagen Micro Analogue Watch | MYER
+[48] color: Gold
+[49] Colour: Gold
+[50] Meet the Skagen Hagen Micro Analogue Watch, a petite timepiece that's big on style.
+[51] With its radiant gold tone and sleek design, this watch brings a touch of Danish minimalism and sophistication to your wrist.
+[52] The eye-catching green dial adds a unique pop of colour, making it a perfect statement piece or an elegant everyday accessory.
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "Gender": {
+  "value": "Women's",
+  "line": 38
+ },
+ "Watch Case": {
+  "value": "Rectangle",
+  "line": 12
+ },
+ "Case Color": {
+  "value": "Gold",
+  "line": 13
+ },
+ "Case Material": {
+  "value": "Stainless Steel",
+  "line": 11
+ },
+ "Case Thickness Value": {
+  "value": "7 mm",
+  "line": 10
+ },
+ "Dial Color": {
+  "value": "Green",
+  "line": 7
+ },
+ "Lug Width Value": {
+  "value": "8 mm",
+  "line": 19
+ },
+ "Strap Color": {
+  "value": "Gold",
+  "line": 21
+ },
+ "Strap Type": {
+  "value": "Milanese",
+  "line": 18
+ },
+ "Water Resistant": {
+  "value": "Yes",
+  "line": 2
+ },
+ "Water Resistance Value": {
+  "value": "3 Bar",
+  "line": 2
+ },
+ "Water Proof": {
+  "value": "Yes",
+  "line": 31
+ },
+ "Dial Function": {
+  "value": "Analog",
+  "line": 5
+ }
+}
+===== CHECKED  1 of 18 field(s) used
+  country of origin = 'None' (line -) -> empty (not stated)
+  Watch Case = 'Rectangle' (line 12) -> NOT USED: the quote does not say 'Rectangle'
+  Dial Finish = 'None' (line -) -> empty (not stated)
+  Case Finish = 'None' (line -) -> empty (not stated)
+  Top Ring Material = 'None' (line -) -> empty (not stated)
+  Top Ring Color = 'None' (line -) -> empty (not stated)
+  Strap Size Value = 'None' (line -) -> empty (not stated)
+  Strap Finish = 'None' (line -) -> empty (not stated)
+  Clasp Type = 'None' (line -) -> empty (not stated)
+  Model Year = 'None' (line -) -> empty (not stated)
+  Shock Resistance = 'None' (line -) -> empty (not stated)
+  Water Resistant = 'Yes' (line 2) -> USED
+  Water Resistance Value = '3 Bar' (line 2) -> NOT USED: '3 Bar' has no number with an allowed unit
+  Water Proof = 'Yes' (line 31) -> NOT USED: the line is about 'Country', not Water Proof
+  Date Display = 'None' (line -) -> empty (not stated)
+  Other Complications = 'None' (line -) -> empty (not stated)
+  Dial Function = 'Analog' (line 5) -> NOT USED: the line is about 'Display Type', not Dial Function
+  Time Zone = 'None' (line -) -> empty (not stated)

@@ -1,0 +1,46 @@
+===== PRODUCT  118598324 | 7630428402570 | FREDERIQUE CONSTANT MA CLAS PREM BLDL 38.5MM SSBRC FC-301BL3B6B | template Watches
+===== MODEL    groq key 2 (openai/gpt-oss-120b) | 2026-12-06 20:05:06 | 812 in + 52 out tokens
+===== PROMPT FILE data/template_prompts/Watches.py (PROMPT_VERSION 1)
+===== SYSTEM   You extract catalogue data from the numbered SOURCES only and answer in JSON only.
+Each value must be stated by the source line you cite; if no line states it, leave it empty. No outside knowledge.
+===== SETTINGS fields_per_call=0 | source_chars=9000 | facts_per_page=40 | only_field_lines=False | examples=4 | max_answer_tokens=4000 | temperature=0 | reasoning=low | num_ctx=None
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: FREDERIQUE CONSTANT MA CLAS PREM BLDL 38.5MM SSBRC FC-301BL3B6B
+FIELDS:
+- Dial Finish (dial texture/treatment (Sunray, Brushed, Mother-Of-Pearl, Textured) only if a source names it; hour markers and hands are not a finish)
+EXAMPLES (other products):
+- line "Dial Pattern:: Mother of Pearl" -> Dial Finish: Mother-Of-Pearl
+SOURCES:
+[1] frederiqueconstant.ca | Classics Premiere Watch FC-301BL3B6B | Frederique Constant Canada
+[2] Dial Colour: Blue
+[3] Dial Material: Brass
+[4] The hallmark of all things classic is that they never go out of fashion.
+[5] Fine Geneva watchmaking wrote the style guide in question over two centuries ago, and its precepts are just as relevant today.
+[6] The Classics Premiere embodies this approach, combining tradition and modernity.
+[7] ethoswatches.com | Frederique Constant Classics Automatic Watch | FC-301BL3B6B
+[8] Review Anatomy Of A Skeleton Dial: Presenting The Rado Anatom Skeleton Timepieces
+[9] Anatomy Of A Skeleton Dial: Presenting The Rado Anatom Skeleton Timepieces
+[10] | FC-301BL3B6B
+[11] store.shopping.yahoo.co.jp | CLASSICS (FREDERIQUE CONSTANT) (with novelty) Frederic Constant FREDERIQUE CONSTANT Classic Premium FC-301BL3B6B
+[12] [Frederic Constant FREDERIQUE CONSTANT Classic Premium FC-301BL3B6B wristwatch automatic men's 38.5mm diameter automatic model "Classic Premium". A small unisex cloud blue dial combined with a semi‑circular 5‑link bracelet. The bombé dial, which bulges from the center toward the edge, has a recessed grain at the center, and the outer rim is finished with a soleil and intricate detailing. The crystal case back reveals the long power‑reserve movement from La Joux‑Perret. [Frederic Constant FREDERIQUE CONSTANT 2025 new release]]
+[13] frederiqueconstant.jp | FC-301BL3B6B | Product Details | Frederic Constant
+[14] Product details about FC-301BL3B6B
+[15] ca.frederiqueconstant.com | Classics Premiere Watch FC-301BL3B6B | Frederique Constant Canada
+[16] Un vrai classique ne passe jamais de mode.
+[17] Les principes de la haute horlogerie genevoise demeurent tout aussi pertinents aujourd’hui qu’ils l’étaient à leur naissance il y a plus de deux siècles.
+[18] Incarnant cette philosophie, la Classics Premiere marie tradition et modernité.
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "fields": {
+  "Dial Finish": {
+   "value": "",
+   "line": 0
+  }
+ }
+}
+===== CHECKED  0 of 1 field(s) used
+  Dial Finish = '' (line 0) -> empty (not stated)

@@ -1,0 +1,150 @@
+===== PRODUCT   | 4064092408423 | Fossil Everett Green Dial 27mm ES5493 Yellow Gold | template Watches
+===== MODEL    gemini key 1 batch 2 (gemini-3.8-flash) | 2026-12-06 23:18:44 | tokens not reported
+===== PROMPT FILE data/template_prompts/Watches.py (PROMPT_VERSION 1)
+===== SYSTEM   You extract catalogue data from the numbered SOURCES only and answer in JSON only.
+Each value must be stated by the source line you cite; if no line states it, leave it empty. No outside knowledge.
+===== SETTINGS fields_per_call=0 | source_chars=9000 | facts_per_page=40 | only_field_lines=False | examples=4 | max_answer_tokens=4000 | temperature=0 | reasoning=None | num_ctx=None
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: Fossil Everett Green Dial 27mm ES5493 Yellow Gold
+FIELDS:
+- country of origin (only if a source states where it is made ('Made in ...', 'Swiss Made'))
+- Dial Finish (dial texture/treatment (Sunray, Brushed, Mother-Of-Pearl, Textured) only if a source names it; hour markers and hands are not a finish)
+- Case Finish
+- Top Ring Material (material of the top ring as stated)
+- Top Ring Color (colour of the top ring as stated (not of another part))
+- Strap Size Value
+- Strap Finish
+- Model Year
+- Shock Resistance (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Water Resistant (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Water Resistance Value
+- Water Proof (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Date Display one of: Annual Calendar|Big Date|Date Window|Day-Date|Equation of Time|None|Perpetual Calendar|Pointer Date|Subsidiary Dial|Triple Calendar
+- Other Complications one of: Alarm (Reveil)|Jump Hour|Minute Repeater|Moonphase|None|Power Reverse Indicator|The Tourbillon
+- Dial Function one of: Analog|Chronograph|Digital
+- Time Zone one of: Dual Movement|Dual Time|GMT|World Time Zone
+SOURCES:
+[1] mastersintime.com | Fossil ES5493 Everett Watch • EAN: 4064092408423 • Mastersintime.com
+[2] Water Resistance: 5 Bar (Shower)
+[3] Time: hours - Analogue hand
+[4] Year: 2026 Fall / Winter
+[5] Display Type: Analog
+[6] Swiss Made: No
+[7] Dial color: Green
+[8] Hand colors (h-m-s): Gold, Gold, Gold
+[9] Case code: ES5493
+[10] Case Thickness: 8 mm
+[11] Case material: Stainless steel
+[12] Case Shape: Tonneau
+[13] Case color: Gold
+[14] Back case material: Stainless steel
+[15] Back Case: Snap on
+[16] Material crystal: Mineral
+[17] Bezel Material: Stainless steel
+[18] Band material: Stainless steel
+[19] Strap Type: Solid link bracelet
+[20] Strap width: 16 mm
+[21] Band color: Gold
+[22] Clasp Type: Deployment clasp with push buttons
+[23] Clasp color: Gold
+[24] Mount type: Steel pins
+[25] Straight strap mount: No
+[26] Suitable for wrist size: 140 mm - 190 mm
+[27] Country: US
+[28] This Fossil watch has a case made of stainless steel with a diameter of 27 mm and is fitted with a stainless steel band.
+[29] Inside the case lies a Miyota movement and the watch features a Mineral crystal.
+[30] The watch is 5 ATM.
+[31] This means the watch is suitable for showering.
+[32] The watch comes with 2 Year Warranty.
+[33] watchnation.com | Fossil Everett 27mm Green Dial Steel Ladies Quartz Watch ES5493
+[34] Manufacturer Warranty: Rest easy with a valid manufacturer warranty—Fossil watches include a 2-year warranty , while jewellery items are
+[35] The Fossil Everett ES5493 features a 27mm stainless steel case with a gold-tone finish.
+[36] The compact case is protected by mineral crystal and has a 5 ATM water resistance rating.
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "country of origin": {
+  "value": "",
+  "line": 0
+ },
+ "Dial Finish": {
+  "value": "",
+  "line": 0
+ },
+ "Case Finish": {
+  "value": "",
+  "line": 0
+ },
+ "Top Ring Material": {
+  "value": "",
+  "line": 0
+ },
+ "Top Ring Color": {
+  "value": "",
+  "line": 0
+ },
+ "Strap Size Value": {
+  "value": "140 mm - 190 mm",
+  "line": 26
+ },
+ "Strap Finish": {
+  "value": "",
+  "line": 0
+ },
+ "Model Year": {
+  "value": "2026",
+  "line": 4
+ },
+ "Shock Resistance": {
+  "value": "",
+  "line": 0
+ },
+ "Water Resistant": {
+  "value": "",
+  "line": 0
+ },
+ "Water Resistance Value": {
+  "value": "5 Bar",
+  "line": 2
+ },
+ "Water Proof": {
+  "value": "",
+  "line": 0
+ },
+ "Date Display": {
+  "value": "",
+  "line": 0
+ },
+ "Other Complications": {
+  "value": "",
+  "line": 0
+ },
+ "Dial Function": {
+  "value": "Analog",
+  "line": 5
+ },
+ "Time Zone": {
+  "value": "",
+  "line": 0
+ }
+}
+===== CHECKED  1 of 16 field(s) used
+  country of origin = '' (line 0) -> empty (not stated)
+  Dial Finish = '' (line 0) -> empty (not stated)
+  Case Finish = '' (line 0) -> empty (not stated)
+  Top Ring Material = '' (line 0) -> empty (not stated)
+  Top Ring Color = '' (line 0) -> empty (not stated)
+  Strap Size Value = '140 mm - 190 mm' (line 26) -> NOT USED: '140 mm - 190 mm' has no number with an allowed unit
+  Strap Finish = '' (line 0) -> empty (not stated)
+  Model Year = '2026' (line 4) -> USED
+  Shock Resistance = '' (line 0) -> empty (not stated)
+  Water Resistant = '' (line 0) -> empty (not stated)
+  Water Resistance Value = '5 Bar' (line 2) -> NOT USED: '5 Bar' has no number with an allowed unit
+  Water Proof = '' (line 0) -> empty (not stated)
+  Date Display = '' (line 0) -> empty (not stated)
+  Other Complications = '' (line 0) -> empty (not stated)
+  Dial Function = 'Analog' (line 5) -> NOT USED: the line is about 'Display Type', not Dial Function
+  Time Zone = '' (line 0) -> empty (not stated)

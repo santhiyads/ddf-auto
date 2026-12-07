@@ -1,0 +1,198 @@
+===== PRODUCT   | 4064092408393 | Fossil Everett Black Dial 27mm ES5495 Yellow Gold/Silver | template Watches
+===== MODEL    gemini key 1 batch 2 (gemini-3.8-flash) | 2026-12-06 23:18:44 | tokens not reported
+===== PROMPT FILE data/template_prompts/Watches.py (PROMPT_VERSION 1)
+===== SYSTEM   You extract catalogue data from the numbered SOURCES only and answer in JSON only.
+Each value must be stated by the source line you cite; if no line states it, leave it empty. No outside knowledge.
+===== SETTINGS fields_per_call=0 | source_chars=9000 | facts_per_page=40 | only_field_lines=False | examples=4 | max_answer_tokens=4000 | temperature=0 | reasoning=None | num_ctx=None
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: Fossil Everett Black Dial 27mm ES5495 Yellow Gold/Silver
+FIELDS:
+- country of origin (only if a source states where it is made ('Made in ...', 'Swiss Made'))
+- Case Finish
+- Top Ring Material (material of the top ring as stated)
+- Top Ring Color (colour of the top ring as stated (not of another part))
+- Buckle Type one of: Ardillon Buckle|Deployment Buckle|Tang Buckle
+- Strap Size Value
+- Strap Finish
+- Model Year
+- Shock Resistance (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Water Resistant (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Water Proof (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Date Display one of: Annual Calendar|Big Date|Date Window|Day-Date|Equation of Time|None|Perpetual Calendar|Pointer Date|Subsidiary Dial|Triple Calendar
+- Other Complications one of: Alarm (Reveil)|Jump Hour|Minute Repeater|Moonphase|None|Power Reverse Indicator|The Tourbillon
+- Dial Function one of: Analog|Chronograph|Digital
+- Time Zone one of: Dual Movement|Dual Time|GMT|World Time Zone
+SOURCES:
+[1] timezonecenter.com | Fossil Everett women's watch ES5495 | TimeZone Center
+[2] Movement origin: Japanese
+[3] Battery type: SR621SW
+[4] Case diameter: 27 mm
+[5] Case thickness: 8 mm
+[6] Case shape: Round
+[7] Case material: Stainless steel
+[8] Case colour: Gold, Silver
+[9] Case back: Closed
+[10] Water resistance: 5 atm (50m) (highly splash-resistant)
+[11] Display / dial: Analog
+[12] Dial: Black
+[13] Dial finish: Sunray
+[14] Strap material: Stainless steel
+[15] Strap color: Gold, Silver
+[16] Strap type: Link bracelet
+[17] Strap width: 12 mm
+[18] Wrist size: 140–190 mm
+[19] Quick-release strap: No
+[20] Buckle type: Deployant clasp with push buttons
+[21] Buckle color: Silver
+[22] Manufacturer part number: ES5495
+[23] Type: three-hand
+[24] The Fossil Everett 27 mm three-hand women's watch has a black sunray dial and baguette stone hour markers.Its design takes cues from the curves and chrome of vintage roadsters, sleek and sporty at once.The two-tone case is paired with a gold and silver bracelet of slim links, closing with a double-press deployant clasp.
+[25] uhrenschmuck24.ch | ES5495 | Fossil Everett 27mm
+[26] Water resistance: 50m
+[27] Case diameter: 27mm
+[28] Strap: Stainless steel
+[29] Strap colour: Two-tone
+[30] Clasp type: Deployment buckle
+[31] Functions: Luminescent hands / indexes
+[32] Country: Shipping costs
+[33] Switzerland: free of charge
+[34] Determine size in advance: It's best to order our free ring sizer before you buy to determine your exact size.
+[35] The Everett model features a sunray dial with baguette hour markers, a three-hand quartz movement and a stainless steel case.
+[36] Inspired by the characteristic curves and chrome elements of classic roadsters, the design captivates with its elegant, sporty look, combined with precise functionality and well-thought-out details.
+[37] joyeriapato.com | Fossil Everett ES5495 - Two-tone Black Dial Baguette Indexes 27 mm
+[38] Functions: Hours, minutes, seconds
+[39] Case: Two-tone silver and gold stainless steel, round, 27 mm diameter, 8 mm thickness
+[40] Dial: Black with sunray effect and baguette stone indices
+[41] Water resistance: 5 ATM (50 meters)
+[42] Product type:: Watch
+[43] Display: Analog
+[44] Case Diameter: 27.00 mm
+[45] Case thickness: 8.00 mm
+[46] Box Material: Golden Steel Steel
+[47] Crystal type: Mineral
+[48] Crown Type: Pull type crown
+[49] Water Resistance: 5 ATM (50 m)
+[50] Dial Color: Black
+[51] Color Needles: Golden
+[52] Strap Material: Gold-tone steel Steel
+[53] Bracelet Color: Golden Steel
+[54] Watch strap mounting type: Double push-button closure
+[55] Case included?: Yes Oficial Presentation Box
+[56] Case diameter: 27 mm Thickness: 8 mm Bracelet width: 10 mm Deployment clasp
+[57] Two-tone 27mm watch with black dial, baguette indexes, integrated steel bracelet and 5 ATM.
+[58] Free 24h shipping.
+[59] Official warranty.
+[60] hollandwatchgroup.com | Fossil ES5495 Everett Watch • EAN: 4064092408393 • hollandwatchgroup.com
+[61] Water Resistance: 5 Bar (Shower)
+[62] Time: hours - Analogue hand
+[63] Year: 2026 Fall / Winter
+[64] Display Type: Analog
+[65] Swiss Made: No
+[66] Hand colors (h-m-s): Gold, Gold, Gold
+[67] Case code: ES5495
+[68] Case Shape: Tonneau
+[69] Case color: Bicolor
+[70] Back case material: Stainless steel
+[71] Back Case: Snap on
+[72] Material crystal: Mineral
+[73] Bezel Material: Stainless steel
+[74] Band material: Stainless steel
+[75] Strap Type: Solid link bracelet
+[76] Strap width: 16 mm
+[77] Band color: Bicolor
+[78] Clasp Type: Deployment clasp with push buttons
+[79] Clasp color: Silver
+[80] Mount type: Steel pins
+[81] Straight strap mount: No
+[82] Suitable for wrist size: 140 mm - 190 mm
+[83] Country: US
+[84] This Fossil watch has a case made of stainless steel with a diameter of 27 mm and is fitted with a stainless steel band.
+[85] Inside the case lies a Miyota movement and the watch features a Mineral crystal.
+[86] The watch is 5 ATM.
+[87] This means the watch is suitable for showering.
+[88] The watch comes with 2 Year Warranty.
+[89] mastersintime.com | Fossil ES5495 Everett Watch • EAN: 4064092408393 • Mastersintime.com
+[90] Country: IN
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "country of origin": {
+  "value": "",
+  "line": 0
+ },
+ "Case Finish": {
+  "value": "",
+  "line": 0
+ },
+ "Top Ring Material": {
+  "value": "",
+  "line": 0
+ },
+ "Top Ring Color": {
+  "value": "",
+  "line": 0
+ },
+ "Buckle Type": {
+  "value": "",
+  "line": 0
+ },
+ "Strap Size Value": {
+  "value": "140–190 mm",
+  "line": 18
+ },
+ "Strap Finish": {
+  "value": "",
+  "line": 0
+ },
+ "Model Year": {
+  "value": "2026",
+  "line": 63
+ },
+ "Shock Resistance": {
+  "value": "",
+  "line": 0
+ },
+ "Water Resistant": {
+  "value": "",
+  "line": 0
+ },
+ "Water Proof": {
+  "value": "",
+  "line": 0
+ },
+ "Date Display": {
+  "value": "",
+  "line": 0
+ },
+ "Other Complications": {
+  "value": "",
+  "line": 0
+ },
+ "Dial Function": {
+  "value": "Analog",
+  "line": 11
+ },
+ "Time Zone": {
+  "value": "",
+  "line": 0
+ }
+}
+===== CHECKED  2 of 15 field(s) used
+  country of origin = '' (line 0) -> empty (not stated)
+  Case Finish = '' (line 0) -> empty (not stated)
+  Top Ring Material = '' (line 0) -> empty (not stated)
+  Top Ring Color = '' (line 0) -> empty (not stated)
+  Buckle Type = '' (line 0) -> empty (not stated)
+  Strap Size Value = '140–190 mm' (line 18) -> NOT USED: '140–190 mm' has no number with an allowed unit
+  Strap Finish = '' (line 0) -> empty (not stated)
+  Model Year = '2026' (line 63) -> USED
+  Shock Resistance = '' (line 0) -> empty (not stated)
+  Water Resistant = '' (line 0) -> empty (not stated)
+  Water Proof = '' (line 0) -> empty (not stated)
+  Date Display = '' (line 0) -> empty (not stated)
+  Other Complications = '' (line 0) -> empty (not stated)
+  Dial Function = 'Analog' (line 11) -> USED
+  Time Zone = '' (line 0) -> empty (not stated)

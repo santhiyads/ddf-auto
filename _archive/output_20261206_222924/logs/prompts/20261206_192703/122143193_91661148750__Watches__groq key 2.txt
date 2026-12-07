@@ -1,0 +1,189 @@
+===== PRODUCT  122143193 | 91661148750 | GC MQ PRISM BLUDL 42MM SSBRC Z89003G7 | template Watches
+===== MODEL    groq key 2 (openai/gpt-oss-120b) | 2026-12-06 20:09:13 | 1402 in + 647 out tokens
+===== PROMPT FILE data/template_prompts/Watches.py (PROMPT_VERSION 1)
+===== SYSTEM   You extract catalogue data from the numbered SOURCES only and answer in JSON only.
+Each value must be stated by the source line you cite; if no line states it, leave it empty. No outside knowledge.
+===== SETTINGS fields_per_call=0 | source_chars=9000 | facts_per_page=40 | only_field_lines=False | examples=4 | max_answer_tokens=4000 | temperature=0 | reasoning=low | num_ctx=None
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: GC MQ PRISM BLUDL 42MM SSBRC Z89003G7
+FIELDS:
+- country of origin (only if a source states where it is made ('Made in ...', 'Swiss Made'))
+- Dial Finish (dial texture/treatment (Sunray, Brushed, Mother-Of-Pearl, Textured) only if a source names it; hour markers and hands are not a finish)
+- Top Ring Material (material of the top ring as stated)
+- Top Ring Color (colour of the top ring as stated (not of another part))
+- Lifestyle one of: Activity Tracker|Casual|Dive|Dress|Fashion|Hybrid|Luxury|Smartwatch|Sports
+- Lug Width Value
+- Buckle Type one of: Ardillon Buckle|Deployment Buckle|Tang Buckle
+- Strap Size Value
+- Strap Finish
+- Strap Type one of: Aviator|Bund|Contrast Stitching|Double Ridge|Engineer|Jubilee|Link|Milanese|NASA|NATO|Oyster|Perlon|President|Rally|Shark Mesh|Tropic|Tropic/Rubber|Waffle|Zulu
+- Clasp Type one of: Deployment Clasp|Deployment Clasp with Safety|Hidden (Butterfly) Clasp|Jewelry Clasp|Push Button Deployment Clasp
+- Model Year
+- Shock Resistance (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Water Resistant (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Water Resistance Value
+- Water Proof (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Date Display one of: Annual Calendar|Big Date|Date Window|Day-Date|Equation of Time|None|Perpetual Calendar|Pointer Date|Subsidiary Dial|Triple Calendar
+- Other Complications one of: Alarm (Reveil)|Jump Hour|Minute Repeater|Moonphase|None|Power Reverse Indicator|The Tourbillon
+- Dial Function one of: Analog|Chronograph|Digital
+- Time Zone one of: Dual Movement|Dual Time|GMT|World Time Zone
+EXAMPLES (other products):
+- line "Made In: Japan" -> country of origin: Japan
+- line "Dial Pattern:: Mother of Pearl" -> Dial Finish: Mother-Of-Pearl
+- line "The Seiko HGH006P1 is a refined ladies' quartz dress watch crafted in polished stainless s" -> Lifestyle: Dress
+- line "Lug Width: 16mm" -> Lug Width Value: 16
+SOURCES:
+[1] hollandwatchgroup.com | GC Z89003G7 Prism Watch • EAN: 0091661148750 • hollandwatchgroup.com
+[2] Water Resistance: 10 Bar (Swim)
+[3] Year: 2026 Fall / Winter
+[4] Swiss Made: No
+[5] Dial color: Blue
+[6] Hand colors (h-m-s): Silver, Silver, Silver
+[7] Case material: Stainless steel
+[8] Case color: Silver
+[9] Back case material: Stainless steel
+[10] Material crystal: Sapphire
+[11] Band material: Stainless steel
+[12] Strap width: 22 mm
+[13] Band color: Silver
+[14] Clasp Type: Butterfly clasp with push buttons
+[15] Clasp color: Silver
+[16] Mount type: Steel pins
+[17] Straight strap mount: No
+[18] Country: IN
+[19] This GC watch has a case made of stainless steel with a diameter of 42 mm and is fitted with a stainless steel band.
+[20] The watch is 10 ATM.
+[21] This means the watch is suitable for swimming.
+[22] The watch comes with 2 Year Warranty.
+[23] guesswatches.com | Gc Prism Multi Metal
+       - Z89003G7
+      |
+      GUESS Watches
+       US
+[24] Case Color: Silver-Tone
+[25] Case Finish: Brushed/Polished
+[26] Dial Markings: Markers (Full)
+[27] Made for Forward Momentum The Gc Prism brings a bold, modern attitude to the wrist through a sculpted 42mm silhouette defined by sharp lines and architectural strength.
+[28] Crafted for men who value clarity, ambition, and design, the angular case creates a striking contemporary presence.
+[29] Finished in polished and brushed st
+[30] justintime.in | GC Men Blue Stainless Steel Watch Z89003G7
+ – Just In Time Trading Private Limited
+[31] Discover GC watch for men, featuring a blue dial, a silver strap made of stainless steel in a round case.
+[32] Built with sapphire and stainless steel body to balance clarity and durability.
+[33] Dimensions include 39 - 48 mm dial size, 10 - 14 mm profile for comfortable wear.
+[34] Key features: quartz movement, analog display, 10 atm water resistance.
+[35] montre.com | Montre GC Z89003G7 Prism • EAN: 0091661148750 • Montre.com
+[36] Clasp type: Butterfly buckle with push buttons
+[37] Mounting type: Steel pins
+[38] This GC watch has a 42 mm stainless steel case and is equipped with a stainless steel strap.
+[39] La montre est 10 ATM.
+[40] Cela signifie que la montre est adaptée à la natation.
+[41] The watch comes with a 2-year warranty.
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "country of origin": {
+  "value": "IN",
+  "line": 18
+ },
+ "Dial Finish": {
+  "value": "",
+  "line": 0
+ },
+ "Top Ring Material": {
+  "value": "",
+  "line": 0
+ },
+ "Top Ring Color": {
+  "value": "",
+  "line": 0
+ },
+ "Lifestyle": {
+  "value": "",
+  "line": 0
+ },
+ "Lug Width Value": {
+  "value": "",
+  "line": 0
+ },
+ "Buckle Type": {
+  "value": "",
+  "line": 0
+ },
+ "Strap Size Value": {
+  "value": "",
+  "line": 0
+ },
+ "Strap Finish": {
+  "value": "",
+  "line": 0
+ },
+ "Strap Type": {
+  "value": "",
+  "line": 0
+ },
+ "Clasp Type": {
+  "value": "Hidden (Butterfly) Clasp",
+  "line": 14
+ },
+ "Model Year": {
+  "value": "2026",
+  "line": 3
+ },
+ "Shock Resistance": {
+  "value": "",
+  "line": 0
+ },
+ "Water Resistant": {
+  "value": "Yes",
+  "line": 2
+ },
+ "Water Resistance Value": {
+  "value": "10 Bar (Swim)",
+  "line": 2
+ },
+ "Water Proof": {
+  "value": "",
+  "line": 0
+ },
+ "Date Display": {
+  "value": "",
+  "line": 0
+ },
+ "Other Complications": {
+  "value": "",
+  "line": 0
+ },
+ "Dial Function": {
+  "value": "Analog",
+  "line": 34
+ },
+ "Time Zone": {
+  "value": "",
+  "line": 0
+ }
+}
+===== CHECKED  2 of 20 field(s) used
+  country of origin = 'IN' (line 18) -> NOT USED: the quote does not say 'IN'
+  Dial Finish = '' (line 0) -> empty (not stated)
+  Top Ring Material = '' (line 0) -> empty (not stated)
+  Top Ring Color = '' (line 0) -> empty (not stated)
+  Lifestyle = '' (line 0) -> empty (not stated)
+  Lug Width Value = '' (line 0) -> empty (not stated)
+  Buckle Type = '' (line 0) -> empty (not stated)
+  Strap Size Value = '' (line 0) -> empty (not stated)
+  Strap Finish = '' (line 0) -> empty (not stated)
+  Strap Type = '' (line 0) -> empty (not stated)
+  Clasp Type = 'Hidden (Butterfly) Clasp' (line 14) -> NOT USED: the quote does not say 'Hidden (Butterfly) Clasp'
+  Model Year = '2026' (line 3) -> USED
+  Shock Resistance = '' (line 0) -> empty (not stated)
+  Water Resistant = 'Yes' (line 2) -> USED
+  Water Resistance Value = '10 Bar (Swim)' (line 2) -> NOT USED: '10 Bar (Swim)' has no number with an allowed unit
+  Water Proof = '' (line 0) -> empty (not stated)
+  Date Display = '' (line 0) -> empty (not stated)
+  Other Complications = '' (line 0) -> empty (not stated)
+  Dial Function = 'Analog' (line 34) -> NOT USED: the line is about 'Key features', not Dial Function
+  Time Zone = '' (line 0) -> empty (not stated)

@@ -1,0 +1,181 @@
+===== PRODUCT  110498365 | 4974374236333 | CITIZEN LQ ECO-DRIVE GA1052-55E | template Watches
+===== MODEL    gemini key 1 batch 1 (gemini-3.8-flash) | 2026-12-06 22:27:32 | tokens not reported
+===== PROMPT FILE data/template_prompts/Watches.py (PROMPT_VERSION 1)
+===== SYSTEM   You extract catalogue data from the numbered SOURCES only and answer in JSON only.
+Each value must be stated by the source line you cite; if no line states it, leave it empty. No outside knowledge.
+===== SETTINGS fields_per_call=0 | source_chars=9000 | facts_per_page=40 | only_field_lines=False | examples=4 | max_answer_tokens=4000 | temperature=0 | reasoning=None | num_ctx=None
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: CITIZEN LQ ECO-DRIVE GA1052-55E
+FIELDS:
+- Dial Finish (dial texture/treatment (Sunray, Brushed, Mother-Of-Pearl, Textured) only if a source names it; hour markers and hands are not a finish)
+- Case Color (colour of the case as stated (not of another part))
+- Case Thickness Value
+- Case Finish
+- Top Ring Material (material of the top ring as stated)
+- Top Ring Color (colour of the top ring as stated (not of another part))
+- Strap Size Value
+- Strap Finish
+- Strap Type one of: Aviator|Bund|Contrast Stitching|Double Ridge|Engineer|Jubilee|Link|Milanese|NASA|NATO|Oyster|Perlon|President|Rally|Shark Mesh|Tropic|Tropic/Rubber|Waffle|Zulu
+- Model Year
+- Shock Resistance (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Water Resistant (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Water Proof (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Date Display one of: Annual Calendar|Big Date|Date Window|Day-Date|Equation of Time|None|Perpetual Calendar|Pointer Date|Subsidiary Dial|Triple Calendar
+- Other Complications one of: Alarm (Reveil)|Jump Hour|Minute Repeater|Moonphase|None|Power Reverse Indicator|The Tourbillon
+- Dial Function one of: Analog|Chronograph|Digital
+- Time Zone one of: Dual Movement|Dual Time|GMT|World Time Zone
+SOURCES:
+[1] watchfactory.in | Citizen Eco-Drive GA1052-55E Women Watch
+– The Watch Factory
+[2] Case Material: Stainless Steel
+[3] Case Shape: Round
+[4] Case Size: 30
+[5] Clasp Type: Deployment Clasp
+[6] Dial Colour: Black
+[7] Dial Type: Analog
+[8] Functions: Analog
+[9] Glass Material: Mineral
+[10] Model No: Ga1052-55e
+[11] Strap Colour: Gold
+[12] Strap Material: Stainless Steel
+[13] Thickness: 8
+[14] Water Resistance (M): 30
+[15] Its stainless steel case and black dial give this Citizen Eco-Drive women's watch a refined, classic look.
+[16] In the GA1052-55E, classic design lines meet urban chic, a pairing that suits a woman with a strong sense of fashion.The mineral glass and quartz movement keep the watch practical for office hours and evening plans alike.
+[17] citizenwatch.com | Axiom - Ladies Black GA1052-55E Black Dial Blank Face Watch | CITIZEN
+[18] Model: GA1052-55E
+[19] Band Type: Stainless Steel Bracelet
+[20] Case Width: 30mm
+[21] Case Material: Gold-Tone Stainless Steel
+[22] Water Resistance: WR [Splash Resistant]
+[23] Material: Mineral Crystal
+[24] Dial: Black
+[25] Axiom's refined yet sleek design offers a day-to-night fashion options for the avid trendsetter.
+[26] Available in men's and ladies', featuring a gold-tone stainless steel case and bracelet with a black dial and the intriguing feature of edge-to-edge glass and date.Featuring our Eco-Drive technology – powered by light, any light.
+[27] Never needs a battery.
+[28] landofwatches.com | Buy Women's CITIZEN GA1052-55E Classic Watches | Original
+[29] Color used in: Black    Golden
+[30] Page color: Black
+[31] Frame color: Golden
+[32] Color Strap: Golden
+[33] Case Size: Less Than 30 Mm    31-34 Mm
+[34] Size Case Mm: 30
+[35] Glass Material: Mineral Crystal
+[36] Material: Stainless Steel
+[37] Case material: Stainless Steel    Steel
+[38] Wristlet material: Steel    Stainless Steel
+[39] Bracelet Strap: Metal    Bracelet
+[40] Watch Display: Analog
+[41] Water resistant depth: Water Resistant To 50 M
+[42] Watch Features: Date Indicator    Eco-Drive
+[43] Lock type: Foldover Attached
+[44] guojewellery.com | Citizen Eco Drive Axiom GA1052-55E
+ – Guo Jewellery
+[45] Model: Axiom
+[46] Water Resistance: 30 meters
+[47] Brand Citizen Model Axiom Reference GA1052-55E Movement Citizen J015: eco-drive, powered by any light source, continuously and sustainably eliminating the need to replace watch batteries, 6 month power reserve Water Resistance 30 meters Dial Black Crystal Mineral Diameter 30mm Warranty 5 years
+[48] wowtimeeg.com | CITIZEN GA1052-55E Eco-Drive Women
+ – WOW TIME
+[49] Case Material: Stainless Steel with Yellow Gold Plating
+[50] Case Size: 29.5mm
+[51] Water Resistant: W/R
+[52] Glass Material: Crystal Glass
+[53] Clasp Type: Fold Over Clasp with Push Button
+[54] Case Material Stainless Steel with Yellow Gold Plating Strap Material Stainless steel Case Size 29.5mm Water Resistant W/R Glass Material Crystal Glass Clasp Type Fold Over Clasp with Push Button Movement Eco-Drive Power Reserve 6 months Specification Date Display Eco-Drive ( recharged by any light source , No need to change battery) Insufficient
+[55] timepiece.com | Citizen GA1052-55E Axiom Ladies Eco-Drive Watch
+[56] Dial Type: Analog Dial Color: Black Crystal: Scratch Resistant Mineral Hands: Gold-tone Second Markers: A single Marker appears at
+[57] Band Color: Gold Tone / Yellow Band Length: 7.25 inches Band Type: Bracelet Band Width: 16 mm Clasp: Fold Over with Safety Release
+[58] Style Type: Dress Watch Sub-Class: Watches Made Label: Japan Movt Warranty: 5 Year Timepiece Warranty UPC: 013205106026 Note:
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "Dial Finish": {
+  "value": "",
+  "line": 0
+ },
+ "Case Color": {
+  "value": "Gold",
+  "line": 21
+ },
+ "Case Thickness Value": {
+  "value": "8",
+  "line": 13
+ },
+ "Case Finish": {
+  "value": "",
+  "line": 0
+ },
+ "Top Ring Material": {
+  "value": "",
+  "line": 0
+ },
+ "Top Ring Color": {
+  "value": "",
+  "line": 0
+ },
+ "Strap Size Value": {
+  "value": "7.25 inches",
+  "line": 57
+ },
+ "Strap Finish": {
+  "value": "",
+  "line": 0
+ },
+ "Strap Type": {
+  "value": "",
+  "line": 0
+ },
+ "Model Year": {
+  "value": "",
+  "line": 0
+ },
+ "Shock Resistance": {
+  "value": "",
+  "line": 0
+ },
+ "Water Resistant": {
+  "value": "Yes",
+  "line": 41
+ },
+ "Water Proof": {
+  "value": "",
+  "line": 0
+ },
+ "Date Display": {
+  "value": "",
+  "line": 0
+ },
+ "Other Complications": {
+  "value": "",
+  "line": 0
+ },
+ "Dial Function": {
+  "value": "Analog",
+  "line": 7
+ },
+ "Time Zone": {
+  "value": "",
+  "line": 0
+ }
+}
+===== CHECKED  2 of 17 field(s) used
+  Dial Finish = '' (line 0) -> empty (not stated)
+  Case Color = 'Gold' (line 21) -> NOT USED: the line gives the material, not the colour
+  Case Thickness Value = '8' (line 13) -> NOT USED: '8' has no number with an allowed unit
+  Case Finish = '' (line 0) -> empty (not stated)
+  Top Ring Material = '' (line 0) -> empty (not stated)
+  Top Ring Color = '' (line 0) -> empty (not stated)
+  Strap Size Value = '7.25 inches' (line 57) -> NOT USED: the line is about 'Band Color', not Strap Size Value
+  Strap Finish = '' (line 0) -> empty (not stated)
+  Strap Type = '' (line 0) -> empty (not stated)
+  Model Year = '' (line 0) -> empty (not stated)
+  Shock Resistance = '' (line 0) -> empty (not stated)
+  Water Resistant = 'Yes' (line 41) -> USED
+  Water Proof = '' (line 0) -> empty (not stated)
+  Date Display = '' (line 0) -> empty (not stated)
+  Other Complications = '' (line 0) -> empty (not stated)
+  Dial Function = 'Analog' (line 7) -> USED
+  Time Zone = '' (line 0) -> empty (not stated)

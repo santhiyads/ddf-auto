@@ -1,0 +1,53 @@
+===== PRODUCT  111088428 | 4974374276834 | CITIZEN MQ AQ MID BI5000-87L | template Watches
+===== MODEL    groq key 1 (openai/gpt-oss-120b) | 2026-12-06 19:27:22 | 926 in + 78 out tokens
+===== PROMPT FILE data/template_prompts/Watches.py (PROMPT_VERSION 1)
+===== SYSTEM   You extract catalogue data from the numbered SOURCES only and answer in JSON only.
+Each value must be stated by the source line you cite; if no line states it, leave it empty. No outside knowledge.
+===== SETTINGS fields_per_call=0 | source_chars=9000 | facts_per_page=40 | only_field_lines=False | examples=4 | max_answer_tokens=4000 | temperature=0 | reasoning=low | num_ctx=None
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: CITIZEN MQ AQ MID BI5000-87L
+FIELDS:
+- country of origin (only if a source states where it is made ('Made in ...', 'Swiss Made'))
+- Dial Finish (dial texture/treatment (Sunray, Brushed, Mother-Of-Pearl, Textured) only if a source names it; hour markers and hands are not a finish)
+SOURCES:
+[1] citywatches.co.nz | Citizen Quartz Blue Dial BI5000-87L Watch
+[2] Dial Type: Analog
+[3] Dial Color: Blue
+[4] Dial Markers: Index
+[5] gcshopeg.com | CITIZEN BI5000-87L Quartz Men – GC Shop Egypt
+[6] QUARTZ Style: Dress Case Material: Stainless Steel Strap Material: Stainless Steel Strap Case Size: 40 mm Water Resistant: 5 Bar Glass Material: Mineral Glass Clasp Type: Fold Over Clasp with Push Button Movement: Quartz Movement Warranty: 1 Year International Warranty
+[7] citizenwatches.com.au | BI5000-87L | Midnight Blue Dial Watch | Citizen Watches
+      
+        – Citizen Watches Australia
+[8] Stylishly designed with sleek silver tones and eye-catching midnight blue dial, this Quartz powered watch is a blend of ageless aesthetics and sophisticated construction.
+[9] Crafted from stainless steel and mineral glass, plus featuring 3 year battery life and WR50/5bar, it is dependable when the pressure is on.
+[10] mygiftstop.com | Citizen Men's Watch - Quartz Blue Dial Stainless Steel Bracelet Date |
+[11] Citizen BI5000-87L men's quartz blue dial stainless steel watch is offered, in a polished solid stainless steel case.
+[12] This model is made in dimensions of 39mm across and 8mm high.
+[13] This watch has a fixed bezel and a textured push/pull main crown.
+[14] Citizen BI5000-87L is equipped with a silver stainless steel bracelet.
+[15] jomashop.com | Citizen Quartz Blue Dial Men's Watch BI5000-87L
+[16] creationwatches.com | Citizen Midnight Blue Dial Quartz BI5000-87L Men's Watch
+[17] Offering Citizen Midnight Blue Dial Quartz BI5000-87L Men's Watch has Stainless Steel Case & Bracelet, Quartz Movement, Mineral Crystal and Analog Display
+[18] store.shopping.yahoo.co.jp | CITIZEN（シチズン） 腕時計 メンズ 海外モデル クォーツ BI5000-87L : SHOP NORTH STAR - 通販 - Yahoo!ショッピング
+[19] 【CITIZEN シチズン 海外モデル】1918年に創業し、最近では「エコ・ドライブ」「サテライト ウエーブ」「パーフェックス」など、腕時計に様々な技術開発を続けるシチズン。シチズンという名前には「市民に愛され親しまれるモノづくり」という想いが込められています。海外で流通しているシチズンの海外モデルです。海外でも人気のシンプルでオーソドックスなデザインは、幅広い年齢や着用シーンをカバーしています。安心の日本製ムーブメント搭載です。 ホワイトデー 卒業式 入学式
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "fields": {
+  "country of origin": {
+   "value": "",
+   "line": 0
+  },
+  "Dial Finish": {
+   "value": "",
+   "line": 0
+  }
+ }
+}
+===== CHECKED  0 of 2 field(s) used
+  country of origin = '' (line 0) -> empty (not stated)
+  Dial Finish = '' (line 0) -> empty (not stated)

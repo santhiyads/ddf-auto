@@ -1,0 +1,125 @@
+===== PRODUCT   | 7612356234515 | Longines Primaluna Lavender Dial 30mm L81424076 Silver | template Watches
+===== MODEL    gemini key 1 batch 6 (gemini-3.8-flash) | 2026-12-07 00:47:42 | tokens not reported
+===== PROMPT FILE data/template_prompts/Watches.py (PROMPT_VERSION 1)
+===== SYSTEM   You extract catalogue data from the numbered SOURCES only and answer in JSON only.
+Each value must be stated by the source line you cite; if no line states it, leave it empty. No outside knowledge.
+===== SETTINGS fields_per_call=0 | source_chars=9000 | facts_per_page=40 | only_field_lines=False | examples=4 | max_answer_tokens=4000 | temperature=0 | reasoning=None | num_ctx=None
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: Longines Primaluna Lavender Dial 30mm L81424076 Silver
+FIELDS:
+- Dial Finish (dial texture/treatment (Sunray, Brushed, Mother-Of-Pearl, Textured) only if a source names it; hour markers and hands are not a finish)
+- Case Color (colour of the case as stated (not of another part))
+- Case Finish
+- Top Ring Material (material of the top ring as stated)
+- Top Ring Color (colour of the top ring as stated (not of another part))
+- Buckle Type one of: Ardillon Buckle|Deployment Buckle|Tang Buckle
+- Strap Size Value
+- Strap Finish
+- Strap Type one of: Aviator|Bund|Contrast Stitching|Double Ridge|Engineer|Jubilee|Link|Milanese|NASA|NATO|Oyster|Perlon|President|Rally|Shark Mesh|Tropic|Tropic/Rubber|Waffle|Zulu
+- Clasp Type one of: Deployment Clasp|Deployment Clasp with Safety|Hidden (Butterfly) Clasp|Jewelry Clasp|Push Button Deployment Clasp
+- Model Year
+- Shock Resistance (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Water Resistant (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Water Proof (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Date Display one of: Annual Calendar|Big Date|Date Window|Day-Date|Equation of Time|None|Perpetual Calendar|Pointer Date|Subsidiary Dial|Triple Calendar
+- Other Complications one of: Alarm (Reveil)|Jump Hour|Minute Repeater|Moonphase|None|Power Reverse Indicator|The Tourbillon
+- Dial Function one of: Analog|Chronograph|Digital
+- Time Zone one of: Dual Movement|Dual Time|GMT|World Time Zone
+SOURCES:
+[1] ethoswatches.com | Longines Elegance Quartz Watch | L8.142.4.07.6
+[2] material: Steel
+[3] model: L8.142.4.07.6
+[4] Case Size: 30 mm
+[5] Case Thickness: 8.30 mm
+[6] Case Shape: Round
+[7] Case Material: Steel
+[8] Glass Material: Sapphire Crystal
+[9] Strap Material: Steel
+[10] Strap Colour: Silver
+[11] Clasp Type: Triple Folding Clasp With Push Buttons
+[12] Buckle/Clasp Material: Steel
+[13] Water Resistance (M): 30
+[14] Review Anatomy Of A Skeleton Dial: Presenting The Rado Anatom Skeleton Timepieces
+[15] Anatomy Of A Skeleton Dial: Presenting The Rado Anatom Skeleton Timepieces
+[16] Longines Longines Primaluna - Buy Switzerland made watch in Round shape with Date, EOL Indicator features online/in-store at great price in India.
+[17] | L8.142.4.07.6
+[18] firstclasswatches.co.uk | LONGINES PrimaLuna Quartz Diamond (30mm) Lavender Mauve Sunray Dial / Stainless Steel L81424076 -
+[19] Features: Sapphire Glass, Diamond Set, Date Display
+[20] Strap Material: Stainless Steel
+[21] Case Material: Stainless Steel
+[22] Case Shape: Circle
+[23] Display Type: Analog
+[24] Dial Colour: Purple, Lilac
+[25] Case Width: 30 mm
+[26] Case Depth: 8.3 mm
+[27] Clasp Type: Folding Clasp
+[28] Strap Width: 7 mm
+[29] Water Resistance: Splash Resistant
+[30] luxurytime.in | Longines Lavender Women Watch L81424076
+
+        – Luxury Time
+[31] Movement Type: Quartz
+[32] Chronograph Functions: No
+[33] Function: Hours, Minutes, Seconds, Date
+[34] Case Dimension: 30.00 mm
+[35] Case Materials: Stainless Steel
+[36] Case Glass Material: Scratch-resistant sapphire crystal
+[37] Case Gender: Women
+[38] Case Caseback: Snap-on case back
+[39] Case Water Resistance: 3 Atm
+[40] Magnetic Resistant: No
+[41] Case Specificities: Polished and satin-finished
+[42] Strap Color: Silver
+[43] Interchangeable Strap: No
+[44] Clasp: Triple Safety Folding Clasp with Push-Piece
+[45] Luxury Time is India's authorised destination for fine horology — a place where heritage maisons, master servicing and unhurried counsel have met since 2009.
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "Case Thickness Value": {
+  "value": "8.30 mm",
+  "line": 5
+ },
+ "Water Resistance Value": {
+  "value": "30 m",
+  "line": 13
+ },
+ "Dial Function": {
+  "value": "Analog",
+  "line": 23
+ },
+ "Dial Finish": {
+  "value": "Sunray",
+  "line": 18
+ },
+ "Water Resistant": {
+  "value": "Yes",
+  "line": 29
+ },
+ "Strap Color": {
+  "value": "Silver",
+  "line": 42
+ }
+}
+===== CHECKED  2 of 18 field(s) used
+  Dial Finish = 'Sunray' (line 18) -> USED
+  Case Color = 'None' (line -) -> empty (not stated)
+  Case Finish = 'None' (line -) -> empty (not stated)
+  Top Ring Material = 'None' (line -) -> empty (not stated)
+  Top Ring Color = 'None' (line -) -> empty (not stated)
+  Buckle Type = 'None' (line -) -> empty (not stated)
+  Strap Size Value = 'None' (line -) -> empty (not stated)
+  Strap Finish = 'None' (line -) -> empty (not stated)
+  Strap Type = 'None' (line -) -> empty (not stated)
+  Clasp Type = 'None' (line -) -> empty (not stated)
+  Model Year = 'None' (line -) -> empty (not stated)
+  Shock Resistance = 'None' (line -) -> empty (not stated)
+  Water Resistant = 'Yes' (line 29) -> USED
+  Water Proof = 'None' (line -) -> empty (not stated)
+  Date Display = 'None' (line -) -> empty (not stated)
+  Other Complications = 'None' (line -) -> empty (not stated)
+  Dial Function = 'Analog' (line 23) -> NOT USED: the line is about 'Display Type', not Dial Function
+  Time Zone = 'None' (line -) -> empty (not stated)

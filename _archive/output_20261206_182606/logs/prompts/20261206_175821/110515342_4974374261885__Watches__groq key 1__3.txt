@@ -1,0 +1,218 @@
+===== PRODUCT  110515342 | 4974374261885 | CITIZEN LQ AQ MID EU6064-54D | template Watches
+===== MODEL    groq key 1 (openai/gpt-oss-120b) | 2026-12-06 18:09:54 | 2105 in + 556 out tokens
+===== PROMPT FILE data/template_prompts/Watches.py (PROMPT_VERSION 1)
+===== SYSTEM   You extract catalogue data and answer in JSON only.
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: CITIZEN LQ AQ MID EU6064-54D
+FIELDS:
+- country of origin (only if a source states where it is made ('Made in ...', 'Swiss Made'))
+- Watch Case one of: Asymmetrical|Carage|Oval|Rectangle|Round|Square|Tank|Tonneau (the case outline (Round, Rectangle, Square, Tonneau ...), only if a source names it)
+- Dial Finish (dial texture/treatment (Sunray, Brushed, Mother-Of-Pearl, Textured) only if a source names it; hour markers and hands are not a finish)
+- Case Thickness Value
+- Case Finish
+- Top Ring Material (material of the top ring as stated)
+- Top Ring Color (colour of the top ring as stated (not of another part))
+- Strap Size Value
+- Strap Finish
+- Strap Type one of: Aviator|Bund|Contrast Stitching|Double Ridge|Engineer|Jubilee|Link|Milanese|NASA|NATO|Oyster|Perlon|President|Rally|Shark Mesh|Tropic|Tropic/Rubber|Waffle|Zulu
+- Clasp Type one of: Deployment Clasp|Deployment Clasp with Safety|Hidden (Butterfly) Clasp|Jewelry Clasp|Push Button Deployment Clasp
+- Model Year
+- Shock Resistance (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Water Resistant (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Water Proof (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Date Display one of: Annual Calendar|Big Date|Date Window|Day-Date|Equation of Time|None|Perpetual Calendar|Pointer Date|Subsidiary Dial|Triple Calendar
+- Other Complications one of: Alarm (Reveil)|Jump Hour|Minute Repeater|Moonphase|None|Power Reverse Indicator|The Tourbillon
+- Dial Function one of: Analog|Chronograph|Digital
+- Time Zone one of: Dual Movement|Dual Time|GMT|World Time Zone
+EXAMPLES (other products):
+- line "Country of Origin:: Switzerland" -> country of origin: Switzerland
+- line "Watch Shape:: Round" -> Watch Case: Round
+- line "Case material finish: Brushed, Polished" -> Dial Finish: Brushed
+- line "Case Thickness:: 10.98 mm" -> Case Thickness Value: 10.98
+SOURCES:
+[1] grahams.com.au | Citizen Classic EU6064-54D– Grahams Jewellers
+[2] Glass type: Mineral Glass
+[3] Model Number: EU6064-54D
+[4] Watch case colour: Silver & Gold
+[5] Watch case diameter: 26mm
+[6] Watch strap colour: Silver & Gold
+[7] Watch strap material: Stainless Steel
+[8] Watch type: Dress
+[9] Water resistant: 50 Metres
+[10] It's often the subtle nuances that leave a lasting impact, and this refined Quartz timepiece exemplifies meticulous attention to detail.
+[11] Combining beauty with functionality, it strikes a harmonious balance between classic elegance and sophistication.
+[12] Crafted from durable stainless steel, it boasts two-toned gold platin
+[13] zamana.pk | Citizen - EU6064-54D - Quartz Stainless Steel Watch For Women
+        – Zamana.pk
+[14] Product type: women Watches
+[15] Case Size: mm
+[16] Glass Material: Glass
+[17] Model: EU6064-54D
+[18] Case Material: Stainless Steel with Two-tone Gold Plating.
+[19] Strap Material: Stainless Steel with Two-tone Gold Plating Strap
+[20] Clasp: Fold Over Clasp with Push Button
+[21] Case Size: 26 mm
+[22] Water Resistance: 5 Bar
+[23] Glass Material: Mineral Glass
+[24] Delivery time: 2-3 working days
+[25] PRODUCT FEATURE Brand: CITIZEN Collection: QUARTZ Model: EU6064-54D Style: Sporty Case Material: Stainless Steel with Two-tone Gold Plating.
+[26] Strap Material: Stainless Steel with Two-tone Gold Plating Strap Clasp: Fold Over Clasp with Push Button Case Size: 26 mm Water Resistance: 5 Bar Glass Material: Mineral Glass Mov
+[27] joyeriagya.com | Quartz watch Citizen EU6064-54D for women | Jewelry G&A
+[28] Discover elegance in every detail with the Citizen watch for ladies EU6064-54D.
+[29] Its mother‑of‑pearl dial and double‑tone gold details create a classic and sophisticated design.
+[30] The bezel with crystals adds a touch of luxury, while the quartz movement ensures precision.
+[31] Este modelo es una afirmacion de estilo y lujo, perfecto para quienes va
+[32] walmart.com | Citizen Women's Crystallized Pearl Dial Watch EU6064-54D - Walmart.com
+[33] Color: Silver/Gold
+[34] Celebrate elegance with this Citizen women's silver two-tone watch featuring a mother of pearl dial, luminous gold-tone hands, water resistance, mineral crystal.
+[35] skeltsjewellers.co.nz | EU6064-54D Citizen Quartz Ladies Watch
+ – Skelts Jewellers
+[36] Warranty: 5 YearsWater Resistance: WR50-5BarMovement Type: QuatrzCase Size: 26mmGlass: MineralCase: Push on backDial Colour: White Mother of PearlDial Type: Silver hands & batonsBracelet Material: Stainless steel + Gold PlatingCase Material: Stainless steel + Gold PlatingFeatures: Calibre G011,Date, Push Button Clasp, Swarovski Elements All product
+[37] jomashop.com | Citizen Quartz Crystal Ladies Watch EU6064-54D
+[38] Shop for Quartz Crystal Ladies Watch EU6064-54D by Citizen at JOMASHOP.
+[39] ahadigallery.com | Citizen watch model EU6064-54D - Ahadi watch gallery
+[40] Three‑year warranty, country of origin Japan, quartz (battery) technology suitable for women, case diameter 28 mm, round dial, dial color mother‑of‑pearl, crystal glass, case material hypoallergenic stainless steel, case color silver‑gold, strap material hypoallergenic stainless steel, strap color silver‑gold, clasp type clip, water‑resistance guarantee, resistance level [...]
+[41] citizenwatches.com.au | Elegant Luxury Two Tone Ladies Dress Watch
+      
+        – Citizen Watches Australia
+[42] Often times it is the small details that make a difference and leave a lasting impression.
+[43] Displaying meticulous attention to intricate detail, this refined Quartz watch is beautiful both in form and function.
+[44] Simultaneously classic and sophisticated, it is built from resilient stainless steel, with two toned gold plating accents set against a stun
+[45] certifiedwatchstore.com | Citizen Ladies Day and Date Quartz Crystal Watch - EU6064-54D
+       – certifiedwatchstore
+[46] Color: White
+[47] Case: Two Tone Stainless Steel
+[48] Case diameter: 26 mm
+[49] Dial: Mother of Pearl
+[50] Strap: Two Tone Stainless Steel
+[51] Water resistance: 50 mt. / 165 ft
+[52] Case material: Two Tone Stainless Steel
+[53] Case color: Gold, Silver
+[54] Dial color: Mother of Pearl
+[55] Display: Analog
+[56] Band material: Two Tone Stainless Steel
+[57] Band color: Gold, Silver
+[58] Features: Waterproof, Date display
+[59] Citizen Dress (ref.
+[60] EU6064-54D) — Quartz movement, Mother of Pearl dial, Two Tone Stainless Steel case at 26 mm, on a Two Tone Stainless Steel strap.
+[61] Water resistant to 50 mt.
+[62] / 165 ft.
+[63] Brand: Citizen Collection: Dress Reference: EU6064-54D Movement: Quartz Case: Two Tone Stainless Steel Case diameter: 26 mm Dial: Mother of Pearl Crystal: Scratch R
+[64] nywatchstore.com | Women's Citizen Crystallized Pearl Dial Watch EU6064-54D
+[65] Metal Watch Bracelets: Leather Watch Straps
+[66] WATER RESISTANCE: 50 Meters
+[67] CASE DIAMETER: 26 mm.
+[68] CASE MATERIAL: Stainless Steel
+[69] CASE SHAPE: Circular
+[70] CASE COLOR: Two Tone
+[71] DISPLAY TYPE: Analog
+[72] STRAP COLOR: Two Tone
+[73] Water Resistant: 50 meters / 165 feet.
+[74] Buy an Authentic, brand new Women's Citizen Crystallized Pearl Dial Watch EU6064-54D at NYWatchStore.
+[75] 90 day money back guarantee.
+[76] Affordable worldwide shipping options.
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "fields": {
+  "country of origin": {
+   "value": "Japan",
+   "line": 40
+  },
+  "Watch Case": {
+   "value": "Round",
+   "line": 69
+  },
+  "Dial Finish": {
+   "value": "",
+   "line": 0
+  },
+  "Case Thickness Value": {
+   "value": "",
+   "line": 0
+  },
+  "Case Finish": {
+   "value": "",
+   "line": 0
+  },
+  "Top Ring Material": {
+   "value": "",
+   "line": 0
+  },
+  "Top Ring Color": {
+   "value": "",
+   "line": 0
+  },
+  "Strap Size Value": {
+   "value": "",
+   "line": 0
+  },
+  "Strap Finish": {
+   "value": "",
+   "line": 0
+  },
+  "Strap Type": {
+   "value": "",
+   "line": 0
+  },
+  "Clasp Type": {
+   "value": "",
+   "line": 0
+  },
+  "Model Year": {
+   "value": "",
+   "line": 0
+  },
+  "Shock Resistance": {
+   "value": "",
+   "line": 0
+  },
+  "Water Resistant": {
+   "value": "Yes",
+   "line": 9
+  },
+  "Water Proof": {
+   "value": "",
+   "line": 0
+  },
+  "Date Display": {
+   "value": "Date Window",
+   "line": 58
+  },
+  "Other Complications": {
+   "value": "None",
+   "line": 0
+  },
+  "Dial Function": {
+   "value": "Analog",
+   "line": 55
+  },
+  "Time Zone": {
+   "value": "",
+   "line": 0
+  }
+ }
+}
+===== CHECKED  2 of 19 field(s) used
+  country of origin = 'Japan' (line 40) -> USED
+  Watch Case = 'Round' (line 69) -> NOT USED: the quote does not say 'Round'
+  Dial Finish = '' (line 0) -> empty (not stated)
+  Case Thickness Value = '' (line 0) -> empty (not stated)
+  Case Finish = '' (line 0) -> empty (not stated)
+  Top Ring Material = '' (line 0) -> empty (not stated)
+  Top Ring Color = '' (line 0) -> empty (not stated)
+  Strap Size Value = '' (line 0) -> empty (not stated)
+  Strap Finish = '' (line 0) -> empty (not stated)
+  Strap Type = '' (line 0) -> empty (not stated)
+  Clasp Type = '' (line 0) -> empty (not stated)
+  Model Year = '' (line 0) -> empty (not stated)
+  Shock Resistance = '' (line 0) -> empty (not stated)
+  Water Resistant = 'Yes' (line 9) -> USED
+  Water Proof = '' (line 0) -> empty (not stated)
+  Date Display = 'Date Window' (line 58) -> NOT USED: the line is about 'Features', not Date Display
+  Other Complications = 'None' (line 0) -> NOT USED: quote not found in the sources
+  Dial Function = 'Analog' (line 55) -> NOT USED: the line is about 'Display', not Dial Function
+  Time Zone = '' (line 0) -> empty (not stated)

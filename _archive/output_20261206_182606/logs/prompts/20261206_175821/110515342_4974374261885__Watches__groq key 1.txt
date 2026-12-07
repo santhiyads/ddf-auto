@@ -1,0 +1,182 @@
+===== PRODUCT  110515342 | 4974374261885 | CITIZEN LQ AQ MID EU6064-54D | template Watches
+===== MODEL    groq key 1 (openai/gpt-oss-120b) | 2026-12-06 18:09:14 | 1097 in + 573 out tokens
+===== PROMPT FILE data/template_prompts/Watches.py (PROMPT_VERSION 1)
+===== SYSTEM   You extract catalogue data and answer in JSON only.
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: CITIZEN LQ AQ MID EU6064-54D
+FIELDS:
+- country of origin (only if a source states where it is made ('Made in ...', 'Swiss Made'))
+- Product Marketing (copy 2-4 sentences of the source's own product description; never write new text)
+- Watch Case one of: Asymmetrical|Carage|Oval|Rectangle|Round|Square|Tank|Tonneau (the case outline (Round, Rectangle, Square, Tonneau ...), only if a source names it)
+- Case Size Value (case diameter in millimetres; not thickness, not lug width)
+- Dial Color (colour of the dial as stated (not of another part))
+- Dial Finish (dial texture/treatment (Sunray, Brushed, Mother-Of-Pearl, Textured) only if a source names it; hour markers and hands are not a finish)
+- Strap Color (colour of the strap as stated (not of another part))
+- Strap Material (the strap/bracelet material, e.g. Stainless Steel, Leather, Rubber, Silicone)
+- Case Color (colour of the case as stated (not of another part))
+- Case Material one of: Ceramic|Diamond-like Carbon (DLC)|Gold|Gold Plate|PVD|Platinum|Stainless Steel|Steel|Tantalum|Titanium|Tungsten Carbide (material of the case as stated)
+- Case Thickness Value
+- Case Finish
+- Top Ring Material (material of the top ring as stated)
+- Top Ring Color (colour of the top ring as stated (not of another part))
+- Strap Size Value
+- Strap Finish
+- Strap Type one of: Aviator|Bund|Contrast Stitching|Double Ridge|Engineer|Jubilee|Link|Milanese|NASA|NATO|Oyster|Perlon|President|Rally|Shark Mesh|Tropic|Tropic/Rubber|Waffle|Zulu
+- Clasp Type one of: Deployment Clasp|Deployment Clasp with Safety|Hidden (Butterfly) Clasp|Jewelry Clasp|Push Button Deployment Clasp
+- Model Year
+- Shock Resistance (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Water Resistant (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Water Resistance Value
+- Water Proof (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Other Complications one of: Alarm (Reveil)|Jump Hour|Minute Repeater|Moonphase|None|Power Reverse Indicator|The Tourbillon
+- Dial Function one of: Analog|Chronograph|Digital
+EXAMPLES (other products):
+- line "Country of Origin:: Switzerland" -> country of origin: Switzerland
+- line "Watch Shape:: Round" -> Watch Case: Round
+- line "Case Width: 33 mm" -> Case Size Value: 33
+- line "Dial color: Purple" -> Dial Color: Purple
+SOURCES:
+[1] joyeriagya.com | Quartz watch Citizen EU6064-54D for women | Jewelry G&A
+[2] Discover elegance in every detail with the Citizen watch for ladies EU6064-54D.
+[3] Its mother‑of‑pearl dial and double‑tone gold details create a classic and sophisticated design.
+[4] The bezel with crystals adds a touch of luxury, while the quartz movement ensures precision.
+[5] Este modelo es una afirmacion de estilo y lujo, perfecto para quienes valoran la excelencia de Citizen.
+[6] jomashop.com | Citizen Quartz Crystal Ladies Watch EU6064-54D
+[7] Shop for Quartz Crystal Ladies Watch EU6064-54D by Citizen at JOMASHOP.
+[8] ahadigallery.com | Citizen watch model EU6064-54D - Ahadi watch gallery
+[9] Three‑year warranty, country of origin Japan, quartz (battery) technology suitable for women, case diameter 28 mm, round dial, dial color mother‑of‑pearl, crystal glass, case material hypoallergenic stainless steel, case color silver‑gold, strap material hypoallergenic stainless steel, strap color silver‑gold, clasp type clip, water‑resistance guarantee, resistance level [...]
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "fields": {
+  "country of origin": {
+   "value": "Japan",
+   "line": 9
+  },
+  "Product Marketing": {
+   "value": "",
+   "line": 0
+  },
+  "Watch Case": {
+   "value": "Round",
+   "line": 9
+  },
+  "Case Size Value": {
+   "value": "28",
+   "line": 9
+  },
+  "Dial Color": {
+   "value": "mother‑of‑pearl",
+   "line": 9
+  },
+  "Dial Finish": {
+   "value": "",
+   "line": 0
+  },
+  "Strap Color": {
+   "value": "silver‑gold",
+   "line": 9
+  },
+  "Strap Material": {
+   "value": "stainless steel",
+   "line": 9
+  },
+  "Case Color": {
+   "value": "silver‑gold",
+   "line": 9
+  },
+  "Case Material": {
+   "value": "Stainless Steel",
+   "line": 9
+  },
+  "Case Thickness Value": {
+   "value": "",
+   "line": 0
+  },
+  "Case Finish": {
+   "value": "",
+   "line": 0
+  },
+  "Top Ring Material": {
+   "value": "",
+   "line": 0
+  },
+  "Top Ring Color": {
+   "value": "",
+   "line": 0
+  },
+  "Strap Size Value": {
+   "value": "",
+   "line": 0
+  },
+  "Strap Finish": {
+   "value": "",
+   "line": 0
+  },
+  "Strap Type": {
+   "value": "",
+   "line": 0
+  },
+  "Clasp Type": {
+   "value": "",
+   "line": 0
+  },
+  "Model Year": {
+   "value": "",
+   "line": 0
+  },
+  "Shock Resistance": {
+   "value": "",
+   "line": 0
+  },
+  "Water Resistant": {
+   "value": "Yes",
+   "line": 9
+  },
+  "Water Resistance Value": {
+   "value": "",
+   "line": 0
+  },
+  "Water Proof": {
+   "value": "",
+   "line": 0
+  },
+  "Other Complications": {
+   "value": "None",
+   "line": 0
+  },
+  "Dial Function": {
+   "value": "Analog",
+   "line": 0
+  }
+ }
+}
+===== CHECKED  9 of 25 field(s) used
+  country of origin = 'Japan' (line 9) -> USED
+  Product Marketing = '' (line 0) -> empty (not stated)
+  Watch Case = 'Round' (line 9) -> USED
+  Case Size Value = '28' (line 9) -> USED
+  Dial Color = 'mother‑of‑pearl' (line 9) -> USED
+  Dial Finish = '' (line 0) -> empty (not stated)
+  Strap Color = 'silver‑gold' (line 9) -> USED
+  Strap Material = 'stainless steel' (line 9) -> USED
+  Case Color = 'silver‑gold' (line 9) -> USED
+  Case Material = 'Stainless Steel' (line 9) -> USED
+  Case Thickness Value = '' (line 0) -> empty (not stated)
+  Case Finish = '' (line 0) -> empty (not stated)
+  Top Ring Material = '' (line 0) -> empty (not stated)
+  Top Ring Color = '' (line 0) -> empty (not stated)
+  Strap Size Value = '' (line 0) -> empty (not stated)
+  Strap Finish = '' (line 0) -> empty (not stated)
+  Strap Type = '' (line 0) -> empty (not stated)
+  Clasp Type = '' (line 0) -> empty (not stated)
+  Model Year = '' (line 0) -> empty (not stated)
+  Shock Resistance = '' (line 0) -> empty (not stated)
+  Water Resistant = 'Yes' (line 9) -> USED
+  Water Resistance Value = '' (line 0) -> empty (not stated)
+  Water Proof = '' (line 0) -> empty (not stated)
+  Other Complications = 'None' (line 0) -> NOT USED: quote not found in the sources
+  Dial Function = 'Analog' (line 0) -> NOT USED: quote not found in the sources

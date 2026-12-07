@@ -1,0 +1,100 @@
+===== PRODUCT   | 3760260459730 | MONTALE BE MY PLUM EDP 100 ML | template Perfume & Cologne
+===== MODEL    groq key 1 (openai/gpt-oss-120b) | 2026-12-06 18:17:14 | 783 in + 440 out tokens
+===== PROMPT FILE data/template_prompts/Perfume & Cologne.py (PROMPT_VERSION 1)
+===== SYSTEM   You extract catalogue data and answer in JSON only.
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: MONTALE BE MY PLUM EDP 100 ML
+FIELDS:
+- country of origin (only if a source states where it is made ('Made in ...', 'Swiss Made'))
+- Fragrance Family one of: Floral|Fresh|Fruity|Gourmand|Spicy|Warm|Warm & Spicy|Woody
+- Fragrance Range
+- Ingredients (copy the ingredient list exactly)
+- Alcohol By Volume Value
+- Scent Intensity one of: Light|Moderate|Strong
+- Scent Longevity one of: Light|Long|Medium
+- Fragrance Top Note
+- Fragrance Middle Note
+- Fragrance Base Note
+EXAMPLES (other products):
+- line "Eden Juicy Apple 01 Perfume from Kayali resembles a fresh red fruit nestled among vibrant " -> Fragrance Family: Fruity
+- line "Ingredients: Top NotesGrapefruit, Blackcurrant, Lychee, Red AppleMiddle NotesMay Rose, Jas" -> Ingredients: Top NotesGrapefruit, Blackcurrant, Lyche
+- line "It offers a soft, elegant, and long-lasting fragrance suitable for any occasion." -> Scent Longevity: Long
+- line "A blend of apple juice, berries, and refreshing fruity notes that awakens your senses and " -> Fragrance Top Note: Apple
+SOURCES:
+[1] perfumepalace.in | Montale Be My Plum Eau De Parfum 100ml Unisex | Perfume Palace
+[2] Top: Green Plum, Pink Pepper & Cambodian Oud
+[3] Base: Cashmere Musk, Vanilla Sugar & Coconut
+[4] Montale Be My Plum Eau De Parfum 100ml For Men & Women celebrates the rich, velvety allure of plum.
+[5] Green plum, pink pepper and Cambodian oud open the scent, Indian tuberose, tiare, ylang ylang and plum blossom form a lush floral heart, and cashmere musk, vanilla sugar and coconut give a warm, sweet base.
+[6] It is a sophisticated fruity scent for men
+[7] montaleparfums.com | Be My Plum : Eau de Parfum | Montale
+[8] Top Notes: Plum, Oud, Pink Pepper
+[9] Heart Notes: Plum Blossom, Tuberose, Tiare Flower, Ylang Ylang
+[10] Base Notes: Coconut, Vanilla Sugar, Musk
+[11] Be My Plum by Montale: luxury oud fragrance with an unforgettable trail.
+[12] Deep and smoky.
+[13] Official store ✨
+[14] culture-circle.com | Montale Parfums Be My Plum Price in Indonesia | Culture Circle
+[15] Montale Parfums Be My Plum — 100% authentic, delivery across Indonesia.
+[16] Authenticated, shipped across Indonesia.
+[17] Buy on Culture Circle.
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "fields": {
+  "country of origin": {
+   "value": "",
+   "line": 0
+  },
+  "Fragrance Family": {
+   "value": "Fruity",
+   "line": 6
+  },
+  "Fragrance Range": {
+   "value": "",
+   "line": 0
+  },
+  "Ingredients": {
+   "value": "",
+   "line": 0
+  },
+  "Alcohol By Volume Value": {
+   "value": "",
+   "line": 0
+  },
+  "Scent Intensity": {
+   "value": "",
+   "line": 0
+  },
+  "Scent Longevity": {
+   "value": "",
+   "line": 0
+  },
+  "Fragrance Top Note": {
+   "value": "Plum",
+   "line": 8
+  },
+  "Fragrance Middle Note": {
+   "value": "Plum Blossom",
+   "line": 9
+  },
+  "Fragrance Base Note": {
+   "value": "Coconut",
+   "line": 10
+  }
+ }
+}
+===== CHECKED  3 of 10 field(s) used
+  country of origin = '' (line 0) -> empty (not stated)
+  Fragrance Family = 'Fruity' (line 6) -> USED
+  Fragrance Range = '' (line 0) -> empty (not stated)
+  Ingredients = '' (line 0) -> empty (not stated)
+  Alcohol By Volume Value = '' (line 0) -> empty (not stated)
+  Scent Intensity = '' (line 0) -> empty (not stated)
+  Scent Longevity = '' (line 0) -> empty (not stated)
+  Fragrance Top Note = 'Plum' (line 8) -> USED
+  Fragrance Middle Note = 'Plum Blossom' (line 9) -> NOT USED: the line is about 'Heart Notes', not Fragrance Middle Note
+  Fragrance Base Note = 'Coconut' (line 10) -> USED

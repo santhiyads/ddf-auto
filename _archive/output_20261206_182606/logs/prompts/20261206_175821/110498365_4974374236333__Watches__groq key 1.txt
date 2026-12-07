@@ -1,0 +1,162 @@
+===== PRODUCT  110498365 | 4974374236333 | CITIZEN LQ ECO-DRIVE GA1052-55E | template Watches
+===== MODEL    groq key 1 (openai/gpt-oss-120b) | 2026-12-06 18:07:57 | 1103 in + 428 out tokens
+===== PROMPT FILE data/template_prompts/Watches.py (PROMPT_VERSION 1)
+===== SYSTEM   You extract catalogue data and answer in JSON only.
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: CITIZEN LQ ECO-DRIVE GA1052-55E
+FIELDS:
+- country of origin (only if a source states where it is made ('Made in ...', 'Swiss Made'))
+- Case Size Value (case diameter in millimetres; not thickness, not lug width)
+- Dial Finish (dial texture/treatment (Sunray, Brushed, Mother-Of-Pearl, Textured) only if a source names it; hour markers and hands are not a finish)
+- Case Color (colour of the case as stated (not of another part))
+- Case Thickness Value
+- Case Finish
+- Top Ring Material (material of the top ring as stated)
+- Top Ring Color (colour of the top ring as stated (not of another part))
+- Strap Size Value
+- Strap Finish
+- Strap Type one of: Aviator|Bund|Contrast Stitching|Double Ridge|Engineer|Jubilee|Link|Milanese|NASA|NATO|Oyster|Perlon|President|Rally|Shark Mesh|Tropic|Tropic/Rubber|Waffle|Zulu
+- Model Year
+- Shock Resistance (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Water Resistant (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Water Resistance Value
+- Water Proof (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Other Complications one of: Alarm (Reveil)|Jump Hour|Minute Repeater|Moonphase|None|Power Reverse Indicator|The Tourbillon
+- Dial Function one of: Analog|Chronograph|Digital
+- Time Zone one of: Dual Movement|Dual Time|GMT|World Time Zone
+EXAMPLES (other products):
+- line "Country of Origin:: Switzerland" -> country of origin: Switzerland
+- line "Case Width: 33 mm" -> Case Size Value: 33
+- line "Case material finish: Brushed, Polished" -> Dial Finish: Brushed
+- line "Case color: Silver" -> Case Color: Silver
+SOURCES:
+[1] watchfactory.in | Citizen Eco-Drive GA1052-55E Women Watch
+– The Watch Factory
+[2] Case Material: Stainless Steel
+[3] Case Shape: Round
+[4] Case Size: 30
+[5] Clasp Type: Deployment Clasp
+[6] Dial Colour: Black
+[7] Dial Type: Analog
+[8] Functions: Analog
+[9] Glass Material: Mineral
+[10] Model No: Ga1052-55e
+[11] Strap Colour: Gold
+[12] Strap Material: Stainless Steel
+[13] Thickness: 8
+[14] Water Resistance (M): 30
+[15] Processing Time: Orders are usually processed within 1-2 business days.
+[16] Its stainless steel case and black dial give this Citizen Eco-Drive women's watch a refined, classic look.
+[17] In the GA1052-55E, classic design lines meet urban chic, a pairing that suits a woman with a strong sense of fashion.The mineral glass and quartz movement keep the watch practical for office hours and evening plans alike.
+[18] It is a smart choice
+[19] ahadigallery.com | Citizen wristwatch model GA1052-55E - Ahadi Watch Gallery
+[20] Citizen “Citizen Watch” is one of the reputable and experienced brands in the production of men's wristwatches and women's wristwatches that has been able to create a sense of confidence in the minds of its customers by making quality products.
+[21] This beautiful watch is offered with a diameter of 30 millimeters and a thickness of 8 millimeters, which is an ideal size for […]
+[22] happytime.com.pl | CITIZEN GA1052-55E - ZEGAREK CLASSIC BLACK  - HappyTime.com.pl
+[23] Elegancki zegarek damski CITIZEN GA1052-55E z datą - Gwarancja oryginalności ✓Najlepsza cena ✓Kurier gratis ✓Zwrot 30 dni ✓Negocjacje ➤Zapraszamy!
+[24] Salon ⌚Kraków Tel: 12 294 19 11
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "fields": {
+  "country of origin": {
+   "value": "",
+   "line": 0
+  },
+  "Case Size Value": {
+   "value": "30",
+   "line": 4
+  },
+  "Dial Finish": {
+   "value": "",
+   "line": 0
+  },
+  "Case Color": {
+   "value": "",
+   "line": 0
+  },
+  "Case Thickness Value": {
+   "value": "8",
+   "line": 13
+  },
+  "Case Finish": {
+   "value": "",
+   "line": 0
+  },
+  "Top Ring Material": {
+   "value": "",
+   "line": 0
+  },
+  "Top Ring Color": {
+   "value": "",
+   "line": 0
+  },
+  "Strap Size Value": {
+   "value": "",
+   "line": 0
+  },
+  "Strap Finish": {
+   "value": "",
+   "line": 0
+  },
+  "Strap Type": {
+   "value": "",
+   "line": 0
+  },
+  "Model Year": {
+   "value": "",
+   "line": 0
+  },
+  "Shock Resistance": {
+   "value": "",
+   "line": 0
+  },
+  "Water Resistant": {
+   "value": "Yes",
+   "line": 14
+  },
+  "Water Resistance Value": {
+   "value": "30",
+   "line": 14
+  },
+  "Water Proof": {
+   "value": "",
+   "line": 0
+  },
+  "Other Complications": {
+   "value": "",
+   "line": 0
+  },
+  "Dial Function": {
+   "value": "Analog",
+   "line": 7
+  },
+  "Time Zone": {
+   "value": "",
+   "line": 0
+  }
+ }
+}
+===== CHECKED  2 of 19 field(s) used
+  country of origin = '' (line 0) -> empty (not stated)
+  Case Size Value = '30' (line 4) -> NOT USED: '30' has no number with an allowed unit
+  Dial Finish = '' (line 0) -> empty (not stated)
+  Case Color = '' (line 0) -> empty (not stated)
+  Case Thickness Value = '8' (line 13) -> NOT USED: '8' has no number with an allowed unit
+  Case Finish = '' (line 0) -> empty (not stated)
+  Top Ring Material = '' (line 0) -> empty (not stated)
+  Top Ring Color = '' (line 0) -> empty (not stated)
+  Strap Size Value = '' (line 0) -> empty (not stated)
+  Strap Finish = '' (line 0) -> empty (not stated)
+  Strap Type = '' (line 0) -> empty (not stated)
+  Model Year = '' (line 0) -> empty (not stated)
+  Shock Resistance = '' (line 0) -> empty (not stated)
+  Water Resistant = 'Yes' (line 14) -> USED
+  Water Resistance Value = '30' (line 14) -> NOT USED: '30' has no number with an allowed unit
+  Water Proof = '' (line 0) -> empty (not stated)
+  Other Complications = '' (line 0) -> empty (not stated)
+  Dial Function = 'Analog' (line 7) -> USED
+  Time Zone = '' (line 0) -> empty (not stated)

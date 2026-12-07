@@ -1,0 +1,75 @@
+===== PRODUCT   | 4064092409918 | Skagen Freja Lille Green Dial 26mm SKW3188 Silver | template Watches
+===== MODEL    gemini key 1 batch 4 (gemini-3.8-flash) | 2026-12-07 00:24:09 | tokens not reported
+===== PROMPT FILE data/template_prompts/Watches.py (PROMPT_VERSION 1)
+===== SYSTEM   You extract catalogue data from the numbered SOURCES only and answer in JSON only.
+Each value must be stated by the source line you cite; if no line states it, leave it empty. No outside knowledge.
+===== SETTINGS fields_per_call=0 | source_chars=9000 | facts_per_page=40 | only_field_lines=False | examples=4 | max_answer_tokens=4000 | temperature=0 | reasoning=None | num_ctx=None
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: Skagen Freja Lille Green Dial 26mm SKW3188 Silver
+FIELDS:
+- country of origin (only if a source states where it is made ('Made in ...', 'Swiss Made'))
+- Movement
+- Watch Case one of: Asymmetrical|Carage|Oval|Rectangle|Round|Square|Tank|Tonneau (the case outline (Round, Rectangle, Square, Tonneau ...), only if a source names it)
+- Dial Finish (dial texture/treatment (Sunray, Brushed, Mother-Of-Pearl, Textured) only if a source names it; hour markers and hands are not a finish)
+- Strap Color (colour of the strap as stated (not of another part))
+- Case Color (colour of the case as stated (not of another part))
+- Case Material one of: Ceramic|Diamond-like Carbon (DLC)|Gold|Gold Plate|PVD|Platinum|Stainless Steel|Steel|Tantalum|Titanium|Tungsten Carbide (material of the case as stated)
+- Case Thickness Value
+- Case Finish
+- Top Ring Material (material of the top ring as stated)
+- Strap Size Value
+- Strap Finish
+- Strap Type one of: Aviator|Bund|Contrast Stitching|Double Ridge|Engineer|Jubilee|Link|Milanese|NASA|NATO|Oyster|Perlon|President|Rally|Shark Mesh|Tropic|Tropic/Rubber|Waffle|Zulu
+- Model Year
+- Time Zone one of: Dual Movement|Dual Time|GMT|World Time Zone
+SOURCES:
+[1] classicwatches.bg | Women's watch Skagen SKW3188
+[2] Type :: Women's watch
+[3] Case size :: up to 32 mm
+[4] Strap material :: Stainless steel
+[5] Watches, jewellery and accessories online from boutique CLASSIC.
+[6] 0% interest instalments, 2-year international warranty.
+[7] Men's and women's watches.
+[8] Official representative of world-famous brands.
+[9] Only original products.
+[10] mytime.mk | Skagen Freja Lille SKW3188 women's watch | MY:TIME
+[11] Material of watch: Steel
+[12] Material of strap: Steel
+[13] Manufacturer code: FREJA LILLE
+[14] Skagen Freja Lille SKW3188 women's watch features a steel case and a steel strap.
+[15] A genuine product and a perfect gift.
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "Gender": {
+  "value": "Women's",
+  "line": 2
+ },
+ "Strap Material": {
+  "value": "Steel",
+  "line": 12
+ },
+ "Case Material": {
+  "value": "Steel",
+  "line": 11
+ }
+}
+===== CHECKED  1 of 15 field(s) used
+  country of origin = 'None' (line -) -> empty (not stated)
+  Movement = 'None' (line -) -> empty (not stated)
+  Watch Case = 'None' (line -) -> empty (not stated)
+  Dial Finish = 'None' (line -) -> empty (not stated)
+  Strap Color = 'None' (line -) -> empty (not stated)
+  Case Color = 'None' (line -) -> empty (not stated)
+  Case Material = 'Steel' (line 11) -> USED
+  Case Thickness Value = 'None' (line -) -> empty (not stated)
+  Case Finish = 'None' (line -) -> empty (not stated)
+  Top Ring Material = 'None' (line -) -> empty (not stated)
+  Strap Size Value = 'None' (line -) -> empty (not stated)
+  Strap Finish = 'None' (line -) -> empty (not stated)
+  Strap Type = 'None' (line -) -> empty (not stated)
+  Model Year = 'None' (line -) -> empty (not stated)
+  Time Zone = 'None' (line -) -> empty (not stated)

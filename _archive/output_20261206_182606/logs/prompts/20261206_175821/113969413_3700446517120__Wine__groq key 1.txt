@@ -1,0 +1,58 @@
+===== PRODUCT  113969413 | 3700446517120 | CHATEAU PONTET CANET PAUILLAC 2017 750ML | template Wine
+===== MODEL    groq key 1 (openai/gpt-oss-120b) | 2026-12-06 18:19:23 | 935 in + 316 out tokens
+===== PROMPT FILE data/template_prompts/Wine.py (PROMPT_VERSION 1)
+===== SYSTEM   You extract catalogue data and answer in JSON only.
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: CHATEAU PONTET CANET PAUILLAC 2017 750ML
+FIELDS:
+- Product Marketing (copy 2-4 sentences of the source's own product description; never write new text)
+- Tasting Notes (copy the source's sentences about aromas, palate and finish; never write new text)
+- Ingredients (copy the ingredient list exactly)
+EXAMPLES (other products):
+- line "Amuse Bouche Winery Vin Perdu 2021 is a 64% Merlot, 32% Petit Verdot, 4% Petite Sirah wine" -> Ingredients: 64% Merlot, 32% Petit Verdot, 4% Petite 
+SOURCES:
+[1] koelner-weinkeller.de | 2017 Château Pontet-Canet Château Pontet-Canet
+[2] The 2017 Pontet-Canet is composed of 64% Cabernet Sauvignon, 31% Merlot, 4% Cabernet Franc and 1% Petit Verdot, the medium- to deep garnet‑violet colored 2017 Pontet-Canet unfolds wonderfully fragrant…
+[3] canadianliquorstore.ca | Château Pontet-Canet 2017
+– Canadian Liquor Store
+[4] Wine Type: Red Wine
+[5] Winery: Château Pontet-Canet
+[6] Blend: Cabernet Sauvignon: 64%, Merlot: 31%, Cabernet Franc: 4%, Petit Verdot: 1% Drinking Window: 2021 - 2048 97 Points - James Suckling "The 2017 Pontet-Canet is a vibrant and polished wine with aromas of black cherries, cassis, forest floor, and hints of violet.
+[7] Medium to full-bodied, it delivers a rich and plush texture, supported by fine-grained tannins and lively acidity.
+[8] The palate showcases layers of ripe dark fruit, mineral complexity, and subtle spices.
+[9] The finish is long and elegant, reflecting the vintage’s balance between concentration and freshness.
+[10] Ready to enjoy now but built for several years of further ageing.”
+[11] supervin.dk | Chateau Pontet-Canet 5. Cru Classé Pauillac 2017 | Supervin.dk
+[12] <p><em><span style="font-size:14px;"><span style="font-family:arial,helvetica,sans-serif;">"96-98 points.</span></span></em></p>
+[13] Intense, detailed and layered, long.
+[14] Superb effort." - Christer Byklum <br /> "96-98 points.
+[15] <h2><span style="font-size:14px;"><span style="font-family:arial,helvetica,sans-serif;"><strong>Reviews of Château Pontet-Canet Pauillac 2017 </strong></span></span></h2> <p><span style="font-size:14px;"><span style="font-family:arial,helvetica,sans-serif;"><span style="color:#FF0000;"><strong><em>98/100 Tastingbook.com</em></strong></span></span></span></p> <p><em><span style="font-size:14px;"><span style="font-family:arial,helvetica,sans-serif;"><span style="color:#FF0000;"><strong>96-98/100 Christer Byklum</strong></span><br /> "Ruby.
+[16] Cassis, blueberries, anise, liquorice, spices, fruity, scented, detailed, min
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "Product Marketing": {
+  "value": "The 2017 Pontet-Canet is composed of 64% Cabernet Sauvignon, 31% Merlot, 4% Cabernet Franc and 1% Petit Verdot, the medium- to deep garnet‑violet colored 2017 Pontet-Canet unfolds wonderfully fragrant…",
+  "line": 2
+ },
+ "Tasting Notes": {
+  "value": "The 2017 Pontet-Canet is a vibrant and polished wine with aromas of black cherries, cassis, forest floor, and hints of violet. Medium to full-bodied, it delivers a rich and plush texture, supported by fine-grained tannins and lively acidity. The palate showcases layers of ripe dark fruit, mineral complexity, and subtle spices. The finish is long and elegant, reflecting the vintage’s balance between concentration and freshness.",
+  "line": [
+   6,
+   7,
+   8,
+   9
+  ]
+ },
+ "Ingredients": {
+  "value": "Cabernet Sauvignon: 64%, Merlot: 31%, Cabernet Franc: 4%, Petit Verdot: 1%",
+  "line": 6
+ }
+}
+===== CHECKED  0 of 3 field(s) used
+  Product Marketing = 'None' (line -) -> empty (not stated)
+  Tasting Notes = 'None' (line -) -> empty (not stated)
+  Ingredients = 'None' (line -) -> empty (not stated)

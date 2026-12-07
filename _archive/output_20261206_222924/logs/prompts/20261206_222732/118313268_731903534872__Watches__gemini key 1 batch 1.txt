@@ -1,0 +1,201 @@
+===== PRODUCT  118313268 | 731903534872 | GUCCI LQ PLAYWTCH SZ16 WHDL 28MM SSBRC YA151542 | template Watches
+===== MODEL    gemini key 1 batch 1 (gemini-3.8-flash) | 2026-12-06 22:27:32 | tokens not reported
+===== PROMPT FILE data/template_prompts/Watches.py (PROMPT_VERSION 1)
+===== SYSTEM   You extract catalogue data from the numbered SOURCES only and answer in JSON only.
+Each value must be stated by the source line you cite; if no line states it, leave it empty. No outside knowledge.
+===== SETTINGS fields_per_call=0 | source_chars=9000 | facts_per_page=40 | only_field_lines=False | examples=4 | max_answer_tokens=4000 | temperature=0 | reasoning=None | num_ctx=None
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: GUCCI LQ PLAYWTCH SZ16 WHDL 28MM SSBRC YA151542
+FIELDS:
+- country of origin (only if a source states where it is made ('Made in ...', 'Swiss Made'))
+- Dial Finish (dial texture/treatment (Sunray, Brushed, Mother-Of-Pearl, Textured) only if a source names it; hour markers and hands are not a finish)
+- Case Color (colour of the case as stated (not of another part))
+- Case Thickness Value
+- Case Finish
+- Top Ring Material (material of the top ring as stated)
+- Top Ring Color (colour of the top ring as stated (not of another part))
+- Lug Width Value
+- Buckle Type one of: Ardillon Buckle|Deployment Buckle|Tang Buckle
+- Strap Size Value
+- Strap Finish
+- Strap Type one of: Aviator|Bund|Contrast Stitching|Double Ridge|Engineer|Jubilee|Link|Milanese|NASA|NATO|Oyster|Perlon|President|Rally|Shark Mesh|Tropic|Tropic/Rubber|Waffle|Zulu
+- Clasp Type one of: Deployment Clasp|Deployment Clasp with Safety|Hidden (Butterfly) Clasp|Jewelry Clasp|Push Button Deployment Clasp
+- Model Year
+- Shock Resistance (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Water Resistant (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Water Proof (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Date Display one of: Annual Calendar|Big Date|Date Window|Day-Date|Equation of Time|None|Perpetual Calendar|Pointer Date|Subsidiary Dial|Triple Calendar
+- Other Complications one of: Alarm (Reveil)|Jump Hour|Minute Repeater|Moonphase|None|Power Reverse Indicator|The Tourbillon
+- Dial Function one of: Analog|Chronograph|Digital
+- Time Zone one of: Dual Movement|Dual Time|GMT|World Time Zone
+SOURCES:
+[1] francisandgaye.co.uk | Gucci Play Gold Plated Bangle Watch with Interchangeable Ceramic Bezels YA151542
+ | Francis & Gaye
+[2] Case Diameter:: 28 mm
+[3] Dial Colour:: White
+[4] Case Material:: Yellow Gold Plated with Interchangeable Ceramic Bezel Options
+[5] Size:: 16cm Bangle Style Fitting
+[6] Glass Type:: Sapphire with Anti-Reflective Coating
+[7] Bracelet Material:: Yellow Gold Plated
+[8] Bracelet Colour:: Gold
+[9] The Gucci Play Watch YA151542 is crafted for women who appreciate refined style and true luxury.
+[10] Its 28 mm yellow gold-toned stainless-steel case delivers a radiant, polished look, while the clean white dial with the iconic Interlocking G offers a subtle yet unmistakable touch of Gucci elegance.
+[11] kensingtonwatches.com | Gucci Play , 28mm YA151542 — Compare Prices
+[12] color: White
+[13] material: Gold PVD
+[14] size: 28mm
+[15] Case size: 28mm
+[16] Case material: Gold PVD
+[17] Case shape: Round
+[18] Dial colour: White
+[19] Water resistance: 50m
+[20] Bracelet or strap: Stainless steel bracelet
+[21] Origin: Swiss made
+[22] Dial: White
+[23] Bracelet / strap: Stainless steel bracelet
+[24] Strap colour: Gold
+[25] Clasp: Buckle
+[26] A 28 mm yellow gold-plated stainless steel case sits at the heart of this compact dress watch, its bangle construction giving it the character of a piece of jewellery as much as a timepiece.
+[27] The white dial carries the Gucci logo and Interlocking G motif in place of conventional hour markers, keeping the face clean and uncluttered.
+[28] sterlingguild.co.uk | Gucci Play YA151542: UK Price &amp; Specs | Sterling Guild
+[29] Model: Play
+[30] Lug to lug: â
+[31] Lug width: â
+[32] Case material: Yellow gold plated
+[33] Strap: Yellow gold plated
+[34] Water resistance: 50 m
+[35] Thickness: â
+[36] Date: â
+[37] Gucci Play YA151542: Â£2,210 at Goldsmiths, a UK authorised retailer, price checked daily.
+[38] A 28mm quartz watch with a white dial: full specification.
+[39] bijouterieitalienne.com | Gucci Play quartz watch in stainless steel 28mm YA151542
+[40] Bracelet type:: Métal
+[41] Movement Type:: Quartz
+[42] Dial Color:: Blanc
+[43] Bracelet Type:: Bracelet
+[44] Case Size:: Petit (14mm à 31 mm)
+[45] The Gucci Play YA151542 stands out with its 28 mm case featuring a yellow gold PVD coating and its white dial with elegant indexes.
+[46] Its original design is enhanced by seven interchangeable ceramic bezels, allowing you to vary its appearance.
+[47] rivolishop.com | Gucci Play  | RivoliShop.com
+[48] Gucci Play watch collection showcases a streamlined silhouette, featuring interchangeable ceramic bezels for a versatile styling.
+[49] Powered by a quartz movement, the accessory is defined by a gold-toned bangle and a white dial enriched with signature symbols of the House.
+[50] jrdunn.com | GUCCI Play Watch - 28mm - YA151542
+ – J.R.DUNN
+[51] The iconic classic is back with the new Gucci Play watch featuring a 28mm sleek silhouette and 7 colored interchangeable ceramic bezels.
+[52] This watch is powered by a quartz movement.
+[53] The white dial features the house emblem and a single hour marker at 12.
+[54] goldsmiths.co.uk | Gucci Play watch, 28mm YA151542 | Goldsmiths
+[55] Gucci Play
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "country of origin": {
+  "value": "Swiss Made",
+  "line": 21
+ },
+ "Dial Finish": {
+  "value": "",
+  "line": 0
+ },
+ "Case Color": {
+  "value": "Yellow gold",
+  "line": 10
+ },
+ "Case Thickness Value": {
+  "value": "",
+  "line": 0
+ },
+ "Case Finish": {
+  "value": "Polished",
+  "line": 10
+ },
+ "Top Ring Material": {
+  "value": "Ceramic",
+  "line": 4
+ },
+ "Top Ring Color": {
+  "value": "",
+  "line": 0
+ },
+ "Lug Width Value": {
+  "value": "",
+  "line": 0
+ },
+ "Buckle Type": {
+  "value": "",
+  "line": 0
+ },
+ "Strap Size Value": {
+  "value": "16cm",
+  "line": 5
+ },
+ "Strap Finish": {
+  "value": "",
+  "line": 0
+ },
+ "Strap Type": {
+  "value": "",
+  "line": 0
+ },
+ "Clasp Type": {
+  "value": "",
+  "line": 0
+ },
+ "Model Year": {
+  "value": "",
+  "line": 0
+ },
+ "Shock Resistance": {
+  "value": "",
+  "line": 0
+ },
+ "Water Resistant": {
+  "value": "",
+  "line": 0
+ },
+ "Water Proof": {
+  "value": "",
+  "line": 0
+ },
+ "Date Display": {
+  "value": "",
+  "line": 0
+ },
+ "Other Complications": {
+  "value": "",
+  "line": 0
+ },
+ "Dial Function": {
+  "value": "",
+  "line": 0
+ },
+ "Time Zone": {
+  "value": "",
+  "line": 0
+ }
+}
+===== CHECKED  4 of 21 field(s) used
+  country of origin = 'Swiss Made' (line 21) -> USED
+  Dial Finish = '' (line 0) -> empty (not stated)
+  Case Color = 'Yellow gold' (line 10) -> USED
+  Case Thickness Value = '' (line 0) -> empty (not stated)
+  Case Finish = 'Polished' (line 10) -> USED
+  Top Ring Material = 'Ceramic' (line 4) -> USED
+  Top Ring Color = '' (line 0) -> empty (not stated)
+  Lug Width Value = '' (line 0) -> empty (not stated)
+  Buckle Type = '' (line 0) -> empty (not stated)
+  Strap Size Value = '16cm' (line 5) -> NOT USED: the line 'Size' does not say which part (strap)
+  Strap Finish = '' (line 0) -> empty (not stated)
+  Strap Type = '' (line 0) -> empty (not stated)
+  Clasp Type = '' (line 0) -> empty (not stated)
+  Model Year = '' (line 0) -> empty (not stated)
+  Shock Resistance = '' (line 0) -> empty (not stated)
+  Water Resistant = '' (line 0) -> empty (not stated)
+  Water Proof = '' (line 0) -> empty (not stated)
+  Date Display = '' (line 0) -> empty (not stated)
+  Other Complications = '' (line 0) -> empty (not stated)
+  Dial Function = '' (line 0) -> empty (not stated)
+  Time Zone = '' (line 0) -> empty (not stated)

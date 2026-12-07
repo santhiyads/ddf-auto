@@ -1,0 +1,59 @@
+===== PRODUCT  118304969 | 7610522895959 | SWATCH LQ IRONY MEDIUM YLS455GC | template Watches
+===== MODEL    groq (saved answer) (openai/gpt-oss-120b) | 2026-12-06 20:33:56 | saved answer - no tokens
+===== PROMPT FILE data/template_prompts/Watches.py (PROMPT_VERSION 1)
+===== SYSTEM   You extract catalogue data from the numbered SOURCES only and answer in JSON only.
+Each value must be stated by the source line you cite; if no line states it, leave it empty. No outside knowledge.
+===== SETTINGS fields_per_call=0 | source_chars=9000 | facts_per_page=40 | only_field_lines=False | examples=4 | max_answer_tokens=4000 | temperature=0 | reasoning=low | num_ctx=None
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: SWATCH LQ IRONY MEDIUM YLS455GC
+FIELDS:
+- country of origin (only if a source states where it is made ('Made in ...', 'Swiss Made'))
+- Dial Finish (dial texture/treatment (Sunray, Brushed, Mother-Of-Pearl, Textured) only if a source names it; hour markers and hands are not a finish)
+- Strap Color (colour of the strap as stated (not of another part))
+EXAMPLES (other products):
+- line "Made In: Japan" -> country of origin: Japan
+- line "Dial Pattern:: Mother of Pearl" -> Dial Finish: Mother-Of-Pearl
+- line "Band Color: Silver" -> Strap Color: Silver
+SOURCES:
+[1] cassimsandco.co.za | Swatch PinkAround Pink Dial Watch | Cassims & Co.
+[2] Case Colour: Silver
+[3] Dial Colour: Pink Sunburst
+[4] Dial Features: Date Window at 3 o'clock, Applied Hour Markers
+[5] Bracelet Material: Stainless Steel
+[6] Bracelet Type: Integrated Three-Link
+[7] Country of Origin: Swiss Made
+[8] The Swatch PinkAround YLS455GC is a statement of contemporary femininity and Swiss precision.
+[9] This elegant timepiece features a beautifully sunburst pink dial framed by a sparkling zirconia-set bezel, creating a refined aesthetic that transitions effortlessly from day to evening wear.
+[10] The 33mm stainless steel case and
+[11] khaterwatches.com | SWATCH YLS455GC PINKAROUND
+ – Khater Watches
+[12] Made in: Swiss Made
+[13] Strap Material: Stainless Steel
+[14] Details : Made in: Swiss Made Gender: Women Diameter: 33mm Case Material: Stainless Steel Strap Material: Stainless Steel Water Resistant: 3 BAR Movement: Quartz Warranty: 2-Year International Warranty
+[15] watch.rs | Swatch YLS455G Countryside M | Watch
+[16] Pogledajte karakteristike proizvoda "Swatch YLS455G Countryside M" i poručite ga online ili pronađite u Watch radnjama.
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "fields": {
+  "country of origin": {
+   "value": "Swiss Made",
+   "line": 7
+  },
+  "Dial Finish": {
+   "value": "",
+   "line": 0
+  },
+  "Strap Color": {
+   "value": "",
+   "line": 0
+  }
+ }
+}
+===== CHECKED  0 of 3 field(s) used
+  country of origin = 'Swiss Made' (line 7) -> NOT USED: 'Swiss Made' is not a country in the sheet
+  Dial Finish = '' (line 0) -> empty (not stated)
+  Strap Color = '' (line 0) -> empty (not stated)

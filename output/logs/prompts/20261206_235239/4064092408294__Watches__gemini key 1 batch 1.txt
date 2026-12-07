@@ -1,0 +1,90 @@
+===== PRODUCT   | 4064092408294 | Fossil Minimalist Blue Dial 44mm FS6180 Silver | template Watches
+===== MODEL    gemini key 1 batch 1 (gemini-3.8-flash) | 2026-12-06 23:52:39 | tokens not reported
+===== PROMPT FILE data/template_prompts/Watches.py (PROMPT_VERSION 1)
+===== SYSTEM   You extract catalogue data from the numbered SOURCES only and answer in JSON only.
+Each value must be stated by the source line you cite; if no line states it, leave it empty. No outside knowledge.
+===== SETTINGS fields_per_call=0 | source_chars=9000 | facts_per_page=40 | only_field_lines=False | examples=4 | max_answer_tokens=4000 | temperature=0 | reasoning=None | num_ctx=None
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: Fossil Minimalist Blue Dial 44mm FS6180 Silver
+FIELDS:
+- country of origin (only if a source states where it is made ('Made in ...', 'Swiss Made'))
+- Gender one of: Children|Men's|Unisex|Women's (who it is for, as stated (men / women / unisex / children))
+- Dial Finish (dial texture/treatment (Sunray, Brushed, Mother-Of-Pearl, Textured) only if a source names it; hour markers and hands are not a finish)
+- Case Finish
+- Top Ring Material (material of the top ring as stated)
+- Top Ring Color (colour of the top ring as stated (not of another part))
+- Strap Size Value
+- Strap Finish
+- Model Year
+- Shock Resistance (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Water Resistant (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Water Resistance Value
+- Water Proof (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Date Display one of: Annual Calendar|Big Date|Date Window|Day-Date|Equation of Time|None|Perpetual Calendar|Pointer Date|Subsidiary Dial|Triple Calendar
+- Other Complications one of: Alarm (Reveil)|Jump Hour|Minute Repeater|Moonphase|None|Power Reverse Indicator|The Tourbillon
+- Dial Function one of: Analog|Chronograph|Digital
+- Time Zone one of: Dual Movement|Dual Time|GMT|World Time Zone
+SOURCES:
+[1] hollandwatchgroup.com | Fossil FS6180 The Minimalist Watch • EAN: 4064092408294 • hollandwatchgroup.com
+[2] Water Resistance: 5 Bar (Shower)
+[3] Time: hours - Analogue hand
+[4] Year: 2026 Fall / Winter
+[5] Display Type: Analog
+[6] Swiss Made: No
+[7] Dial color: Blue
+[8] Hand colors (h-m-s): Silver, Silver, Silver
+[9] Case code: FS6180
+[10] Case Thickness: 7.5 mm
+[11] Case material: Stainless steel
+[12] Case Shape: Round
+[13] Case color: Silver
+[14] Back case material: Stainless steel
+[15] Back Case: Snap on
+[16] Material crystal: Mineral
+[17] Band material: Stainless steel
+[18] Strap Type: Solid link bracelet
+[19] Strap width: 22 mm
+[20] Band color: Silver
+[21] Clasp Type: Deployment clasp with push buttons
+[22] Clasp color: Silver
+[23] Mount type: Quick release pushpins
+[24] Straight strap mount: Yes
+[25] Suitable for wrist size: 160 mm - 210 mm
+[26] Country: IN
+[27] This Fossil watch has a case made of stainless steel with a diameter of 44 mm and is fitted with a stainless steel band.
+[28] Inside the case lies a Seiko Instruments Inc.
+[29] movement and the watch features a Mineral crystal.
+[30] The watch is 5 ATM.
+[31] This means the watch is suitable for showering.
+[32] The watch comes with 2 Year Warranty.
+[33] mastersintime.com | Fossil FS6180 The Minimalist Watch • EAN: 4064092408294 • Mastersintime.com
+[34] Country: US
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "Water Proof": {
+  "value": "No",
+  "line": 6
+ }
+}
+===== CHECKED  0 of 17 field(s) used
+  country of origin = 'None' (line -) -> empty (not stated)
+  Gender = 'None' (line -) -> empty (not stated)
+  Dial Finish = 'None' (line -) -> empty (not stated)
+  Case Finish = 'None' (line -) -> empty (not stated)
+  Top Ring Material = 'None' (line -) -> empty (not stated)
+  Top Ring Color = 'None' (line -) -> empty (not stated)
+  Strap Size Value = 'None' (line -) -> empty (not stated)
+  Strap Finish = 'None' (line -) -> empty (not stated)
+  Model Year = 'None' (line -) -> empty (not stated)
+  Shock Resistance = 'None' (line -) -> empty (not stated)
+  Water Resistant = 'None' (line -) -> empty (not stated)
+  Water Resistance Value = 'None' (line -) -> empty (not stated)
+  Water Proof = 'No' (line 6) -> NOT USED: the line is about 'Swiss Made', not Water Proof
+  Date Display = 'None' (line -) -> empty (not stated)
+  Other Complications = 'None' (line -) -> empty (not stated)
+  Dial Function = 'None' (line -) -> empty (not stated)
+  Time Zone = 'None' (line -) -> empty (not stated)

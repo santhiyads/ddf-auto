@@ -1,0 +1,155 @@
+===== PRODUCT  121783201 | 4064092404814 | ARMANI LQ FEDERICA SSL 32MM AR11802 | template Watches
+===== MODEL    groq key 2 (openai/gpt-oss-120b) | 2026-12-06 19:49:32 | 1126 in + 576 out tokens
+===== PROMPT FILE data/template_prompts/Watches.py (PROMPT_VERSION 1)
+===== SYSTEM   You extract catalogue data from the numbered SOURCES only and answer in JSON only.
+Each value must be stated by the source line you cite; if no line states it, leave it empty. No outside knowledge.
+===== SETTINGS fields_per_call=0 | source_chars=9000 | facts_per_page=40 | only_field_lines=False | examples=4 | max_answer_tokens=4000 | temperature=0 | reasoning=low | num_ctx=None
+===== PROMPT
+Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value "".
+line = the number [n] of the source line that states the value. 'one of' -> that exact value.
+Numbers with their unit as written (42 mm, 100 ml).
+PRODUCT: ARMANI LQ FEDERICA SSL 32MM AR11802
+FIELDS:
+- Dial Finish (dial texture/treatment (Sunray, Brushed, Mother-Of-Pearl, Textured) only if a source names it; hour markers and hands are not a finish)
+- Case Finish
+- Top Ring Material (material of the top ring as stated)
+- Top Ring Color (colour of the top ring as stated (not of another part))
+- Strap Size Value
+- Strap Finish
+- Clasp Type one of: Deployment Clasp|Deployment Clasp with Safety|Hidden (Butterfly) Clasp|Jewelry Clasp|Push Button Deployment Clasp
+- Model Year
+- Shock Resistance (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Water Resistant (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Water Resistance Value
+- Water Proof (Yes/No) (Yes only if stated; No only if the page says not; otherwise empty)
+- Date Display one of: Annual Calendar|Big Date|Date Window|Day-Date|Equation of Time|None|Perpetual Calendar|Pointer Date|Subsidiary Dial|Triple Calendar
+- Other Complications one of: Alarm (Reveil)|Jump Hour|Minute Repeater|Moonphase|None|Power Reverse Indicator|The Tourbillon
+- Dial Function one of: Analog|Chronograph|Digital
+- Time Zone one of: Dual Movement|Dual Time|GMT|World Time Zone
+EXAMPLES (other products):
+- line "Dial Pattern:: Mother of Pearl" -> Dial Finish: Mother-Of-Pearl
+- line "Case / bezel material or finish: Silver-tone stainless steel" -> Case Finish: Silver-tone stainless steel
+- line "Strap Width: 22 Mm" -> Strap Size Value: 22
+- line "Clasp: Deployment Clasp" -> Clasp Type: Deployment Clasp
+SOURCES:
+[1] mastersintime.com | Emporio Armani AR11802 Watch • EAN: 4064092404814 • Mastersintime.com
+[2] Water Resistance: 5 Bar (Shower)
+[3] Time: hours - Analogue hand
+[4] Year: 2026 Fall / Winter
+[5] Display Type: Analog
+[6] Dial color: Mother of pearl
+[7] Hand colors (h-m-s): Silver, Silver, Silver
+[8] Case code: AR11802
+[9] Case Thickness: 10 mm
+[10] Case material: Stainless steel
+[11] Case material finish: Brushed, Polished
+[12] Case Shape: Round
+[13] Case color: Silver
+[14] Back case material: Stainless steel
+[15] Back Case: Snap on
+[16] Material crystal: Mineral
+[17] Band material: Stainless steel
+[18] Strap material finish: Brushed, Polished
+[19] Strap Type: Solid link bracelet
+[20] Strap width: 16 mm
+[21] Band width at clasp: 14 mm
+[22] Band color: Silver
+[23] Clasp Type: Butterfly clasp with push buttons
+[24] Clasp color: Silver
+[25] Mount type: Pushpins
+[26] Straight strap mount: Yes
+[27] Suitable for wrist size: 150 mm - 190 mm
+[28] Date: Window
+[29] This Emporio Armani watch has a case made of stainless steel with a diameter of 32 mm and is fitted with a stainless steel band.
+[30] Inside the case lies a Miyota movement and the watch features a Mineral crystal.
+[31] The watch is 5 ATM.
+[32] This means the watch is suitable for showering.
+[33] The watch comes with 2 Year Warranty.
+[34] watchnation.com | Emporio Armani Federica 32mm Mother of Pearl Ladies Watch AR11802
+[35] The Emporio Armani Federica AR11802 features a 32mm round stainless steel case with a silver-tone finish and a fluted bezel.
+[36] The mother-of-pearl dial creates natural variation across the surface as it catches the light, while silver-tone hour markers and hands provide the analogue time display.
+JSON: {"fields":{"<field>":{"value":"","line":0}}}
+===== ANSWER
+{
+ "Dial Finish": {
+  "value": "Mother-Of-Pearl",
+  "line": 6
+ },
+ "Case Finish": {
+  "value": "Brushed, Polished",
+  "line": 11
+ },
+ "Top Ring Material": {
+  "value": "",
+  "line": 0
+ },
+ "Top Ring Color": {
+  "value": "",
+  "line": 0
+ },
+ "Strap Size Value": {
+  "value": "16",
+  "line": 20
+ },
+ "Strap Finish": {
+  "value": "Brushed, Polished",
+  "line": 18
+ },
+ "Clasp Type": {
+  "value": "Hidden (Butterfly) Clasp",
+  "line": 23
+ },
+ "Model Year": {
+  "value": "2026",
+  "line": 4
+ },
+ "Shock Resistance": {
+  "value": "",
+  "line": 0
+ },
+ "Water Resistant": {
+  "value": "Yes",
+  "line": 2
+ },
+ "Water Resistance Value": {
+  "value": "5 Bar",
+  "line": 2
+ },
+ "Water Proof": {
+  "value": "",
+  "line": 0
+ },
+ "Date Display": {
+  "value": "Date Window",
+  "line": 28
+ },
+ "Other Complications": {
+  "value": "",
+  "line": 0
+ },
+ "Dial Function": {
+  "value": "Analog",
+  "line": 5
+ },
+ "Time Zone": {
+  "value": "",
+  "line": 0
+ }
+}
+===== CHECKED  6 of 16 field(s) used
+  Dial Finish = 'Mother-Of-Pearl' (line 6) -> NOT USED: the line gives the colour, not the finish
+  Case Finish = 'Brushed, Polished' (line 11) -> USED
+  Top Ring Material = '' (line 0) -> empty (not stated)
+  Top Ring Color = '' (line 0) -> empty (not stated)
+  Strap Size Value = '16' (line 20) -> USED
+  Strap Finish = 'Brushed, Polished' (line 18) -> USED
+  Clasp Type = 'Hidden (Butterfly) Clasp' (line 23) -> NOT USED: the quote does not say 'Hidden (Butterfly) Clasp'
+  Model Year = '2026' (line 4) -> USED
+  Shock Resistance = '' (line 0) -> empty (not stated)
+  Water Resistant = 'Yes' (line 2) -> USED
+  Water Resistance Value = '5 Bar' (line 2) -> NOT USED: '5 Bar' has no number with an allowed unit
+  Water Proof = '' (line 0) -> empty (not stated)
+  Date Display = 'Date Window' (line 28) -> USED
+  Other Complications = '' (line 0) -> empty (not stated)
+  Dial Function = 'Analog' (line 5) -> NOT USED: the line is about 'Display Type', not Dial Function
+  Time Zone = '' (line 0) -> empty (not stated)
