@@ -36,6 +36,7 @@ python tools\show_sources.py <BARCODE>       :: the numbered source lines a mode
 - **Offline re-fill:** to check a change against real data without a browser, copy `cache/` (minus `chrome_profile`) to a temp dir and point the `config` paths there (cache, output, logs). Then run `fill_templates.main` with `GAP_SEARCH = False`. Compare the result with the client-delivered records, e.g. `Watches_Delivered_to_client.xlsx` (58 Fossil/Longines/Skagen watches), whose input is `input\delivered-watch-input.xlsx`.
 - **Imports are flat** (`import config`, `from template_filling import fill_by_model`). Every entry script puts the project root and `src/` on `sys.path` itself, so run scripts by path, not with `python -m`.
 - **The user launches the app and long runs in their own terminal:**
+  - `START_WEB.bat` starts the web app (port `WEB_PORT` 8600): FastAPI backend `src/web_api.py` + React/TypeScript page in `web/` (built to `web/dist` by the bat; `cd web && npm run dev` for development, port 5173, proxies `/api`). The run logic both front ends share is `src/run_service.py` (`RunJob`: one run in a server thread, the page polls `/api/run`);
   - `START.bat` starts the Streamlit UI (`src/frontend_app.py`, port 8501);
   - `RUN_ALL.bat` is the bulk-run menu;
   - `RUN_WATCH_TEST.bat` and `RUN_DELIVERED_TEST.bat` are the watch tests.

@@ -530,6 +530,10 @@ MARKETING_WRITER = "groq"
 MARKETING_RULES_FILE = PROMPT_FOLDER / "common" / "marketing_sentences"   # the writer's rules (system prompt)
 MARKETING_SOURCE_CHARS = 4000        # page description text given to the writer (brand site first)
 MARKETING_MAX_CHARS = 700            # a longer written text is not used
+# The web app (src/web_api.py, START_WEB.bat). 127.0.0.1 = this PC only; "0.0.0.0" opens it to the network
+# (only on a trusted network: the app has no login yet). Streamlit (START.bat) keeps port 8501.
+WEB_HOST = "127.0.0.1"
+WEB_PORT = 8600
 # ---- Template from the DESCRIPTION, for input rows with no (or an empty) Template label, e.g.
 # input\products.xlsx. A filled Template label always wins. Rules are tried in order (specific
 # before general); the first that matches gives the template. (template file, regex on the upper-

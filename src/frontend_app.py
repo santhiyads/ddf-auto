@@ -3,11 +3,9 @@ r"""Simple front end: upload a product file, pick templates, run N products per 
 
 Run from the project root:   .venv\Scripts\streamlit run src\frontend_app.py
 Ollama must be running for the local model; Chrome opens for the image search (as with main.py)."""
-import re
 import subprocess
 import sys
 import time
-from collections import defaultdict
 from pathlib import Path
 
 import pandas as pd
@@ -17,13 +15,11 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT), str(ROOT / "src")]
 
 import config  # noqa: E402
-from search_queries import ddf_classify  # noqa: E402
 from template_filling.template_file import read_template, required_columns  # noqa: E402
-from template_filling import write_files  # noqa: E402
 from storage.cache import Cache  # noqa: E402
-from storage.read_input import read_products  # noqa: E402
 from template_filling import fill_product  # noqa: E402
 from template_filling.fill_product import fill_product_template  # noqa: E402
+import run_service  # noqa: E402   the run logic shared with the web app (src/web_api.py)
 
 st.set_page_config(page_title="DDF template filler", page_icon=":material/inventory_2:", layout="wide")
 
@@ -34,17 +30,11 @@ if "results" not in st.session_state:
 
 @st.cache_data(show_spinner="Reading the product file ...")
 def load_products(path: str, mtime: float) -> pd.DataFrame:
-    df = read_products(path)
-    ddf_classify.annotate(df)
-    return df
+    return run_service.read_product_file(path)
 
 
 def save_upload(upload) -> Path:
-    folder = ROOT / "input" / "uploads"
-    folder.mkdir(parents=True, exist_ok=True)
-    path = folder / re.sub(r"[^A-Za-z0-9_.-]", "_", upload.name)
-    path.write_bytes(upload.getvalue())
-    return path
+    return run_service.save_upload(upload.name, upload.getvalue())
 
 
 def product_rows(df, key):
@@ -93,12 +83,7 @@ def say(msg):
 
 
 def write_outputs(results):
-    by_template = defaultdict(list)
-    for r in results:
-        by_template[r["template"]].append(r)
-    files = [write_files.write_template(name, rows) for name, rows in by_template.items()]
-    files.append(write_files.write_review(results))
-    return [str(f) for f in files]
+    return run_service.write_outputs(results)
 
 
 # ---------------------------------------------------------------- page
@@ -180,14 +165,8 @@ results_box = st.container()
 
 def pick_products(cache):
     """The exact products of this run, in order."""
-    from image_search import run as image_search_run
-    rows = [r.to_dict() for _, r in with_tpl[with_tpl["DDF_TEMPLATE"].isin(templates)].iterrows()]
-    if new_first:
-        done = {k for k in (r["_KEY"] for r in rows) if (cache.get_product(k) or {}).get("PROCESSING_STATUS")}
-        rows = [r for r in rows if r["_KEY"] not in done] + [r for r in rows if r["_KEY"] in done]
-    if mode == "Per template":
-        return image_search_run.per_category_pick(rows, int(per))
-    return image_search_run.sample_pick(rows, int(total))
+    return run_service.pick_products(df, cache, templates, "per_template" if mode == "Per template" else "sample",
+                                     total, per, new_first)
 
 
 if run and templates:
@@ -229,18 +208,14 @@ if run and templates:
         items = ROOT / "input" / "uploads" / f"run_{time.strftime('%Y%m%d_%H%M%S')}.txt"
         items.parent.mkdir(parents=True, exist_ok=True)
         items.write_text("\n".join(by_key), encoding="utf-8")
-        cmd = [sys.executable, str(ROOT / "src" / "main.py"), "--input", str(path), "--items-file", str(items), "--all",
-               "--online", online_choice,                  # never asked in the child process (no terminal)
-               "--llm", ",".join(providers), "--local-model", config.TEMPLATE_LLM_LOCAL_MODEL or "",
-               "--ollama-url", config.TEMPLATE_LLM_LOCAL_URL or config.OLLAMA_URL]
-        if redo:
-            cmd.append("--redo")
+        cmd = run_service.search_command(path, items, providers, online_choice, config.TEMPLATE_LLM_LOCAL_MODEL,
+                                         config.TEMPLATE_LLM_LOCAL_URL or config.OLLAMA_URL, redo)
         status.update(label="Starting the image search - Chrome opens in a few seconds ...")
         log_box.code("Starting ... (Chrome and the AI model take 20-40 seconds to start)", language=None)
         say("Starting the image search - Chrome opens in a few seconds ...")
         proc = subprocess.Popen(cmd, cwd=str(ROOT), stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                                 text=True, encoding="utf-8", errors="replace")
-        done_rx = re.compile(r"\[(\d+)/(\d+)\] BARCODE (\S+) -> (\S+) / (\S+)")
+        done_rx = run_service.SEARCH_DONE
         try:
             for line in proc.stdout:
                 print(line, end="", flush=True)

@@ -2376,4 +2376,21 @@ assert any("brown" in n for n in _wm_bad["notes"])
 _MPW.ask_groq = _wm_old_ask
 print("marketing writer ok")
 
+# ---- the web app's API (src/web_api.py, 2026-12-09): no run is started here
+import warnings as _wa
+with _wa.catch_warnings():
+    _wa.simplefilter("ignore")
+    from fastapi.testclient import TestClient as _TC
+import web_api as _WA
+_wc = _TC(_WA.app)
+assert _wc.get("/api/options").status_code == 200 and "groq" in _wc.get("/api/options").json()["models"]
+assert _wc.get("/api/run").json()["status"] == "idle"
+assert _wc.post("/api/run/stop").status_code == 409                                   # nothing to stop
+assert _wc.post("/api/run", json={"file": "../../.env", "templates": ["Watches"]}).status_code in (400, 404)
+assert _wc.post("/api/run", json={"file": "default", "templates": []}).status_code == 422   # no template
+assert _wc.get("/api/download/file", params={"name": "../.env"}).status_code == 404     # only run outputs
+assert _wc.get("/api/image/NO_SUCH_KEY").status_code == 404
+assert _wc.post("/api/upload", files={"file": ("x.txt", b"hi", "text/plain")}).status_code == 400
+print("web api ok")
+
 print("SMOKE PASSED")

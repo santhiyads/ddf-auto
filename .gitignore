@@ -47,3 +47,8 @@ output/
 cache/
 logs-old/
 *.zip
+
+# Web app build output and packages
+web/node_modules/
+web/dist/
+web/*.tsbuildinfo
