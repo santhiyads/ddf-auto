@@ -1025,15 +1025,19 @@ TEMPLATE_ALIASES = {
 
 # =====================================================================================================
 # TEMPORARY (hard-coded): Watches template rules from the records delivered to the client (2026-12-07).
-# Used by template_filling/fill_by_rules.fill_watch_brand_rules - only for the templates in
-# WATCH_BRAND_RULE_TEMPLATES. Edit freely.
+# Used by template_filling/fill_by_rules.fill_brand_rules (gender: only the templates in
+# WATCH_BRAND_RULE_TEMPLATES; country: every template but COUNTRY_FROM_PAGE_TEMPLATES). Edit freely.
 # =====================================================================================================
-WATCH_BRAND_RULE_TEMPLATES = ("Watches",)
-# Country of origin = the brand's home country, as the client delivery does (Fossil US 27/27,
-# Longines CH 24/24, Skagen DK 7/7). It wins over a page's 'Made in' (the client's rule).
-# PROVEN by the delivery: fossil, skagen, longines. The others are the brand company's home country -
-# TO CONFIRM with the client (e.g. Movado: US company, Swiss-made watches). A brand not listed keeps
-# the page's 'Made in' (if any) - the review note says which rule filled the cell.
+WATCH_BRAND_RULE_TEMPLATES = ("Watches",)   # the gender rule below
+# Country of origin = the brand's HEADQUARTERS country, for EVERY template (user 2026-12-08; the client
+# delivery does the same: Fossil US 27/27, Longines CH 24/24, Skagen DK 7/7). A page's 'Made in' is
+# no longer used and models are not asked; a brand not listed here is looked up ONCE online, with a
+# URL + quote as evidence, and kept in data/brand_headquarters.json (review / edit it there).
+# Except COUNTRY_FROM_PAGE_TEMPLATES: a wine's origin is its region, not the company's seat.
+COUNTRY_FROM_PAGE_TEMPLATES = ("Wine",)
+BRAND_HEADQUARTERS_FILE = "data/brand_headquarters.json"
+# PROVEN by the delivery: fossil, skagen, longines. The others: the brand company's home country -
+# TO CONFIRM with the client (e.g. Movado: US company, Swiss-made watches).
 BRAND_COUNTRY = {
     "fossil": "United States", "skagen": "Denmark", "longines": "Switzerland", "tissot": "Switzerland",
     "swatch": "Switzerland", "omega": "Switzerland", "rado": "Switzerland", "mido": "Switzerland",
@@ -1050,9 +1054,31 @@ WATCH_GENDER_BY_CODE = {
 }
 
 
+def brand_key(brand) -> str:
+    """'  Victoria's  Secret ' -> "victoria's secret" (the key of BRAND_COUNTRY / the learned file)."""
+    return re.sub(r"\s+", " ", str(brand or "").strip().lower())
+
+
+def learned_headquarters() -> dict:
+    """{brand key: {'country', 'url', 'quote'}} found online with evidence (BRAND_HEADQUARTERS_FILE)."""
+    import json
+    from pathlib import Path
+    path = Path(__file__).resolve().parent.parent / BRAND_HEADQUARTERS_FILE
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
 def brand_country(brand) -> str:
-    """'Fossil' -> 'United States' (BRAND_COUNTRY), '' for a brand not listed."""
-    return BRAND_COUNTRY.get(re.sub(r"\s+", " ", str(brand or "").strip().lower()), "")
+    """'Fossil' -> 'United States': BRAND_COUNTRY first, then the learned file; '' when unknown."""
+    key = brand_key(brand)
+    return BRAND_COUNTRY.get(key) or (learned_headquarters().get(key) or {}).get("country", "")
+
+
+def country_from_brand(template_name) -> bool:
+    """True when this template's country of origin is the brand's headquarters (all but wine)."""
+    return str(template_name or "") not in COUNTRY_FROM_PAGE_TEMPLATES
 
 
 def gender_from_code(brand, codes) -> str:

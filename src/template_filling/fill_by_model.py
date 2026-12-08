@@ -41,6 +41,12 @@ _original_of_line = {}  # sha1(source text) -> {line number: the line before it 
 
 
 # ---------------------------------------------------------------- 1. which columns
+def is_brand_country(template, column) -> bool:
+    """The country of origin of a template where it is the brand's headquarters (a rule, not a model)."""
+    return (normalize_text(column["attribute"]) == "country of origin"
+            and rules.country_from_brand(template.get("name")))
+
+
 def columns_to_ask(template, provider="groq") -> list:
     """Columns a model may be asked for. With a template prompt file: the built-in choice below, minus
     columns the file marks auto / rules / never, plus (for Groq / Gemini) columns marked 'model' by hand.
@@ -53,7 +59,7 @@ def columns_to_ask(template, provider="groq") -> list:
         have = {c["index"] for c in columns}
         columns += [c for c in template["columns"] if c["index"] not in have
                     and prompt_files.fill_mode(template, c) == "model" and c["kind"] not in SKIPPED_COLUMN_KINDS]
-    return columns
+    return [c for c in columns if not is_brand_country(template, c)]
 
 
 def _built_in_columns_to_ask(template, provider="groq") -> list:
@@ -62,9 +68,11 @@ def _built_in_columns_to_ask(template, provider="groq") -> list:
     one call per product, except TEMPLATE_LLM_NEVER_ASK (extra long marketing texts).
     Local model: up to TEMPLATE_LLM_OPTIONAL_MAX optional ones named in TEMPLATE_LLM_OPTIONAL."""
     columns = [c for c in required_columns(template) if c["kind"] not in SKIPPED_COLUMN_KINDS
-               and normalize_text(c["attribute"]) not in rules.COLUMNS_NEVER_ASKED]
+               and normalize_text(c["attribute"]) not in rules.COLUMNS_NEVER_ASKED
+               and not is_brand_country(template, c)]
     if provider != "local" and config.TEMPLATE_LLM_ASK_ALL:
         never = re.compile(rules.TEMPLATE_LLM_NEVER_ASK, re.I)
+        columns = [c for c in columns if not is_brand_country(template, c)]
         have = {c["index"] for c in columns}
         columns += [c for c in columns_to_fill(template) if c["index"] not in have and not c["required"]
                     and c["kind"] not in SKIPPED_COLUMN_KINDS and not never.search(normalize_text(c["attribute"]))]

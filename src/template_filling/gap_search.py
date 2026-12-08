@@ -61,7 +61,9 @@ def column_name(column) -> str:
 def empty_columns(template, result) -> list:
     """Compulsory columns still empty that a page can state (not images, fixed values or units)."""
     return [c for c in result.get("missing", []) if c["kind"] not in SKIPPED_COLUMN_KINDS
-            and info_pages.normalize_text(c["attribute"]) not in NOT_SEARCHED]
+            and info_pages.normalize_text(c["attribute"]) not in NOT_SEARCHED
+            and not (info_pages.normalize_text(c["attribute"]) == "country of origin"
+                     and rules.country_from_brand(template.get("name")))]   # the brand's seat: online step
 
 
 def is_rare(column) -> bool:

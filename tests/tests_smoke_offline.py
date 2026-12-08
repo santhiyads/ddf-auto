@@ -2200,4 +2200,24 @@ assert "nopecha" not in open(ROOT / "src" / "image_search" / "run.py", encoding=
 assert "BQ" not in _RULES.WATCH_GENDER_BY_CODE["fossil"]
 print("review fixes 2 ok")
 
+# ---- country of origin = the brand's headquarters for every template but wine (2026-12-08)
+from template_filling import fill_by_model as _FBM8  # noqa: E402
+_pt = _TFILE.read_template("Perfume & Cologne")
+_cc = next(c for c in _pt["columns"] if c["attribute"].lower() == "country of origin")
+_made = [{"url": "https://shop.example/p", "title": "Cartier Declaration EDT 100ml", "identity": "barcode",
+          "facts": [("Made in", "France")], "description": "", "gtins": []}]
+_p8 = {"BARCODE": "3432240000001", "ITEM_DESC": "CARTIER DECLARATION EDT 100ML", "DDF_TEMPLATE": "Perfume & Cologne"}
+_RULES.BRAND_COUNTRY.pop("cartier", None)
+_saved_learned = _RULES.learned_headquarters
+_RULES.learned_headquarters = lambda: {}
+assert _cc["index"] not in _FR.fill_by_rules(_p8, _pt, pages=_made)["values"]          # no page 'Made in'
+_RULES.learned_headquarters = lambda: {"cartier": {"country": "France", "url": "u", "quote": "q"}}
+_v8 = _FR.fill_by_rules(_p8, _pt, pages=_made)["values"][_cc["index"]]
+assert _v8["source"] == "brand rule" and "headquarters" in _v8["note"], _v8
+_RULES.learned_headquarters = _saved_learned
+assert not any(c["attribute"].lower() == "country of origin" for c in _FBM8.columns_to_ask(_pt, "groq"))
+assert not any(c["attribute"].lower() == "country of origin" for c in _FBM8.columns_to_ask(_pt, "local"))
+assert _RULES.country_from_brand("Watches") and not _RULES.country_from_brand("Wine")
+print("brand headquarters ok")
+
 print("SMOKE PASSED")
