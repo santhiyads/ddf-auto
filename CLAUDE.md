@@ -63,17 +63,20 @@ python tools\show_sources.py <BARCODE>       :: the numbered source lines a mode
 2. **`fill_by_rules`:**
    - known columns: GTIN, brand, barcode type, fixed values;
    - description rules: metal words in a name are colours, not materials;
-   - the Watches brand rules (`fill_watch_brand_rules`): country = the brand's home country (`BRAND_COUNTRY`); gender from the model-code prefix (`WATCH_GENDER_BY_CODE`). These follow the client's delivered records.
+   - brand rules (`fill_brand_rules`): country of origin = the brand's **headquarters** country for every template but wine (`BRAND_COUNTRY`, then the evidence-backed `data/brand_headquarters.json`; a page's "Made in" is not used and models are not asked); gender from the model-code prefix, watches only (`WATCH_GENDER_BY_CODE`). These follow the client's delivered records.
    - page facts and page titles.
-3. **`fill_by_model`** asks the per-product models of `TEMPLATE_LLM`. Today that is only local Ollama (`qwen2.5:3b`), against numbered source lines (`source_text`).
-4. **`gap_search`** (templates in `GAP_SEARCH_TEMPLATES`, `GAP_SEARCH_ENGINE = "browser"`, no tokens): when compulsory cells are still empty, it searches Ecosia/Google again.
+3. **`fill_by_model`** asks the per-product models of `TEMPLATE_LLM` (`"local,groq,online"`):
+   - Ollama `qwen2.5:3b` reads ALL cached lines in chunks (`chunk_chars` 3,000, `source_chunks`), each chunk asked only the empty fields it names, at most `max_calls` per product. It runs on the CPU: about 1–3 minutes per product.
+   - Groq `gpt-oss-120b` reads all facts of all pages in one call (`all_lines`, 16,000 characters).
+4. **`gap_search`** (templates in `GAP_SEARCH_TEMPLATES`, `GAP_SEARCH_ENGINE = "browser"`): when compulsory cells are still empty, it searches Ecosia/Google again.
    - Round 1: the brand-site query.
    - Round 2: one direct question per missing field (`temporary_rules.SEARCH_QUESTIONS`, at most `GAP_SEARCH_BROWSER_QUESTIONS`). After each question, fields a new page already names are dropped.
-   - A brand page refusing plain HTTP (fossil.com 403) is opened in the visible Chrome (`BRAND_PAGE_IN_BROWSER`).
-   - New pages pass the identity gate. A filled cell is never emptied.
-5. **`batch_fill`** handles what is still empty. It waits in a queue; every `TEMPLATE_BATCH_SIZE` (10) products, ONE Gemini call answers all of them.
-   - Profile `gemini_batch`, model `gemini-3.5-flash-lite`, with `responseSchema` and short keys `{"p":[{"n","a":[{"f","v","l"}]}]}`, listing only the fields a line states.
-   - A cut-off answer is asked again in halves. If Gemini fails: `TEMPLATE_BATCH_FALLBACK` (Groq) per product.
+   - A brand page refusing plain HTTP (fossil.com 403) is opened in the visible Chrome (`BRAND_PAGE_IN_BROWSER`, 1 English page per product).
+   - New pages pass the identity gate; rules re-run on all pages, then Ollama + Groq read the NEW pages only. A filled cell is never emptied.
+5. **Group steps** (`fill_product.finish_group`, products wait in `batch_fill.BatchQueue`):
+   - `gemini-batch` (optional in `TEMPLATE_LLM`): ONE Gemini call per `TEMPLATE_BATCH_SIZE` products on the cached pages (`gemini-3.5-flash-lite`, short keys, halves retry, Groq fallback).
+   - **`online_answer`** (`online`): the web, with evidence. The provider is asked at the start of every run (`--online groq|gemini|off`, `choose_provider`; never asked without a terminal, the UI passes it). Groq `browser_search`: one request per product. Gemini + Google Search: groups, needs a paid key (the 5 keys in `.env` are free: refused), falls back to Groq.
+   - An online value is used only with a page URL + exact sentence that we find on that page (or in the page text the search tool fetched when the site blocks us), on this product's page; then `accept_answer`. Proven brand headquarters are saved to `data/brand_headquarters.json`.
    - Answers are saved per product, so a re-run costs nothing.
 6. **`answer_checks.accept_answer`** drops any model answer whose quoted line isn't this product's or doesn't state the value. `template_file.encode_value()` is the only authority for codes: an invalid value becomes `''`.
 7. **`write_files`** copies the template (the original is never modified) and highlights compulsory cells left empty. `storage/status_summary` writes the per-product image/template status.
@@ -83,7 +86,7 @@ python tools\show_sources.py <BARCODE>       :: the numbered source lines a mode
   - the system prompt file in `data/llm_prompts/`.
 - **Per-template prompt files** in `data/template_prompts/<Template>.py` are read with `ast.literal_eval`, never executed. They hold per-column `ask` texts, the fill mode and the TITLE order.
 - **Translation** of stray foreign lines is Groq only (`translate_sources`), never Ollama.
-- **Every prompt and answer is logged** under `output/logs/prompts/<run>/`, including the batch files `batch_<n>__gemini.txt`.
+- **Every prompt and answer is logged** under `output/logs/prompts/<run>/`, including `batch_<n>__gemini.txt` and `online_<n>__<provider>.txt`.
 
 **State and cache.**
 - `cache/cache.sqlite`: the search cache, per-product resume records, image hashes, URL/LLM checks (saved model answers) and host health.
