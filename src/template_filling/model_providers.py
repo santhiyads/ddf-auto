@@ -72,7 +72,8 @@ def ask_local(prompt, columns):
                            "num_predict": settings["max_answer_tokens"]},
                "messages": [{"role": "system", "content": system_prompt("local")},
                             {"role": "user", "content": prompt}]}
-    r = requests.post(f"{config.OLLAMA_URL.rstrip('/')}/api/chat", json=payload, timeout=settings["timeout"])
+    server = config.TEMPLATE_LLM_LOCAL_URL or config.OLLAMA_URL
+    r = requests.post(f"{server.rstrip('/')}/api/chat", json=payload, timeout=settings["timeout"])
     r.raise_for_status()
     data = r.json()
     last_usage = {"in": data.get("prompt_eval_count", ""), "out": data.get("eval_count", "")}
