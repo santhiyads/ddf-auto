@@ -300,19 +300,26 @@ def merge_new_values(current, again) -> dict:
 
 
 def fill_with_pages(p, cache, providers, rec, info, pages, current, columns, round_no, engine):
-    """Fill again with the new pages - the model asked only the cells still empty - and merge.
-    The pages are saved when they filled something (or the product had too few pages)."""
-    from template_filling.fill_product import fill_product_template
+    """Fill again with the new pages and merge: rules on all pages, then the per-product models
+    (Ollama, Groq) on the NEW pages only, asked only the cells still empty (user 2026-12-08: the
+    downloaded answers are tried again; the old pages were already read). The pages are saved when
+    they filled something (or the product had too few pages)."""
+    from template_filling.fill_by_model import fill_empty_columns_with_models
+    from template_filling.fill_product import fill_product_template, per_product_providers
     trial = {**info, "pages": info_pages._best_pages_one_per_site(list(info.get("pages") or []) + pages,
                                                                   info_pages.pages_wanted(p))}
     trial["notes"] = list(info.get("notes") or []) + [
         f"template search round {round_no} ({engine}): {len(pages)} page(s) added"]
     empty = {c["index"] for c in current.get("missing", [])}
-    # rules only: the per-product model was asked once before the search; the Gemini batch reads
-    # the new pages later (a model call per round cost ~25 s and added ~nothing, 2026-12-07)
-    again = fill_product_template(p, cache, [], rec, info=trial, only=empty)
+    again = fill_product_template(p, cache, [], rec, info=trial, only=empty)      # rules, all pages
     merged = merge_new_values(current, again)
-    added = merged.pop("_added")
+    merged.pop("_added")
+    models = per_product_providers(providers)
+    still = {c["index"] for c in merged["missing"]}
+    if models and still and pages:                                               # models, new pages only
+        fill_empty_columns_with_models(p, read_template(p["DDF_TEMPLATE"]), pages, merged, cache,
+                                       list(models), only=still)
+    added = [i for i in merged["values"] if i not in (current.get("values") or {})]
     if added or len(info.get("pages") or []) < info_pages.pages_wanted(p):
         cache.put_info(p["_KEY"], trial)
     log.info("  template search round %d (%s): %d page(s), %d cell(s) filled -> compulsory empty %d -> %d",

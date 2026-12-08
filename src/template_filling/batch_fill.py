@@ -288,8 +288,11 @@ class BatchQueue:
     """Products wait here until TEMPLATE_BATCH_SIZE of them are ready, then one call fills them.
     on_done(results) runs after each call (the run writes the template files)."""
 
-    def __init__(self, cache, on_done=None, ask=None):
+    def __init__(self, cache, on_done=None, ask=None, providers=None):
         self.cache, self.on_done, self.ask = cache, on_done, ask
+        if providers is None:
+            providers = [x.strip() for x in config.TEMPLATE_LLM.split(",") if x.strip()]
+        self.providers = providers
         self.waiting = []
 
     def add(self, result):
@@ -301,9 +304,10 @@ class BatchQueue:
         if not self.waiting:
             return
         results, self.waiting = self.waiting, []
+        from template_filling.fill_product import finish_group
         try:
-            fill_in_batches(results, self.cache, self.ask)
+            finish_group(results, self.cache, self.providers, self.ask)
         except Exception as e:                             # never lose the rules' values
-            log.warning("  Gemini batch step failed: %s", e)
+            log.warning("  group step (Gemini batch / online answers) failed: %s", e)
         if self.on_done:
             self.on_done(results)

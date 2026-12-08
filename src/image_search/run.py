@@ -264,8 +264,12 @@ def main():
     ap.add_argument("--brand-sites-only", action="store_true",
                     help="only brands in BRAND_SITEMAPS, only via their websites: no Chrome, no "
                          "Ecosia/Google; products not found there stay open for a normal run")
+    ap.add_argument("--online", choices=("groq", "gemini", "off"),
+                    help="online answers with evidence for the template cells still empty (asked when not given)")
     args = ap.parse_args()
     setup_logging()
+    from template_filling import online_answer
+    online_answer.choose_provider(args.online)
 
     df = read_products(args.input)
     cache = Cache()
