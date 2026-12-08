@@ -41,4 +41,4 @@ Time Zone: the stated second-time-zone function.
 Other Feature: one stated feature not covered by any other field; empty when unsure.
 
 ### MARKETING INFORMATION
-Product Marketing: 2-4 sentences copied from the source's own description of this product; no new text, no promotion.
+Product Marketing: 2-4 sentences written from the verified values and source lines of this product only (see common/marketing_sentences); no new facts, no promotion.

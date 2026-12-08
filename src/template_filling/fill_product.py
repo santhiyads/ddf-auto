@@ -44,19 +44,25 @@ def per_product_providers(providers) -> list:
 
 
 def uses_batch(providers) -> bool:
-    """True when products wait for a group step (the Gemini batch and / or the online answers)."""
-    return BATCH_PROVIDER in (providers or []) or ONLINE_PROVIDER in (providers or [])
+    """True when products wait for a group step (the Gemini batch, the online answers and / or the
+    marketing writer)."""
+    return (BATCH_PROVIDER in (providers or []) or ONLINE_PROVIDER in (providers or [])
+            or bool(config.MARKETING_WRITER))
 
 
 def finish_group(results, cache, providers, ask=None):
     """The group steps for products whose per-product filling is done: the Gemini batch on the
-    cached pages (if in TEMPLATE_LLM), then the online answers with evidence (if in TEMPLATE_LLM)."""
+    cached pages (if in TEMPLATE_LLM), the online answers with evidence (if in TEMPLATE_LLM), and
+    last the Product Marketing written from the values now filled (config.MARKETING_WRITER)."""
     if BATCH_PROVIDER in (providers or []):
         from template_filling import batch_fill
         log.info("Gemini batch: %s", batch_fill.fill_in_batches(results, cache, ask))
     if ONLINE_PROVIDER in (providers or []):
         from template_filling import online_answer
         log.info("online answers: %s", online_answer.fill_online(results, cache))
+    if config.MARKETING_WRITER:
+        from template_filling import write_marketing
+        log.info("product marketing: %s", write_marketing.write_for(results, cache))
 
 
 def product_pages(product, cache, saved_record=None, info=None) -> list:

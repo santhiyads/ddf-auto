@@ -23,7 +23,8 @@ from urllib.parse import urlparse
 import config
 import fuzzy
 import temporary_rules as rules
-from template_filling import llm_profiles, model_providers, prompt_files, prompt_log, translate_sources
+from template_filling import (llm_profiles, model_providers, prompt_files, prompt_folder, prompt_log,
+                              translate_sources)
 from template_filling.answer_checks import accept_answer, is_not_a_finish, numbered_source_lines
 from template_filling.page_facts import (read_page_facts_cached, why_page_is_not_this_product,
                                          why_record_is_not_this_product)
@@ -289,9 +290,10 @@ def page_of_answer(sources, answer) -> str:
 
 
 # ---------------------------------------------------------------- 3. the prompt
-def field_spec(column, template=None) -> dict:
+def field_spec(column, template=None, folder=False) -> dict:
     """Name, allowed labels and the instruction of one field. With `template`, the instruction and the
-    labels offered come from that template's own prompt file (data/template_prompts/<Template>.py)."""
+    labels offered come from that template's own prompt file (data/template_prompts/<Template>.py).
+    folder=True: the user's definition in data/prompt/<Template>/field_aware.txt wins when it has one."""
     spec = {"name": column["attribute"], "kind": column["kind"]}
     labels = allowed_labels(column)
     if template is not None:
@@ -301,16 +303,19 @@ def field_spec(column, template=None) -> dict:
     guidance = prompt_files.model_instruction(template, column) if template is not None else None
     if guidance is None:                                # no prompt file: the built-in guidance
         guidance = rules.TEMPLATE_FIELD_GUIDANCE.get(normalize_text(column["attribute"]))
+    if folder and template is not None:
+        guidance = prompt_folder.field_meanings(template.get("name", "")).get(
+            normalize_text(column["attribute"])) or guidance
     if guidance:
         spec["guidance"] = guidance
     return spec
 
 
-def field_lines(columns, template=None) -> list:
+def field_lines(columns, template=None, folder=False) -> list:
     """One line per field: '- Dial Color one of: Black|Blue|... (instruction)'."""
     lines = []
     for column in columns:
-        spec = field_spec(column, template)
+        spec = field_spec(column, template, folder)
         extra = (" (Yes/No)" if spec.get("one_of") and sorted(spec["one_of"]) == ["No", "Yes"] else
                  f" one of: {'|'.join(spec['one_of'])}" if spec.get("one_of") else "")
         extra += f" ({spec['guidance']})" if spec.get("guidance") else ""
@@ -318,15 +323,21 @@ def field_lines(columns, template=None) -> list:
     return lines
 
 
-def build_prompt(product, columns, sources, examples=(), *, template=None) -> str:
+def build_prompt(product, columns, sources, examples=(), *, template=None, folder=False) -> str:
     """A short prompt (free API limits): rules in four lines, one line per field, and a few examples
     of correct answers for this template (from earlier products).
+    folder=True (config.PROMPT_FOLDER_PROFILES): the field definitions of data/prompt/<Template>/ and a
+    KNOWLEDGE block with only the domain_knowledge.txt lines of the fields asked.
     NOTE: the exact text is part of the saved-answer key - changing it asks every model again."""
-    lines = field_lines(columns, template)
+    lines = field_lines(columns, template, folder)
     shown = ""
     if examples:
         shown = "EXAMPLES (other products):\n" + "\n".join(
             f'- line "{line[:90]}" -> {field}: {value[:40]}' for field, line, value in examples) + "\n"
+    if folder and template is not None:
+        facts = prompt_folder.knowledge_lines(template.get("name", ""), [c["attribute"] for c in columns])
+        if facts:
+            shown = "KNOWLEDGE:\n" + "\n".join(f"- {fact}" for fact in facts) + "\n" + shown
     return (
         "Fill these fields for THIS product from SOURCES only; no outside knowledge. Not stated -> value \"\".\n"
         "line = the number [n] of the source line that states the value. 'one of' -> that exact value.\n"
@@ -360,14 +371,14 @@ def build_local_prompt(product, columns, sources, examples=()) -> str:
         'JSON: {"fields":{"<field>":{"line":0,"value":""}}}')
 
 
-def fit_token_budget(product, columns, sources, examples, template, limit=None) -> list:
+def fit_token_budget(product, columns, sources, examples, template, limit=None, folder=False) -> list:
     """Drop optional columns (last first) until the prompt is within TEMPLATE_PROMPT_MAX_TOKENS
     (about 4 characters per token). Compulsory columns are never dropped."""
     limit = int((config.TEMPLATE_PROMPT_MAX_TOKENS if limit is None else limit) or 0)
     if not limit:
         return columns
     columns = list(columns)
-    while len(build_prompt(product, columns, sources, examples, template=template)) // 4 > limit:
+    while len(build_prompt(product, columns, sources, examples, template=template, folder=folder)) // 4 > limit:
         optional = [i for i, c in enumerate(columns) if not c["required"]]
         if not optional:
             break
@@ -521,18 +532,20 @@ def _ask_one_call(product, template, pages, values, notes, cache, provider, colu
     # prompt went from ~11,000 to ~1,200 tokens), and a prompt never exceeds TEMPLATE_PROMPT_MAX_TOKENS.
     # The local model keeps its short built-in prompt (compulsory columns, no per-template notes).
     prompt_template = None if local else template
+    folder = not local and prompt_folder.is_used_by(provider)     # the user's data/prompt/ texts
     if not local:
         columns = columns_the_pages_mention(columns, sources)
     examples = examples_for(cache, template, columns, settings["examples"], sources, product)
-    columns = fit_token_budget(product, columns, sources, examples, prompt_template, settings.get("prompt_max_tokens"))
+    columns = fit_token_budget(product, columns, sources, examples, prompt_template, settings.get("prompt_max_tokens"),
+                               folder)
     if not columns:
         return "nothing to ask"
     examples = examples_for(cache, template, columns, settings["examples"], sources, product)
     prompt = (build_local_prompt(product, columns, sources, examples) if local
-              else build_prompt(product, columns, sources, examples, template=prompt_template))
+              else build_prompt(product, columns, sources, examples, template=prompt_template, folder=folder))
     save_sources_file(product, label or provider, sources, cache)
     answer, provider, columns, prompt, key = _saved_answer(product, template, cache, provider, columns, all_columns,
-                                                           sources, prompt, prompt_template)
+                                                           sources, prompt, prompt_template, folder)
     fresh = answer is None
     if fresh:
         answer, provider, key = _ask_model(product, template, notes, provider, columns, sources, prompt, ask, key)
@@ -666,12 +679,25 @@ def save_sources_file(product, provider, sources, cache=None):
         log.debug("sources file not written: %s", e)
 
 
-def _saved_answer(product, template, cache, provider, columns, all_columns, sources, prompt, prompt_template):
+def _folder_key_prompt(product, columns, sources, template, provider) -> str:
+    """The question as the saved-answer key sees it when the user's prompt folder is used: the field
+    definitions, the knowledge lines and the system prompt are in it, so editing a data/prompt/ file
+    asks the model again (answers to the old prompts are not reused)."""
+    return (build_prompt(product, columns, sources, [], template=template, folder=True)
+            + "\nSYSTEM:" + llm_profiles.system_prompt(provider))
+
+
+def _saved_answer(product, template, cache, provider, columns, all_columns, sources, prompt, prompt_template,
+                  folder=False):
     """A saved answer to this question (or to the same question before the token filters), else None.
     The key leaves out the learned examples: they grow as other products are filled, and the same
     product + same page text must not cost a second model call (free limits)."""
     model = model_providers.model_name("local") if provider == "local" else config.GROQ_MODEL
     version = prompt_files.prompt_version(template)
+    if folder:
+        key = saved_answer_key(provider, model, _folder_key_prompt(product, columns, sources, template, provider),
+                               version)
+        return (cache.get_llm(key) if cache else None), provider, columns, prompt, key
     key = saved_answer_key(provider, model, build_prompt(product, columns, sources, []), version)
     answer = cache.get_llm(key) if cache else None
     if answer is None and cache and columns != all_columns:

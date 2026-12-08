@@ -2286,4 +2286,94 @@ assert _OA.choose_provider("off") == "off" and config.ONLINE_ANSWER_PROVIDER == 
 config.ONLINE_ANSWER_PROVIDER = "groq"
 print("online answers ok")
 
+# ---- the user's prompt folder data/prompt/ (2026-12-09): field definitions + knowledge for the asked fields only
+import tempfile as _tf
+from template_filling import prompt_folder as _PFD, llm_profiles as _LP
+_pf_dir = Path(_tf.mkdtemp())
+(_pf_dir / "common").mkdir()
+(_pf_dir / "common" / "common_system_prompt.txt").write_text("# note\nCOMMON RULES", encoding="utf-8")
+(_pf_dir / "Watches").mkdir()
+(_pf_dir / "Watches" / "field_aware.txt").write_text("# note\nDial Color: colour of the dial; not the hands.\n",
+                                                     encoding="utf-8")
+(_pf_dir / "Watches" / "domain_knowledge.txt").write_text(
+    "[Dial Color, Dial Finish] Sunray is a finish.\n[Case Material] PVD is a coating.\n", encoding="utf-8")
+_pf_old = (config.PROMPT_FOLDER, config.PROMPT_FOLDER_PROFILES)
+config.PROMPT_FOLDER, config.PROMPT_FOLDER_PROFILES = _pf_dir, ("groq",)
+for _fn in (_PFD._lines, _PFD.field_meanings, _PFD._knowledge):
+    _fn.cache_clear()
+assert _LP.system_prompt("groq") == "COMMON RULES" and _LP.system_prompt("local") != "COMMON RULES"
+assert _PFD.knowledge_lines("Watches", ["Dial Color"]) == ["Sunray is a finish."]       # only the asked fields
+assert _PFD.knowledge_lines("Perfume & Cologne", ["Dial Color"]) == []                  # no folder: nothing
+_wtpl = {"name": "Watches"}
+_dial = {"attribute": "Dial Color", "header": "[Details & Materials] Dial Color (61 1048)", "kind": "text", "required": False}
+_p_on = _FM.build_prompt({"ITEM_DESC": "X"}, [_dial], "[1] a", [], template=_wtpl, folder=True)
+_p_off = _FM.build_prompt({"ITEM_DESC": "X"}, [_dial], "[1] a", [], template=_wtpl)
+assert "colour of the dial; not the hands." in _p_on and "KNOWLEDGE:\n- Sunray is a finish." in _p_on, _p_on
+assert "PVD" not in _p_on and "KNOWLEDGE" not in _p_off
+config.PROMPT_FOLDER, config.PROMPT_FOLDER_PROFILES = _pf_old
+for _fn in (_PFD._lines, _PFD.field_meanings, _PFD._knowledge):
+    _fn.cache_clear()
+print("prompt folder ok")
+
+# ---- Product Marketing written from the verified values (2026-12-09): invented facts are refused
+from template_filling import write_marketing as _WM, model_providers as _MPW
+_wm_product = {"_KEY": "4064092408423", "ITEM_DESC": "FOSSIL LQ ES5493 EVERETT GREEN DIAL", "BARCODE": "4064092408423"}
+_wm_facts = ["Case Material: Stainless Steel", "Dial Color: Green", "Dial Finish: Sunray", "Case Size Value: 27 Millimeters"]
+_wm_texts = [("fossil.com", "A petite stainless steel case frames a green sunray dial with gold-tone hands.",
+              "https://www.fossil.com/es5493")]
+_good = ("A petite stainless steel case frames a green sunray dial for a fresh look. "
+         "The 27 mm case keeps the design light and easy to wear every day.")
+assert _WM.check_written_text(_good, _wm_product, _wm_facts, _wm_texts) == ""
+assert "'brown'" in _WM.check_written_text(_good + " A brown leather strap completes it.", _wm_product,
+                                           _wm_facts, _wm_texts)                      # invented colour
+assert "'leather'" in _WM.check_written_text(_good + " A leather strap completes it.", _wm_product,
+                                             _wm_facts, _wm_texts)                    # invented material
+assert "'40'" in _WM.check_written_text(_good.replace("27 mm", "40 mm"), _wm_product, _wm_facts, _wm_texts)
+assert _WM.check_written_text("Too short.", _wm_product, _wm_facts, _wm_texts) != ""
+assert "Dial Color: Green" in _WM.build_prompt(_wm_product, _wm_facts, _wm_texts)
+assert _WM.rules_text() and not _WM.rules_text().startswith("#")                      # the user's rules file
+
+
+class _WMCache:
+    def __init__(self):
+        self.llm = {}
+
+    def get_info(self, key):
+        return {"pages": [{"url": "https://www.fossil.com/es5493", "site": "fossil.com",
+                           "description": _wm_texts[0][1]}]}
+
+    def get_llm(self, key):
+        return self.llm.get(key)
+
+    def put_llm(self, key, answer):
+        self.llm[key] = answer
+
+
+from template_filling.template_file import normalize_text as _wm_norm, read_template as _wm_read
+_wm_tpl = _wm_read("Watches")
+_wm_cols = {_wm_norm(c["attribute"]): c for c in _wm_tpl["columns"]}
+_wm_values = {_wm_cols["case material"]["index"]: {"value": "Stainless Steel"},
+              _wm_cols["dial color"]["index"]: {"value": "Green"},
+              _wm_cols["dial finish"]["index"]: {"value": "Sunray"},
+              _wm_cols["product marketing"]["index"]: {"value": "copied shop text", "method": "page"}}
+_wm_calls = []
+_wm_old_ask = _MPW.ask_groq
+_MPW.ask_groq = lambda prompt, columns, system=None: (_wm_calls.append(system) or
+                                                      {"value": _good.replace(" The 27 mm case keeps", " It keeps"), "line": 1})
+_wm_result = {"product": _wm_product, "template": "Watches", "values": dict(_wm_values)}
+_wm_cache = _WMCache()
+assert _WM.write_for([_wm_result], _wm_cache) == "written 1 of 1", _wm_result.get("notes")
+_wm_cell = _wm_result["values"][_wm_cols["product marketing"]["index"]]
+assert _wm_cell["method"] == "written-groq" and _wm_cell["source"] == "https://www.fossil.com/es5493", _wm_cell
+assert _wm_calls and "Write a short product description" in _wm_calls[0]                              # the rules = system prompt
+_wm_again = {"product": _wm_product, "template": "Watches", "values": dict(_wm_values)}
+assert _WM.write_for([_wm_again], _wm_cache) == "written 1 of 1" and len(_wm_calls) == 1   # saved: no 2nd call
+_MPW.ask_groq = lambda prompt, columns, system=None: {"value": _good + " A brown leather strap completes it.", "line": 1}
+_wm_bad = {"product": _wm_product, "template": "Watches", "values": dict(_wm_values)}
+_WM.write_for([_wm_bad], _WMCache())
+assert _wm_bad["values"][_wm_cols["product marketing"]["index"]]["value"] == "copied shop text"   # kept
+assert any("brown" in n for n in _wm_bad["notes"])
+_MPW.ask_groq = _wm_old_ask
+print("marketing writer ok")
+
 print("SMOKE PASSED")

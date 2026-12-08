@@ -85,6 +85,8 @@ python tools\show_sources.py <BARCODE>       :: the numbered source lines a mode
   - model, fields per call, source characters, facts per page, examples, answer tokens, timeout;
   - the system prompt file in `data/llm_prompts/`.
 - **Per-template prompt files** in `data/template_prompts/<Template>.py` are read with `ast.literal_eval`, never executed. They hold per-column `ask` texts, the fill mode and the TITLE order.
+- **The user's prompt folder** `data/prompt/` (`template_filling/prompt_folder.py`, used by the models in `PROMPT_FOLDER_PROFILES`, default Groq): `common/common_system_prompt.txt` is the system prompt; `<Template>/field_aware.txt` gives the field definitions and `<Template>/domain_knowledge.txt` the `[Field] fact` lines (only the asked fields' lines are sent). `rule_filled_fields.txt` is notes, never sent. The user writes these files; Claude reviews them one template at a time.
+- **Product Marketing is written** last per product (`write_marketing.py`, `MARKETING_WRITER`): Groq writes 2-4 sentences from the verified values + page descriptions under the rules in `data/prompt/common/marketing_sentences`. Every colour, material and number in the text must be in that information, else the copied page text stays.
 - **Translation** of stray foreign lines is Groq only (`translate_sources`), never Ollama.
 - **Every prompt and answer is logged** under `output/logs/prompts/<run>/`, including `batch_<n>__gemini.txt` and `online_<n>__<provider>.txt`.
 
@@ -102,6 +104,7 @@ python tools\show_sources.py <BARCODE>       :: the numbered source lines a mode
 - **Fill nothing by guessing.**
   - A template value needs a checked source: a page line, the description, or a written rule in `temporary_rules.py` the user approved.
   - A model answer needs a quote that states the value.
+  - The one exception: the written Product Marketing (above), checked against the verified values.
 - **Leave Product ID and front face image EMPTY,** as in the samples in `data/DDF_Templates_Sample/`. ITEM is used only in report columns and photo names.
 - **Groq and Gemini are for template filling only.** Prompts stay small because of the free-tier limits. Never print `.env` key values.
 - **Don't stage or commit run data or client files:** `cache/`, `output/`, `_archive/`, `.env`, `input/*.xlsx` or client zips/templates. (`_archive/` and `output/` are currently tracked by mistake.) Commit on a feature branch; merge or push only when asked.

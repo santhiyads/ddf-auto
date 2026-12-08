@@ -121,10 +121,11 @@ def _groq_key_number(key) -> int:
 
 
 # ---------------------------------------------------------------- Groq
-def ask_groq(prompt, columns):
+def ask_groq(prompt, columns, system=None):
     """Groq chat completion (OpenAI-compatible), JSON answer. Waits and retries on 429 (per-minute
     limit). A key at its DAILY limit, or refused as invalid, is set aside and the next key in .env
-    is used; Groq stops for the run only when every key is used up."""
+    is used; Groq stops for the run only when every key is used up.
+    system: another system prompt (the marketing writer); None = the Groq profile's."""
     global groq_calls, groq_stopped_why, last_answered_by, last_usage
     if groq_stopped_why:
         raise RuntimeError(groq_stopped_why)
@@ -138,7 +139,8 @@ def ask_groq(prompt, columns):
     body = {"model": model_name("groq"), "temperature": settings["temperature"],
             "max_completion_tokens": settings["max_answer_tokens"],
             "response_format": {"type": "json_object"},
-            "messages": [{"role": "system", "content": system_prompt("groq")}, {"role": "user", "content": prompt}]}
+            "messages": [{"role": "system", "content": system or system_prompt("groq")},
+                         {"role": "user", "content": prompt}]}
     if str(model_name("groq")).startswith("openai/gpt-oss") and settings.get("reasoning"):
         body["reasoning_effort"] = settings["reasoning"]
     waits = 0

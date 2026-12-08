@@ -1,0 +1,63 @@
+"""The user's prompt folder data/prompt/ (config.PROMPT_FOLDER), used by the models in
+config.PROMPT_FOLDER_PROFILES.
+
+    data/prompt/common/common_system_prompt.txt      the system prompt (replaces data/llm_prompts/<file>)
+    data/prompt/<Template>/field_aware.txt           'Field: what it is; what it is not' (one line per field)
+    data/prompt/<Template>/domain_knowledge.txt      '[Field, Field] fact' (sent only for the fields asked)
+    data/prompt/<Template>/rule_filled_fields.txt    notes for people, never sent
+
+Lines starting with # are notes. A missing file or field changes nothing: the old prompt text is used."""
+import re
+from functools import lru_cache
+
+import config
+from template_filling.template_file import normalize_text
+
+
+def is_used_by(profile_name) -> bool:
+    """True when this model profile ('groq', 'local' ...) reads the prompt folder."""
+    return profile_name in config.PROMPT_FOLDER_PROFILES
+
+
+@lru_cache(maxsize=None)
+def _lines(relative_path) -> tuple:
+    """The text lines of a file in the folder, notes and blank lines left out; () when missing."""
+    try:
+        text = (config.PROMPT_FOLDER / relative_path).read_text(encoding="utf-8")
+    except OSError:
+        return ()
+    return tuple(line.rstrip() for line in text.splitlines() if line.strip() and not line.lstrip().startswith("#"))
+
+
+def common_system_prompt() -> str:
+    """The shared system prompt, '' when the file is missing or empty."""
+    return "\n".join(_lines("common/common_system_prompt.txt"))
+
+
+@lru_cache(maxsize=None)
+def field_meanings(template_name) -> dict:
+    """{'dial color': 'colour of the dial; not the hands or hour markers.'} from field_aware.txt."""
+    meanings = {}
+    for line in _lines(f"{template_name}/field_aware.txt"):
+        name, sep, meaning = line.partition(":")
+        if sep and meaning.strip() and not name.startswith("["):
+            meanings[normalize_text(name)] = meaning.strip()
+    return meanings
+
+
+@lru_cache(maxsize=None)
+def _knowledge(template_name) -> tuple:
+    """((fields, fact), ...) from domain_knowledge.txt: '[Case Material, Case Finish] PVD: a coating'."""
+    facts = []
+    for line in _lines(f"{template_name}/domain_knowledge.txt"):
+        m = re.match(r"\s*\[([^\]]+)\]\s*(.+)", line)
+        if m:
+            fields = frozenset(normalize_text(f) for f in m.group(1).split(","))
+            facts.append((fields, m.group(2).strip()))
+    return tuple(facts)
+
+
+def knowledge_lines(template_name, field_names) -> list:
+    """The facts of domain_knowledge.txt for these fields only, each once, in file order."""
+    asked = {normalize_text(name) for name in field_names}
+    return [fact for fields, fact in _knowledge(template_name) if fields & asked]

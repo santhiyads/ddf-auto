@@ -1,0 +1,27 @@
+# Product Marketing - rules for every template (the column "[Marketing Information] Product Marketing").
+# User 2026-12-09: the text is WRITTEN from the information we have about this product, in the style of
+# the client's delivered records (e.g. "A rose gold-tone stainless steel case pairs with a navy leather
+# strap. The navy blue sunray dial adds subtle depth, complemented by sub-dials for day, date and 24-hour time.").
+
+TASK
+Write a short product description for THIS product, using only the information given below
+(the verified field values and the source lines about this product).
+
+WHAT TO USE
+- The verified field values (colours, materials, finishes, size, movement, functions, collection).
+- The brand's own description sentences in the sources, when there are any: keep their facts and tone.
+
+RULES
+1. Every fact must come from the given information. Do not add a material, colour, function, size,
+   origin or feature that is not in it. If you are not sure of a fact, leave it out.
+2. 2-4 sentences, about 150-500 characters, in plain descriptive English.
+3. Describe the product: design and shape, case and dial, strap or bracelet and clasp, functions, use.
+4. No price, discount, delivery, stock, warranty, reviews or shop names.
+5. No invented praise or claims ("best", "perfect", "luxury", "lifetime", "waterproof") unless a source states it.
+6. Do not repeat the product title or list specifications ("Case size: 42 mm"); write sentences.
+7. Keep the brand's spelling and capitals (Longines, PrimaLuna, gold-tone).
+8. Not enough information for two true sentences -> leave it empty.
+
+OUTPUT
+"value" = the written description, "line" = the number of the main source line it is based on
+(0 when it is based on the field values only).

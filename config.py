@@ -519,6 +519,17 @@ TEMPLATE_BATCH_MAX_CHARS = 60000     # source characters per call at most (~15k 
 TEMPLATE_BATCH_FALLBACK = "groq"     # Gemini failed (quota / busy / broken answer): these products ask Groq,
                                      # one call each ("" = leave them for the next run)
 LLM_PROMPTS_DIR = BASE_DIR / "data" / "llm_prompts"
+# The user's prompt folder (user 2026-12-09): common/common_system_prompt.txt + per template
+# <Template>/field_aware.txt and domain_knowledge.txt ('[Field] fact', only the asked fields' lines are sent).
+# Used by the model profiles listed here; () = the old prompts only. A template with no folder keeps its old texts.
+PROMPT_FOLDER = BASE_DIR / "data" / "prompt"
+PROMPT_FOLDER_PROFILES = ("groq",)
+# Product Marketing WRITTEN from the verified values + page texts (user 2026-12-09), last step per product
+# (template_filling/write_marketing.py). "groq" = one Groq call per product; "" = off (the copied page text stays).
+MARKETING_WRITER = "groq"
+MARKETING_RULES_FILE = PROMPT_FOLDER / "common" / "marketing_sentences"   # the writer's rules (system prompt)
+MARKETING_SOURCE_CHARS = 4000        # page description text given to the writer (brand site first)
+MARKETING_MAX_CHARS = 700            # a longer written text is not used
 # ---- Template from the DESCRIPTION, for input rows with no (or an empty) Template label, e.g.
 # input\products.xlsx. A filled Template label always wins. Rules are tried in order (specific
 # before general); the first that matches gives the template. (template file, regex on the upper-

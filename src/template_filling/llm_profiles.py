@@ -30,7 +30,11 @@ def _read_prompt_file(name) -> str:
 
 
 def system_prompt(provider) -> str:
-    """The system prompt of a provider, from its file in data/llm_prompts/."""
+    """The system prompt of a provider: data/prompt/common/common_system_prompt.txt for the models in
+    config.PROMPT_FOLDER_PROFILES, else its own file in data/llm_prompts/."""
+    from template_filling import prompt_folder
+    if prompt_folder.is_used_by(provider) and prompt_folder.common_system_prompt():
+        return prompt_folder.common_system_prompt()
     return _read_prompt_file(profile(provider).get("system_prompt") or "") or DEFAULT_SYSTEM
 
 
