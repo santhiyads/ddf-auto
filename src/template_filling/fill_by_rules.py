@@ -40,18 +40,21 @@ def fill_by_rules(product, template, saved_record=None, pages=()) -> dict:
             values[brand_column["index"]] = make_value(brand, source=source, note=note,
                                                        method="page" if source.startswith("http") else "auto")
     fill_from_description(product, template, values)
-    fill_watch_brand_rules(product, template, values, "country")      # the client's rule: before pages
+    fill_brand_rules(product, template, values, "country")            # the client's rule: before pages
     fill_from_pages(product, template, records, values)
     fill_from_page_titles(product, template, records, values)
-    fill_watch_brand_rules(product, template, values, "gender")       # only when no page states it
+    fill_brand_rules(product, template, values, "gender")             # only when no page states it
     missing = [c for c in required_columns(template) if c["index"] not in values]
     return {"values": values, "missing": missing, "notes": notes}
 
 
-def fill_watch_brand_rules(product, template, values, which):
-    """Watches only (rules.WATCH_BRAND_RULE_TEMPLATES), from the client's delivered records:
-    'country' = the brand's home country (Fossil -> US); 'gender' = the model-code prefix (Fossil ES -> Women's)."""
-    if template.get("name") not in rules.WATCH_BRAND_RULE_TEMPLATES:
+def fill_brand_rules(product, template, values, which):
+    """From the client's delivered records:
+    'country' = the brand's headquarters country, every template but wine (rules.country_from_brand);
+    'gender'  = the model-code prefix (Fossil ES -> Women's), watches only (WATCH_BRAND_RULE_TEMPLATES)."""
+    if which == "country" and not rules.country_from_brand(template.get("name")):
+        return
+    if which == "gender" and template.get("name") not in rules.WATCH_BRAND_RULE_TEMPLATES:
         return
     brand_column = next((c for c in template["columns"] if normalize_text(c["header"]) == "brand name"), None)
     brand = (values.get(brand_column["index"], {}).get("value") if brand_column else "") \
@@ -64,7 +67,7 @@ def fill_watch_brand_rules(product, template, values, which):
             label, code = rules.country_label_and_code(column, rules.brand_country(brand))
             if code:
                 values[column["index"]] = make_value(label, code, "brand rule", "rule",
-                                                     note=f"{brand}: the brand's home country (client rule)")
+                                                     note=f"{brand}: the brand's headquarters country (client rule)")
         elif which == "gender" and name == "gender":
             label = rules.gender_from_code(brand, item_description.model_codes(product.get("ITEM_DESC", "")))
             code = encode_value(column, label) if label else ""
@@ -210,6 +213,8 @@ def fill_from_pages(product, template, records, values):
                     values[column["index"]] = make_value(text, source=url, method="page")
                 continue
             if name == "country of origin":
+                if rules.country_from_brand(template.get("name")):
+                    continue                           # the brand's headquarters, never a page's 'Made in'
                 said, note = rules.origin_from_page(page, wine)
                 country, code = rules.country_label_and_code(column, said)
                 if code:
