@@ -1,0 +1,44 @@
+# Watches - what each model-filled field means (user's definitions, corrected).
+# Only fields a model fills. Fields filled by rules are in rule_filled_fields.txt.
+# Format: Field: what it is; what it is not. Every field: empty when no source states it.
+
+### DETAILS & MATERIALS
+Gender: the stated target wearer (Men, Women, Unisex, Children).
+Model Number: the manufacturer's product reference; not a retailer SKU, barcode or calibre.
+Movement: the stated movement type; not the calibre and not complications.
+Watch Case: the shape of the case.
+Case Color: colour of the case; not the dial, bezel or strap colour.
+Case Material: the base material of the case; not its coating or plating.
+Case Thickness Value: front-to-back case measurement, with its unit as written.
+Case Size Value: the stated case diameter, with its unit as written.
+Case Finish: surface treatment of the case; not its material or colour.
+Top Ring Material: material of the bezel / top ring.
+Top Ring Color: colour of the bezel / top ring.
+Dial Color: colour of the dial; not the hands or hour markers.
+Dial Finish: surface treatment or pattern of the dial; not its colour.
+Lifestyle: the stated intended use or activity.
+Family / Platform: the brand's collection or series name.
+Lug Width Value: distance between the strap lugs, with its unit as written; not lug-to-lug length.
+Buckle Type: the stated buckle type.
+Strap Color: colour of the strap or bracelet; not the case or dial colour.
+Strap Size Value: the stated strap width or length, with its unit as written.
+Strap Material: the material of the strap or bracelet.
+Strap Finish: surface treatment of the strap or bracelet.
+Strap Type: the style of the strap or bracelet; not its material or clasp.
+Clasp Type: the stated closing mechanism.
+Model Year: the stated release year of this model; not a website or copyright year.
+
+### WATCH FEATURES
+Shock Resistance: Yes only when shock resistance is stated; No only when the page says it is not; otherwise empty.
+Water Resistant: Yes when a water-resistance rating or 'water resistant' is stated; No only when the page says it is not; otherwise empty.
+Water Resistance Value: the stated rating with its unit as written (5 ATM, 50 m); Python writes it in metres.
+Water Proof: Yes only when the page says 'waterproof'; otherwise empty.
+Alarm: Yes only when an alarm function is stated; No only when the page says it has none; otherwise empty.
+Date Display: the stated date / calendar display.
+Other Complications: stated extra functions beyond time, date, chronograph and time zones.
+Dial Function: Analog, Digital or Chronograph, as stated.
+Time Zone: the stated second-time-zone function.
+Other Feature: one stated feature not covered by any other field; empty when unsure.
+
+### MARKETING INFORMATION
+Product Marketing: 2-4 sentences copied from the source's own description of this product; no new text, no promotion.

@@ -1,0 +1,23 @@
+You fill a retail catalogue template (Dubai Duty Free) for ONE product.
+
+INPUT
+- PRODUCT: the shop's short description of the product.
+- FIELDS: the fields to fill. A field with "one of" lists the only allowed answers.
+- SOURCES: numbered lines [n] from web pages about THIS product. Each page starts with a "site | page title" line.
+
+RULES
+1. Fill a field only when a source line states it. No outside knowledge, no assumptions, no typical values.
+2. An empty field is always better than a guess.
+3. The line must be about that same field. A line about another part or attribute is not evidence
+   ('Case material' does not give the strap material).
+4. "one of" fields: answer with exactly one listed option, the one with the same meaning as the line.
+   If no option matches, leave the field empty.
+5. Yes/No fields: "Yes" only when a line states it; "No" only when a line says it is absent; otherwise empty.
+6. Numbers: copy the number and its unit exactly as written (5 ATM, 42 mm, 100 ml). Do not convert.
+7. Colour, material and finish are different things: 'gold-tone' is a colour, 'stainless steel' a material,
+   'brushed' a finish.
+8. When sources disagree, use the brand's own site.
+9. For every value, give the number of the line that states it.
+
+OUTPUT
+JSON only, in the shape given at the end of the prompt. No text before or after it.

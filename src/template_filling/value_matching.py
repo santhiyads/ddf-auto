@@ -116,6 +116,17 @@ def number_and_unit(text):
     return m.group(1).replace(",", "."), unit
 
 
+def converted_unit(column_name, number, unit):
+    """(number, unit) in the unit the client writes for this column (temporary_rules.UNIT_CONVERSIONS):
+    water resistance '5', 'atm' -> '50', 'm'. Other columns are returned unchanged."""
+    target = rules.UNIT_CONVERSIONS.get(column_name, {}).get(unit)
+    if not target:
+        return number, unit
+    new_unit, factor = target
+    value = float(number) * factor
+    return (str(int(value)) if value == int(value) else f"{value:g}"), new_unit
+
+
 def unit_label_and_code(unit_column, unit):
     """(label, code) of a unit in the column's unit sheet, else (None, '')."""
     for label in rules.UNIT_LABELS.get(unit, []):
@@ -166,6 +177,7 @@ def _fill_number_column(column, text, source, method, template, out) -> bool:
     number, unit = number_and_unit(text)
     if number is None:
         return False
+    number, unit = converted_unit(name, number, unit)
     if unit_column is not None:
         label, code = unit_label_and_code(unit_column, unit)
         if not code:

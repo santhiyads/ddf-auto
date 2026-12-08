@@ -1,0 +1,47 @@
+# Watches - domain knowledge (from the user's research, tagged by field).
+# Format: [Field, Field] term: meaning; which field it belongs to / what it is not.
+# Field names = the template column names without the [Group] prefix and the code in brackets.
+# Python sends a model only the lines of the fields it is asked. Lines starting with # are not sent.
+
+## Movement
+[Movement] Quartz: battery movement regulated by a quartz crystal.
+[Movement] Automatic: mechanical movement wound by wrist motion; 'self-winding' = Automatic.
+[Movement] Manual Winding: mechanical movement wound by hand; 'hand-wound' = Manual Winding.
+[Movement] Solar: powered by light; Kinetic: powered by wrist motion into electricity.
+[Movement, Model Number] Calibre: the code of the movement (e.g. 'Calibre L888'); not the watch's model number, not a movement type.
+
+## Case and dial
+[Watch Case] The outline of the case (Round, Square, Rectangle, Tonneau); not its size or material.
+[Case Size Value] Case size: the case diameter (or width); not thickness, lug width or lug-to-lug.
+[Case Thickness Value] Case thickness: front-to-back height of the case; not the diameter.
+[Top Ring Material, Top Ring Color] Bezel = top ring: the ring around the crystal; not the case.
+[Dial Color] The colour of the dial itself; not of the hands, hour markers or subdials.
+[Case Material, Strap Material, Top Ring Material] Gold-tone, rose gold-tone, silver-tone, IP: a colour or plating, not the material; the material is the base metal the page names.
+[Case Material, Strap Material, Top Ring Material] Gold is the material only when the page says solid gold or a karat (18K, 750).
+[Case Material, Case Finish] PVD / DLC: a coating process; not the case material.
+
+## Finishes (surface treatment - not a colour, not a material)
+[Dial Finish, Case Finish, Strap Finish] Sunray: radial finish reflecting light; 'silver sunray dial' = Dial Color Silver + Dial Finish Sunray.
+[Dial Finish] Guilloché: engraved decorative pattern; Mother-of-pearl: shell dial surface.
+[Case Finish, Strap Finish] Brushed: fine directional lines; Polished: smooth and shiny; Matte: low reflection.
+
+## Strap and closure
+[Strap Type] Bracelet: metal links or mesh; strap: leather, rubber, silicone or fabric. Mesh / Milanese is a type, not a material.
+[Lug Width Value] Lug width: distance between the lugs where the strap fits; not lug-to-lug length, not case size.
+[Buckle Type, Clasp Type] Ardillon = pin / tang buckle.
+[Buckle Type, Clasp Type] Deployment / deployant: folding clasp; Butterfly: folding clasp opening in two directions.
+
+## Functions
+[Dial Function] Analog = hands; Digital = numbers on a screen.
+[Dial Function] Chronograph: stopwatch function (pushers, 'chronograph'); 'Multifunction' (day / date / 24-hour subdials) is not a chronograph.
+[Time Zone] GMT, dual time, second time zone, world time. A 24-hour subdial alone is not a time zone.
+[Other Complications] Moonphase, power reserve, jump hour, minute repeater, tourbillon. Chronograph and GMT belong to other fields.
+[Date Display] Date window, day-date, big date, pointer date; as stated.
+
+## Water
+[Water Resistance Value] ATM / bar: water-resistance units; copy the rating as written (5 ATM, 10 bar, 50 m). Python writes it in metres.
+[Water Proof] Only when the page says 'waterproof'; 'water resistant' or a rating alone is not waterproof.
+
+## Names
+[Model Number] Model reference: the maker's own code for this watch; not a shop SKU, not the barcode. Copy it as written.
+[Family / Platform] Collection / family: the series name the brand gives; not the model number, not the brand name.

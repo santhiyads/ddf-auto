@@ -1,0 +1,21 @@
+Write the product title for the Description column from the input description (ITEM_DESC) and the verified field values.
+
+Order:
+Brand + Gender + Movement + Collection + Dial Colour + Case Size + Material / Strap + Model Number + Final Colour
+
+Examples (client titles):
+Longines Mens Automatic Spirit Flyback Blue Dial 42mm Steel L38214936 Grey
+Longines Ladies Quartz Mini Dolcevita White Dial 29mm Leather Strap L52004752 Black
+
+Rules:
+- Start from the input description; keep every product-identifying word in it.
+- Add only verified values; never add or change the variant.
+- Follow the order above; leave out a part that is not known.
+- Title Case; case size in mm without a space (42mm).
+- Keep brand names, collection names, abbreviations and model numbers exactly as written.
+- When two sources disagree, use the brand's own site.
+- No repeated words, no promotion, no extra punctuation.
+- Return only the title.
+
+# TODO (user): what is "Final Colour" - the strap colour? Confirm from the client titles.
+# TODO (user): list the abbreviations to expand (e.g. SS = Stainless Steel, MOP = Mother-of-Pearl).

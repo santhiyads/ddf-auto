@@ -1361,7 +1361,11 @@ assert _acc("country of origin", "Japan", "Made in Japan")[0] == ""
 assert not _FM.is_good_example("country of origin", "Alba Philippines (Official Store)", _wt)
 assert _acc("Water Resistant", "Yes", "Water resistance of 5 ATM handles splashes")[0] == ""    # word stems
 _ok, _o = _acc("Water Resistance Value", "5", "Water resistance of 5 ATM handles splashes")
-assert _ok == "" and any(v["value"] == "Atmospheres" for v in _o.values()), (_ok, _o)          # ATM unit
+assert _ok == "" and sorted(v["value"] for v in _o.values()) == ["50", "Meters"], (_ok, _o)    # 5 ATM -> 50 m
+_ok, _o = _acc("Water Resistance Value", "10", "Water resistance: 10 bar")
+assert _ok == "" and sorted(v["value"] for v in _o.values()) == ["100", "Meters"], (_ok, _o)   # 10 bar -> 100 m
+_ok, _o = _acc("Water Resistance Value", "30", "Water resistance: 30 m")
+assert _ok == "" and sorted(v["value"] for v in _o.values()) == ["30", "Meters"], (_ok, _o)    # metres unchanged
 assert _acc("Case Color", "Black", "color: Black")[0] != ""          # a bare 'color:' line: dial? strap? case?
 assert _acc("Case Color", "Silver", "case color: Silver")[0] == ""
 assert _acc("Dial Finish", "Black", "Dial Color: Black")[0] != ""    # colour is not finish

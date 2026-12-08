@@ -1,0 +1,25 @@
+# Watches: columns filled by Python rules, or left empty. NOT a prompt - never sent to a model.
+# The models are not asked these columns. Change a rule in src/temporary_rules.py or config.py.
+# Format: Column | how it is filled | where the rule lives
+
+## Filled by rules
+category | the template's fixed number (5759) | the template
+GTIN | the input BARCODE | input file
+status | Draft | config.TEMPLATE_STATUS
+brand name | brand from the description, in the brand's own spelling | input file + brand page
+barcode type | from the barcode length: 13 = EAN-13, 12 = UPC-A, 8 = EAN-8, 14 = ITF-14 | temporary_rules.BARCODE_TYPE_BY_LENGTH
+target markets | World | config.TEMPLATE_TARGET_MARKETS
+country of origin | the brand's headquarters country (Skagen = Denmark) | temporary_rules.BRAND_COUNTRY, data/brand_headquarters.json
+description | product title built from the description + verified values, in the title order | product_title.txt, template_prompts TITLE
+Gender + Movement | description code after the brand: MQ / LQ / MA / UQ / KQ (M men, L women, U unisex, K kids; Q quartz, A automatic); a model fills them only when no code | temporary_rules.watch_gender_and_movement
+Gender | when no page states it: model-code prefix (Fossil ES = Women's, FS = Men's; Skagen SKW = Women's) | temporary_rules.WATCH_GENDER_BY_CODE
+Case Thickness unit, Case Size unit, Lug Width unit, Strap Size unit | the unit written with the value | temporary_rules.UNIT_LABELS
+Water Resistance unit + Value | written in metres: 5 ATM / 5 bar -> 50 m | temporary_rules.UNIT_CONVERSIONS
+Brand / Manufacturer / Enhanced Marketing | only page text stated for the brand; never asked | fill_by_rules
+
+## Left empty (never filled)
+Product ID, front face image | empty like the client samples | user decision 2026-12-03
+left / top / back / right / bottom image, Media columns | photos are delivered as files, not in the template |
+Warranty Value | not filled |
+Customer Service, Distributor, Importer | not filled |
+Product Variants, Primary / Tertiary Packaging | not filled |

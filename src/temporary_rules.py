@@ -163,6 +163,9 @@ UNIT_LABELS = {"ml": ["Milliliter", "Millilitre", "ml"], "cl": ["Centiliter", "C
                "cm": ["centimeters", "Centimeters"], "m": ["Meters", "meters"], "in": ["Inch", "inches"],
                "gb": ["Gigabyte"], "tb": ["Terabyte"], "mb": ["Megabyte"], "%": ["Percent", "%"],
                "atm": ["Atmospheres", "Atmosphere"], "bar": ["Bar", "Bars"], "ft": ["Feet", "Foot"]}
+# a number column -> {unit on the page: (unit we write, multiplier)}. The client writes water resistance in
+# metres (user 2026-12-08): 5 ATM / 5 bar -> 50 m (1 ATM = 10 m, the watch industry's rating).
+UNIT_CONVERSIONS = {"water resistance": {"atm": ("m", 10), "bar": ("m", 10)}}
 # page labels that name the brand / producer
 BRAND_LABELS = ("brand", "marke", "marque", "marca", "producer", "produttore", "erzeuger", "winery", "weingut",
                 "manufacturer", "hersteller")
