@@ -32,10 +32,13 @@ def main():
     parser.add_argument("--searched-only", action="store_true", help="only products the image search has finished")
     parser.add_argument("--online", choices=("groq", "gemini", "off"),
                         help="online answers with evidence for the cells still empty (asked when not given)")
+    parser.add_argument("--ollama-url", help="Ollama server for this run, e.g. http://192.168.1.20:11434")
     parser.add_argument("--local-model", help="Ollama model for this run, e.g. qwen2.5:3b (default TEMPLATE_LLM_LOCAL_MODEL)")
     args = parser.parse_args()
     if args.local_model:
         config.TEMPLATE_LLM_LOCAL_MODEL = args.local_model
+    if args.ollama_url:
+        config.TEMPLATE_LLM_LOCAL_URL = args.ollama_url
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)-7s %(message)s",
                         handlers=[logging.StreamHandler(sys.stdout)])
     from template_filling import online_answer

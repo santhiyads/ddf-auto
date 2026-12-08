@@ -393,7 +393,10 @@ TEMPLATE_FILL_STATUSES = ("DONE", "LINK_ONLY", "SEARCH_FAILED", "NO_MATCH", "NO_
 # ---- Models for the columns rules can't fill (src/template_filling/fill_by_model.py): local first, then Groq
 # The per-model numbers below (context, characters, facts, tokens, timeouts) are used through LLM_PROFILES
 # further down - that block says what each model gets.
-TEMPLATE_LLM = "local,groq,online"    # user 2026-12-08: Ollama (all cached pages, chunk by chunk) -> Groq (all
+TEMPLATE_LLM = "groq,online"   # user 2026-12-08: Ollama OFF by default (qwen2.5:3b on this CPU: 19% of fields, ~130 s
+                                 # a product). To use Ollama again (bigger model / GPU server): "local,groq,online",
+                                 # or per run: main.py --llm local,groq,online --local-model <model> --ollama-url <url>
+                                 # Was "local,groq,online": Ollama (all cached pages, chunk by chunk) -> Groq (all
                                  # cached pages) -> template search (both read the new pages) -> "online" =
                                  # the web with evidence (template_filling/online_answer.py, ONLINE_ANSWER_PROVIDER).
                                  # "gemini-batch" (the Gemini call on the cached pages) can still be added.
@@ -405,6 +408,10 @@ TEMPLATE_LLM = "local,groq,online"    # user 2026-12-08: Ollama (all cached page
 TRANSLATE_SOURCES = True        # non-English source lines (Arabic, German, Indonesian ...) are translated into
                                  # English by Groq before a model reads them (template_filling/translate_sources.py)
 TRANSLATE_MAX_CHARS = 3000      # characters of not-yet-translated lines sent per product (one Groq call)
+TEMPLATE_LLM_LOCAL_URL = None    # Ollama server for template filling; None = OLLAMA_URL (this PC). Another server,
+                                 # e.g. "http://192.168.1.20:11434" (per run: --ollama-url). Pick a model that server
+                                 # has (ollama list there). Bigger model / GPU: raise LLM_PROFILES["local"]
+                                 # chunk_chars (e.g. 12000), fields_per_call (0 = all) and TEMPLATE_LLM_LOCAL_CTX (16384).
 TEMPLATE_LLM_LOCAL_MODEL = "qwen2.5:3b"  # text model for filling (the vision model took ~2 min per product); None = OLLAMA_MODEL; a text model is faster, e.g. "qwen2.5:3b"
 TEMPLATE_LLM_LOCAL_CTX = 4096    # context for this call only (page facts + fields)
 TEMPLATE_LLM_LOCAL_TIMEOUT = 240
