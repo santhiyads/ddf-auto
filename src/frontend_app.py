@@ -22,6 +22,7 @@ from template_filling.template_file import read_template, required_columns  # no
 from template_filling import write_files  # noqa: E402
 from storage.cache import Cache  # noqa: E402
 from storage.read_input import read_products  # noqa: E402
+from template_filling import fill_product  # noqa: E402
 from template_filling.fill_product import fill_product_template  # noqa: E402
 
 st.set_page_config(page_title="DDF template filler", page_icon=":material/inventory_2:", layout="wide")
@@ -150,9 +151,14 @@ with st.container(border=True):
             else:
                 per = st.number_input("Products from each template", min_value=1, max_value=10, value=2, key="per",
                                       help="2 = two products of every chosen template")
-            models = st.pills("Models for empty cells", ["local", "groq"],
-                              default=[x.strip() for x in config.TEMPLATE_LLM.split(",") if x.strip()],
+            model_options = ["local", "groq", "gemini-batch", "online"]
+            models = st.pills("Models for empty cells", model_options,
+                              default=[x.strip() for x in config.TEMPLATE_LLM.split(",") if x.strip() in model_options],
                               selection_mode="multi", key="models")
+            online_choice = st.selectbox("Online answers (with evidence)", ["groq", "gemini", "off"],
+                                         index=["groq", "gemini", "off"].index(config.ONLINE_ANSWER_PROVIDER),
+                                         help="groq = Groq web search (free keys); gemini = Gemini + Google Search "
+                                              "(paid key needed); asked every run", key="online")
         with st.container(horizontal=True, vertical_alignment="bottom"):
             search = st.toggle("Run image search first", value=True,
                                help="Off: fill only from what earlier runs saved (fast, no browser)", key="search")
@@ -181,6 +187,7 @@ if run and templates:
     st.session_state.results, st.session_state.outputs = [], []
     cache = Cache()
     providers = list(models or [])
+    config.ONLINE_ANSWER_PROVIDER = online_choice
     picked = pick_products(cache)
     by_key = {p["_KEY"]: p for p in picked}
     if not picked:
@@ -213,7 +220,8 @@ if run and templates:
         items = ROOT / "input" / "uploads" / f"run_{time.strftime('%Y%m%d_%H%M%S')}.txt"
         items.parent.mkdir(parents=True, exist_ok=True)
         items.write_text("\n".join(by_key), encoding="utf-8")
-        cmd = [sys.executable, str(ROOT / "src" / "main.py"), "--input", str(path), "--items-file", str(items), "--all"]
+        cmd = [sys.executable, str(ROOT / "src" / "main.py"), "--input", str(path), "--items-file", str(items), "--all",
+               "--online", online_choice]                  # never asked in the child process (no terminal)
         if redo:
             cmd.append("--redo")
         status.update(label="Starting the image search - Chrome opens in a few seconds ...")
@@ -245,6 +253,9 @@ if run and templates:
     rest = [p for p in picked if p["_KEY"] not in filled_keys]
     for i, p in enumerate(rest, 1):
         fill_and_show(p, f"Filling {i} of {len(rest)} from saved data: {p['ITEM_DESC'][:50]} ...")
+    if st.session_state.results and fill_product.uses_batch(providers):
+        status.update(label="Gemini batch / online answers for the cells still empty ...")
+        fill_product.finish_group(st.session_state.results, cache, providers)
     if st.session_state.results:
         st.session_state.outputs = write_outputs(st.session_state.results)
         status.update(label=f"Done: {len(st.session_state.results)} product(s) in {time.time() - t_start:.0f} s",
