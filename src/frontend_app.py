@@ -159,6 +159,13 @@ with st.container(border=True):
                                          index=["groq", "gemini", "off"].index(config.ONLINE_ANSWER_PROVIDER),
                                          help="groq = Groq web search (free keys); gemini = Gemini + Google Search "
                                               "(paid key needed); asked every run", key="online")
+        with st.expander("Ollama (local model) - used when 'local' is chosen above"):
+            with st.container(horizontal=True):
+                local_model = st.text_input("Ollama model", value=config.TEMPLATE_LLM_LOCAL_MODEL or "",
+                                            help="e.g. qwen2.5:14b - must be installed on that server", key="local_model")
+                ollama_url = st.text_input("Ollama server", value=config.TEMPLATE_LLM_LOCAL_URL or config.OLLAMA_URL,
+                                           help="this PC: http://localhost:11434; another server: http://<ip>:11434",
+                                           key="ollama_url")
         with st.container(horizontal=True, vertical_alignment="bottom"):
             search = st.toggle("Run image search first", value=True,
                                help="Off: fill only from what earlier runs saved (fast, no browser)", key="search")
@@ -188,6 +195,8 @@ if run and templates:
     cache = Cache()
     providers = list(models or [])
     config.ONLINE_ANSWER_PROVIDER = online_choice
+    config.TEMPLATE_LLM_LOCAL_MODEL = local_model.strip() or config.TEMPLATE_LLM_LOCAL_MODEL
+    config.TEMPLATE_LLM_LOCAL_URL = ollama_url.strip() or None
     picked = pick_products(cache)
     by_key = {p["_KEY"]: p for p in picked}
     if not picked:
@@ -221,7 +230,9 @@ if run and templates:
         items.parent.mkdir(parents=True, exist_ok=True)
         items.write_text("\n".join(by_key), encoding="utf-8")
         cmd = [sys.executable, str(ROOT / "src" / "main.py"), "--input", str(path), "--items-file", str(items), "--all",
-               "--online", online_choice]                  # never asked in the child process (no terminal)
+               "--online", online_choice,                  # never asked in the child process (no terminal)
+               "--llm", ",".join(providers), "--local-model", config.TEMPLATE_LLM_LOCAL_MODEL or "",
+               "--ollama-url", config.TEMPLATE_LLM_LOCAL_URL or config.OLLAMA_URL]
         if redo:
             cmd.append("--redo")
         status.update(label="Starting the image search - Chrome opens in a few seconds ...")

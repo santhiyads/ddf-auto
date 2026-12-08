@@ -266,8 +266,18 @@ def main():
                          "Ecosia/Google; products not found there stay open for a normal run")
     ap.add_argument("--online", choices=("groq", "gemini", "off"),
                     help="online answers with evidence for the template cells still empty (asked when not given)")
+    ap.add_argument("--llm", help='template models of this run, e.g. "groq,online" or "local,groq,online" '
+                                  "(default config.TEMPLATE_LLM)")
+    ap.add_argument("--local-model", help="Ollama model for template filling, e.g. qwen2.5:14b")
+    ap.add_argument("--ollama-url", help="Ollama server for template filling, e.g. http://192.168.1.20:11434")
     args = ap.parse_args()
     setup_logging()
+    if args.llm is not None:
+        config.TEMPLATE_LLM = args.llm
+    if args.local_model:
+        config.TEMPLATE_LLM_LOCAL_MODEL = args.local_model
+    if args.ollama_url:
+        config.TEMPLATE_LLM_LOCAL_URL = args.ollama_url
     from template_filling import online_answer
     online_answer.choose_provider(args.online)
 

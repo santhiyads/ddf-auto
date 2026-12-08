@@ -65,7 +65,7 @@ python tools\show_sources.py <BARCODE>       :: the numbered source lines a mode
    - description rules: metal words in a name are colours, not materials;
    - brand rules (`fill_brand_rules`): country of origin = the brand's **headquarters** country for every template but wine (`BRAND_COUNTRY`, then the evidence-backed `data/brand_headquarters.json`; a page's "Made in" is not used and models are not asked); gender from the model-code prefix, watches only (`WATCH_GENDER_BY_CODE`). These follow the client's delivered records.
    - page facts and page titles.
-3. **`fill_by_model`** asks the per-product models of `TEMPLATE_LLM` (`"local,groq,online"`):
+3. **`fill_by_model`** asks the per-product models of `TEMPLATE_LLM` (default `"groq,online"`; Ollama is off since 2026-12-08, switch on with `--llm local,groq,online`, `--local-model`, `--ollama-url` or `TEMPLATE_LLM_LOCAL_URL`, or in the UI):
    - Ollama `qwen2.5:3b` reads ALL cached lines in chunks (`chunk_chars` 3,000, `source_chunks`), each chunk asked only the empty fields it names, at most `max_calls` per product. It runs on the CPU: about 1–3 minutes per product.
    - Groq `gpt-oss-120b` reads all facts of all pages in one call (`all_lines`, 16,000 characters).
 4. **`gap_search`** (templates in `GAP_SEARCH_TEMPLATES`, `GAP_SEARCH_ENGINE = "browser"`): when compulsory cells are still empty, it searches Ecosia/Google again.
