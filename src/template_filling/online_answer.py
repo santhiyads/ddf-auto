@@ -1,0 +1,456 @@
+"""Step 5 - online answers WITH EVIDENCE for the fields the cache could not fill (user 2026-12-08).
+
+Order of a product's template: rules -> Ollama (all cached pages, chunk by chunk) -> Groq (all cached
+pages) -> template search on Ecosia / Google (Ollama + Groq read the new pages) -> HERE: the fields
+still empty are asked on the web, and the brand's headquarters country when it is not known yet.
+
+The provider is chosen at the start of every run (config.ONLINE_ANSWER_PROVIDER, --online):
+    "groq"    Groq's browser_search tool (ONLINE_GROQ_MODEL): ONE request per product (free keys)
+    "gemini"  Gemini + Google Search grounding: ONE request per ONLINE_BATCH_SIZE products (needs a
+              paid key; when every key refuses the search, the run switches to Groq)
+    "off"     no online step
+
+An answer is NEVER taken on the model's word. Each one must give the page URL and the exact sentence,
+and is used only when:
+    1. the page opens (plain HTTP) - or, when the site blocks us (fossil.com 403), the text the search
+       TOOL itself fetched from that page (Groq returns it; never the model's own words),
+    2. the page is THIS product (page_facts.why_page_is_not_this_product; on tool text: the barcode or
+       model code is in the URL or the text) - not for the headquarters,
+    3. the sentence is on that page,
+    4. answer_checks.accept_answer agrees the sentence states the value (and codes are valid).
+A brand's headquarters (sentence names the brand + the country + 'headquarters' / 'based in' ...) is
+written to data/brand_headquarters.json once, so the next products of that brand need no question.
+
+    fill_online(results, cache, provider=None, ask=None) -> stats
+"""
+import hashlib
+import json
+import logging
+import re
+import time
+from datetime import datetime
+from pathlib import Path
+from urllib.parse import urlparse
+
+import requests
+
+import config
+import fuzzy
+import temporary_rules as rules
+from search_queries import item_description, item_shorthand
+from template_filling import llm_profiles, model_providers, prompt_log
+from template_filling.answer_checks import accept_answer
+from template_filling.template_file import allowed_labels, normalize_text, read_template, required_columns
+from template_filling.value_matching import SKIPPED_COLUMN_KINDS
+
+log = logging.getLogger(__name__)
+
+PROVIDERS = ("groq", "gemini", "off")
+ANSWER_FORMAT = "1"                  # part of the saved-answer key: a new answer shape asks again
+HQ_WORDS = re.compile(r"headquarter|head office|head-office|based in|based out of|seat|hq\b|"
+                      r"registered office|corporate office|founded in", re.I)
+_number = {"n": 0}
+_gemini_refused = {"why": ""}        # every key refused Google Search this run -> Groq
+
+
+class SearchNotAllowed(RuntimeError):
+    """The key may not use the search tool (free Gemini key: quota 0)."""
+
+
+# ---------------------------------------------------------------- 0. the provider of this run
+def choose_provider(given=None, llm=None) -> str:
+    """The online provider of this run, set in config.ONLINE_ANSWER_PROVIDER: --online when given;
+    else ASKED in the terminal (user 2026-12-08: ask every run); with no terminal (the UI starts
+    main.py as a child process, tests) the config default - input() there would wait forever."""
+    import sys
+    llm = config.TEMPLATE_LLM if llm is None else llm
+    if "online" not in [x.strip() for x in str(llm or "").split(",")]:
+        return config.ONLINE_ANSWER_PROVIDER
+    if given:
+        config.ONLINE_ANSWER_PROVIDER = given
+    elif sys.stdin is not None and sys.stdin.isatty():
+        default = config.ONLINE_ANSWER_PROVIDER
+        print("\nOnline answers for the fields the cache could not fill (every value needs a page URL + sentence):\n"
+              "  1) Groq web search (free keys)\n"
+              "  2) Gemini + Google Search (needs a paid Gemini key)\n"
+              "  3) off\n")
+        choice = input(f"Choose 1, 2 or 3 [Enter = {default}]: ").strip()
+        config.ONLINE_ANSWER_PROVIDER = {"1": "groq", "2": "gemini", "3": "off"}.get(choice, default)
+    log.info("online answers this run: %s", config.ONLINE_ANSWER_PROVIDER)
+    return config.ONLINE_ANSWER_PROVIDER
+
+
+# ---------------------------------------------------------------- 1. what one product needs
+def brand_of(result) -> str:
+    template, values = result["_template"], result["values"]
+    column = next((c for c in template["columns"] if normalize_text(c["header"]) == "brand name"), None)
+    return ((values.get(column["index"]) or {}).get("value") if column else "") \
+        or item_shorthand.search_brand(result["product"].get("ITEM_DESC", "")) or ""
+
+
+def country_column(template):
+    return next((c for c in template["columns"] if normalize_text(c["attribute"]) == "country of origin"), None)
+
+
+def question_of(result):
+    """{'fields': [columns], 'brand', 'hq': bool} of one product, or None when nothing is missing."""
+    template = result.setdefault("_template", read_template(result["product"]["DDF_TEMPLATE"]))
+    values = result["values"]
+    fields = [c for c in required_columns(template) if c["index"] not in values
+              and c["kind"] not in SKIPPED_COLUMN_KINDS
+              and normalize_text(c["attribute"]) not in rules.COLUMNS_NEVER_ASKED
+              and normalize_text(c["attribute"]) != "country of origin"]
+    brand = brand_of(result)
+    column = country_column(template)
+    hq = bool(brand and column is not None and column["index"] not in values
+              and rules.country_from_brand(template.get("name")) and not rules.brand_country(brand))
+    if not fields and not hq:
+        return None
+    return {"result": result, "product": result["product"], "template": template, "fields": fields,
+            "brand": brand, "hq": hq}
+
+
+# ---------------------------------------------------------------- 2. the prompt
+def field_line(column) -> str:
+    """'- Dial Finish: one of Sunray | Brushed | ...' (options only when the list is short)."""
+    labels = allowed_labels(column) if column["kind"] == "code" else []
+    if labels and len(labels) <= config.ONLINE_MAX_OPTIONS:
+        return f"- {column['attribute']}: one of {' | '.join(labels)}"
+    return f"- {column['attribute']}"
+
+
+def product_block(number, q) -> str:
+    p = q["product"]
+    codes = item_description.model_codes(p.get("ITEM_DESC", ""))
+    lines = [f"PRODUCT {number}: {p.get('ITEM_DESC', '')}",
+             f"  brand: {q['brand'] or '?'} | barcode (EAN/GTIN): {p.get('BARCODE', '')}"
+             + (f" | model code: {', '.join(codes[:2])}" if codes else ""),
+             "  FIND:"]
+    lines += ["  " + field_line(c) for c in q["fields"]]
+    if q["hq"]:
+        lines.append(f"  - BRAND HEADQUARTERS: the country of {q['brand']}'s head office")
+    return "\n".join(lines)
+
+
+def build_prompt(group) -> str:
+    """The user prompt for one request (one product for Groq, a group for Gemini).
+    NOTE: part of the saved-answer key - changing it asks again."""
+    many = len(group) > 1
+    shape = ('{"p":[{"n":1,"a":[{"f":"<field>","v":"<value>","u":"<page url>","q":"<exact sentence>"}],'
+             '"hq":{"c":"<country>","u":"<page url>","q":"<exact sentence>"}}]}' if many else
+             '{"a":[{"f":"<field>","v":"<value>","u":"<page url>","q":"<exact sentence>"}],'
+             '"hq":{"c":"<country>","u":"<page url>","q":"<exact sentence>"}}')
+    return ("\n\n".join(product_block(i, q) for i, q in enumerate(group, 1)) +
+            "\n\nSearch the web for each product above (barcode or model code + brand). For every field "
+            "you can find, give the value, the URL of the page that states it and the sentence copied "
+            "exactly from that page. Leave out what you cannot find on a page. 'hq' only when asked."
+            f"\nJSON only: {shape}")
+
+
+# ---------------------------------------------------------------- 3. the request
+def parse_json(text) -> dict:
+    """The JSON object in a model's text (search models cannot be forced into a schema)."""
+    text = str(text or "")
+    start, end = text.find("{"), text.rfind("}")
+    if start < 0 or end <= start:
+        raise ValueError("no JSON in the answer")
+    return json.loads(text[start:end + 1])
+
+
+def tool_pages(message) -> dict:
+    """{url: text} of the pages Groq's search tool OPENED (browser.open): the page text the tool
+    fetched, used as evidence when our own download of that page is blocked."""
+    pages = {}
+    for tool in message.get("executed_tools") or []:
+        for x in ((tool or {}).get("search_results") or {}).get("results") or []:
+            if x.get("url") and x.get("content"):
+                pages[x["url"]] = pages.get(x["url"], "") + "\n" + x["content"]
+    return pages
+
+
+def ask_groq_online(prompt) -> dict:
+    """Groq gpt-oss + browser_search; the keys of .env in turn (a key at its daily limit is set aside).
+    The answer carries '_pages' = tool_pages(). A broken answer (no JSON) is asked once more."""
+    settings = llm_profiles.profile("online_groq")
+    body = {"model": settings["model"], "temperature": 0, "reasoning_effort": settings.get("reasoning") or "low",
+            "max_completion_tokens": settings["max_answer_tokens"], "tools": [{"type": "browser_search"}],
+            "messages": [{"role": "system", "content": llm_profiles.system_prompt("online_groq")},
+                         {"role": "user", "content": prompt}]}
+    broken = False
+    for _ in range(len(model_providers.groq_keys()) + 4):
+        key = next((k for k in model_providers.groq_keys() if k not in model_providers.dead_groq_keys), "")
+        if not key:
+            raise RuntimeError("no Groq key left today")
+        r = requests.post(model_providers.GROQ_URL, json=body, headers={"Authorization": f"Bearer {key}"},
+                          timeout=settings["timeout"])
+        if r.status_code == 429:
+            if re.search(r"per day|TPD|RPD|daily", r.text, re.I):
+                model_providers.dead_groq_keys[key] = "daily limit"
+                continue
+            wait = min(float(r.headers.get("retry-after", 15) or 15), 60)
+            log.info("    online (groq): rate limit - waiting %.0f s", wait)
+            time.sleep(wait)
+            continue
+        if r.status_code in (401, 403):
+            model_providers.dead_groq_keys[key] = "invalid"
+            continue
+        r.raise_for_status()
+        data = r.json()
+        usage = data.get("usage") or {}
+        model_providers.last_usage = {"in": usage.get("prompt_tokens", "?"), "out": usage.get("completion_tokens", "?")}
+        message = data["choices"][0]["message"]
+        try:
+            answer = parse_json(message.get("content"))
+        except ValueError:
+            if broken:
+                raise
+            broken = True
+            log.info("    online (groq): answer without JSON - asked once more")
+            continue
+        answer["_pages"] = tool_pages(message)
+        return answer
+    raise RuntimeError("Groq: still rate limited")
+
+
+def ask_gemini_online(prompt) -> dict:
+    """Gemini + Google Search grounding; each key in turn. SearchNotAllowed when every key refuses it."""
+    settings = llm_profiles.profile("online_gemini")
+    body = {"systemInstruction": {"parts": [{"text": llm_profiles.system_prompt("online_gemini")}]},
+            "contents": [{"role": "user", "parts": [{"text": prompt}]}],
+            "tools": [{"google_search": {}}],
+            "generationConfig": {"temperature": 0, "maxOutputTokens": settings["max_answer_tokens"]}}
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{settings['model']}:generateContent"
+    refused = 0
+    for key in model_providers.gemini_keys():
+        r = requests.post(url, json=body, headers={"x-goog-api-key": key}, timeout=settings["timeout"])
+        if r.status_code == 429:
+            refused += 1
+            continue
+        r.raise_for_status()
+        data = r.json()
+        usage = data.get("usageMetadata") or {}
+        model_providers.last_usage = {"in": usage.get("promptTokenCount", "?"),
+                                      "out": usage.get("candidatesTokenCount", "?")}
+        parts = ((data.get("candidates") or [{}])[0].get("content") or {}).get("parts") or []
+        return parse_json("".join(x.get("text", "") for x in parts))
+    if refused:
+        raise SearchNotAllowed(f"all {refused} Gemini key(s) refused Google Search (free keys: quota 0 - "
+                               "turn on billing for a key)")
+    raise RuntimeError("no Gemini key in .env")
+
+
+# ---------------------------------------------------------------- 4. the evidence check
+def real_url(url) -> str:
+    """A Google grounding redirect ('vertexaisearch.cloud.google.com/grounding-api-redirect/...')
+    resolved to the page it points at; other URLs as they are."""
+    if "grounding-api-redirect" not in url:
+        return url
+    try:
+        return requests.head(url, allow_redirects=True, timeout=20).url
+    except requests.RequestException:
+        return url
+
+
+def page_text(url, cache):
+    """(html, folded visible text) of a page, or (None, '') when it does not open."""
+    from bs4 import BeautifulSoup
+    from image_search.page_images import fetch_page
+    html = fetch_page(url, cache)
+    if not html:
+        return None, ""
+    soup = BeautifulSoup(html, "html.parser")
+    for tag in soup(["script", "style", "noscript"]):
+        tag.decompose()
+    return html, " " + fuzzy.fold(soup.get_text(" ")) + " "
+
+
+def quote_on_page(quote, text) -> bool:
+    """The sentence is on the page (folded: case, accents, spaces, punctuation do not matter)."""
+    folded = fuzzy.fold(quote)
+    return len(folded) >= 8 and folded in text
+
+
+def why_not_used(q, column, item, cache, pages_seen, tool=None) -> str:
+    """'' when the answer is proven and written into the values, else why not."""
+    from template_filling.page_facts import why_page_is_not_this_product
+    value, url, quote = str(item.get("v") or "").strip(), real_url(str(item.get("u") or "").strip()), \
+        str(item.get("q") or "").strip()
+    if not value or not url.startswith("http") or not quote:
+        return "no value, URL or sentence"
+    if url not in pages_seen:
+        pages_seen[url] = page_text(url, cache)
+    html, text = pages_seen[url]
+    via = ""
+    if html is None:
+        tool_text = (tool or {}).get(url, "")
+        if not tool_text:
+            return "the page does not open (and the search tool did not open it either)"
+        text, via = " " + fuzzy.fold(tool_text) + " ", " (page text fetched by the search tool)"
+        codes = [p for p in [str(q["product"].get("BARCODE") or "")]
+                 + item_description.model_codes(q["product"].get("ITEM_DESC", "")) if len(p) >= 4]
+        if not any(fuzzy.fold(c) in text or fuzzy.fold(c) in fuzzy.fold(url) for c in codes):
+            return "not this product's page (no barcode / model code in the tool's page text)"
+    else:
+        why = why_page_is_not_this_product(q["product"], html, url)
+        if why:
+            return f"not this product's page ({why})"
+    if not quote_on_page(quote, text):
+        return "the sentence is not on the page" + via
+    site = urlparse(url).netloc.removeprefix("www.")
+    sources = f"[1] {site}\n[2] {quote}"
+    values = q["result"]["values"]
+    why = accept_answer(column, q["template"], {"value": value, "line": 2}, sources, "online", values)
+    if why:
+        return why
+    values[column["index"]]["source"] = url
+    if via:
+        values[column["index"]]["note"] = (str(values[column["index"]].get("note") or "") + via).strip()
+    return ""
+
+
+def use_headquarters(q, hq, cache, pages_seen, tool=None) -> str:
+    """The brand's headquarters: proven sentence -> data/brand_headquarters.json + the country cell."""
+    country, url, quote = str(hq.get("c") or "").strip(), real_url(str(hq.get("u") or "").strip()), \
+        str(hq.get("q") or "").strip()
+    column = country_column(q["template"])
+    if not country or not url.startswith("http") or not quote:
+        return "no country, URL or sentence"
+    if url not in pages_seen:
+        pages_seen[url] = page_text(url, cache)
+    html, text = pages_seen[url]
+    if html is None:
+        if not (tool or {}).get(url):
+            return "the page does not open (and the search tool did not open it either)"
+        text = " " + fuzzy.fold(tool[url]) + " "
+    if not quote_on_page(quote, text):
+        return "the sentence is not on the page"
+    folded = fuzzy.fold(quote)
+    label, code = rules.country_label_and_code(column, country)
+    if not code:
+        return f"'{country}' is not a country of the template"
+    if fuzzy.fold(q["brand"]).split()[0] not in folded or not HQ_WORDS.search(quote) \
+            or not any(fuzzy.fold(x) in folded for x in {country, label} if x):
+        return "the sentence does not say where the brand is headquartered"
+    save_headquarters(q["brand"], label, url, quote)
+    from template_filling.fill_by_rules import make_value
+    q["result"]["values"][column["index"]] = make_value(label, code, url, "online",
+                                                        note=f"{q['brand']} headquarters: \"{quote[:150]}\"")
+    return ""
+
+
+def save_headquarters(brand, country, url, quote):
+    path = Path(config.BASE_DIR) / rules.BRAND_HEADQUARTERS_FILE
+    known = rules.learned_headquarters()
+    known[rules.brand_key(brand)] = {"country": country, "url": url, "quote": quote[:300],
+                                     "found": datetime.now().strftime("%Y-%m-%d")}
+    path.write_text(json.dumps(known, ensure_ascii=False, indent=1, sort_keys=True), encoding="utf-8")
+    log.info("    brand headquarters learned: %s -> %s (%s)", brand, country, url)
+
+
+def check(q, answer, cache, provider):
+    """Use every proven answer of one product; log what was not used and why."""
+    result = q["result"]
+    notes = result.setdefault("notes", [])
+    by_name = {normalize_text(c["attribute"]): c for c in q["fields"]}
+    pages_seen, used = {}, 0
+    tool = (answer or {}).get("_pages") or {}             # pages the search tool opened (Groq)
+    for item in (answer or {}).get("a") or []:
+        column = by_name.get(normalize_text(str(item.get("f") or "")))
+        if column is None or column["index"] in result["values"]:
+            continue
+        why = why_not_used(q, column, item, cache, pages_seen, tool)
+        used += not why
+        notes.append(f"online ({provider}) {column['attribute']} = '{item.get('v')}': "
+                     + ("USED " + str(item.get("u")) if not why else "NOT USED: " + why)[:250])
+    hq = (answer or {}).get("hq")
+    if q["hq"] and isinstance(hq, dict) and hq.get("c"):
+        why = use_headquarters(q, hq, cache, pages_seen, tool)
+        used += not why
+        notes.append(f"online ({provider}) headquarters = '{hq.get('c')}': " + ("USED" if not why else "NOT USED: " + why))
+    result["missing"] = [c for c in required_columns(q["template"]) if c["index"] not in result["values"]]
+    return used
+
+
+# ---------------------------------------------------------------- 5. the whole step
+def saved_key(q, provider, prompt) -> str:
+    return "online-" + provider + "-" + ANSWER_FORMAT + "-" + hashlib.sha1(prompt.encode("utf-8")).hexdigest()
+
+
+def fill_online(results, cache, provider=None, ask=None) -> dict:
+    """Ask the web for what the products still miss; results are updated in place.
+    ask = {'groq': fn(prompt), 'gemini': fn(prompt)} replaces the real requests (tests)."""
+    provider = provider or config.ONLINE_ANSWER_PROVIDER
+    stats = {"provider": provider, "products": 0, "requests": 0, "saved": 0, "used": 0}
+    if provider not in ("groq", "gemini"):
+        return stats
+    ask = ask or {"groq": ask_groq_online, "gemini": ask_gemini_online}
+    questions = []
+    for result in results:
+        if result.get("_online_done"):
+            continue
+        result["_online_done"] = True
+        q = question_of(result)
+        if q is not None:
+            questions.append(q)
+    stats["products"] = len(questions)
+    if provider == "gemini" and _gemini_refused["why"]:
+        provider = "groq"
+    size = config.ONLINE_BATCH_SIZE if provider == "gemini" else 1      # Groq search: one product a request
+    for i in range(0, len(questions), size):
+        group = questions[i:i + size]
+        provider = _ask_and_check(group, cache, ask, provider, stats)
+    return stats
+
+
+def _ask_and_check(group, cache, ask, provider, stats) -> str:
+    """One request (saved answers first); returns the provider to use for the next requests."""
+    prompt = build_prompt(group)
+    key = saved_key(group, provider, prompt)
+    answer = cache.get_llm(key) if cache else None
+    if answer is not None:
+        stats["saved"] += 1
+    else:
+        _number["n"] += 1
+        started, error = time.time(), ""
+        model_providers.last_usage = {}
+        try:
+            answer = ask[provider](prompt)
+            stats["requests"] += 1
+        except SearchNotAllowed as e:
+            _gemini_refused["why"] = str(e)
+            log.warning("  online answers: %s - this run uses Groq web search instead", e)
+            for q in group:                                # Groq search: one product a request
+                _ask_and_check([q], cache, ask, "groq", stats)
+            return "groq"
+        except Exception as e:
+            error = f"{type(e).__name__}: {e}"[:300]
+            log.warning("  online answers (%s) failed: %s", provider, error)
+        _log(group, provider, prompt, answer, error, time.time() - started)
+        if answer is None:
+            return provider
+        if cache:
+            cache.put_llm(key, answer)
+    parts = answer.get("p") if len(group) > 1 else [dict(answer, n=1)]
+    for i, q in enumerate(group, 1):
+        part = next((x for x in parts or [] if isinstance(x, dict) and x.get("n") == i), None)
+        if part is not None:
+            stats["used"] += check(q, part, cache, provider)
+    return provider
+
+
+def _log(group, provider, prompt, answer, error, seconds):
+    """output/logs/prompts/<run>/online_<n>__<provider>.txt"""
+    usage = model_providers.last_usage or {}
+    log.info("  online %d (%s): %d product(s), %.0f s, %s in + %s out tokens%s", _number["n"], provider,
+             len(group), seconds, usage.get("in", "?"), usage.get("out", "?"), f" - FAILED {error}" if error else "")
+    if not config.TEMPLATE_PROMPT_LOG:
+        return
+    try:
+        path = prompt_log.prompt_log_folder() / f"online_{_number['n']:03d}__{provider}.txt"
+        lines = [f"===== ONLINE {_number['n']} | {provider} | {datetime.now():%Y-%m-%d %H:%M:%S} | "
+                 f"{usage.get('in', '?')} in + {usage.get('out', '?')} out tokens" + (f" | FAILED: {error}" if error else ""),
+                 f"===== SYSTEM   {llm_profiles.system_prompt('online_' + provider)}",
+                 "===== PROMPT", prompt, "===== ANSWER", json.dumps(answer, ensure_ascii=False, indent=1)]
+        path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    except Exception as e:
+        log.warning("  online log not written: %s", e)

@@ -1867,7 +1867,7 @@ print("wrong values of 2026-12-06 stay out")
 # ---- one approach per model (config.LLM_PROFILES) + readable source store
 from template_filling import llm_profiles as _LP  # noqa: E402
 from storage.cache import Cache as _CacheS  # noqa: E402
-assert _LP.batches(list(range(7)), "local") == [[0, 1, 2, 3], [4, 5, 6]] and _LP.batches(list(range(7)), "groq") == [list(range(7))]
+assert _LP.batches(list(range(7)), "local") == [[0, 1, 2, 3, 4, 5], [6]] and _LP.batches(list(range(7)), "groq") == [list(range(7))]
 assert "SOURCES" in _LP.system_prompt("local") and _LP.system_prompt("groq") != _LP.system_prompt("local")
 # the wine log: '12.5 Percent' is a % value, 'Contains sulphites' states the allergen Sulfites
 _wine = _TFILE.read_template("Wine")
@@ -2083,7 +2083,8 @@ assert _bst3["fallback"] == 2 and len(_bfallback) == 2, (_bst3, len(_bfallback))
 # the queue: products wait until a group is full, flush() asks the rest
 _bcalls.clear()
 _bdone = []
-_bq = _BF.BatchQueue(_CacheT(tmp / "batch2.sqlite"), on_done=lambda rs: _bdone.append(len(rs)), ask=_bask)
+_bq = _BF.BatchQueue(_CacheT(tmp / "batch2.sqlite"), on_done=lambda rs: _bdone.append(len(rs)), ask=_bask,
+                     providers=["local", "gemini-batch"])
 _BF.product_pages = lambda product, cache, *a, **k: _bpages(product)
 for _i in range(4):
     _bq.add({"product": _bproduct(_i), "template": "Watches", "values": {}, "notes": [], "missing": []})
@@ -2219,5 +2220,66 @@ assert not any(c["attribute"].lower() == "country of origin" for c in _FBM8.colu
 assert not any(c["attribute"].lower() == "country of origin" for c in _FBM8.columns_to_ask(_pt, "local"))
 assert _RULES.country_from_brand("Watches") and not _RULES.country_from_brand("Wine")
 print("brand headquarters ok")
+
+# ---- the local model reads ALL sources, chunk by chunk (2026-12-08)
+_pg9 = [{"url": "https://www.fossil.com/en-us/p/FS6190.html", "title": "Fossil Townsman FS6190", "identity": "barcode",
+         "facts": [(f"Fact {i}", f"value {i} " + "x" * 60) for i in range(80)] + [("Clasp Type", "Buckle")],
+         "description": "", "gtins": []}]
+_p9 = {"BARCODE": "4064092407891", "ITEM_DESC": "FOSSIL TOWNSMAN FS6190", "DDF_TEMPLATE": "Watches"}
+_FBM8._pages_of_this_product = lambda product, pages, cache: pages
+_ch9 = _FBM8.source_chunks(_p9, _pg9, 3000, None)
+assert len(_ch9) >= 3 and all(len(c) <= 3200 for c in _ch9), [len(c) for c in _ch9]
+assert all(c.startswith("[1] fossil.com | Fossil Townsman") for c in _ch9)                 # title on every chunk
+assert sum(c.count("Fact ") for c in _ch9) == 80 and "Clasp Type: Buckle" in _ch9[-1]      # nothing left out
+_clasp = next(c for c in _wt["columns"] if c["attribute"] == "Clasp Type")
+_finish = next(c for c in _wt["columns"] if c["attribute"] == "Dial Finish")
+assert _FBM8.columns_the_chunk_names([_clasp, _finish], _ch9[-1]) == [_clasp]              # only what it names
+print("local chunks ok")
+
+# ---- step 5: online answers with evidence (2026-12-08) - fake search model, fake pages
+from template_filling import online_answer as _OA  # noqa: E402
+import image_search.page_images as _PIG5  # noqa: E402
+_RULES.BRAND_HEADQUARTERS_FILE = str(tmp / "brand_headquarters.json")
+_RULES.learned_headquarters = _saved_learned
+_pages5 = {
+    "https://shop.example/fs6190": "<html><head><title>Fossil Townsman FS6190</title></head><body><h1>Fossil Townsman "
+        "Big Tic FS6190</h1><p>EAN 4064092407891</p><p>Dial finish: Sunray</p></body></html>",
+    "https://about.example/zz": "<html><body><p>Zzbrand is headquartered in Paris, France.</p></body></html>"}
+_saved_fetch5 = _PIG5.fetch_page
+_PIG5.fetch_page = lambda url, cache: _pages5.get(url)
+_finish5 = next(c for c in _wt["columns"] if c["attribute"] == "Dial Finish")
+def _res5(desc, barcode):
+    return {"product": {"BARCODE": barcode, "ITEM_DESC": desc, "DDF_TEMPLATE": "Watches", "_KEY": barcode},
+            "template": "Watches", "values": {}, "notes": [], "missing": []}
+_asked5 = []
+def _groq5(prompt):
+    _asked5.append(prompt)
+    if "ZZBRAND" in prompt:
+        return {"a": [], "hq": {"c": "France", "u": "https://about.example/zz", "q": "Zzbrand is headquartered in Paris, France."}}
+    return {"a": [{"f": "Dial Finish", "v": "Sunray", "u": "https://shop.example/fs6190", "q": "Dial finish: Sunray"},
+                  {"f": "Dial Color", "v": "Black", "u": "https://shop.example/fs6190", "q": "Dial color: Black"}]}
+_r5 = _res5("FOSSIL TOWNSMAN FS6190", "4064092407891")
+_st5 = _OA.fill_online([_r5], None, "groq", ask={"groq": _groq5})
+assert _r5["values"][_finish5["index"]]["value"] == "Sunray" and _r5["values"][_finish5["index"]]["source"] == "https://shop.example/fs6190"
+assert any("Dial Color" in n and "NOT USED: the sentence is not on the page" in n for n in _r5["notes"]), _r5["notes"]
+# the brand's headquarters: proven sentence -> learned file + country cell; the next product needs no question
+_r6 = _res5("ZZBRAND CHRONO ZZ100", "1234567890128")
+_OA.fill_online([_r6], None, "groq", ask={"groq": _groq5})
+assert _RULES.brand_country("Zzbrand") == "France", _RULES.learned_headquarters()
+assert _OA.question_of(_res5("ZZBRAND CHRONO ZZ200", "1234567890135")) is None or        not _OA.question_of(_res5("ZZBRAND CHRONO ZZ200", "1234567890135"))["hq"]
+# Gemini refuses the search -> this run uses Groq, one product per request
+def _gem5(prompt):
+    raise _OA.SearchNotAllowed("refused")
+_asked5.clear()
+_OA.fill_online([_res5("FOSSIL TOWNSMAN FS6190", "4064092407891"), _res5("FOSSIL TOWNSMAN FS6190 B", "4064092407891")],
+                None, "gemini", ask={"gemini": _gem5, "groq": _groq5})
+assert len(_asked5) == 2 and all(p.count("PRODUCT ") == 1 for p in _asked5)
+_OA._gemini_refused["why"] = ""
+_PIG5.fetch_page = _saved_fetch5
+# the run's provider: --online wins; no terminal -> never asks
+config.TEMPLATE_LLM = "local,groq,online"
+assert _OA.choose_provider("off") == "off" and config.ONLINE_ANSWER_PROVIDER == "off"
+config.ONLINE_ANSWER_PROVIDER = "groq"
+print("online answers ok")
 
 print("SMOKE PASSED")

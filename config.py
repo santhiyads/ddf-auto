@@ -393,7 +393,11 @@ TEMPLATE_FILL_STATUSES = ("DONE", "LINK_ONLY", "SEARCH_FAILED", "NO_MATCH", "NO_
 # ---- Models for the columns rules can't fill (src/template_filling/fill_by_model.py): local first, then Groq
 # The per-model numbers below (context, characters, facts, tokens, timeouts) are used through LLM_PROFILES
 # further down - that block says what each model gets.
-TEMPLATE_LLM = "local,gemini-batch"   # user 2026-12-07: Ollama first per product (cached pages), then Gemini;
+TEMPLATE_LLM = "local,groq,online"    # user 2026-12-08: Ollama (all cached pages, chunk by chunk) -> Groq (all
+                                 # cached pages) -> template search (both read the new pages) -> "online" =
+                                 # the web with evidence (template_filling/online_answer.py, ONLINE_ANSWER_PROVIDER).
+                                 # "gemini-batch" (the Gemini call on the cached pages) can still be added.
+                                 # Before (2026-12-07): "local,gemini-batch" - Ollama first per product, then Gemini;
                                  # order of models to ask; "local" / "groq" / "local,groq" / "" (rules only).
                                  # "gemini-batch" = what rules + search leave empty goes to ONE Gemini call per
                                  # TEMPLATE_BATCH_SIZE products. No Ollama (2026-12-06): qwen2.5:3b gave 0 checked
@@ -450,22 +454,36 @@ GEMINI_TIMEOUT = 90
 #   source_chars      most characters of numbered source lines per call (a ceiling, not a target)
 #   facts_per_page    page facts per page (only facts whose label is about an asked field)
 #   only_field_lines  description sentences only when they mention an asked field (small models)
+#   chunk_chars       >0 = ALL the sources, in chunks of this size, one after another (small model with a
+#                     short context; fill_by_model.source_chunks); each chunk is asked only the fields it names
+#   max_calls         most calls per product in chunk mode (0 = no limit)
+#   all_lines         every fact of every page (not only those about the asked fields); description_chars
+#                     = how much of each page's description (None = TEMPLATE_LLM_DESC_CHARS)
+#   prompt_max_tokens most prompt tokens (optional fields dropped above it); None = TEMPLATE_PROMPT_MAX_TOKENS
 #   examples          learned examples of correct answers (never from the same product)
 #   model             None = TEMPLATE_LLM_LOCAL_MODEL (else OLLAMA_MODEL) / GROQ_MODEL / GEMINI_MODEL
 #   system_prompt     file in data/llm_prompts/
 LLM_PROFILES = {
     "local": {"model": None, "num_ctx": TEMPLATE_LLM_LOCAL_CTX,
-              "fields_per_call": 4, "source_chars": 2500, "facts_per_page": 10, "only_field_lines": True,
+              "fields_per_call": 6, "source_chars": 2500, "facts_per_page": 10, "only_field_lines": True,
+              "chunk_chars": 3000, "max_calls": 8,   # user 2026-12-08: read ALL cached sources, chunk by chunk
               "examples": 2, "max_answer_tokens": 400, "temperature": 0, "reasoning": None,
               "timeout": TEMPLATE_LLM_LOCAL_TIMEOUT, "system_prompt": "ollama_system.txt"},
-    "groq": {"model": None, "num_ctx": None,
-             "fields_per_call": 0, "source_chars": TEMPLATE_LLM_GROQ_CHARS, "facts_per_page": TEMPLATE_LLM_GROQ_MAX_FACTS,
+    # Groq reads ALL the cached sources in one call (user 2026-12-08): every fact, no field filter. 16,000
+    # characters = ~4,000 tokens, inside the free per-minute token limit of gpt-oss-120b with the prompt.
+    "groq": {"model": None, "num_ctx": None, "prompt_max_tokens": 7000, "all_lines": True, "description_chars": 2000,
+             "fields_per_call": 0, "source_chars": 16000, "facts_per_page": 200,
              "only_field_lines": False, "examples": 4, "max_answer_tokens": GROQ_MAX_COMPLETION_TOKENS,
              "temperature": 0, "reasoning": GROQ_REASONING, "timeout": GROQ_TIMEOUT, "system_prompt": "groq_system.txt"},
     "gemini": {"model": None, "num_ctx": None,
                "fields_per_call": 0, "source_chars": TEMPLATE_LLM_GROQ_CHARS, "facts_per_page": TEMPLATE_LLM_GROQ_MAX_FACTS,
                "only_field_lines": False, "examples": 4, "max_answer_tokens": GEMINI_MAX_OUTPUT_TOKENS,
                "temperature": 0, "reasoning": None, "timeout": GEMINI_TIMEOUT, "system_prompt": "gemini_system.txt"},
+    # online answers with evidence (template_filling/online_answer.py): a web-search model, JSON in its text
+    "online_groq": {"model": "openai/gpt-oss-120b", "max_answer_tokens": 4000, "reasoning": "low",
+                    "timeout": 180, "system_prompt": "online_groq_system.txt"},
+    "online_gemini": {"model": "gemini-3.5-flash", "max_answer_tokens": 8000, "reasoning": None,
+                      "timeout": 240, "system_prompt": "online_gemini_system.txt"},
     # one Gemini call for a GROUP of products (template_filling/batch_fill.py): same sources per product,
     # a long answer (all products' fields) and more time
     "gemini_batch": {"model": "gemini-3.5-flash-lite",   # fastest, no thinking (2026-12-06 run: 11 s
@@ -476,6 +494,16 @@ LLM_PROFILES = {
                      "max_answer_tokens": 16000, "temperature": 0, "reasoning": None, "timeout": 180,
                      "system_prompt": "gemini_batch_system.txt"},
 }
+# ---- Online answers with evidence (template_filling/online_answer.py), TEMPLATE_LLM "...,online":
+# what the cache and the template search could not fill is asked on the web; every answer must give the
+# page URL + the exact sentence, and is used only when we open that page and find both (this product,
+# sentence stating the value). The provider is ASKED at the start of every run (main.py / fill_templates.py
+# --online groq|gemini|off; the UI has a choice); this is the default when nobody is asked (no terminal).
+ONLINE_ANSWER_PROVIDER = "groq"   # "groq" = Groq browser_search (free keys), one request per product;
+                                  # "gemini" = Gemini + Google Search (needs a PAID key - the 5 keys of .env
+                                  # refused it on 2026-12-08), ONLINE_BATCH_SIZE products a request; "off"
+ONLINE_BATCH_SIZE = 5             # products per Gemini request
+ONLINE_MAX_OPTIONS = 40           # a code field shows its options only when there are at most this many
 # ---- Gemini batch (template_filling/batch_fill.py): TEMPLATE_LLM "...,gemini-batch" = no model call per
 # product for what is left; the products are collected and ONE Gemini call answers all their missing fields
 # (each answer checked against that product's own source lines, as always).

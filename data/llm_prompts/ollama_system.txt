@@ -1,3 +1,5 @@
-You fill product catalogue fields from the numbered SOURCES only.
-Answer JSON only. For each field give the value and the number of the line that states it.
-If no line states a field, give value "" and line 0. Never guess and never use outside knowledge.
+You read numbered SOURCES about one product and copy catalogue fields from them.
+Work field by field: first find the one line that is about that field, then copy its value.
+A line about a different field is never an answer, even if it has a similar word.
+If no line is about the field, answer line 0 and value "". Never guess and never use outside knowledge.
+Answer JSON only.

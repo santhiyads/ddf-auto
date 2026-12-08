@@ -147,19 +147,22 @@ def description_lines(description, sent_before, only_wanted=None) -> list:
 
 
 def source_text(product, pages, limit, columns=(), cache=None, max_facts=None, translate=None,
-                only_field_lines=False) -> str:
+                only_field_lines=False, all_lines=False, description_chars=None) -> str:
     """The text the model reads - kept small for free API limits: per page that is THIS product only
     the facts whose label is about an empty column, a short description (long only when the
     marketing text is wanted), the title, and the site name (not the whole URL). Lines repeated on
     several pages are given once. Every line is numbered ('[7] Alcohol: 13.5%') so an answer can
     point at the line that states it. translate = the model call that translates non-English lines.
     only_field_lines (small local model): description sentences only when they name an asked field,
-    unless a long text (marketing, tasting notes, ingredients) is asked."""
-    wanted = _wanted_words(columns) if columns else set()
+    unless a long text (marketing, tasting notes, ingredients) is asked.
+    all_lines (Groq, 2026-12-08): every fact of every page, not only those about the asked fields, and
+    the description up to description_chars."""
+    wanted = _wanted_words(columns) if columns and not all_lines else set()
     long_text = any(is_long_text_column(c) for c in columns)
     marketing = any(normalize_text(c["attribute"]) == "product marketing" for c in columns)
     origin = any(normalize_text(c["attribute"]) == "country of origin" for c in columns)
-    description_chars = config.TEMPLATE_LLM_DESC_CHARS_MARKETING if marketing else config.TEMPLATE_LLM_DESC_CHARS
+    description_chars = description_chars or (config.TEMPLATE_LLM_DESC_CHARS_MARKETING if marketing
+                                              else config.TEMPLATE_LLM_DESC_CHARS)
     blocks, seen, url_of_line, title_lines = [], set(), {}, set()
     for page in _pages_of_this_product(product, pages, cache):
         url = page.get("url", "")
@@ -333,10 +336,34 @@ def build_prompt(product, columns, sources, examples=(), *, template=None) -> st
         'JSON: {"fields":{"<field>":{"value":"","line":0}}}')
 
 
-def fit_token_budget(product, columns, sources, examples, template) -> list:
+def build_local_prompt(product, columns, sources, examples=()) -> str:
+    """The small local model's prompt (qwen2.5:3b, one chunk of sources). Written for a 3B model:
+    numbered short rules, the most common mistake of the 58-watch test shown as a rule (53 of 152
+    answers quoted a line about ANOTHER field: 'Case material finish' for Clasp Type), and the line
+    is chosen before the value (the answer schema puts "line" first)."""
+    shown = ""
+    if examples:
+        shown = "EXAMPLES (other products):\n" + "\n".join(
+            f'- line "{line[:90]}" -> {field}: {value[:40]}' for field, line, value in examples) + "\n"
+    return (
+        f"PRODUCT: {product.get('ITEM_DESC', '')}\n"
+        "TASK: for each FIELD, find the SOURCES line that states it.\n"
+        "RULES:\n"
+        "1. The line must be about THAT field. 'Case material: Steel' is not a Strap Material; "
+        "'Clasp color: Gold' is not a Clasp Type; 'Top notes: Bergamot' is not a Fragrance Family.\n"
+        "2. line = the number [n] of that line. value = what that line says. For 'one of', give the "
+        "option that means the same as the line.\n"
+        "3. No line about the field -> line 0, value \"\". Never guess: empty is better than wrong.\n"
+        "4. Numbers keep their unit as written (42 mm, 5 ATM, 100 ml).\n"
+        "FIELDS:\n" + "\n".join(field_lines(columns, None)) + "\n" + shown +
+        f"SOURCES:\n{sources}\n"
+        'JSON: {"fields":{"<field>":{"line":0,"value":""}}}')
+
+
+def fit_token_budget(product, columns, sources, examples, template, limit=None) -> list:
     """Drop optional columns (last first) until the prompt is within TEMPLATE_PROMPT_MAX_TOKENS
     (about 4 characters per token). Compulsory columns are never dropped."""
-    limit = int(config.TEMPLATE_PROMPT_MAX_TOKENS or 0)
+    limit = int((config.TEMPLATE_PROMPT_MAX_TOKENS if limit is None else limit) or 0)
     if not limit:
         return columns
     columns = list(columns)
@@ -458,6 +485,8 @@ def fill_empty_columns_with_models(product, template, pages, result, cache=None,
 def _ask_one_provider(product, template, pages, values, notes, cache, provider, columns, ask) -> bool:
     """One model: its fields in the calls it can handle (llm_profiles.batches - the small local model
     gets a few fields at a time, Groq / Gemini all in one). False = nothing to read: stop asking."""
+    if int(llm_profiles.profile(provider).get("chunk_chars") or 0):
+        return _ask_in_chunks(product, template, pages, values, notes, cache, provider, columns, ask)
     calls = llm_profiles.batches(columns, provider)
     if len(calls) > 1:
         log.info("    %s: %d field(s) in %d calls of at most %d", provider, len(columns), len(calls),
@@ -472,13 +501,18 @@ def _ask_one_provider(product, template, pages, values, notes, cache, provider, 
     return True
 
 
-def _ask_one_call(product, template, pages, values, notes, cache, provider, columns, ask, label="") -> str:
-    """One question to one model: 'asked', 'failed', 'no sources' or 'nothing to ask'."""
+def _ask_one_call(product, template, pages, values, notes, cache, provider, columns, ask, label="",
+                  sources=None) -> str:
+    """One question to one model: 'asked', 'failed', 'no sources' or 'nothing to ask'.
+    sources = numbered lines already made (one chunk of source_chunks); None = made here."""
     local = provider == "local"
     settings = llm_profiles.profile(provider)
-    sources = source_text(product, pages, settings["source_chars"], columns, cache,
-                          max_facts=settings["facts_per_page"], translate=None if local else ask.get("groq"),
-                          only_field_lines=bool(settings.get("only_field_lines")))
+    if sources is None:
+        sources = source_text(product, pages, settings["source_chars"], columns, cache,
+                              max_facts=settings["facts_per_page"], translate=None if local else ask.get("groq"),
+                              only_field_lines=bool(settings.get("only_field_lines")),
+                              all_lines=bool(settings.get("all_lines")),
+                              description_chars=settings.get("description_chars"))
     if not sources:
         notes.append(f"{provider}: no page of this product to read - model not asked")
         return "no sources"
@@ -490,11 +524,12 @@ def _ask_one_call(product, template, pages, values, notes, cache, provider, colu
     if not local:
         columns = columns_the_pages_mention(columns, sources)
     examples = examples_for(cache, template, columns, settings["examples"], sources, product)
-    columns = fit_token_budget(product, columns, sources, examples, prompt_template)
+    columns = fit_token_budget(product, columns, sources, examples, prompt_template, settings.get("prompt_max_tokens"))
     if not columns:
         return "nothing to ask"
     examples = examples_for(cache, template, columns, settings["examples"], sources, product)
-    prompt = build_prompt(product, columns, sources, examples, template=prompt_template)
+    prompt = (build_local_prompt(product, columns, sources, examples) if local
+              else build_prompt(product, columns, sources, examples, template=prompt_template))
     save_sources_file(product, label or provider, sources, cache)
     answer, provider, columns, prompt, key = _saved_answer(product, template, cache, provider, columns, all_columns,
                                                            sources, prompt, prompt_template)
@@ -507,6 +542,106 @@ def _ask_one_call(product, template, pages, values, notes, cache, provider, colu
             cache.put_llm(key, answer)
     _check_answers(product, template, values, notes, provider, columns, sources, prompt, answer, fresh)
     return "asked"
+
+
+def _ask_in_chunks(product, template, pages, values, notes, cache, provider, columns, ask) -> bool:
+    """The small local model reads ALL the cached sources of the product, one chunk at a time
+    (source_chunks), and is asked in each chunk only the still-empty fields the chunk names
+    (fields_per_call at a time), at most max_calls calls per product. False = nothing to read."""
+    settings = llm_profiles.profile(provider)
+    chunks = source_chunks(product, pages, int(settings["chunk_chars"]), cache)
+    if not chunks:
+        notes.append(f"{provider}: no page of this product to read - model not asked")
+        return False
+    started, calls, limit = time.time(), 0, int(settings.get("max_calls") or 0)
+    for number, chunk in enumerate(chunks, 1):
+        left = [c for c in columns if c["index"] not in values]
+        if not left:
+            break
+        for batch in llm_profiles.batches(columns_the_chunk_names(left, chunk), provider):
+            batch = [c for c in batch if c["index"] not in values]
+            if not batch:
+                continue
+            if limit and calls >= limit:
+                notes.append(f"{provider}: stopped after {calls} calls (max_calls)")
+                log.info("    %s: %d calls - limit reached", provider, calls)
+                return True
+            status = _ask_one_call(product, template, pages, values, notes, cache, provider, batch, ask,
+                                   f"{provider} part {number}/{len(chunks)}", sources=chunk)
+            calls += 1
+            if status == "failed":
+                return True                               # model down / timed out
+    filled = len([c for c in columns if c["index"] in values])
+    log.info("    %s: %d chunk(s), %d call(s), %d of %d field(s) filled, %.0f s",
+             provider, len(chunks), calls, filled, len(columns), time.time() - started)
+    return True
+
+
+def source_chunks(product, pages, chunk_chars, cache=None) -> list:
+    """ALL the source lines of this product's pages - every fact and the whole description, nothing
+    filtered by field - split into chunks of at most chunk_chars characters, so a small model with a
+    short context still reads everything, one chunk at a time. Each chunk is numbered from [1] and
+    every page part in it starts with that page's 'site | title' line. Lines repeated on several
+    pages are given once."""
+    seen, parts = set(), []                    # parts: [(url, title line, [lines])]
+    for page in _pages_of_this_product(product, pages, cache):
+        url = page.get("url", "")
+        site = urlparse(url).netloc.removeprefix("www.")
+        lines = []
+        for label, value in page["facts"]:
+            line = f"{label}: {cut_text(value, 200)}"
+            if line.lower() not in seen and not is_shop_sentence(line):
+                seen.add(line.lower())
+                lines.append(line)
+        description = marketing_text(page["description"]) or ("" if is_shop_text(page["description"])
+                                                               else page["description"])
+        for sentence in description_lines(description, lines):
+            if sentence.lower() not in seen:
+                seen.add(sentence.lower())
+                lines.append(sentence)
+        if lines:
+            parts.append((url, f"{site} | {cut_text(page['title'], 100)}", lines))
+    chunks, current, size = [], [], 0
+    for url, title, lines in parts:
+        head = True
+        for line in lines:
+            line = cut_text(line, max(60, chunk_chars - len(title) - 20))
+            extra = len(line) + 8 + (len(title) + 8 if head else 0)
+            if current and size + extra > chunk_chars:
+                chunks.append(current)
+                current, size, head = [], 0, True
+                extra = len(line) + len(title) + 16
+            if head:
+                current.append((url, title))
+                head = False
+            current.append((url, line))
+            size += extra
+    if current:
+        chunks.append(current)
+    return [_numbered_chunk(chunk) for chunk in chunks]
+
+
+def _numbered_chunk(chunk) -> str:
+    """'[1] site | title\n[2] Label: value ...' and the page of every line (for page_of_answer)."""
+    text = "\n".join(f"[{n}] {line}" for n, (_url, line) in enumerate(chunk, 1))
+    key = hashlib.sha1(text.encode("utf-8", "ignore")).hexdigest()
+    _page_of_line[key] = {n: url for n, (url, _line) in enumerate(chunk, 1)}
+    _original_of_line[key] = {}
+    return text
+
+
+def columns_the_chunk_names(columns, chunk) -> list:
+    """The columns a chunk can answer: it names one of the column's words ('dial', 'strap', 'clasp')
+    or one of its allowed values ('Sunray', 'Deployment Clasp'). The others are not asked of this
+    chunk - each call costs ~15 s on the local model."""
+    text = " " + fuzzy.fold(chunk) + " "
+    out = []
+    for column in columns:
+        words = {w for w in _wanted_words([column]) if len(w) > 3} - GENERIC_WORDS
+        labels = [fuzzy.fold(x) for x in allowed_labels(column) if len(str(x)) > 3]
+        if any(f" {w}" in text for w in words) or any(f" {x} " in text for x in labels):
+            out.append(column)
+    return out
 
 
 def save_sources_file(product, provider, sources, cache=None):

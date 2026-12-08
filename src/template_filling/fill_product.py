@@ -35,13 +35,28 @@ def saved_pages_of_product(saved_record, cache) -> list:
 BATCH_PROVIDER = "gemini-batch"        # TEMPLATE_LLM name of the group call (template_filling/batch_fill.py)
 
 
+ONLINE_PROVIDER = "online"              # TEMPLATE_LLM name of the web step (template_filling/online_answer.py)
+
+
 def per_product_providers(providers) -> list:
-    """The models asked product by product ('local,gemini-batch' -> ['local'])."""
-    return [x for x in (providers or []) if x != BATCH_PROVIDER]
+    """The models asked product by product ('local,groq,online' -> ['local', 'groq'])."""
+    return [x for x in (providers or []) if x not in (BATCH_PROVIDER, ONLINE_PROVIDER)]
 
 
 def uses_batch(providers) -> bool:
-    return BATCH_PROVIDER in (providers or [])
+    """True when products wait for a group step (the Gemini batch and / or the online answers)."""
+    return BATCH_PROVIDER in (providers or []) or ONLINE_PROVIDER in (providers or [])
+
+
+def finish_group(results, cache, providers, ask=None):
+    """The group steps for products whose per-product filling is done: the Gemini batch on the
+    cached pages (if in TEMPLATE_LLM), then the online answers with evidence (if in TEMPLATE_LLM)."""
+    if BATCH_PROVIDER in (providers or []):
+        from template_filling import batch_fill
+        log.info("Gemini batch: %s", batch_fill.fill_in_batches(results, cache, ask))
+    if ONLINE_PROVIDER in (providers or []):
+        from template_filling import online_answer
+        log.info("online answers: %s", online_answer.fill_online(results, cache))
 
 
 def product_pages(product, cache, saved_record=None, info=None) -> list:
@@ -132,9 +147,8 @@ def fill_all_templates(input_path=None, template=None, item=None, limit=None, ll
         result = prefilled.get(product["_KEY"]) or fill_product_template(product, cache, providers, saved_record)
         by_template[product["DDF_TEMPLATE"]].append(result)
         results.append(result)
-    if uses_batch(providers) and results:              # what is still empty: one Gemini call per group
-        from template_filling import batch_fill
-        log.info("Gemini batch: %s", batch_fill.fill_in_batches(results, cache))
+    if uses_batch(providers) and results:              # what is still empty: the group steps
+        finish_group(results, cache, providers)
     for name, rows in by_template.items():
         log.info("template written: %s (%d product(s))", write_template(name, rows), len(rows))
     if results:

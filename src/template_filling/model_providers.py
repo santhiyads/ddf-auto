@@ -59,8 +59,9 @@ def ask_local(prompt, columns):
         if spec.get("one_of"):
             value["enum"] = spec["one_of"] + [""]
         properties[column["attribute"]] = {"type": "object",
-                                           "properties": {"value": value, "line": {"type": "integer"}},
-                                           "required": ["value", "line"]}
+                                           # line FIRST: the small model picks the line, then copies its value
+                                           "properties": {"line": {"type": "integer"}, "value": value},
+                                           "required": ["line", "value"]}
     schema = {"type": "object", "properties": {"fields": {"type": "object", "properties": properties,
                                                           "required": list(properties)}}, "required": ["fields"]}
     from template_filling.llm_profiles import profile, system_prompt
