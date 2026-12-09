@@ -598,6 +598,8 @@ NO_AI_ON_SMALL_IMAGES = True    # a photo below HD is checked only by the free r
 HD_ONLY = True                  # photo files only when HD (HD_MIN_LONG_SIDE); smaller proven photos
                                 # are kept as links (report column LOW_RES_LINKS); no HD photo at all ->
                                 # status LINK_ONLY (the search goes on; tried again next run)
+MIN_HD_PHOTOS = 2               # fewer HD photos than this after the result pages: ...
+MORE_PHOTO_SEARCHES = 1         # ... up to N more planned queries (Ecosia) for photos (each search risks a robot check)
 PHOTO_TARGET = 4                # different HD photos wanted per product ...
 EXTRA_PHOTO_PAGES = 3           # ... from up to N more result pages that prove the product (code / barcode
                                 # on the page, no other variant / size / barcode); no extra AI calls

@@ -194,6 +194,7 @@ class App(PageScan):
         gives nothing - the product stays unprocessed for a later normal run."""
         t0 = time.time()
         brand_links = []
+        self.planned_queries = build_queries(p["BARCODE"], p["ITEM_DESC"])   # for more-photo searches
         try:
             hits = self.brand_sites.lookup(p) if getattr(self, "brand_sites", None) else []
         except BrandSiteResting as e:
@@ -228,6 +229,7 @@ class App(PageScan):
             all_queries = category_search.drop_redundant(first + cat_qs + older)
         elif mode == "always":
             all_queries = all_queries + self.ddf_queries(p, all_queries)
+        self.planned_queries = all_queries
         si = size_info(p["ITEM_DESC"])
         vi = variant_info(p["ITEM_DESC"])
         log.info("=== BARCODE %s | %s | DDF category: %s (%s) | rules: %s | size: %s | variant: %s | "

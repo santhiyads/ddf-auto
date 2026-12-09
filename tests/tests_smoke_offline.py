@@ -688,6 +688,35 @@ for _side, _want in ((500, 0), (1000, 1)):
     assert bool(_ai) == bool(_want), (_side, _ai)                        # small: no judge, no vision
 app.verifier.llm_judge, app.verifier.verify = _real_ai
 
+# ---- fewer than MIN_HD_PHOTOS HD photos: one more planned query for photos (user 2026-12-09)
+from PIL import ImageDraw as _IDraw  # noqa: E402
+def _striped(n):
+    im = Image.new("RGB", (1000, 1000), "white"); d = _IDraw.Draw(im)
+    for i in range(n):
+        d.rectangle([i * 1000 // n, 0, i * 1000 // n + 40, 1000], fill="black")
+    b = io.BytesIO(); im.save(b, "JPEG"); return b.getvalue()
+_mp = {"_KEY": "4894138722299", "ITEM": "m1", "BARCODE": "4894138722299",
+       "ITEM_DESC": "ALBA MQ PRESTIGE SILDL 41MM LTHRSTRP 3HDD AJ6299X1"}
+_mpages = {u: f'<html><head><title>Prestige AJ6299X1</title></head><body><h1>AJ6299X1</h1>'
+              f'<img src="https://{u.split("/")[2]}/cdn/alba-aj6299x1_{n}.jpg" alt="AJ6299X1"></body></html>'
+           for u, n in (("https://a.example/aj6299x1", 1), ("https://b.example/aj6299x1", 2))}
+_PS.fetch_page = lambda url, cache: _mpages.get(url.split("?")[0])
+_PS.download_best = lambda url, referer=None: download_image.validate_image(
+    _striped(2 if url.endswith("_1.jpg") else 7), url)
+_more_q = []
+app.get_ranked = lambda p, engine="ecosia", queries=None, max_queries=None: (
+    _more_q.extend(queries) or (queries, [{"url": "https://b.example/aj6299x1", "title": "AJ6299X1", "relevance": 0.6,
+                                           "engine": "ecosia", "shows_code": True}], {}))
+for _n_more, _want in ((0, 1), (1, 2)):
+    config.MORE_PHOTO_SEARCHES, app.planned_queries, _more_q[:] = _n_more, ["q", "q more"], []
+    _rm = app.scan_pages({**_mp, "_KEY": f"4894138722299{_n_more}"}, time.time(), ["q"],
+                         [{"url": "https://a.example/aj6299x1", "title": "AJ6299X1", "relevance": 0.6,
+                           "engine": "ecosia"}], {"ecosia:q": "ok"})
+    assert _rm["IMAGE_COUNT"] == _want and _more_q == (["q more"] if _n_more else []), (_n_more, _rm["IMAGE_COUNT"], _more_q)
+del app.get_ranked
+config.MORE_PHOTO_SEARCHES = 1
+print("more photo searches ok")
+
 # ---- listing page proves the product by code: its own product page gives the full gallery;
 # a sibling model's photo on that page (AJ6217X1) is never taken
 _wp = {"_KEY": "4894138722219", "ITEM": "4894138722219", "BARCODE": "4894138722219",

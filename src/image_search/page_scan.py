@@ -298,6 +298,7 @@ class PageScan:
         # HD only: smaller photos are not saved, their links go into the report (LOW_RES_LINKS)
         opened = {r["url"] for r in pages} | {gal_url}
         gallery = self._photos_from_more_pages(p, ranked, links, img, gallery, opened)
+        gallery = self._photos_from_more_searches(p, queries, links, img, gallery, opened)
         img, gallery, low = self._hd_photos(img, gallery)
         if img is None:
             return finish(self._link_only_record(p, queries, best[2], res, low), winner_url=res["url"])
@@ -359,6 +360,24 @@ class PageScan:
                 added += 1
             lk["OUTCOME"] = f"extra photos: {added} new photo(s) taken"
             log.info("  extra photos: %d new from %s (%d HD photo(s) now)", added, r["url"][:100], hd_count())
+        return photos
+
+    def _photos_from_more_searches(self, p, used, links, img, photos, opened) -> list:
+        """Fewer than MIN_HD_PHOTOS HD photos after the result pages: up to MORE_PHOTO_SEARCHES planned
+        queries not run yet (Ecosia), their pages proven exactly like _photos_from_more_pages (no AI).
+        (user 2026-12-09: one photo found -> search again)"""
+        planned = getattr(self, "planned_queries", None) or []
+        if not (config.GALLERY_ENABLED and config.MORE_PHOTO_SEARCHES > 0 and hasattr(self, "get_ranked")):
+            return photos
+        left = [q for q in planned if q not in used]
+        for q in left[:config.MORE_PHOTO_SEARCHES]:
+            have = sum(is_hd(g) for g in photos) + (0 if any(g["sha256"] == img["sha256"] for g in photos)
+                                                     else int(is_hd(img)))
+            if have >= config.MIN_HD_PHOTOS:
+                break
+            log.info("  only %d HD photo(s): one more search for photos: %s", have, q)
+            _, ranked, _ = self.get_ranked(p, "ecosia", [q])
+            photos = self._photos_from_more_pages(p, ranked, links, img, photos, opened)
         return photos
 
     @staticmethod
