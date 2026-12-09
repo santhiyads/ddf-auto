@@ -39,6 +39,7 @@ import fuzzy
 import temporary_rules as rules
 from search_queries import item_description, item_shorthand
 from template_filling import llm_profiles, model_providers, prompt_log
+from template_filling import client_values
 from template_filling.answer_checks import accept_answer
 from template_filling.template_file import allowed_labels, normalize_text, read_template, required_columns
 from template_filling.value_matching import SKIPPED_COLUMN_KINDS, is_written_column
@@ -111,9 +112,10 @@ def question_of(result):
 
 
 # ---------------------------------------------------------------- 2. the prompt
-def field_line(column) -> str:
+def field_line(column, template=None) -> str:
     """'- Dial Finish: one of Sunray | Brushed | ...' (options only when the list is short)."""
-    labels = allowed_labels(column) if column["kind"] == "code" else []
+    labels = allowed_labels(column) if column["kind"] == "code" else (
+        client_values.choices(template.get("name", ""), column) if template else [])
     if labels and len(labels) <= config.ONLINE_MAX_OPTIONS:
         return f"- {column['attribute']}: one of {' | '.join(labels)}"
     return f"- {column['attribute']}"
@@ -126,7 +128,7 @@ def product_block(number, q) -> str:
              f"  brand: {q['brand'] or '?'} | barcode (EAN/GTIN): {p.get('BARCODE', '')}"
              + (f" | model code: {', '.join(codes[:2])}" if codes else ""),
              "  FIND:"]
-    lines += ["  " + field_line(c) for c in q["fields"]]
+    lines += ["  " + field_line(c, q["template"]) for c in q["fields"]]
     if q["hq"]:
         lines.append(f"  - BRAND HEADQUARTERS: the country of {q['brand']}'s head office")
     return "\n".join(lines)

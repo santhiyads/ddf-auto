@@ -23,6 +23,7 @@ from urllib.parse import urlparse
 import config
 import fuzzy
 import temporary_rules as rules
+from template_filling import client_values
 from template_filling import (llm_profiles, model_providers, prompt_files, prompt_folder, prompt_log,
                               translate_sources)
 from template_filling.answer_checks import accept_answer, is_not_a_finish, numbered_source_lines
@@ -303,6 +304,8 @@ def field_spec(column, template=None, folder=False) -> dict:
         labels = prompt_files.model_labels(template, column) or labels
     if column["kind"] == "code" and labels and len(labels) <= config.TEMPLATE_LLM_MAX_CHOICES:
         spec["one_of"] = labels
+    elif template is not None and client_values.choices(template.get("name", ""), column):
+        spec["one_of"] = client_values.choices(template.get("name", ""), column)     # the client's wording
     guidance = prompt_files.model_instruction(template, column) if template is not None else None
     if guidance is None:                                # no prompt file: the built-in guidance
         guidance = rules.TEMPLATE_FIELD_GUIDANCE.get(normalize_text(column["attribute"]))
@@ -464,6 +467,10 @@ def is_good_example_pair(attribute, note, value, template) -> bool:
     """is_good_example + the value itself: a 'finish' that is a colour / the numerals is a bad example."""
     if "finish" in normalize_text(attribute).split() and is_not_a_finish(value):
         return False
+    column = next((c for c in template.get("columns", []) if c["attribute"] == attribute), None)
+    wanted = client_values.choices(template.get("name", ""), column) if column else []
+    if wanted and value not in wanted:
+        return False                    # an example teaches the wording: only the client's ('Sunray Dial')
     return is_good_example(attribute, note, template)
 
 

@@ -5,6 +5,7 @@ config.PROMPT_FOLDER_PROFILES.
     data/prompt/<Template>/field_aware.txt           'Field: what it is; what it is not' (one line per field)
     data/prompt/<Template>/domain_knowledge.txt      '[Field, Field] fact' (sent only for the fields asked)
     data/prompt/<Template>/rule_filled_fields.txt    never sent; its columns are never asked (rule_filled_columns)
+    data/prompt/<Template>/client_values.txt         the client's values of free-text columns (client_values.py)
 
 Lines starting with # are notes. A missing file or field changes nothing: the old prompt text is used."""
 import re
@@ -16,7 +17,7 @@ from template_filling.template_file import normalize_text
 
 def reload():
     """Read the prompt files again (the web app runs for days: an edited file is used by the next run)."""
-    for cached in (_lines, field_meanings, _knowledge, rule_filled_columns):
+    for cached in (_lines, field_meanings, _knowledge, rule_filled_columns, client_value_rules):
         cached.cache_clear()
 
 
@@ -51,6 +52,28 @@ def rule_filled_columns(template_name) -> frozenset:
             continue
         names |= {normalize_text(n) for n in re.split(r"[,/+]", parts[0]) if n.strip()}
     return frozenset(names)
+
+
+@lru_cache(maxsize=None)
+def client_value_rules(template_name) -> dict:
+    """{'movement': {'values': (...), 'maps': ((alternatives, value), ...)}} from client_values.txt:
+    '[Movement] Quartz | Automatic' = the values; '[Movement] self winding, automatic -> Automatic' = page
+    words that mean a value ('+' joins words that must all be there)."""
+    out = {}
+    for line in _lines(f"{template_name}/client_values.txt"):
+        m = re.match(r"\s*\[([^\]]+)\]\s*(.+)", line)
+        if not m:
+            continue
+        entry = out.setdefault(normalize_text(m.group(1)), {"values": (), "maps": ()})
+        body = m.group(2).strip()
+        if "->" in body:
+            words, _, value = body.rpartition("->")
+            alternatives = tuple(tuple(w.strip() for w in alt.split("+") if w.strip())
+                                 for alt in words.split(",") if alt.strip())
+            entry["maps"] += ((alternatives, value.strip()),)
+        else:
+            entry["values"] += tuple(v.strip() for v in body.split("|") if v.strip())
+    return out
 
 
 SYSTEM_FILE_OF = {"local": "system_ollama.txt", "gemini_batch": "system_gemini_batch.txt"}

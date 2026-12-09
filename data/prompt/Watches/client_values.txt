@@ -1,0 +1,77 @@
+# Watches: the client's wording for free-text columns. Read by the program (template_filling/client_values.py).
+# [Column] A | B | C            the client's values: the model is asked to write one of them
+# [Column] page words -> A      page words that mean value A; '+' = all these words, ',' = any of them.
+#                               The first rule that fits wins: put the more exact rule first.
+# Every value of these columns is written in this wording, whatever filled it (pages, Groq, online).
+# A short value that fits nothing is kept with a note in the review; a phrase (4+ words) is not written.
+# Values marked "added" were NOT in the delivered file (58 watches): check and edit them.
+# Colour rules that would be a guess ("gold" -> Yellow Gold, steel bracelet -> Silver) are NOT here (user decision).
+
+## Movement
+[Movement] Quartz | Quartz Three-Hand | Quartz Three-Hand Date | Quartz Two-Hand | Quartz Chronograph | Quartz Multifunction | Automatic | Ana-Digi Animation
+# added: Solar, Mechanical Hand-Wound, Kinetic, Digital
+[Movement] Solar | Mechanical Hand-Wound | Kinetic | Digital
+[Movement] ana digi, analog digital, analogue digital -> Ana-Digi Animation
+[Movement] quartz + chronograph -> Quartz Chronograph
+[Movement] quartz + multifunction, quartz + multi function -> Quartz Multifunction
+[Movement] quartz + three hand + date, quartz + 3 hand + date -> Quartz Three-Hand Date
+[Movement] quartz + three hand, quartz + 3 hand -> Quartz Three-Hand
+[Movement] quartz + two hand, quartz + 2 hand -> Quartz Two-Hand
+[Movement] automatic, self winding, selfwinding, auto winding -> Automatic
+[Movement] eco drive, solar, light powered -> Solar
+[Movement] hand wound, manual winding, hand winding -> Mechanical Hand-Wound
+[Movement] kinetic -> Kinetic
+[Movement] quartz, battery -> Quartz
+
+## Dial Finish
+[Dial Finish] Sunray Dial | White Mother-Of-Pearl | Green Mother-Of-Pearl | Brushed | Textured Dial
+# added: Mother-Of-Pearl (no colour stated), Matte, Skeleton
+[Dial Finish] Mother-Of-Pearl | Matte | Skeleton
+[Dial Finish] sunray, sun ray, soleil, sunburst, sun brushed, sunbrushed -> Sunray Dial
+[Dial Finish] white + mother of pearl, white + mop, white + nacre -> White Mother-Of-Pearl
+[Dial Finish] green + mother of pearl, green + mop -> Green Mother-Of-Pearl
+[Dial Finish] mother of pearl, nacre -> Mother-Of-Pearl
+[Dial Finish] guilloche, engine turned, clous de paris, hobnail, textured, waffle, linen, grain -> Textured Dial
+[Dial Finish] brushed, satin -> Brushed
+[Dial Finish] matte, matt, sandblasted -> Matte
+[Dial Finish] skeleton, openwork -> Skeleton
+
+## Strap Material
+[Strap Material] Stainless Steel | Leather
+# added: Rubber, Silicone, Nylon, Titanium, Ceramic, Resin
+[Strap Material] Rubber | Silicone | Nylon | Titanium | Ceramic | Resin
+[Strap Material] stainless steel, steel, 316l, inox -> Stainless Steel
+[Strap Material] leather, calfskin, calf, alligator, crocodile, croco -> Leather
+[Strap Material] rubber -> Rubber
+[Strap Material] silicone -> Silicone
+[Strap Material] nylon, fabric, textile, nato, canvas -> Nylon
+[Strap Material] titanium -> Titanium
+[Strap Material] ceramic -> Ceramic
+[Strap Material] resin -> Resin
+
+## Colours (the client writes metals as Silver / Yellow Gold / Rose Gold, two metals as A/B)
+[Dial Color] Blue | Silver | White Mother-Of-Pearl | Green Mother-Of-Pearl | Green | Yellow Gold | Black | Red | White | Brown | Lavender | Rose Gold | Olive Green | Gunmetal | Opaline Ivory
+[Dial Color] white + mother of pearl, white + mop -> White Mother-Of-Pearl
+[Dial Color] green + mother of pearl -> Green Mother-Of-Pearl
+[Dial Color] silver tone, silver colored, silver coloured, silvered -> Silver
+[Dial Color] rose gold, pink gold -> Rose Gold
+[Dial Color] yellow gold -> Yellow Gold
+[Dial Color] gun metal, gunmetal -> Gunmetal
+[Strap Color] Silver | Yellow Gold | Silver/Rose Gold | Yellow Gold/Silver | Silver/Yellow Gold | Brown | Red | Rose Gold | Black/Yellow Gold | Brown/Yellow Gold | Gunmetal | Blue | Black
+[Strap Color] silver + rose gold -> Silver/Rose Gold
+[Strap Color] silver + yellow gold -> Silver/Yellow Gold
+[Strap Color] black + yellow gold -> Black/Yellow Gold
+[Strap Color] silver tone, silver colored, silver coloured -> Silver
+[Strap Color] rose gold, pink gold -> Rose Gold
+[Strap Color] yellow gold -> Yellow Gold
+[Strap Color] gun metal, gunmetal -> Gunmetal
+[Case Color] Silver | Yellow Gold | Yellow Gold/Silver | Rose Gold | Silver/Rose Gold | Gunmetal | Silver/Yellow Gold | Black
+[Case Color] silver + rose gold -> Silver/Rose Gold
+[Case Color] silver + yellow gold -> Silver/Yellow Gold
+[Case Color] silver tone, silver colored, silver coloured -> Silver
+[Case Color] rose gold, pink gold -> Rose Gold
+[Case Color] yellow gold -> Yellow Gold
+[Case Color] gun metal, gunmetal -> Gunmetal
+
+## Dial Function (a template option list: only the page words that prove an option)
+[Dial Function] hour + minute hand, three hand, 3 hand, two hand, 2 hand, analog, analogue -> Analog

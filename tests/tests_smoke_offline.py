@@ -1270,7 +1270,7 @@ assert app.cache.get_info("ITEM_77") is not None
 # filling reads the record: its facts fill the template without any HTML
 _wr = _FR.fill_by_rules(_ip, _TFILE.read_template("Watches"), {}, _info["pages"])
 _by = {c["attribute"]: _wr["values"].get(c["index"]) for c in _TFILE.required_columns(_TFILE.read_template("Watches"))}
-assert _by["country of origin"]["code"] == "JP" and _by["Dial Finish"]["value"] == "Sunray"
+assert _by["country of origin"]["code"] == "JP" and _by["Dial Finish"]["value"] == "Sunray Dial"   # client wording
 assert _by["Watch Case"]["code"] == _TFILE.encode_value(next(c for c in _TFILE.read_template("Watches")["columns"] if c["attribute"] == "Watch Case"), "Round")
 
 # ---- browser start: when undetected-chromedriver fails (e.g. Windows blocks its patched driver),
@@ -2010,7 +2010,7 @@ _ccl = next(c for c in _wt["columns"] if c["attribute"] == "Case Color")
 _cq = "[1] Silver-tone stainless steel case with a silver-tone band.\n[2] Dial: Crystal Glass"
 _ccv = {}                     # the material is dropped, only the colour is written (2026-12-06, 40-watch test)
 assert _AC.accept_answer(_ccl, _wt, {"value": "Silver-tone stainless steel", "line": 1}, _cq, "llm-groq", _ccv) == ""
-assert _ccv[_ccl["index"]]["value"] == "Silver-tone", _ccv
+assert _ccv[_ccl["index"]]["value"] == "Silver", _ccv          # client wording (Silver-tone -> Silver)
 assert "not a colour" in _AC.accept_answer(_dcw, _wt, {"value": "Crystal Glass", "line": 2}, _cq, "llm-groq", {})
 # the small model failing (Ollama down / timeout): its other batches of this product are skipped
 _fails = []
@@ -2077,7 +2077,7 @@ _sc40 = next(c for c in _w40["columns"] if _TFILE.normalize_text(c["attribute"])
 _v40 = {}
 assert _AC40.accept_answer(_sc40, _w40, {"value": "black leather", "line": 9},
                            "[9] Strap: strap black leather", "llm-groq", _v40) == ""
-assert _v40[_sc40["index"]]["value"] == "black"
+assert _v40[_sc40["index"]]["value"] == "Black"          # client wording
 _v40 = {}
 assert _AC40.accept_answer(_co, _w40, {"value": "Swiss made", "line": 21},
                            "[21] Origin: Swiss made", "llm-groq", _v40) == ""
@@ -2345,7 +2345,7 @@ def _groq5(prompt):
                   {"f": "Dial Color", "v": "Black", "u": "https://shop.example/fs6190", "q": "Dial color: Black"}]}
 _r5 = _res5("FOSSIL TOWNSMAN FS6190", "4064092407891")
 _st5 = _OA.fill_online([_r5], None, "groq", ask={"groq": _groq5})
-assert _r5["values"][_finish5["index"]]["value"] == "Sunray" and _r5["values"][_finish5["index"]]["source"] == "https://shop.example/fs6190"
+assert _r5["values"][_finish5["index"]]["value"] == "Sunray Dial" and _r5["values"][_finish5["index"]]["source"] == "https://shop.example/fs6190"
 assert any("Dial Color" in n and "NOT USED: the sentence is not on the page" in n for n in _r5["notes"]), _r5["notes"]
 assert any(n.startswith("still empty after the online search") and "Dial Color" in n and "Dial Finish" not in n
            for n in _r5["notes"]), _r5["notes"]                 # what the web could not prove is named
@@ -2710,6 +2710,36 @@ assert _PFA13.why_page_is_not_this_product(_p13, _h13, "https://www.chopard.com/
 assert _PFA13.why_page_is_not_this_product(_p13, _h13.replace("168619-4001", "168619-3001"),
                                            "https://www.chopard.com/en-us/watch/168619-3001.html")   # sibling page: rejected
 print("online proof fixes ok")
+
+# ---- the client's wording for free-text columns (data/prompt/Watches/client_values.txt, user 2026-12-10)
+from template_filling import client_values as _CV14, answer_checks as _AC14, fill_by_model as _FBM14  # noqa: E402
+_w14 = _TFILE.read_template("Watches")
+_c14 = {c["attribute"]: c for c in _w14["columns"]}
+assert "Sunray Dial" in _CV14.choices("Watches", _c14["Dial Finish"]) and _CV14.choices("Watches", _c14["Watch Case"]) == []
+_lines14 = "\n".join(_FBM14.field_lines([_c14["Movement"], _c14["Strap Material"]], _w14))
+assert "Movement one of: Quartz|Quartz Three-Hand" in _lines14 and "Stainless Steel|Leather" in _lines14, _lines14
+def _acc14(col, value, line):
+    v = {}
+    why = _AC14.accept_answer(_c14[col], _w14, {"value": value, "line": 3}, f"[3] {line}", "llm-groq", v)
+    return why, (v.get(_c14[col]["index"]) or {}).get("value")
+assert _acc14("Dial Finish", "Sunray Dial", "Dial: silver sunray dial") == ("", "Sunray Dial")       # client value, page words
+assert _acc14("Strap Material", "calfskin leather", "Strap: brown calfskin leather strap") == ("", "Leather")
+assert _acc14("Movement", "Quartz Three-Hand", "Movement: Quartz, three hands") == ("", "Quartz Three-Hand")
+assert _acc14("Dial Finish", "Textured Dial", "Dial: silver sunray dial")[1] is None                   # not stated
+assert _acc14("Strap Material", "Black rubber strap with seamless design and pin", "Strap: Black rubber strap with "
+              "seamless design and pin")[1] == "Rubber"                                                  # mapped
+_why14, _val14 = _acc14("Dial Finish", "finish design inspired by the eagle iris", "Dial: finish design inspired by the eagle iris")
+assert _val14 is None and "phrase" in _why14, _why14
+assert _acc14("Dial Function", "Analog", "Hands: hour and minute hands, central seconds") == ("", "Analog")
+# every source: rule values from pages are written in the client's wording too
+_rv14 = {_c14["Movement"]["index"]: {"value": "Swiss Quartz", "code": "Swiss Quartz"},
+         _c14["Dial Color"]["index"]: {"value": "Grey", "code": "Grey"}}
+_n14 = _CV14.apply(_w14, _rv14)
+assert _rv14[_c14["Movement"]["index"]]["code"] == "Quartz" and _rv14[_c14["Dial Color"]["index"]]["value"] == "Grey"
+assert any("Grey" in n and "check" in n for n in _n14)                                                 # kept, noted
+assert not _FBM14.is_good_example_pair("Dial Finish", "Dial: engine-turned", "engine-turned", _w14)    # shop wording
+assert _FBM14.is_good_example_pair("Dial Finish", "Dial: sunray", "Sunray Dial", _w14)
+print("client wording ok")
 
 # ---- the web app's API (src/web_api.py, 2026-12-09): no run is started here
 import warnings as _wa

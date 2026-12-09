@@ -15,6 +15,7 @@ from pathlib import Path
 
 from search_queries import item_shorthand
 import config
+from template_filling import client_values
 from search_queries import barcode_numbers, brand_websites, item_description
 import temporary_rules as rules
 from template_filling.page_facts import product_page_records
@@ -44,6 +45,7 @@ def fill_by_rules(product, template, saved_record=None, pages=()) -> dict:
     fill_from_pages(product, template, records, values)
     fill_from_page_titles(product, template, records, values)
     fill_brand_rules(product, template, values, "gender")             # only when no page states it
+    notes = list(notes) + client_values.apply(template, values)       # the client's wording (client_values.txt)
     missing = [c for c in required_columns(template) if c["index"] not in values]
     return {"values": values, "missing": missing, "notes": notes}
 

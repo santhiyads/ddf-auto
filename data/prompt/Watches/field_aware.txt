@@ -36,7 +36,7 @@ Water Proof: Yes only when the page says 'waterproof'; otherwise empty.
 Alarm: Yes only when an alarm function is stated; No only when the page says it has none; otherwise empty.
 Date Display: the stated date / calendar display.
 Other Complications: stated extra functions beyond time, date, chronograph and time zones.
-Dial Function: Analog, Digital or Chronograph, as stated.
+Dial Function: Analog when the page names hands (hour and minute hands, three-hand, two-hand) or an analog display; Digital for a number display; Chronograph for a stopwatch function.
 Time Zone: the stated second-time-zone function.
 Other Feature: one stated feature not covered by any other field; empty when unsure.
 

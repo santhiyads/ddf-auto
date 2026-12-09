@@ -14,6 +14,7 @@ import re
 import config
 import fuzzy
 import temporary_rules as rules
+from template_filling import client_values
 from template_filling.template_file import allowed_labels, encode_value, normalize_text
 from template_filling.text_checks import is_latin_text, is_product_prose, is_shop_text, marketing_text
 from template_filling.value_matching import (DIMENSIONS, colour_problem, column_synonyms, fill_column_from_text, finish_problem,
@@ -94,7 +95,9 @@ def accept_answer(column, template, answer, sources, method, values) -> str:
     if not quote or not (from_lines or is_in_sources(quote, sources)):
         return "quote not found in the sources"
     name = normalize_text(column["attribute"])
-    why = _why_line_is_about_something_else(column, name, quote)
+    # a line the client-values file names as proof ('Hands: hour and minute hands' -> Dial Function Analog)
+    proven_by_rule = client_values.rule_says((template or {}).get("name", ""), column, value, quote)
+    why = "" if proven_by_rule else _why_line_is_about_something_else(column, name, quote)
     if why:
         return why
     if "finish" in name.split() and is_not_a_finish(value):
@@ -107,7 +110,7 @@ def accept_answer(column, template, answer, sources, method, values) -> str:
         return _accept_code(column, template, name, value, quote, method, values)
     if column["kind"] == "number":
         return _accept_number(column, template, value, quote, method, values)
-    return _accept_text(column, name, value, quote, method, values)
+    return _accept_text(column, name, value, quote, method, values, template)
 
 
 def _quote_of(answer, sources, column, value):
@@ -198,7 +201,10 @@ def _accept_code(column, template, name, value, quote, method, values) -> str:
         values[column["index"]] = make_value(labels[0], encode_value(column, labels[0]), "sources", method,
                                              note=evidence_of(quote, value))
         return ""
+    tname = (template or {}).get("name", "")
     for label in labels:
+        if client_values.rule_says(tname, column, label, quote):
+            continue                       # page words that mean this option ('three hands' -> Analog), see the file
         if name == "gender":
             said = rules.gender_from_text(heard)
             if not said or said not in normalize_text(label).replace("mens", "men").replace("womens", "women"):
@@ -256,12 +262,25 @@ def colour_without_material(name, value) -> str:
     return colour if colour and rules.is_colour_value(colour) else value
 
 
-def _accept_text(column, name, value, quote, method, values) -> str:
+def _accept_text(column, name, value, quote, method, values, template=None) -> str:
     value = colour_without_material(name, value)          # 'black leather' -> 'black' (strap colour)
     if colour_problem(name, value):
         return colour_problem(name, value)
     if finish_problem(name, value):
         return finish_problem(name, value)
+    tname = (template or {}).get("name", "")
+    if client_values.choices(tname, column):
+        # the client's wording (data/prompt/<Template>/client_values.txt): 'Sunray Dial' is proven by the line
+        # 'silver sunray dial'; page words the model copied ('calfskin strap') become the client value
+        client = client_values.mapped(tname, column, value)
+        if client and (client_values.stated(tname, column, client, quote)
+                       or fuzzy.fold(value) in fuzzy.fold(quote)):
+            values[column["index"]] = make_value(client, source="sources", method=method,
+                                                 note=evidence_of(quote, value))
+            return ""
+        value, why = client_values.to_client(tname, column, value)
+        if not value:
+            return why
     if "year" in name.split() and re.search(r"\d{4}\s*(?:-|–|to)\s*(?:\d{2,4}|now|present|today)\b", value, re.I):
         return "a range of years ('2010-Now') is not one model year"
     if "year" in name.split() and len(re.findall(r"\b(?:19|20)\d{2}\b", value)) == 1:
