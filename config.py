@@ -34,7 +34,9 @@ USE_UNDETECTED_CHROME = True    # start Chrome via undetected-chromedriver; Fals
 CHROME_VERSION_MAIN = None      # e.g. 158; None = detected from CHROME_BINARY_PATH
 UC_DRIVER_PATH = CACHE_DIR / "uc_chromedriver.exe"  # patched copy; CHROMEDRIVER_PATH stays untouched
 PAGE_LOAD_TIMEOUT = 30
-RETRY_429_WAIT = 20             # a page answering 429 (too many requests): wait this long (or the site's
+RETRY_429_WAIT = 0              # user 2026-12-10: no waiting - zeitauktion.com was waited on twice (60 s each) and
+                                # refused both times. A 429 site is skipped for the rest of the run instead.
+                                # > 0: wait this long (or the site's
 RETRY_429_MAX_WAIT = 60         # Retry-After, at most this) and try once more; refused again -> the site rests
 RESULTS_WAIT_SECONDS = 20
 SEARCH_RETRIES = 2              # extra attempts after the first

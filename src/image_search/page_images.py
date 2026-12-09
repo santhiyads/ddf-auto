@@ -107,6 +107,9 @@ def retry_after_seconds(header) -> int:
     return max(1, min(wait, config.RETRY_429_MAX_WAIT))
 
 
+HOSTS_429 = set()      # sites that answered 429 (too many requests) this run: not asked again in this run
+
+
 def fetch_page(url, cache):
     """Returns HTML or None. 403/429/CAPTCHA pages are logged and skipped (never bypassed)."""
     fetch_page.last_reason = ""
@@ -114,6 +117,10 @@ def fetch_page(url, cache):
     if cached is not None:
         return cached
     host = urlparse(url).netloc.lower().removeprefix("www.")
+    if host in HOSTS_429:
+        fetch_page.last_reason = "skipped: site answered 429 (too many requests) earlier in this run"
+        log.info("    %s - %s", host, fetch_page.last_reason)
+        raise PageBlocked("429")
     remember = hasattr(cache, "note_host")
     if remember and cache.host_skipped(host):
         fetch_page.last_reason = "skipped: site keeps refusing / timing out (remembered from earlier)"
@@ -134,6 +141,8 @@ def fetch_page(url, cache):
                     log.info("    %s: too many requests (429) - waiting %d s, then one more try", host, wait)
                     time.sleep(wait)
                     continue
+                if r.status_code == 429:
+                    HOSTS_429.add(host)
                 if r.status_code in (401, 403, 429):
                     log.warning("Product page blocked (%s): %s", r.status_code, url)
                     if remember:

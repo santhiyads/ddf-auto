@@ -2637,7 +2637,7 @@ print("fewer searches ok")
 # ---- 429: wait and one more try; brand page in Chrome gets its own load limit (2026-12-09 log)
 from image_search import page_images as _PI10  # noqa: E402
 from template_filling import gap_search as _GS10  # noqa: E402
-assert _PI10.retry_after_seconds("5") == 5 and _PI10.retry_after_seconds(None) == config.RETRY_429_WAIT
+assert _PI10.retry_after_seconds("5") == 5 and _PI10.retry_after_seconds(None) == max(1, config.RETRY_429_WAIT)
 assert _PI10.retry_after_seconds("3600") == config.RETRY_429_MAX_WAIT
 class _R10:
     def __init__(self, code):
@@ -2652,10 +2652,25 @@ def _get10(url, **k):
     return _R10(_codes10[-1])
 _real_get10 = _PI10.requests.get
 _PI10.requests.get = _get10
+_wait10, config.RETRY_429_WAIT = config.RETRY_429_WAIT, 1          # the optional wait-and-retry still works
 for _seq10, _ok in (([429, 200], True), ([429, 429], False)):
     _codes10.clear()
-    _h10 = _PI10.fetch_page(f"https://shop{len(_seq10)}{_ok}.example/bi5000", _CacheT(tmp / f"r429{_ok}.sqlite"))
+    try:
+        _h10 = _PI10.fetch_page(f"https://shop{len(_seq10)}{_ok}.example/bi5000", _CacheT(tmp / f"r429{_ok}.sqlite"))
+    except _PI10.PageBlocked:
+        _h10 = None
     assert bool(_h10) == _ok and _codes10 == _seq10, (_seq10, _codes10)
+config.RETRY_429_WAIT = 0                                            # default: no wait, the site rests this run
+_codes10.clear()
+_seq10 = [429]
+for _u10 in ("https://rest.example/a", "https://rest.example/b"):
+    try:
+        _PI10.fetch_page(_u10, _CacheT(tmp / "r429rest.sqlite"))
+    except _PI10.PageBlocked:
+        pass
+assert _codes10 == [429], _codes10                                   # one request: the 2nd page is not asked
+config.RETRY_429_WAIT = _wait10
+_PI10.HOSTS_429.clear()
 _PI10.requests.get = _real_get10
 class _Drv10:
     def __init__(self): self.limits, self.page_source = [], "<html><body>BI5006-81P</body></html>"
