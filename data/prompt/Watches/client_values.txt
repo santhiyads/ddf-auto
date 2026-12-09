@@ -5,7 +5,8 @@
 # Every value of these columns is written in this wording, whatever filled it (pages, Groq, online).
 # A short value that fits nothing is kept with a note in the review; a phrase (4+ words) is not written.
 # Values marked "added" were NOT in the delivered file (58 watches): check and edit them.
-# Colour rules that would be a guess ("gold" -> Yellow Gold, steel bracelet -> Silver) are NOT here (user decision).
+# user 2026-12-10: "gold" / "gold-tone" with no rose/pink stated = Yellow Gold; a steel colour = Silver
+# (a steel bracelet with no colour stated -> Strap Color Silver: src/watch_rules.py COLOUR_FROM_MATERIAL).
 
 ## Movement
 [Movement] Quartz | Quartz Three-Hand | Quartz Three-Hand Date | Quartz Two-Hand | Quartz Chronograph | Quartz Multifunction | Automatic | Ana-Digi Animation
@@ -56,22 +57,28 @@
 [Dial Color] silver tone, silver colored, silver coloured, silvered -> Silver
 [Dial Color] rose gold, pink gold -> Rose Gold
 [Dial Color] yellow gold -> Yellow Gold
+[Dial Color] gold -> Yellow Gold
 [Dial Color] gun metal, gunmetal -> Gunmetal
 [Strap Color] Silver | Yellow Gold | Silver/Rose Gold | Yellow Gold/Silver | Silver/Yellow Gold | Brown | Red | Rose Gold | Black/Yellow Gold | Brown/Yellow Gold | Gunmetal | Blue | Black
 [Strap Color] silver + rose gold -> Silver/Rose Gold
-[Strap Color] silver + yellow gold -> Silver/Yellow Gold
-[Strap Color] black + yellow gold -> Black/Yellow Gold
+[Strap Color] silver + yellow gold, silver + gold -> Silver/Yellow Gold
+[Strap Color] black + yellow gold, black + gold -> Black/Yellow Gold
+[Strap Color] brown + yellow gold, brown + gold -> Brown/Yellow Gold
 [Strap Color] silver tone, silver colored, silver coloured -> Silver
 [Strap Color] rose gold, pink gold -> Rose Gold
 [Strap Color] yellow gold -> Yellow Gold
+[Strap Color] gold -> Yellow Gold
 [Strap Color] gun metal, gunmetal -> Gunmetal
+[Strap Color] stainless steel, steel, 316l, inox -> Silver
 [Case Color] Silver | Yellow Gold | Yellow Gold/Silver | Rose Gold | Silver/Rose Gold | Gunmetal | Silver/Yellow Gold | Black
 [Case Color] silver + rose gold -> Silver/Rose Gold
-[Case Color] silver + yellow gold -> Silver/Yellow Gold
+[Case Color] silver + yellow gold, silver + gold -> Silver/Yellow Gold
 [Case Color] silver tone, silver colored, silver coloured -> Silver
 [Case Color] rose gold, pink gold -> Rose Gold
 [Case Color] yellow gold -> Yellow Gold
+[Case Color] gold -> Yellow Gold
 [Case Color] gun metal, gunmetal -> Gunmetal
+[Case Color] stainless steel, steel, 316l, inox -> Silver
 
 ## Dial Function (a template option list: only the page words that prove an option)
 [Dial Function] hour + minute hand, three hand, 3 hand, two hand, 2 hand, analog, analogue -> Analog

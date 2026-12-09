@@ -164,3 +164,8 @@ def gender_from_code(brand, codes) -> str:
             if re.match(rf"{prefix}\d", str(code).upper()):
                 return prefixes[prefix]
     return ""
+
+
+# user 2026-12-10: a colour column left empty takes this colour when its material column says so
+# (no page states the colour of a plain steel bracelet; the client writes Silver). {colour: (material, {material value: colour})}
+COLOUR_FROM_MATERIAL = {"strap color": ("strap material", {"stainless steel": "Silver"})}

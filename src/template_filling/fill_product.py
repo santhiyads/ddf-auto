@@ -11,7 +11,7 @@ from collections import defaultdict
 import config
 from template_filling import model_providers
 from template_filling.fill_by_model import columns_to_ask, fill_empty_columns_with_models
-from template_filling.fill_by_rules import fill_by_rules
+from template_filling.fill_by_rules import fill_by_rules, fill_colour_from_material
 from template_filling.product_title import apply_clean_title
 from template_filling.template_file import read_template, required_columns
 from template_filling.write_files import write_review, write_template
@@ -67,6 +67,8 @@ def finish_group(results, cache, providers, ask=None):
     if ONLINE_PROVIDER in (providers or []):
         from template_filling import online_answer
         log.info("online answers: %s", online_answer.fill_online(results, cache))
+    for result in results:                              # online may have filled a material
+        fill_colour_from_material(read_template(result["template"]), result)
     if writes_marketing(providers):
         from template_filling import write_marketing
         log.info("product marketing: %s", write_marketing.write_for(results, cache, providers))
@@ -99,6 +101,7 @@ def fill_product_template(product, cache, providers=("local", "groq"), saved_rec
     rules_filled = compulsory - len(result["missing"])
     if providers and any(c["index"] not in result["values"] for c in columns_to_ask(template, providers[-1])):
         fill_empty_columns_with_models(product, template, pages, result, cache, list(providers), only=only)
+    fill_colour_from_material(template, result)         # the models may have filled the material
     apply_clean_title(product, template, result)        # clean product title in the template's order
     log.info("%s %-45s %-22s %d page(s) | rules %d/%d -> %d/%d in %.0f s", product["_KEY"],
              product["ITEM_DESC"][:45], product["DDF_TEMPLATE"][:22], len(pages), rules_filled, compulsory,

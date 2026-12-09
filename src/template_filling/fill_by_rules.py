@@ -51,7 +51,28 @@ def fill_by_rules(product, template, saved_record=None, pages=()) -> dict:
     about = " | ".join(str(r.get("title") or "") for r in records if isinstance(r, dict))
     notes = list(notes) + client_values.apply(template, values, about)
     missing = [c for c in required_columns(template) if c["index"] not in values]
-    return {"values": values, "missing": missing, "notes": notes}
+    result = {"values": values, "missing": missing, "notes": notes}
+    fill_colour_from_material(template, result)
+    return result
+
+
+def fill_colour_from_material(template, result):
+    """An empty colour cell from its material cell (temporary_rules.COLOUR_FROM_MATERIAL: steel bracelet ->
+    Strap Color Silver). Run after every step that may fill the material (rules, models, online)."""
+    by_name = {normalize_text(c["attribute"]): c for c in template["columns"]}
+    values = result["values"]
+    for colour_name, (material_name, colours) in rules.COLOUR_FROM_MATERIAL.items():
+        colour, material = by_name.get(colour_name), by_name.get(material_name)
+        if not colour or not material or colour["index"] in values or material["index"] not in values:
+            continue
+        new = colours.get(normalize_text(values[material["index"]].get("value", "")))
+        if new:
+            values[colour["index"]] = make_value(new, source=f"rule: {material['attribute']} "
+                                                 f"{values[material['index']]['value']}",
+                                                 method="rule-colour-from-material",
+                                                 note="written rule (src/watch_rules.py COLOUR_FROM_MATERIAL)")
+    if "missing" in result:
+        result["missing"] = [c for c in result["missing"] if c["index"] not in values]
 
 
 def fill_brand_rules(product, template, values, which):

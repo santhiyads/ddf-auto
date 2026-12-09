@@ -2757,6 +2757,24 @@ assert not _FBM14.is_good_example_pair("Dial Finish", "Dial: engine-turned", "en
 assert _FBM14.is_good_example_pair("Dial Finish", "Dial: sunray", "Sunray Dial", _w14)
 print("client wording ok")
 
+# ---- user 2026-12-10: gold -> Yellow Gold, steel -> Silver; a steel bracelet with no colour -> Strap Color Silver
+from template_filling import client_values as _CV16, template_file as _TF16  # noqa: E402
+from template_filling.fill_by_rules import fill_colour_from_material as _fcm16  # noqa: E402
+from template_filling.value_matching import make_value as _mv16  # noqa: E402
+_t16 = _TF16.read_template("Watches")
+_c16 = {x["attribute"]: x for x in _t16["columns"]}
+assert _CV16.to_client("Watches", _c16["Case Color"], "Gold-tone stainless steel")[0] == "Yellow Gold"
+assert _CV16.to_client("Watches", _c16["Case Color"], "Rose Gold-Tone Stainless Steel")[0] == "Rose Gold"
+assert _CV16.to_client("Watches", _c16["Strap Color"], "Stainless Steel")[0] == "Silver"
+assert _CV16.to_client("Watches", _c16["Strap Color"], "Silver and gold two-tone")[0] == "Silver/Yellow Gold"
+_r16 = {"values": {_c16["Strap Material"]["index"]: _mv16("Stainless Steel")}, "missing": [_c16["Strap Color"]]}
+_fcm16(_t16, _r16)
+assert _r16["values"][_c16["Strap Color"]["index"]]["value"] == "Silver" and not _r16["missing"]
+_r16 = {"values": {_c16["Strap Material"]["index"]: _mv16("Leather")}, "missing": []}
+_fcm16(_t16, _r16)
+assert _c16["Strap Color"]["index"] not in _r16["values"]           # leather: no colour from the material
+print("gold / steel colour rules ok")
+
 # ---- the web app's API (src/web_api.py, 2026-12-09): no run is started here
 import warnings as _wa
 with _wa.catch_warnings():
