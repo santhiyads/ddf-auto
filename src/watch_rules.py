@@ -168,4 +168,5 @@ def gender_from_code(brand, codes) -> str:
 
 # user 2026-12-10: a colour column left empty takes this colour when its material column says so
 # (no page states the colour of a plain steel bracelet; the client writes Silver). {colour: (material, {material value: colour})}
-COLOUR_FROM_MATERIAL = {"strap color": ("strap material", {"stainless steel": "Silver"})}
+COLOUR_FROM_MATERIAL = {"strap color": ("strap material", {"stainless steel": "Silver", "steel": "Silver"}),
+                        "case color": ("case material", {"stainless steel": "Silver", "steel": "Silver"})}

@@ -2773,6 +2773,9 @@ assert _r16["values"][_c16["Strap Color"]["index"]]["value"] == "Silver" and not
 _r16 = {"values": {_c16["Strap Material"]["index"]: _mv16("Leather")}, "missing": []}
 _fcm16(_t16, _r16)
 assert _c16["Strap Color"]["index"] not in _r16["values"]           # leather: no colour from the material
+_r16 = {"values": {_c16["Case Material"]["index"]: _mv16("Stainless Steel")}, "missing": []}
+_fcm16(_t16, _r16)
+assert _r16["values"][_c16["Case Color"]["index"]]["value"] == "Silver"          # steel case -> Silver too
 print("gold / steel colour rules ok")
 
 # ---- the web app's API (src/web_api.py, 2026-12-09): no run is started here
