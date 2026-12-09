@@ -6,8 +6,9 @@ Runs last for each product (fill_product.finish_group), when every other cell is
     2. one Groq call per product (config.MARKETING_WRITER), the answer saved - a re-run costs nothing;
     3. the check (check_written_text): every colour, material and number in the text must be in the
        verified values, the description or the page texts given - else the text is not used.
-A written text replaces a copied one; when there is none (no call, refused, not enough information),
-the copied page text (rules / models) stays."""
+Only the writer fills the column (config.WRITTEN_COLUMNS, user 2026-12-09): no step copies page text into
+it, and when no text can be written (no call, refused, not enough information) the cell stays EMPTY and
+the product's notes say why."""
 import logging
 import re
 
@@ -58,12 +59,15 @@ def write_one(result, cache) -> bool:
     column = next((c for c in template["columns"] if normalize_text(c["attribute"]) == MARKETING_COLUMN), None)
     if column is None:
         return False
+    result["values"].pop(column["index"], None)   # only a written text goes in (nothing copied stays)
     facts = verified_values(template, result["values"])
     texts = page_texts(product, cache)
     if len(facts) < 3 and not texts:
+        result.setdefault("notes", []).append("marketing not written: not enough information")
         return False                              # not enough information for two true sentences
     prompt = build_prompt(product, facts, texts)
-    key = saved_answer_key("marketing-groq", model_providers.model_name("groq"), prompt)
+    # the rules are in the key: editing data/prompt/common/marketing_sentences writes the texts again
+    key = saved_answer_key("marketing-groq", model_providers.model_name("groq"), prompt + "\nRULES:" + rules_text())
     answer = cache.get_llm(key) if cache else None
     answered_by = "saved answer"
     if answer is None:

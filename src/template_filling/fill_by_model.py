@@ -31,7 +31,7 @@ from template_filling.page_facts import (clean_record, read_page_facts_cached, w
 from template_filling.template_file import allowed_labels, normalize_text, required_columns
 from template_filling.text_checks import cut_text, is_shop_sentence, is_shop_text, marketing_text
 from template_filling.value_matching import (SKIPPED_COLUMN_KINDS, column_synonyms, columns_to_fill,
-                                             is_long_text_column)
+                                             is_long_text_column, is_written_column)
 
 log = logging.getLogger(__name__)
 
@@ -52,7 +52,7 @@ def columns_to_ask(template, provider="groq") -> list:
     """Columns a model may be asked for. With a template prompt file: the built-in choice below, minus
     columns the file marks auto / rules / never, plus (for Groq / Gemini) columns marked 'model' by hand.
     A generated file marks exactly the built-in choice 'model', so nothing changes until someone edits it."""
-    columns = _built_in_columns_to_ask(template, provider)
+    columns = [c for c in _built_in_columns_to_ask(template, provider) if not is_written_column(c)]
     if not prompt_files.load_prompt_file(template.get("name", "")):
         return columns
     columns = [c for c in columns if prompt_files.fill_mode(template, c) in (None, "model")]
@@ -60,7 +60,7 @@ def columns_to_ask(template, provider="groq") -> list:
         have = {c["index"] for c in columns}
         columns += [c for c in template["columns"] if c["index"] not in have
                     and prompt_files.fill_mode(template, c) == "model" and c["kind"] not in SKIPPED_COLUMN_KINDS]
-    return [c for c in columns if not is_brand_country(template, c)]
+    return [c for c in columns if not is_brand_country(template, c) and not is_written_column(c)]
 
 
 def _built_in_columns_to_ask(template, provider="groq") -> list:

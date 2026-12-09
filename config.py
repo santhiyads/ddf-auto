@@ -528,6 +528,9 @@ PROMPT_FOLDER_PROFILES = ("groq",)
 # Product Marketing WRITTEN from the verified values + page texts (user 2026-12-09), last step per product
 # (template_filling/write_marketing.py). "groq" = one Groq call per product; "" = off (the copied page text stays).
 MARKETING_WRITER = "groq"
+# columns only the writer fills (user 2026-12-09): never copied from a page, never asked in the extraction,
+# the template search or the online step; empty when the writer cannot write them (with MARKETING_WRITER on)
+WRITTEN_COLUMNS = ("product marketing",)
 MARKETING_RULES_FILE = PROMPT_FOLDER / "common" / "marketing_sentences"   # the writer's rules (system prompt)
 MARKETING_SOURCE_CHARS = 4000        # page description text given to the writer (brand site first)
 MARKETING_MAX_CHARS = 700            # a longer written text is not used

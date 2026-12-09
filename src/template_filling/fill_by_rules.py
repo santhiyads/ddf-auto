@@ -20,7 +20,7 @@ import temporary_rules as rules
 from template_filling.page_facts import product_page_records
 from template_filling.template_file import encode_value, normalize_text, required_columns
 from template_filling.text_checks import marketing_text
-from template_filling.value_matching import (SKIPPED_COLUMN_KINDS, columns_to_fill, facts_for_column,
+from template_filling.value_matching import (SKIPPED_COLUMN_KINDS, columns_to_fill, facts_for_column, is_written_column,
                                              fill_column_from_text, make_value)
 
 MANUFACTURER_CODE_COLUMNS = ("manufacturer sku", "manufacturer part number", "mpn")
@@ -207,6 +207,8 @@ def fill_from_pages(product, template, records, values):
             if column["index"] in values or column["kind"] in SKIPPED_COLUMN_KINDS:
                 continue
             name = normalize_text(column["attribute"])
+            if is_written_column(column):
+                continue                              # written last by write_marketing, never copied
             if name == "product marketing":
                 text = marketing_text(page["description"])
                 if text:

@@ -47,7 +47,13 @@ def uses_batch(providers) -> bool:
     """True when products wait for a group step (the Gemini batch, the online answers and / or the
     marketing writer)."""
     return (BATCH_PROVIDER in (providers or []) or ONLINE_PROVIDER in (providers or [])
-            or bool(config.MARKETING_WRITER))
+            or writes_marketing(providers))
+
+
+def writes_marketing(providers) -> bool:
+    """True when the marketing writer runs: switched on, and its model is one of this run's models
+    (unticking Groq in the page means no Groq call at all)."""
+    return bool(config.MARKETING_WRITER) and config.MARKETING_WRITER in (providers or [])
 
 
 def finish_group(results, cache, providers, ask=None):
@@ -60,7 +66,7 @@ def finish_group(results, cache, providers, ask=None):
     if ONLINE_PROVIDER in (providers or []):
         from template_filling import online_answer
         log.info("online answers: %s", online_answer.fill_online(results, cache))
-    if config.MARKETING_WRITER:
+    if writes_marketing(providers):
         from template_filling import write_marketing
         log.info("product marketing: %s", write_marketing.write_for(results, cache))
 

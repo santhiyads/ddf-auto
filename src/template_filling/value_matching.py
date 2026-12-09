@@ -234,6 +234,12 @@ def finish_problem(name, text) -> str:
     return f"'{text}' is not a finish (polished, brushed, matte ...)"
 
 
+def is_written_column(column) -> bool:
+    """A column only the marketing writer fills (config.WRITTEN_COLUMNS, while config.MARKETING_WRITER is on):
+    never copied from a page or asked from a model in the other steps."""
+    return bool(config.MARKETING_WRITER) and normalize_text(column["attribute"]) in config.WRITTEN_COLUMNS
+
+
 def is_long_text_column(column) -> bool:
     """Marketing / tasting notes / ingredients (TEMPLATE_LLM_GROQ_ONLY): long free text."""
     return normalize_text(column["attribute"]) in [normalize_text(x) for x in rules.TEMPLATE_LLM_GROQ_ONLY]

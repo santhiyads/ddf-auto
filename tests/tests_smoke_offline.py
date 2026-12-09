@@ -1112,7 +1112,7 @@ _page = ('<html><head><title>Casio G-Shock GA-2100-1A1DR Men\'s Watch</title><sc
          '</table>EAN 4549526322822</body></html>')
 _wr = _FR.fill_by_rules(_wp, _wt, {}, [("https://shop.example.com/ga-2100", _page)])
 _by = {c["attribute"]: _wr["values"].get(c["index"]) for c in _TFILE.required_columns(_wt)}
-assert _by["country of origin"]["code"] == "JP" and _by["Product Marketing"]["method"] == "page"
+assert _by["country of origin"]["code"] == "JP" and _by["Product Marketing"] is None   # written last, never copied
 assert _TXT.marketing_text("Dapatkan Diskon 5% untuk pembelian AIGNER AGW.271005.S FLORA S Women's Watches") == ""
 assert _RULES.gender_from_text("Chopard Ladies Tuberose EDP") == "women" and _RULES.gender_from_text("pour Homme") == "men"
 # a page of another product gives no facts
@@ -1345,7 +1345,7 @@ from template_filling import model_providers as _MP, prompt_log as _PL  # noqa: 
 _wt = _TFILE.read_template("Watches")
 _gq = {c["attribute"] for c in _FM.columns_to_ask(_wt, "groq")}
 _lc = {c["attribute"] for c in _FM.columns_to_ask(_wt, "local")}
-assert {"Water Resistant", "Alarm", "Lug Width Value", "Case Color", "Product Marketing"} <= _gq, _gq
+assert {"Water Resistant", "Alarm", "Lug Width Value", "Case Color"} <= _gq and "Product Marketing" not in _gq, _gq
 assert "Brand Marketing" not in _gq and "Product ID" not in _gq and len(_lc) < len(_gq)
 _col = {c["attribute"]: c for c in _wt["columns"]}
 def _acc(attr, value, quote):
@@ -2373,8 +2373,28 @@ assert _WM.write_for([_wm_again], _wm_cache) == "written 1 of 1" and len(_wm_cal
 _MPW.ask_groq = lambda prompt, columns, system=None: {"value": _good + " A brown leather strap completes it.", "line": 1}
 _wm_bad = {"product": _wm_product, "template": "Watches", "values": dict(_wm_values)}
 _WM.write_for([_wm_bad], _WMCache())
-assert _wm_bad["values"][_wm_cols["product marketing"]["index"]]["value"] == "copied shop text"   # kept
+assert _wm_cols["product marketing"]["index"] not in _wm_bad["values"]          # refused: EMPTY, nothing copied
 assert any("brown" in n for n in _wm_bad["notes"])
+# Product Marketing is written only (user 2026-12-09): not asked, searched or asked online; Groq off = no writer
+from template_filling import fill_product as _FPW, gap_search as _GSW, online_answer as _OAW  # noqa: E402
+_pm = _wm_cols["product marketing"]
+assert _pm["index"] not in {c["index"] for pv in ("groq", "local", "gemini") for c in _FM.columns_to_ask(_wt, pv)}
+assert _pm not in _GSW.empty_columns(_wt, {"missing": [_pm], "values": {}})
+_qw = _OAW.question_of({"product": {**_wm_product, "DDF_TEMPLATE": "Watches"}, "values": {}, "missing": [_pm]})
+assert _qw is None or _pm not in _qw["fields"]
+assert _FPW.writes_marketing(["groq", "online"]) and not _FPW.writes_marketing(["local", "online"])
+_wm_calls.clear()
+_MPW.ask_groq = lambda prompt, columns, system=None: (_wm_calls.append(prompt) or {"value": _good, "line": 1})
+_FPW.finish_group([{"product": _wm_product, "template": "Watches", "values": dict(_wm_values)}], _WMCache(), ["local"])
+assert not _wm_calls                                                       # Groq unticked: no writer call
+# the rules text is in the saved-answer key: editing marketing_sentences writes the texts again
+_wm_rc = _WMCache()
+_WM.write_for([{"product": _wm_product, "template": "Watches", "values": dict(_wm_values)}], _wm_rc)
+_real_rules = _WM.rules_text
+_WM.rules_text = lambda: _real_rules() + "\n9. one more rule"
+_WM.write_for([{"product": _wm_product, "template": "Watches", "values": dict(_wm_values)}], _wm_rc)
+_WM.rules_text = _real_rules
+assert len(_wm_calls) == 2, len(_wm_calls)                                 # new rules -> asked again
 _MPW.ask_groq = _wm_old_ask
 print("marketing writer ok")
 

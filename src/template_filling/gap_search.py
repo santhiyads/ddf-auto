@@ -41,7 +41,7 @@ from search_queries import brand_websites, item_description, item_shorthand
 from template_filling import info_pages
 from template_filling.template_file import read_template
 from template_filling.text_checks import marketing_text
-from template_filling.value_matching import SKIPPED_COLUMN_KINDS, column_synonyms
+from template_filling.value_matching import SKIPPED_COLUMN_KINDS, column_synonyms, is_written_column
 
 log = logging.getLogger(__name__)
 
@@ -61,6 +61,7 @@ def column_name(column) -> str:
 def empty_columns(template, result) -> list:
     """Compulsory columns still empty that a page can state (not images, fixed values or units)."""
     return [c for c in result.get("missing", []) if c["kind"] not in SKIPPED_COLUMN_KINDS
+            and not is_written_column(c)                                   # written last, not searched
             and info_pages.normalize_text(c["attribute"]) not in NOT_SEARCHED
             and not (info_pages.normalize_text(c["attribute"]) == "country of origin"
                      and rules.country_from_brand(template.get("name")))]   # the brand's seat: online step

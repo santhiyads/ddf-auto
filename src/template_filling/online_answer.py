@@ -41,7 +41,7 @@ from search_queries import item_description, item_shorthand
 from template_filling import llm_profiles, model_providers, prompt_log
 from template_filling.answer_checks import accept_answer
 from template_filling.template_file import allowed_labels, normalize_text, read_template, required_columns
-from template_filling.value_matching import SKIPPED_COLUMN_KINDS
+from template_filling.value_matching import SKIPPED_COLUMN_KINDS, is_written_column
 
 log = logging.getLogger(__name__)
 
@@ -97,7 +97,7 @@ def question_of(result):
     template = result.setdefault("_template", read_template(result["product"]["DDF_TEMPLATE"]))
     values = result["values"]
     fields = [c for c in required_columns(template) if c["index"] not in values
-              and c["kind"] not in SKIPPED_COLUMN_KINDS
+              and c["kind"] not in SKIPPED_COLUMN_KINDS and not is_written_column(c)
               and normalize_text(c["attribute"]) not in rules.COLUMNS_NEVER_ASKED
               and normalize_text(c["attribute"]) != "country of origin"]
     brand = brand_of(result)
