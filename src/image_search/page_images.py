@@ -97,6 +97,16 @@ class PageSlow(Exception):
     pass
 
 
+def retry_after_seconds(header) -> int:
+    """Seconds to wait after a 429: the site's Retry-After (seconds) when given, else RETRY_429_WAIT;
+    never more than RETRY_429_MAX_WAIT (a site asking for longer is left for this run)."""
+    try:
+        wait = int(float(header))
+    except (TypeError, ValueError):
+        wait = config.RETRY_429_WAIT
+    return max(1, min(wait, config.RETRY_429_MAX_WAIT))
+
+
 def fetch_page(url, cache):
     """Returns HTML or None. 403/429/CAPTCHA pages are logged and skipped (never bypassed)."""
     fetch_page.last_reason = ""
@@ -118,6 +128,12 @@ def fetch_page(url, cache):
             # 'with': the streamed connection is released on every way out (404, not HTML, slow ...)
             with requests.get(url, headers=headers, timeout=(10, config.HTTP_TIMEOUT), stream=True) as r:
                 http_health.note(url, r.status_code)
+                if r.status_code == 429 and attempt == 0 and config.RETRY_429_WAIT > 0:
+                    # 'too many requests': wait (Retry-After when given) and ask once more, slower
+                    wait = retry_after_seconds(r.headers.get("Retry-After"))
+                    log.info("    %s: too many requests (429) - waiting %d s, then one more try", host, wait)
+                    time.sleep(wait)
+                    continue
                 if r.status_code in (401, 403, 429):
                     log.warning("Product page blocked (%s): %s", r.status_code, url)
                     if remember:

@@ -215,12 +215,30 @@ def browser_page(app, url, cache) -> str:
         return ""
     import time
     try:
-        driver.get(url)
+        # its own load limit (2026-12-09: citizenwatches.com.au timed out at the 30 s PAGE_LOAD_TIMEOUT);
+        # still loading after it: what has loaded is read (the identity gate checks it like any page)
+        driver.set_page_load_timeout(config.BRAND_PAGE_LOAD_TIMEOUT)
+        try:
+            driver.get(url)
+        except Exception as e:
+            if type(e).__name__ != "TimeoutException":
+                raise
+            log.info("    brand page still loading after %d s - reading what has loaded: %s",
+                     config.BRAND_PAGE_LOAD_TIMEOUT, url[:100])
+            try:
+                driver.execute_script("window.stop();")
+            except Exception:
+                pass
         time.sleep(config.BRAND_PAGE_WAIT)
         html = driver.page_source or ""
     except Exception as e:                       # a page that won't load never stops the search
         log.info("    brand page in Chrome failed (%s): %s", type(e).__name__, url[:100])
         return ""
+    finally:
+        try:
+            driver.set_page_load_timeout(config.PAGE_LOAD_TIMEOUT)
+        except Exception:
+            pass
     if ROBOT_WORDS.search(html[:20000]):
         log.info("    brand page in Chrome shows a robot check - not used, not solved: %s", url[:100])
         return ""

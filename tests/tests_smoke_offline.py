@@ -2260,6 +2260,7 @@ from template_filling import gap_search as _GS7  # noqa: E402
 assert _GS7.english_locale("https://www.fossil.com/en-us/products/a/ES5490.html")
 assert not _GS7.english_locale("https://www.fossil.com/de-de/products/a") and _GS7.english_locale("https://x.com/p/1")
 _opened = []
+_real_browser_page7 = _GS7.browser_page
 _GS7.browser_page = lambda app, url, cache: (_opened.append(url), "")[1]
 _GS7.fetch_page = None
 _brand = [{"url": f"https://www.tissotwatches.com/{loc}/t1504103639100.html", "relevance": 1, "shows_code": True}
@@ -2609,6 +2610,44 @@ _rec7 = {"LINKS": [{"URL": "https://bigbasket.com/hand-wash", "SCORE": 0.07, "OU
 _u7 = _IP7.candidate_urls(_rec7)
 assert "https://bigbasket.com/hand-wash" not in _u7 and len(_u7) == 3, _u7
 print("fewer searches ok")
+
+# ---- 429: wait and one more try; brand page in Chrome gets its own load limit (2026-12-09 log)
+from image_search import page_images as _PI10  # noqa: E402
+from template_filling import gap_search as _GS10  # noqa: E402
+assert _PI10.retry_after_seconds("5") == 5 and _PI10.retry_after_seconds(None) == config.RETRY_429_WAIT
+assert _PI10.retry_after_seconds("3600") == config.RETRY_429_MAX_WAIT
+class _R10:
+    def __init__(self, code):
+        self.status_code, self.headers, self.encoding = code, {"Retry-After": "1", "Content-Type": "text/html"}, "utf-8"
+    def __enter__(self): return self
+    def __exit__(self, *a): return False
+    def raise_for_status(self): pass
+    def iter_content(self, n): yield b"<html><body>BI5000-87E specifications</body></html>"
+_codes10 = []
+def _get10(url, **k):
+    _codes10.append(429 if not _codes10 else _seq10[len(_codes10)])
+    return _R10(_codes10[-1])
+_real_get10 = _PI10.requests.get
+_PI10.requests.get = _get10
+for _seq10, _ok in (([429, 200], True), ([429, 429], False)):
+    _codes10.clear()
+    _h10 = _PI10.fetch_page(f"https://shop{len(_seq10)}{_ok}.example/bi5000", _CacheT(tmp / f"r429{_ok}.sqlite"))
+    assert bool(_h10) == _ok and _codes10 == _seq10, (_seq10, _codes10)
+_PI10.requests.get = _real_get10
+class _Drv10:
+    def __init__(self): self.limits, self.page_source = [], "<html><body>BI5006-81P</body></html>"
+    def set_page_load_timeout(self, s): self.limits.append(s)
+    def get(self, url):
+        raise type("TimeoutException", (Exception,), {})("slow")
+    def execute_script(self, js): pass
+_d10 = _Drv10()
+_GS10.browser_page = _real_browser_page7                    # an earlier block replaced it
+_wait10, config.BRAND_PAGE_WAIT = config.BRAND_PAGE_WAIT, 0
+_app10 = type("A", (), {"ecosia": type("E", (), {"driver": _d10})()})()
+assert "BI5006-81P" in _GS10.browser_page(_app10, "https://brand.example/bi5006-81p", None)   # partly loaded: read
+assert _d10.limits == [config.BRAND_PAGE_LOAD_TIMEOUT, config.PAGE_LOAD_TIMEOUT] and config.BRAND_PAGE_LOAD_TIMEOUT == 60
+config.BRAND_PAGE_WAIT = _wait10
+print("429 retry and brand page wait ok")
 
 # ---- the web app's API (src/web_api.py, 2026-12-09): no run is started here
 import warnings as _wa

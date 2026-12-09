@@ -34,6 +34,8 @@ USE_UNDETECTED_CHROME = True    # start Chrome via undetected-chromedriver; Fals
 CHROME_VERSION_MAIN = None      # e.g. 158; None = detected from CHROME_BINARY_PATH
 UC_DRIVER_PATH = CACHE_DIR / "uc_chromedriver.exe"  # patched copy; CHROMEDRIVER_PATH stays untouched
 PAGE_LOAD_TIMEOUT = 30
+RETRY_429_WAIT = 20             # a page answering 429 (too many requests): wait this long (or the site's
+RETRY_429_MAX_WAIT = 60         # Retry-After, at most this) and try once more; refused again -> the site rests
 RESULTS_WAIT_SECONDS = 20
 SEARCH_RETRIES = 2              # extra attempts after the first
 SEARCH_RETRIES_BY_ENGINE = {"google": 1}   # Google failures were ~8 min each with 3 attempts
@@ -383,6 +385,8 @@ BRAND_PAGE_IN_BROWSER = True            # a brand page that refuses plain downlo
                                         # once in the visible Chrome (template search only); a robot check
                                         # there -> the page is skipped, never solved (2026-12-07)
 BRAND_PAGE_WAIT = 4                     # seconds the brand page gets to load in Chrome
+BRAND_PAGE_LOAD_TIMEOUT = 60            # page-load limit for that brand page (search pages keep PAGE_LOAD_TIMEOUT);
+                                        # still loading after it: what has loaded is read
 BRAND_PAGES_IN_BROWSER = 1              # brand pages opened in Chrome per product at most (English only)
 # ---- Web-search API (search_engines/api_search.py): Groq's browser_search tool, the Groq keys of .env.
 # Only the search's own result links are used (~1,500 tokens a search); pages are fetched + checked by us.
