@@ -598,6 +598,10 @@ NO_AI_ON_SMALL_IMAGES = True    # a photo below HD is checked only by the free r
 HD_ONLY = True                  # photo files only when HD (HD_MIN_LONG_SIDE); smaller proven photos
                                 # are kept as links (report column LOW_RES_LINKS); no HD photo at all ->
                                 # status LINK_ONLY (the search goes on; tried again next run)
+WATERMARK_CHECK = False         # vision check of the final main photo for a watermark (Ollama vision, ~30-120 s a
+                                # photo): a watermarked main photo is replaced by a clean HD photo of the product
+WATERMARK_MAX_CHECKS = 3        # photos checked at most per product (main first)
+WATERMARKED_FOLDER = "watermarked"   # images/<this>/<NAME>/: copies of the watermarked photos, for the user
 MIN_HD_PHOTOS = 2               # fewer HD photos than this after the result pages: ...
 MORE_PHOTO_SEARCHES = 1         # ... up to N more planned queries (Ecosia) for photos (each search risks a robot check)
 PHOTO_TARGET = 4                # different HD photos wanted per product ...

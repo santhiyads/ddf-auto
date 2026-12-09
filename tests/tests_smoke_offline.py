@@ -717,6 +717,29 @@ del app.get_ranked
 config.MORE_PHOTO_SEARCHES = 1
 print("more photo searches ok")
 
+# ---- watermark check of the main photo (off by default; vision stubbed): a clean HD photo becomes the main one
+from image_search import watermark as _WM  # noqa: E402
+assert config.WATERMARK_CHECK is False
+_wa, _wb = (download_image.validate_image(_striped(n), f"https://a.example/cdn/alba-aj6299x1_{n}.jpg") for n in (2, 7))
+class _WMLLM:
+    asked = 0
+    def inspect(self, b, prompt):
+        _WMLLM.asked += 1
+        return {"watermark": b == _wa["bytes"], "text": "shop.example"}
+assert _WM.clean_main_photo(_WMLLM(), _wa, [_wa, _wb], app.cache) == (_wa, [_wa, _wb], []) and _WMLLM.asked == 0  # off
+config.WATERMARK_CHECK = True
+_m, _g, _mk = _WM.clean_main_photo(_WMLLM(), _wa, [_wa, _wb], app.cache)
+assert _m is _wb and _g == [_wb] and _mk == [_wa], (_m["url"], len(_g), len(_mk))
+_n = _WMLLM.asked
+_WM.clean_main_photo(_WMLLM(), _wa, [_wa, _wb], app.cache)
+assert _WMLLM.asked == _n                                                  # answers saved per photo
+_m, _g, _mk = _WM.clean_main_photo(_WMLLM(), _wa, [_wa], app.cache)        # nothing clean: kept
+assert _m is _wa and _g == [_wa] and _mk == [_wa]
+_WM.save_watermarked("m1_4894138722299", _mk)
+assert list((config.IMAGES_DIR / config.WATERMARKED_FOLDER / "m1_4894138722299").iterdir())
+config.WATERMARK_CHECK = False
+print("watermark check ok")
+
 # ---- listing page proves the product by code: its own product page gives the full gallery;
 # a sibling model's photo on that page (AJ6217X1) is never taken
 _wp = {"_KEY": "4894138722219", "ITEM": "4894138722219", "BARCODE": "4894138722219",

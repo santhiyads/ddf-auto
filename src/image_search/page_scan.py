@@ -22,6 +22,7 @@ from search_queries.item_description import size_info, variant_info
 from image_search.rank_links import is_listing_url
 from image_search.page_reader import read_page
 from image_search.results import gallery_files, log_timing
+from image_search import watermark
 
 log = logging.getLogger("main")
 
@@ -302,6 +303,9 @@ class PageScan:
         img, gallery, low = self._hd_photos(img, gallery)
         if img is None:
             return finish(self._link_only_record(p, queries, best[2], res, low), winner_url=res["url"])
+        img, gallery, marked = watermark.clean_main_photo(getattr(self.verifier, "llm", None), img, gallery,
+                                                          self.cache)
+        watermark.save_watermarked(product_name(p), marked)
         path = save_final(key, img, review=(v.status == "REVIEW_REQUIRED"), gallery=gallery,
                           name=product_name(p))
         self.cache.register_hash(img["sha256"], key)
@@ -311,6 +315,8 @@ class PageScan:
 
         rec = self._saved_record(p, queries, links, best_rank, img, v, res, path, gallery, source_page)
         rec["LOW_RES_LINKS"] = [g["url"] for g in low]
+        if any(m["sha256"] == img["sha256"] for m in marked):
+            rec["MATCH_REASON"] = ("main photo has a watermark (no clean photo found) | " + rec["MATCH_REASON"])[:900]
         log_timing(key, "total", time.time() - t0, v.status)
         return finish(rec, winner_url=res["url"])
 
