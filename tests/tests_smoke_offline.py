@@ -2776,6 +2776,11 @@ assert _c16["Strap Color"]["index"] not in _r16["values"]           # leather: n
 _r16 = {"values": {_c16["Case Material"]["index"]: _mv16("Stainless Steel")}, "missing": []}
 _fcm16(_t16, _r16)
 assert _r16["values"][_c16["Case Color"]["index"]]["value"] == "Silver"          # steel case -> Silver too
+_r16 = {"values": {_c16["Case Material"]["index"]: _mv16("Steel", code="21590")}, "missing": []}
+_fcm16(_t16, _r16)
+assert _r16["values"][_c16["Case Material"]["index"]]["value"] == "Stainless Steel"           # client option
+assert _r16["values"][_c16["Case Material"]["index"]]["code"] == _TF16.encode_value(_c16["Case Material"], "Stainless Steel")
+assert _r16["values"][_c16["Case Color"]["index"]]["value"] == "Silver"
 print("gold / steel colour rules ok")
 
 # ---- the web app's API (src/web_api.py, 2026-12-09): no run is started here

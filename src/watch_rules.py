@@ -170,3 +170,7 @@ def gender_from_code(brand, codes) -> str:
 # (no page states the colour of a plain steel bracelet; the client writes Silver). {colour: (material, {material value: colour})}
 COLOUR_FROM_MATERIAL = {"strap color": ("strap material", {"stainless steel": "Silver", "steel": "Silver"}),
                         "case color": ("case material", {"stainless steel": "Silver", "steel": "Silver"})}
+
+# user 2026-12-10: a coded column's option the client never uses -> the option they use (the client wrote
+# Stainless Steel on all 58 delivered watches; pages say 'steel'). {column: {option: client option}}
+CLIENT_OPTION = {"case material": {"steel": "Stainless Steel"}}

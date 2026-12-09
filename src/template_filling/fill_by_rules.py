@@ -56,11 +56,28 @@ def fill_by_rules(product, template, saved_record=None, pages=()) -> dict:
     return result
 
 
+def use_client_options(template, values):
+    """A coded cell holding an option the client never uses gets the one they use
+    (temporary_rules.CLIENT_OPTION: Case Material Steel -> Stainless Steel)."""
+    for column in template["columns"]:
+        wanted = rules.CLIENT_OPTION.get(normalize_text(column["attribute"]), {})
+        cell = values.get(column["index"])
+        if not wanted or not isinstance(cell, dict):
+            continue
+        new = wanted.get(normalize_text(cell.get("value", "")))
+        code = encode_value(column, new) if new else ""
+        if code:
+            cell["value"], cell["code"] = new, code
+            cell["note"] = (cell.get("note", "") + " | client option (src/watch_rules.py CLIENT_OPTION)").strip(" |")
+
+
 def fill_colour_from_material(template, result):
-    """An empty colour cell from its material cell (temporary_rules.COLOUR_FROM_MATERIAL: steel bracelet ->
-    Strap Color Silver). Run after every step that may fill the material (rules, models, online)."""
+    """The client's options (use_client_options), then an empty colour cell from its material cell
+    (temporary_rules.COLOUR_FROM_MATERIAL: steel bracelet -> Strap Color Silver). Run after every step that
+    may fill the material (rules, models, online)."""
     by_name = {normalize_text(c["attribute"]): c for c in template["columns"]}
     values = result["values"]
+    use_client_options(template, values)
     for colour_name, (material_name, colours) in rules.COLOUR_FROM_MATERIAL.items():
         colour, material = by_name.get(colour_name), by_name.get(material_name)
         if not colour or not material or colour["index"] in values or material["index"] not in values:
