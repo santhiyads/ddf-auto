@@ -17,7 +17,7 @@ Watches is the reference category; Perfume is next.
 
 ## Commands
 
-Run everything from the project root with the venv Python (`.venv\Scripts\python.exe`). There is no build step and no linter config.
+Run everything from the project root with the venv Python (`.venv\Scripts\python.exe`). Python has no build step and no linter config. The web page: `cd web && npm run typecheck` after editing `.ts`/`.tsx`, `npm run build` (tsc + vite -> `web/dist`).
 
 ```bat
 python tests\tests_smoke_offline.py          :: the only test suite; must end with "SMOKE PASSED"
@@ -32,11 +32,13 @@ python tools\make_template_prompts.py        :: regenerate data/template_prompts
 python tools\show_sources.py <BARCODE>       :: the numbered source lines a model last saw for a product
 ```
 
+- **Logs:** `output/logs/run_<date>.log` (the run), `output/logs/timing.csv` (seconds per step), `output/logs/prompts/<run>/` + `prompts_index.csv` (every model question and answer; the `CHECKED` part says why a value was not used).
+
 - **The smoke test** is one script, not pytest. It sandboxes `config` paths in a temp dir and fakes the search engines, HTTP, Ollama, Groq and Gemini, so it runs offline. To test something narrower, add an assertion block to that script, or write a throwaway script with the same `sys.path[:0] = [ROOT, ROOT/"src"]` setup.
 - **Offline re-fill:** to check a change against real data without a browser, copy `cache/` (minus `chrome_profile`) to a temp dir and point the `config` paths there (cache, output, logs). Then run `fill_templates.main` with `GAP_SEARCH = False`. Compare the result with the client-delivered records, e.g. `Watches_Delivered_to_client.xlsx` (58 Fossil/Longines/Skagen watches), whose input is `input\delivered-watch-input.xlsx`.
 - **Imports are flat** (`import config`, `from template_filling import fill_by_model`). Every entry script puts the project root and `src/` on `sys.path` itself, so run scripts by path, not with `python -m`.
 - **The user launches the app and long runs in their own terminal:**
-  - `START_WEB.bat` starts the web app (port `WEB_PORT` 8600): FastAPI backend `src/web_api.py` + React/TypeScript page in `web/` (built to `web/dist` by the bat; `cd web && npm run dev` for development, port 5173, proxies `/api`). The run logic both front ends share is `src/run_service.py` (`RunJob`: one run in a server thread, the page polls `/api/run`);
+  - `START_WEB.bat` starts the web app (port `WEB_PORT` 8600): FastAPI backend `src/web_api.py` + React/TypeScript page in `web/` (built to `web/dist` by the bat; `cd web && npm run dev` for development, port 5173, proxies `/api`). The run logic both front ends share is `src/run_service.py` (`RunJob`: one run in a server thread, the page polls `/api/run`). The server starts `main.py --run-id <run>` as a child: the child fills each product once and saves the result in the cache (`fill_product.save_result`); the server only reads it. `fill_product.start_run()` resets per-run state (model counters, prompt-file caches) because the server lives for days;
   - `START.bat` starts the Streamlit UI (`src/frontend_app.py`, port 8501);
   - `RUN_ALL.bat` is the bulk-run menu;
   - `RUN_WATCH_TEST.bat` and `RUN_DELIVERED_TEST.bat` are the watch tests.
@@ -47,7 +49,7 @@ python tools\show_sources.py <BARCODE>       :: the numbered source lines a mode
 ## Architecture
 
 **Config.** All settings live in `config.py`, each declared once with its comment; modules read `config.X`, with no hidden defaults. Tune behaviour there, not in the modules.
-- Hard-coded product rules and word lists are in `src/temporary_rules.py`, on purpose: temporary, kept together, edited by the user.
+- Hard-coded product rules and word lists are in `src/temporary_rules.py`, on purpose: temporary, kept together, edited by the user. The watch rules are in `src/watch_rules.py` (re-exported by `temporary_rules`; it must not import it).
 - Category-specific search behaviour is data: `data/CATEGORY_SEARCH_QUERY_PROMPTS.py` and `data/CATEGORY_SEARCH_RULES.py` share block names.
 - Brand official sites come from `data/Official_Brand_Worldwide_Websites.xlsx`, read on every run. `search_queries/brand_site_learning` adds the sites it finds to it.
 
@@ -55,10 +57,10 @@ python tools\show_sources.py <BARCODE>       :: the numbered source lines a mode
 - **`src/search_queries/`** parses `ITEM_DESC` into brand, model code, size and variant, and assigns a DDF category: Template label, then `TEMPLATE_ALIASES`, then description rules, then an Ollama fallback.
 - **`src/search_engines/`:** `ecosia_search` and `google_search` (subclasses of `search_base.BaseSearch`, on `browser_session`) run one query at a time, barcode first, brand site query (`<code> site:<brand site>`) second. The search stops at the first VERIFIED page.
 - **`image_search/`:** `rank_links` scores the links; `page_reader` and `page_images` read the pages; `verify_image` decides, cheapest check first (code rules → alt/name text → page ceiling → text LLM → vision LLM, `VISION_MODE`).
-- **More photos:** after the winner, `page_scan._photos_from_more_pages` collects HD photos up to `PHOTO_TARGET` (`HD_ONLY`, `HQ_MIN_SIDE`). No HD photo gives status `LINK_ONLY`.
+- **More photos:** after the winner, `page_scan._photos_from_more_pages` collects HD photos up to `PHOTO_TARGET` (`HD_ONLY`, `HQ_MIN_SIDE`); fewer than `MIN_HD_PHOTOS` (2) runs up to `MORE_PHOTO_SEARCHES` (1) more planned query. A photo below HD never gets an AI check (`NO_AI_ON_SMALL_IMAGES`). `WATERMARK_CHECK` (off) asks the vision model about the main photo and swaps in a clean HD one; copies go to `images/watermarked/`. No HD photo gives status `LINK_ONLY`. A 429 page is retried once after `RETRY_429_WAIT`; a brand page in Chrome gets `BRAND_PAGE_LOAD_TIMEOUT` (60 s).
 
 **Template filling** (`src/template_filling/`; its `__init__.py` shows the flow). Cheapest source first, and every value carries its source, method and evidence. Per product, in `run.py` or `fill_product.fill_all_templates`:
-1. **`info_pages`** keeps the best information pages of THIS product: 6 for watches (`INFO_PAGES_BY_TEMPLATE`). They are saved readable in `cache/product_info/<KEY>.json`.
+1. **`info_pages`** keeps the best information pages of THIS product: 5 for watches (`INFO_PAGES_BY_TEMPLATE`); fewer than `INFO_PAGES_MIN` (3) starts the gap search. They are saved readable in `cache/product_info/<KEY>.json`. Page text is cleaned first (`page_facts.clean_record`: CSS, phone and e-mail lines out); links scoring below `OPEN_MIN_RELEVANCE` are not opened.
    - Identity gate: `page_facts.why_page_is_not_this_product` rejects another barcode, size, variant or sibling code.
    - `ENGLISH_PAGES_ONLY`: a foreign page is read through its hreflang English version, or skipped.
 2. **`fill_by_rules`:**
@@ -71,7 +73,7 @@ python tools\show_sources.py <BARCODE>       :: the numbered source lines a mode
    - Groq `gpt-oss-120b` reads all facts of all pages in one call (`all_lines`, 16,000 characters).
 4. **`gap_search`** (templates in `GAP_SEARCH_TEMPLATES`, `GAP_SEARCH_ENGINE = "browser"`): when compulsory cells are still empty, it searches Ecosia/Google again.
    - Round 1: the brand-site query.
-   - Round 2: one direct question per missing field (`temporary_rules.SEARCH_QUESTIONS`, at most `GAP_SEARCH_BROWSER_QUESTIONS`). After each question, fields a new page already names are dropped.
+   - Round 2: ONE question for all missing fields (`temporary_rules.SEARCH_QUESTION_ALL`); a field's own question (`SEARCH_QUESTIONS`) only when it is the last one missing; at most `GAP_SEARCH_BROWSER_QUESTIONS` (1). Every search risks a robot check.
    - A brand page refusing plain HTTP (fossil.com 403) is opened in the visible Chrome (`BRAND_PAGE_IN_BROWSER`, 1 English page per product).
    - New pages pass the identity gate; rules re-run on all pages, then Ollama + Groq read the NEW pages only. A filled cell is never emptied.
 5. **Group steps** (`fill_product.finish_group`, products wait in `batch_fill.BatchQueue`):
@@ -86,8 +88,8 @@ python tools\show_sources.py <BARCODE>       :: the numbered source lines a mode
   - model, fields per call, source characters, facts per page, examples, answer tokens, timeout;
   - the system prompt file in `data/llm_prompts/`.
 - **Per-template prompt files** in `data/template_prompts/<Template>.py` are read with `ast.literal_eval`, never executed. They hold per-column `ask` texts, the fill mode and the TITLE order.
-- **The user's prompt folder** `data/prompt/` (`template_filling/prompt_folder.py`, used by the models in `PROMPT_FOLDER_PROFILES`, default Groq): `common/common_system_prompt.txt` is the system prompt; `<Template>/field_aware.txt` gives the field definitions and `<Template>/domain_knowledge.txt` the `[Field] fact` lines (only the asked fields' lines are sent). `rule_filled_fields.txt` is notes, never sent. The user writes these files; Claude reviews them one template at a time.
-- **Product Marketing is written** last per product (`write_marketing.py`, `MARKETING_WRITER`): Groq writes 2-4 sentences from the verified values + page descriptions under the rules in `data/prompt/common/marketing_sentences`. Every colour, material and number in the text must be in that information, else the copied page text stays.
+- **The user's prompt folder** `data/prompt/` (`template_filling/prompt_folder.py`, used by the models in `PROMPT_FOLDER_PROFILES`, default Groq): `common/common_system_prompt.txt` is the system prompt; `<Template>/field_aware.txt` gives the field definitions and `<Template>/domain_knowledge.txt` the `[Field] fact` lines (only the asked fields' lines are sent). `rule_filled_fields.txt` is never sent, but its columns are never asked (`rule_filled_columns`). Each model has its own system prompt file (`common/system_ollama.txt`, `system_gemini_batch.txt`; Groq uses `common_system_prompt.txt`). The user writes these files; Claude reviews them one template at a time.
+- **Product Marketing is written** last per product (`write_marketing.py`, `MARKETING_WRITER`): Groq writes 2-4 sentences from the verified values + page descriptions under the rules in `data/prompt/common/marketing_sentences`. Every colour, material and number in the text must be in that information, else the cell stays EMPTY with a note. It is never extracted, searched or copied from a page (`WRITTEN_COLUMNS`), and without Groq in the run it stays empty.
 - **Translation** of stray foreign lines is Groq only (`translate_sources`), never Ollama.
 - **Every prompt and answer is logged** under `output/logs/prompts/<run>/`, including `batch_<n>__gemini.txt` and `online_<n>__<provider>.txt`.
 
@@ -108,5 +110,5 @@ python tools\show_sources.py <BARCODE>       :: the numbered source lines a mode
   - The one exception: the written Product Marketing (above), checked against the verified values.
 - **Leave Product ID and front face image EMPTY,** as in the samples in `data/DDF_Templates_Sample/`. ITEM is used only in report columns and photo names.
 - **Groq and Gemini are for template filling only.** Prompts stay small because of the free-tier limits. Never print `.env` key values.
-- **Don't stage or commit run data or client files:** `cache/`, `output/`, `_archive/`, `.env`, `input/*.xlsx` or client zips/templates. (`_archive/` and `output/` are currently tracked by mistake.) Commit on a feature branch; merge or push only when asked.
+- **Don't stage or commit run data or client files:** `cache/`, `output/`, `_archive/`, `.env`, `input/*.xlsx` or client zips/templates. (`_archive/` and `output/` are currently tracked by mistake.) Commit on a feature branch; merge or push only when asked. After each commit add an annotated tag `v0.N-short-name` (local). No `Co-Authored-By: Claude` line in commit messages.
 - `SERVER_SETUP.md` covers deployment on another Windows machine.
