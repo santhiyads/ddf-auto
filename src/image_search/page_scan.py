@@ -23,6 +23,13 @@ from image_search.rank_links import is_listing_url
 from image_search.page_reader import read_page
 from image_search.results import gallery_files, log_timing
 from image_search import watermark
+import temporary_rules as rules
+
+
+def stamps_photos(url) -> bool:
+    """The page's shop puts a watermark on its photos (temporary_rules.WATERMARK_PHOTO_HOSTS)."""
+    host = urlparse(url).netloc.lower().removeprefix("www.")
+    return any(host == h or host.endswith("." + h) for h in rules.WATERMARK_PHOTO_HOSTS)
 
 log = logging.getLogger("main")
 
@@ -81,6 +88,10 @@ class PageScan:
                 # not the exact product - no downloads, no vision calls on it
                 lk["OUTCOME"] = "opened: not this product (no barcode / model code on page)"
                 log.info("    skipped: page shows neither the barcode nor the model code - not this product")
+                continue
+            if stamps_photos(res["url"]):
+                lk["OUTCOME"] = "opened: no photos taken (the shop stamps a watermark on its photos)"
+                log.info("    skipped for photos: this shop stamps a watermark (temporary_rules.WATERMARK_PHOTO_HOSTS)")
                 continue
             page_best = None
             if res.get("engine") == "brandsite":
@@ -341,6 +352,7 @@ class PageScan:
             if tried >= config.EXTRA_PHOTO_PAGES or hd_count() >= config.PHOTO_TARGET:
                 break
             if (r["url"] in opened or r["relevance"] <= 0 or r.get("is_listing") or not r.get("shows_code")
+                    or stamps_photos(r["url"])
                     or (self.cache.get_page(r["url"]) is None
                         and self.cache.host_skipped(urlparse(r["url"]).netloc.lower().removeprefix("www.")))):
                 continue

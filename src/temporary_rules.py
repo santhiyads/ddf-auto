@@ -358,6 +358,13 @@ def origin_from_page(page, wine=False) -> tuple:
 
 # =====================================================================================================
 # 6. WATCHES
+# TEMPORARY (hard-coded, user 2026-12-10): shops that stamp their logo on every product photo. Their pages
+# may still prove the product and feed the template, but no photo is taken from them; the search goes on to
+# the next page for a clean photo. Add a shop here when its photos show a watermark.
+WATERMARK_PHOTO_HOSTS = ["thewatchcompany.com"]      # 'TWC' on every photo (output 110750308_629095350052)
+
+
+# =====================================================================================================
 # TEMPORARY (hard-coded): watch shorthand in our descriptions, watch facts in shop titles and the Watches
 # template rules live in src/watch_rules.py (imported here, so rules.X works). Colour / finish checks below.
 # =====================================================================================================

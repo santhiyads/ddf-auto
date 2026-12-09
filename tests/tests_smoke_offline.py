@@ -2798,6 +2798,12 @@ assert _r16["values"][_c16["Case Material"]["index"]]["code"] == _TF16.encode_va
 assert _r16["values"][_c16["Case Color"]["index"]]["value"] == "Silver"
 print("gold / steel colour rules ok")
 
+# ---- user 2026-12-10: no photos from shops that stamp a watermark (temporary_rules.WATERMARK_PHOTO_HOSTS)
+from image_search import page_scan as _PS17  # noqa: E402
+assert _PS17.stamps_photos("https://www.thewatchcompany.com/chopard-168571-3002.html")
+assert not _PS17.stamps_photos("https://www.chopard.com/168571-3002.html")
+print("watermark shops ok")
+
 # ---- the web app's API (src/web_api.py, 2026-12-09): no run is started here
 import warnings as _wa
 with _wa.catch_warnings():
