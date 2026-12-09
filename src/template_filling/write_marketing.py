@@ -3,7 +3,9 @@
 Runs last for each product (fill_product.finish_group), when every other cell is filled:
     1. the prompt: the rules of data/prompt/common/marketing_sentences (system prompt) + the product's
        VERIFIED VALUES + the description texts of its pages (the brand's own site first);
-    2. one call per product (Gemini or Groq, config.MARKETING_WRITER), the answer saved - a re-run costs nothing;
+    2. Gemini: ONE call writes the texts of up to MARKETING_GROUP_SIZE products (write_group, user 2026-12-10:
+       fewer calls); Groq, or a product the group call missed: one call per product. Every answer is saved
+       per product - a re-run costs nothing;
     3. the check (check_written_text): every colour, material and number in the text must be in the
        verified values, the description or the page texts given - else the text is not used.
 Only the writer fills the column (config.WRITTEN_COLUMNS, user 2026-12-09): no step copies page text into
@@ -44,6 +46,11 @@ def write_for(results, cache, providers=None):
     writer = writer_for(providers)
     if not writer or not rules_text():
         return "off"
+    if writer == "gemini" and config.MARKETING_GROUP_SIZE > 1:
+        try:
+            write_group(results, cache, writer)       # saves the answers; write_one below uses them
+        except Exception as e:                        # the products are written one by one instead
+            log.warning("  marketing group call failed (%s) - one call per product", str(e)[:150])
     written = 0
     for result in results:
         try:
@@ -76,22 +83,71 @@ def ask_writer(writer, prompt, column):
         return ask[backup](), model_providers.last_answered_by or backup
 
 
-def write_one(result, cache, writer="groq") -> bool:
-    """Write one product's text into result['values']. True when a checked text was used."""
+def prepare(result, cache, writer):
+    """(template, column, facts, texts, prompt, saved-answer key) of one product; None when it has no
+    marketing column or too little information (a note says so)."""
     product = result["product"]
     template = read_template(result["template"])
     column = next((c for c in template["columns"] if normalize_text(c["attribute"]) == MARKETING_COLUMN), None)
     if column is None:
-        return False
+        return None
     result["values"].pop(column["index"], None)   # only a written text goes in (nothing copied stays)
     facts = verified_values(template, result["values"])
     texts = page_texts(product, cache)
     if len(facts) < 3 and not texts:
-        result.setdefault("notes", []).append("marketing not written: not enough information")
-        return False                              # not enough information for two true sentences
+        note = "marketing not written: not enough information"
+        if note not in result.setdefault("notes", []):
+            result["notes"].append(note)
+        return None                               # not enough information for two true sentences
     prompt = build_prompt(product, facts, texts)
     # the rules are in the key: editing data/prompt/common/marketing_sentences writes the texts again
     key = saved_answer_key(f"marketing-{writer}", model_providers.model_name(writer), prompt + "\nRULES:" + rules_text())
+    return template, column, facts, texts, prompt, key
+
+
+GROUP_RULES = ("\n\nSEVERAL PRODUCTS: write one text per product, each ONLY from that product's own verified values "
+               "and sources; 'line' = a source number of that product. Leave a product's value empty when it has "
+               "too little information.")
+
+
+def write_group(results, cache, writer="gemini"):
+    """ONE call per MARKETING_GROUP_SIZE products whose text is not saved yet; each product's answer is saved
+    under its own key (so write_one finds it, and a product missing from the answer is asked alone)."""
+    todo = []
+    for result in results:
+        ready = prepare(result, cache, writer)
+        if ready and cache and cache.get_llm(ready[5]) is None:
+            todo.append(ready)
+    size = config.MARKETING_GROUP_SIZE
+    for start in range(0, len(todo), size):
+        group = todo[start:start + size]
+        if len(group) < 2:                        # one product: write_one asks it alone, as before
+            continue
+        prompt = "\n\n".join(f"### PRODUCT {n}\n" + ready[4].rsplit("\nJSON:", 1)[0]
+                              for n, ready in enumerate(group, 1))
+        prompt += (f"\n\nWrite the description of EACH of the {len(group)} products above.\nJSON: "
+                   '{"p":[{"n":<product number>,"value":"<the written description>","line":<source number or 0>}]}')
+        answer = model_providers.ask_gemini(prompt, [g[1] for g in group], system=rules_text() + GROUP_RULES)
+        parts = answer.get("p") if isinstance(answer, dict) else answer
+        saved = 0
+        for part in parts if isinstance(parts, list) else []:
+            try:
+                number = int((part or {}).get("n"))
+            except (TypeError, ValueError, AttributeError):
+                continue
+            if 1 <= number <= len(group) and str(part.get("value") or "").strip():   # empty: asked alone
+                cache.put_llm(group[number - 1][5], {"value": part.get("value") or "", "line": part.get("line") or 0})
+                saved += 1
+        log.info("  marketing: one %s call wrote %d of %d product(s)", writer, saved, len(group))
+
+
+def write_one(result, cache, writer="groq") -> bool:
+    """Write one product's text into result['values']. True when a checked text was used."""
+    ready = prepare(result, cache, writer)
+    if ready is None:
+        return False
+    template, column, facts, texts, prompt, key = ready
+    product = result["product"]
     answer = cache.get_llm(key) if cache else None
     answered_by = "saved answer"
     if answer is None:

@@ -401,7 +401,9 @@ TEMPLATE_FILL_STATUSES = ("DONE", "LINK_ONLY", "SEARCH_FAILED", "NO_MATCH", "NO_
 # ---- Models for the columns rules can't fill (src/template_filling/fill_by_model.py): local first, then Groq
 # The per-model numbers below (context, characters, facts, tokens, timeouts) are used through LLM_PROFILES
 # further down - that block says what each model gets.
-TEMPLATE_LLM = "gemini,online"  # user 2026-12-10: Gemini (free keys, flash-lite) reads the saved pages and writes the
+TEMPLATE_LLM = "gemini,gemini-batch,online"   # user 2026-12-10 (fewer calls): the pages the gap search adds are
+                                 # read by ONE gemini-batch call per TEMPLATE_BATCH_SIZE products, not per product.
+                                 # Gemini (free keys, flash-lite) reads the saved pages and writes the
                                  # marketing; Groq only for the online search (its tokens go there). Fallback both ways.
                                  # Before: "groq,online". user 2026-12-08: Ollama OFF by default (qwen2.5:3b on this CPU: 19% of fields, ~130 s
                                  # a product). To use Ollama again (bigger model / GPU server): "local,groq,online",
@@ -545,6 +547,8 @@ PROMPT_FOLDER_LOCAL_FACTS = 4
 PROMPT_FOLDER_LOCAL_CHARS = 90       # a definition / knowledge line for the local model is cut to this length
 # Product Marketing WRITTEN from the verified values + page texts (user 2026-12-09), last step per product
 # (template_filling/write_marketing.py). "groq" = one Groq call per product; "" = off (the copied page text stays).
+MARKETING_GROUP_SIZE = 10          # Gemini writes this many products' texts in ONE call (user 2026-12-10: fewer
+                                   # calls; each text is still checked alone). 1 = one call per product
 MARKETING_WRITER = "gemini,groq"   # the models that may write it, in order: the first one in this run's models
                                    # writes (failing: its TEMPLATE_LLM_FALLBACK); "" = off
 # columns only the writer fills (user 2026-12-09): never copied from a page, never asked in the extraction,

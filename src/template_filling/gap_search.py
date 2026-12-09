@@ -336,7 +336,10 @@ def fill_with_pages(p, cache, providers, rec, info, pages, current, columns, rou
     merged.pop("_added")
     models = per_product_providers(providers)
     still = {c["index"] for c in merged["missing"]}
-    if models and still and pages:                                               # models, new pages only
+    if models and still and pages and "gemini-batch" in (providers or []):
+        # user 2026-12-10 (fewer calls): the group call reads the new pages - one Gemini call for 10 products
+        merged["unread_pages"] = True
+    elif models and still and pages:                                             # models, new pages only
         fill_empty_columns_with_models(p, read_template(p["DDF_TEMPLATE"]), pages, merged, cache,
                                        list(models), only=still)
     added = [i for i in merged["values"] if i not in (current.get("values") or {})]

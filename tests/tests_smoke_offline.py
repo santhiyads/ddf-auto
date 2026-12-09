@@ -2490,6 +2490,22 @@ _MPW.ask_gemini = _gem_out
 _MPW.ask_groq = lambda prompt, columns, system=None: {"value": "from groq", "line": 1}
 assert _WM.ask_writer("gemini", "p", {"attribute": "Product Marketing"})[0] == {"value": "from groq", "line": 1}
 _MPW.ask_gemini, _MPW.ask_groq = _wm_saved2
+# user 2026-12-10 (fewer calls): Gemini writes a group's texts in ONE call, each text checked alone
+_wm_g_calls = []
+def _wm_gem(prompt, columns, system=None, **k):
+    _wm_g_calls.append(prompt)
+    return {"p": [{"n": 1, "value": _good.replace(" The 27 mm case keeps", " It keeps"), "line": 1},
+                  {"n": 2, "value": _good.replace(" The 27 mm case keeps", " It keeps"), "line": 1}]}
+_wm_saved3 = _MPW.ask_gemini
+_MPW.ask_gemini = _wm_gem
+_wm_two = [{"product": dict(_wm_product, _KEY=f"G{n}"), "template": "Watches", "values": dict(_wm_values)} for n in (1, 2)]
+_wm_two[1]["values"][_wm_cols["dial finish"]["index"]] = {"value": "Matte"}      # another prompt, another key
+assert _WM.write_for(_wm_two, _WMCache(), ["gemini"]) == "written 2 of 2", [r.get("notes") for r in _wm_two]
+assert len(_wm_g_calls) == 1 and "### PRODUCT 2" in _wm_g_calls[0], len(_wm_g_calls)
+_MPW.ask_gemini = _wm_saved3
+# the group call (gemini-batch) skips a product the per-product model read, unless the gap search added pages
+from template_filling import batch_fill as _BF17  # noqa: E402
+assert _BF17.question_of({"models_read": True, "product": {}, "values": {}}, None) is None
 # per-product Gemini (flash-lite) never falls back to the slow thinking model; answers saved under its own name
 assert _MPW.gemini_models("gemini-3.5-flash-lite") == ["gemini-3.5-flash-lite", "gemini-3.5-flash"], _MPW.gemini_models("gemini-3.5-flash-lite")
 assert _MPW.gemini_models()[0] == config.GEMINI_MODEL and _MPW.model_name("gemini") == config.LLM_PROFILES["gemini"]["model"]

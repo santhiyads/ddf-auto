@@ -101,6 +101,7 @@ def fill_product_template(product, cache, providers=("local", "groq"), saved_rec
     rules_filled = compulsory - len(result["missing"])
     if providers and any(c["index"] not in result["values"] for c in columns_to_ask(template, providers[-1])):
         fill_empty_columns_with_models(product, template, pages, result, cache, list(providers), only=only)
+        result["models_read"] = True                    # the group call (gemini-batch) skips it unless new pages
     fill_colour_from_material(template, result)         # the models may have filled the material
     apply_clean_title(product, template, result)        # clean product title in the template's order
     log.info("%s %-45s %-22s %d page(s) | rules %d/%d -> %d/%d in %.0f s", product["_KEY"],

@@ -60,6 +60,8 @@ _batch_number = {"n": 0}
 def question_of(result, cache, translate=None):
     """{'result', 'product', 'template', 'columns', 'sources', 'prompt', 'key'} of a filled product
     whose empty fields a page may answer; None when there is nothing to ask."""
+    if result.get("models_read") and not result.get("unread_pages"):
+        return None            # the per-product model already read every page of it (nothing new to read)
     product = result["product"]
     template = read_template(product["DDF_TEMPLATE"])
     values = result["values"]
