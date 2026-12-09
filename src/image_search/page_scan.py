@@ -157,6 +157,12 @@ class PageScan:
                     v = self.verifier.context_verify(p, evidence, cand["url"], ctx)
                     if v:
                         log.info("    image text check -> %s (%s)", v.status, v.reason[:140])
+                if not v and config.HD_ONLY and config.NO_AI_ON_SMALL_IMAGES and not is_hd(img):
+                    # a small photo is never saved (HD_ONLY): not worth a 30-120 s AI check
+                    # (2026-12-09: 110 s of vision on a 500x500 photo)
+                    log.info("    skipped: small image %dx%d (below HD %d px) - no AI check", img["width"],
+                             img["height"], config.HD_MIN_LONG_SIDE)
+                    continue
                 if not v and ceiling_review:
                     # REVIEW-only page and the image's own name/text proves nothing: no AI call
                     log.info("    skipped: not proven by its name/text on a REVIEW-only page (no AI)")

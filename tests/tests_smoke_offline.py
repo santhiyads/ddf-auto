@@ -671,6 +671,23 @@ _rl = app.scan_pages(_lp, time.time(), ["q"], [{"url": "https://www.amazon.in/pa
                      "relevance": 0.5, "engine": "ecosia", "is_listing": True}], {"ecosia:q": "ok"})
 assert FakeLLM.inspect_calls == 0 and _rl["PROCESSING_STATUS"] != "DONE", _rl["PROCESSING_STATUS"]
 
+# ---- a small photo (below HD) never gets an AI check (2026-12-09: 110 s of vision on a 500x500 photo)
+_sm = {"_KEY": "6291108500003", "ITEM": "y3", "BARCODE": "6291108500003", "ITEM_DESC": "PATCHI DARK PISTACHIO KUNAFA BAR 100X145GMS"}
+_PS.fetch_page = lambda url, cache: ('<html><head><title>Patchi Dark Pistachio Kunafa Bar 145g</title></head><body>'
+                                     '<h1>Patchi Dark Pistachio Kunafa</h1><img src="/i/patchi-dark-pistachio-kunafa.jpg"></body></html>')
+_ai = []
+_real_ai = (app.verifier.llm_judge, app.verifier.verify)
+app.verifier.llm_judge = lambda *a, **k: _ai.append("judge") or _real_ai[0](*a, **k)
+app.verifier.verify = lambda *a, **k: _ai.append("vision") or _real_ai[1](*a, **k)
+for _side, _want in ((500, 0), (1000, 1)):
+    _ai.clear()
+    _PS.download_best = lambda url, referer=None, _s=_side: download_image.validate_image(jpg("brown", _s), url)
+    app.scan_pages({**_sm, "_KEY": f"6291108500003{_side}"}, time.time(), ["q"],
+                   [{"url": f"https://shop{_side}.example/patchi-dark-kunafa", "title": "Patchi Dark Pistachio Kunafa",
+                     "relevance": 0.6, "engine": "ecosia"}], {"ecosia:q": "ok"})
+    assert bool(_ai) == bool(_want), (_side, _ai)                        # small: no judge, no vision
+app.verifier.llm_judge, app.verifier.verify = _real_ai
+
 # ---- listing page proves the product by code: its own product page gives the full gallery;
 # a sibling model's photo on that page (AJ6217X1) is never taken
 _wp = {"_KEY": "4894138722219", "ITEM": "4894138722219", "BARCODE": "4894138722219",

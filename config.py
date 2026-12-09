@@ -593,6 +593,8 @@ DUPLICATE_MAX_CHANGED = 0.5     # ... AND <= 0.5 % strongly changed (blue vs gre
 HQ_EXTRA_PAGES = 2              # VERIFIED but below HQ_MIN_SIDE: open up to N more pages for a larger photo
 # ---- More photos, HD only (2026-12-04, image_search/page_scan.py)
 HD_MIN_LONG_SIDE = 800          # HD = the LONGER side >= this (watch photos are tall: 439x1000 is sharp)
+NO_AI_ON_SMALL_IMAGES = True    # a photo below HD is checked only by the free rules (code / barcode in its name or
+                                # card), never by the text judge or the vision model - with HD_ONLY it is not saved
 HD_ONLY = True                  # photo files only when HD (HD_MIN_LONG_SIDE); smaller proven photos
                                 # are kept as links (report column LOW_RES_LINKS); no HD photo at all ->
                                 # status LINK_ONLY (the search goes on; tried again next run)
