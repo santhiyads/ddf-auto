@@ -451,8 +451,9 @@ def _page_evidence(html, barcode, desc, url=""):
     if codes:
         flat = compact(body) + " " + compact(html[:300000])
         model_match = any(compact(c) in flat for c in codes)
+        model_in_head = any(compact(c) in compact(f"{head_url} {og}") for c in codes)   # not a related product
     else:
-        model_match = None
+        model_match = model_in_head = None
     brand = brand_of(desc)
     toks = desc_tokens(desc)
     import fuzzy
@@ -480,7 +481,7 @@ def _page_evidence(html, barcode, desc, url=""):
             if 8 <= len(v) <= 14:
                 page_gtins.add(v.lstrip("0"))
     foreign_gtin = bool(page_gtins) and bool(ours) and not (page_gtins & ours) and not barcode_match
-    return {"barcode_match": bool(barcode_match), "model_match": model_match,
+    return {"barcode_match": bool(barcode_match), "model_match": model_match, "model_in_head": bool(model_in_head),
             "foreign_gtin": foreign_gtin, "page_gtins": sorted(page_gtins)[:5],
             "brand_match": any(b in (head + " " + body[:4000]) for b in brand_forms(desc)),
             "name_overlap": round(overlap, 3), "page_title": title[:200],

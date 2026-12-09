@@ -1757,11 +1757,11 @@ _FPR.fill_product_template = lambda *a, **k: {**_gr4, "values": {}, "missing": l
 _gr5 = _GS4.fill_gaps_by_search(_gp, None, {"PROCESSING_STATUS": "DONE", "LINKS": []}, _gr4, [], cache=_c4)
 _FPR.fill_product_template = _real_fill
 assert _gr5["values"] == _gr4["values"] and len(_gr5["missing"]) == len(_gr4["missing"]), "a refill never empties a cell"
-# a better refill: saved, and trimmed to pages_wanted (6 for watches) with the brand page in
+# a better refill: saved, and trimmed to pages_wanted (5 for watches, user 2026-12-09) with the brand page in
 _c4.put_info(_gp["_KEY"], {"key": _gp["_KEY"], "pages": list(_old_pages)})
 _gr6 = _GS4.fill_gaps_by_search(_gp, None, {"PROCESSING_STATUS": "DONE", "LINKS": []}, _gr4, [], cache=_c4)
 _pg6 = _c4.get_info(_gp["_KEY"])["pages"]
-assert len(_pg6) == _GS4.info_pages.pages_wanted(_gp) == 6 and any("tissotwatches" in pg["url"] for pg in _pg6), len(_pg6)
+assert len(_pg6) == _GS4.info_pages.pages_wanted(_gp) == 5 and any("tissotwatches" in pg["url"] for pg in _pg6), len(_pg6)
 _PIM.fetch_page = _gsaved
 _API4.web_search = _API4.web_search_many = lambda q, cache=None: []
 _c4.db.close()
@@ -2397,6 +2397,25 @@ assert "px" not in _js and "044" not in _js and "margin" not in _js, _js
 _jn = _ACJ.numbered_source_lines(_js)                        # the numbers the answer check reads = the prompt's
 assert _jn[2] == "Dial Colour: Black" and _jn[3] == "Case Size: 40 mm", _jn
 print("page junk ok")
+
+# ---- page check (2026-12-09 log): an exact barcode / model code beats the title words; no videos, listings
+from template_filling import page_facts as _PG3, gap_search as _GS3  # noqa: E402
+_gs_p = {"_KEY": "4954628206121", "BARCODE": "4954628206121", "ITEM_DESC": "GRAND SEIKO MA 10V1 GS BRC TIT 3HD P.RES SBGA211G"}
+_gs_html = ("<html><head><title>Grand Seiko Heritage Spring Drive Watch | SBGA211G</title></head><body><h1>Heritage</h1>"
+            "<p>Case: Titanium</p><p>EAN 4954628206121</p></body></html>")
+assert _PG3.why_page_is_not_this_product(_gs_p, _gs_html, "https://shop.com/product-grand-seiko-sbga211.html") == ""
+_rel_html = ("<html><head><title>Rado Anatom Skeleton automatic watch</title></head><body><h1>Rado Anatom</h1>"
+             "<div>You may also like: SBGA211G</div></body></html>")          # our code only in a related block
+assert _PG3.why_page_is_not_this_product(_gs_p, _rel_html, "https://shop.com/rado-anatom") != ""
+assert "not a product page" in _PG3.why_page_is_not_this_product(_gs_p, _gs_html, "https://www.amazon.in/live/video/1d1f24")
+assert "listing" in _PG3.why_page_is_not_this_product(_gs_p, _gs_html, "https://donghotulen.com/product-category/citizen/")
+assert "listing" in _PG3.why_page_is_not_this_product(_gs_p, _gs_html, "https://shop.rs/brend/kenneth-cole/page/4")
+assert _PG3.why_page_is_not_this_product(_gs_p, _gs_html, "https://getepik.in/live/product/sbga211g") == ""
+assert "not a product page" in _PG3.why_record_is_not_this_product(_gs_p, {"url": "https://x.com/support/manual/sbga211g", "title": ""})
+assert config.INFO_PAGES_BY_TEMPLATE["Watches"] == 5 and config.INFO_PAGES_MIN == 3
+assert _GS3.should_search(1, [], True) and not _GS3.should_search(1, [], False)   # too few pages: one round
+assert not _GS3.should_search(2, [], True)                                         # never a second round for pages
+print("page check ok")
 
 # ---- the web app's API (src/web_api.py, 2026-12-09): no run is started here
 import warnings as _wa

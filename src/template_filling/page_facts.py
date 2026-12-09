@@ -258,6 +258,8 @@ def why_page_is_not_this_product(product, html, url) -> str:
     from image_search.rank_links import is_listing_url
     if url and is_listing_url(url):
         return "a listing / category page"
+    if url and rules.NOT_PRODUCT_PAGE_URL.search(url):
+        return "not a product page (video / support / manual / article)"
     evidence = page_evidence(html, product.get("BARCODE", ""), product.get("ITEM_DESC", ""), url)
     if evidence.get("foreign_gtin"):
         return "another barcode on the page"
@@ -270,7 +272,12 @@ def why_page_is_not_this_product(product, html, url) -> str:
         return "another size"
     if evidence.get("variant_conflict") and not evidence.get("barcode_match"):
         return "another variant"
-    if fuzzy.judge(evidence.get("page_title", ""), product.get("ITEM_DESC", ""), checks=("year",))[0] == "other":
+    # the title-word check is for pages WITHOUT an exact identity: the client's short description
+    # ('GRAND SEIKO MA 10V1 GS BRC TIT 3HD P.RES SBGA211G') shares few words with any shop title, so a
+    # page with our barcode, or our model code in its title / heading / URL, is not judged by words
+    exact = evidence.get("barcode_match") or evidence.get("model_in_head")
+    if not exact and fuzzy.judge(evidence.get("page_title", ""), product.get("ITEM_DESC", ""),
+                                 checks=("year",))[0] == "other":
         return "the page title names another product"
     if rules.is_wine(product) and not evidence.get("barcode_match"):
         why = rules.wine_conflict(product.get("ITEM_DESC", ""), f"{evidence.get('page_title', '')} {url}")
@@ -288,6 +295,8 @@ def why_record_is_not_this_product(product, record) -> str:
     from image_search.page_images import _year_conflict
     description = product.get("ITEM_DESC", "")
     head = f"{record.get('title', '')} {str(record.get('url', '')).replace('-', ' ').replace('_', ' ')}"
+    if rules.NOT_PRODUCT_PAGE_URL.search(str(record.get("url", ""))):
+        return "not a product page (video / support / manual / article)"
     if _year_conflict(description, head):
         return "another vintage"
     other = sibling_model_code(product, record.get("title", ""), record.get("url", ""))

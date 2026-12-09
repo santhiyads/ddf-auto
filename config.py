@@ -354,7 +354,8 @@ INFO_COLLECT = True              # main.py collects right after each product's i
 INFO_PAGES = 3                   # pages kept per product
 INFO_MAX_FETCH = 6               # pages tried per product (saved ones first, then plain HTTP)
 INFO_MIN_SCORE = 2               # a page counts as 'good' with this many template facts (+ bonuses)
-INFO_PAGES_BY_TEMPLATE = {"Watches": 6}          # more pages for these templates (2026-12-04: watches first)
+INFO_PAGES_BY_TEMPLATE = {"Watches": 5}          # more pages for these templates (user 2026-12-09: 3 to 5)
+INFO_PAGES_MIN = 3               # fewer pages kept -> the template search's first round looks for more (one round)
 INFO_MAX_FETCH_BY_TEMPLATE = {"Watches": 10}
 INFO_BRAND_SITE_BONUS = 2        # score bonus of the brand's own page (brand site = first trusted source)
 # ---- Template search (template_filling/gap_search.py): compulsory cells still empty after rules +

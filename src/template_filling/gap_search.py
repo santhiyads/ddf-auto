@@ -368,7 +368,7 @@ def fill_gaps_by_search(p, app, rec, result, providers, cache=None):
     for round_no, engine in enumerate(round_engines(), 1):
         columns = empty_columns(template, best)
         info = cache.get_info(p["_KEY"]) or {"key": p["_KEY"], "pages": []}
-        few_pages = len(info.get("pages") or []) < info_pages.pages_wanted(p)
+        few_pages = len(info.get("pages") or []) < config.INFO_PAGES_MIN
         if not should_search(round_no, columns, few_pages):
             break
         if engine == "browser" and not has_browser(app):

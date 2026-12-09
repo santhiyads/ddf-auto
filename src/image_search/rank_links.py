@@ -24,7 +24,8 @@ _LISTING = re.compile(
     r"|/stores/|/shop/?$|/shop-all|/all-products|/collections/[^/]+/?$"
     # shop information / content pages, not one product ('barandcocoa.com/pages/country/united-
     # arab-emirates' gave a gift-box picture for a Samha bar), blog articles
-    r"|/pages/|/blogs?/|/news/|/about|/contact", re.I)
+    r"|/pages/|/blogs?/|/news/|/about|/contact"
+    r"|-category/|/page/\d+/?$", re.I)            # 'shop.com/product-category/men/page/6/' (2026-12-09)
 _LISTING_QS = re.compile(r"(^|&)(k|q|query|search|node|cat|category)=", re.I)
 
 
