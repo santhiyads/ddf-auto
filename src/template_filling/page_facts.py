@@ -270,7 +270,9 @@ def why_page_is_not_this_product(product, html, url) -> str:
         return "another vintage"
     if evidence.get("size_conflict") and not evidence.get("barcode_match"):
         return "another size"
-    if evidence.get("variant_conflict") and not evidence.get("barcode_match"):
+    # our full model code in the page's title / h1 / URL names the exact variant: a sibling colour word there
+    # is this watch's own (Chopard 168619-4001 is steel AND yellow gold; 2026-12-10 its page was rejected)
+    if evidence.get("variant_conflict") and not (evidence.get("barcode_match") or evidence.get("model_in_head")):
         return "another variant"
     # the title-word check is for pages WITHOUT an exact identity: the client's short description
     # ('GRAND SEIKO MA 10V1 GS BRC TIT 3HD P.RES SBGA211G') shares few words with any shop title, so a

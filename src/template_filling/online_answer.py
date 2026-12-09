@@ -264,6 +264,16 @@ def page_text(url, cache):
     return html, " " + fuzzy.fold(soup.get_text(" ")) + " "
 
 
+TOOL_LINE_MARK = re.compile(r"(?m)^L\d+: ?")      # the search tool numbers its lines: 'L43: Round'
+
+
+def tool_text(tool, url) -> str:
+    """The search tool's copy of a page, folded like page_text and without its 'L<n>:' line markers
+    (2026-12-10: 'Case Shape / L43: / L44: Round' never matched the sentence 'Case Shape Round'); '' if none."""
+    raw = (tool or {}).get(url) or ""
+    return " " + fuzzy.fold(TOOL_LINE_MARK.sub(" ", raw)) + " " if raw.strip() else ""
+
+
 def quote_on_page(quote, text) -> bool:
     """The sentence is on the page (folded: case, accents, spaces, punctuation do not matter)."""
     folded = fuzzy.fold(quote)
@@ -273,27 +283,30 @@ def quote_on_page(quote, text) -> bool:
 def why_not_used(q, column, item, cache, pages_seen, tool=None) -> str:
     """'' when the answer is proven and written into the values, else why not."""
     from template_filling.page_facts import why_page_is_not_this_product
-    value, url, quote = str(item.get("v") or "").strip(), real_url(str(item.get("u") or "").strip()), \
-        str(item.get("q") or "").strip()
+    value, url = str(item.get("v") or "").strip(), real_url(str(item.get("u") or "").strip())
+    quote = " ".join(str(item.get("q") or "").split())   # 'Case Shape\n\nRound': one line for the check
     if not value or not url.startswith("http") or not quote:
         return "no value, URL or sentence"
     if url not in pages_seen:
         pages_seen[url] = page_text(url, cache)
     html, text = pages_seen[url]
     via = ""
-    if html is None:
-        tool_text = (tool or {}).get(url, "")
-        if not tool_text:
-            return "the page does not open (and the search tool did not open it either)"
-        text, via = " " + fuzzy.fold(tool_text) + " ", " (page text fetched by the search tool)"
-        codes = [p for p in [str(q["product"].get("BARCODE") or "")]
-                 + item_description.model_codes(q["product"].get("ITEM_DESC", "")) if len(p) >= 4]
-        if not any(fuzzy.fold(c) in text or fuzzy.fold(c) in fuzzy.fold(url) for c in codes):
-            return "not this product's page (no barcode / model code in the tool's page text)"
-    else:
+    if html is not None:
         why = why_page_is_not_this_product(q["product"], html, url)
         if why:
             return f"not this product's page ({why})"
+    if html is None or not quote_on_page(quote, text):
+        # our copy does not open, or lacks the sentence (a page built by script): the search tool's copy
+        seen = tool_text(tool, url)
+        if not seen:
+            return ("the page does not open (and the search tool did not open it either)" if html is None
+                    else "the sentence is not on the page")
+        if html is None:
+            codes = [p for p in [str(q["product"].get("BARCODE") or "")]
+                     + item_description.model_codes(q["product"].get("ITEM_DESC", "")) if len(p) >= 4]
+            if not any(fuzzy.fold(c) in seen or fuzzy.fold(c) in fuzzy.fold(url) for c in codes):
+                return "not this product's page (no barcode / model code in the tool's page text)"
+        text, via = seen, " (page text fetched by the search tool)"
     if not quote_on_page(quote, text):
         return "the sentence is not on the page" + via
     site = urlparse(url).netloc.removeprefix("www.")
@@ -310,26 +323,34 @@ def why_not_used(q, column, item, cache, pages_seen, tool=None) -> str:
 
 def use_headquarters(q, hq, cache, pages_seen, tool=None) -> str:
     """The brand's headquarters: proven sentence -> data/brand_headquarters.json + the country cell."""
-    country, url, quote = str(hq.get("c") or "").strip(), real_url(str(hq.get("u") or "").strip()), \
-        str(hq.get("q") or "").strip()
+    country, url = str(hq.get("c") or "").strip(), real_url(str(hq.get("u") or "").strip())
+    quote = " ".join(str(hq.get("q") or "").split())
     column = country_column(q["template"])
     if not country or not url.startswith("http") or not quote:
         return "no country, URL or sentence"
-    if url not in pages_seen:
-        pages_seen[url] = page_text(url, cache)
-    html, text = pages_seen[url]
-    if html is None:
-        if not (tool or {}).get(url):
+    # the search tool's copy first: no download, so no wait on a site answering 429 (Wikipedia, 2026-12-10)
+    text, title = tool_text(tool, url), ""
+    if not quote_on_page(quote, text):
+        if url not in pages_seen:
+            pages_seen[url] = page_text(url, cache)
+        html, text = pages_seen[url]
+        if html is None:
             return "the page does not open (and the search tool did not open it either)"
-        text = " " + fuzzy.fold(tool[url]) + " "
+        m = re.search(r"<title[^>]*>(.*?)</title>", html, re.I | re.S)
+        title = fuzzy.fold(m.group(1)) if m else ""
+    else:
+        title = text[:200]                       # the tool's copy starts with the URL and the page title
     if not quote_on_page(quote, text):
         return "the sentence is not on the page"
     folded = fuzzy.fold(quote)
     label, code = rules.country_label_and_code(column, country)
     if not code:
         return f"'{country}' is not a country of the template"
-    if fuzzy.fold(q["brand"]).split()[0] not in folded or not HQ_WORDS.search(quote) \
-            or not any(fuzzy.fold(x) in folded for x in {country, label} if x):
+    # the brand named in the sentence, or the page is about the brand: an infobox line 'Headquarters Geneva,
+    # Switzerland' on the brand's own Wikipedia / about page (its title or address names the brand)
+    brand = fuzzy.fold(q["brand"]).split()[0]
+    about_brand = brand in folded or brand in title or brand in fuzzy.fold(urlparse(url).path + " " + urlparse(url).netloc)
+    if not about_brand or not HQ_WORDS.search(quote) or not any(fuzzy.fold(x) in folded for x in {country, label} if x):
         return "the sentence does not say where the brand is headquartered"
     save_headquarters(q["brand"], label, url, quote)
     from template_filling.fill_by_rules import make_value
@@ -397,8 +418,11 @@ def fill_online(results, cache, provider=None, ask=None) -> dict:
         provider = "groq"
     size = config.ONLINE_BATCH_SIZE if provider == "gemini" else 1      # Groq search: one product a request
     for i in range(0, len(questions), size):
-        group = questions[i:i + size]
-        provider = _ask_and_check(group, cache, ask, provider, stats)
+        group = [q for q in questions[i:i + size] if still_asked(q)]
+        if group:
+            provider = _ask_and_check(group, cache, ask, provider, stats)
+    for q in questions:
+        known_headquarters(q)                 # a brand proven by a LATER product of this run
     for q in questions:                       # what the web could not prove: named, so a person can fill it
         left = [c["attribute"] for c in q["result"]["missing"] if c["index"] not in q["result"]["values"]
                 and not is_written_column(c)]
@@ -406,6 +430,29 @@ def fill_online(results, cache, provider=None, ask=None) -> dict:
             q["result"].setdefault("notes", []).append("still empty after the online search (no page proves it): "
                                                        + ", ".join(left))
     return stats
+
+
+def known_headquarters(q) -> bool:
+    """Country of origin from a brand headquarters proven earlier in this run (data/brand_headquarters.json):
+    one proof serves every product of the brand. True when the country cell is filled now."""
+    from template_filling.fill_by_rules import fill_brand_rules
+    values = q["result"]["values"]
+    column = country_column(q["template"])
+    if column is None or column["index"] in values:
+        return False
+    fill_brand_rules(q["product"], q["template"], values, "country")
+    if column["index"] not in values:
+        return False
+    q["result"]["missing"] = [c for c in q["result"]["missing"] if c["index"] != column["index"]]
+    return True
+
+
+def still_asked(q) -> bool:
+    """False when nothing is left to ask: the headquarters became known and no field is missing."""
+    if q["hq"] and known_headquarters(q):
+        q["hq"] = False
+    fields = [c for c in q["fields"] if c["index"] not in q["result"]["values"]]
+    return bool(fields or q["hq"])
 
 
 def _ask_and_check(group, cache, ask, provider, stats) -> str:

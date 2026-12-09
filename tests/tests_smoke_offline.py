@@ -2676,6 +2676,41 @@ _PF12.reload()
 assert "dial color" in {c["attribute"].lower() for c in _FBM12.columns_to_ask(_TFILE.read_template("Watches"), "groq")}
 print("watch rules file ok")
 
+# ---- online proof fixes (Chopard run 2026-12-10): tool text line markers, infobox headquarters, exact reference
+from template_filling import online_answer as _OA13, page_facts as _PFA13  # noqa: E402
+import temporary_rules as _TR13  # noqa: E402
+_t13 = _TFILE.read_template("Watches")
+_tool13 = {"https://shop.example/168619-4001": "L1: URL: https://shop.example/168619-4001\nL42: Case Shape\nL43: \nL44: Round\n",
+           "https://en.wikipedia.org/wiki/Chopard": "L1: URL: https://en.wikipedia.org/wiki/Chopard\nL2: Chopard\nL9: Headquarters Geneva, Switzerland Key people"}
+assert _OA13.quote_on_page("Case Shape Round", _OA13.tool_text(_tool13, "https://shop.example/168619-4001"))
+_hq_saved13, _OA13.save_headquarters = _OA13.save_headquarters, lambda *a, **k: None
+def _q13(brand):
+    return {"product": {"BARCODE": "629095350144", "ITEM_DESC": f"{brand.upper()} MA MILLEM GRYDL 40MM ST/YG BRNCLF 168619-4001",
+                        "_KEY": "629095350144", "DDF_TEMPLATE": "Watches"},
+            "template": _t13, "result": {"values": {}, "notes": [], "missing": []}, "fields": [], "brand": brand, "hq": True}
+_hq13 = {"c": "Switzerland", "u": "https://en.wikipedia.org/wiki/Chopard", "q": "Headquarters Geneva,\n Switzerland"}
+_qa13 = _q13("Chopard")
+assert _OA13.use_headquarters(_qa13, _hq13, None, {}, _tool13) == ""                 # brand named by the page
+assert _qa13["result"]["values"][_OA13.country_column(_t13)["index"]]["value"] == "Switzerland"
+assert _OA13.use_headquarters(_q13("Rolex"), _hq13, None, {}, _tool13).startswith("the sentence does not say")
+assert _OA13.use_headquarters(_q13("Chopard"), dict(_hq13, q="Switzerland"), None, {}, _tool13)   # a word, not a sentence
+_OA13.save_headquarters = _hq_saved13
+# a headquarters proven earlier this run fills the brand's next product without asking
+_lh13, _TR13.learned_headquarters = _TR13.learned_headquarters, lambda: {"chopard": {"country": "Switzerland"}}
+_qb13 = _q13("Chopard")
+_qb13["product"]["ITEM_DESC"] = "CHOPARD MA MILLEM GRYDL 40MM ST/YG BRNCLF 168619-4001"
+assert not _OA13.still_asked(_qb13) and _OA13.country_column(_t13)["index"] in _qb13["result"]["values"]
+_TR13.learned_headquarters = _lh13
+# the exact reference in the page title: a colour word there (the watch's own yellow gold) is not 'another variant'
+_d13 = "CHOPARD MA MILLEM GRYDL CLAS CHRON 40MM ST/YG BRNCLF 168619-4001"
+_h13 = ("<html><head><title>Mille Miglia Classic Chronograph | Chopard 168619-4001</title><meta name='description' "
+        "content='Lucent Steel and 18-carat yellow gold, ethical'></head><body>168619-4001 chronograph</body></html>")
+_p13 = {"BARCODE": "629095350144", "ITEM_DESC": _d13, "_KEY": "629095350144"}
+assert _PFA13.why_page_is_not_this_product(_p13, _h13, "https://www.chopard.com/en-us/watch/168619-4001.html") != "another variant"
+assert _PFA13.why_page_is_not_this_product(_p13, _h13.replace("168619-4001", "168619-3001"),
+                                           "https://www.chopard.com/en-us/watch/168619-3001.html")   # sibling page: rejected
+print("online proof fixes ok")
+
 # ---- the web app's API (src/web_api.py, 2026-12-09): no run is started here
 import warnings as _wa
 with _wa.catch_warnings():
