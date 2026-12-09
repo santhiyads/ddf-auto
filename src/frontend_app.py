@@ -171,6 +171,7 @@ def pick_products(cache):
 
 if run and templates:
     st.session_state.results, st.session_state.outputs = [], []
+    fill_product.start_run()                  # Groq keys / counters and prompt files start fresh
     cache = Cache()
     providers = list(models or [])
     config.ONLINE_ANSWER_PROVIDER = online_choice

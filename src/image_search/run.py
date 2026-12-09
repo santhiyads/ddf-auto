@@ -232,6 +232,8 @@ def batch_queue(cache, filled):
         from template_filling import batch_fill, fill_product
 
         def write_files(results):
+            for result in results:                # after the group steps: the web app shows these values
+                fill_product.save_result(cache, result, config.RESULT_RUN_ID)
             if config.TEMPLATE_WRITE_EACH_PRODUCT:
                 fill_product.write_templates_so_far(filled)
         _queue["queue"] = batch_fill.BatchQueue(cache, on_done=write_files)
@@ -270,6 +272,7 @@ def main():
                                   "(default config.TEMPLATE_LLM)")
     ap.add_argument("--local-model", help="Ollama model for template filling, e.g. qwen2.5:14b")
     ap.add_argument("--ollama-url", help="Ollama server for template filling, e.g. http://192.168.1.20:11434")
+    ap.add_argument("--run-id", default="", help="the web app's run: filled results are kept for it in the cache")
     args = ap.parse_args()
     setup_logging()
     if args.llm is not None:
@@ -278,6 +281,7 @@ def main():
         config.TEMPLATE_LLM_LOCAL_MODEL = args.local_model
     if args.ollama_url:
         config.TEMPLATE_LLM_LOCAL_URL = args.ollama_url
+    config.RESULT_RUN_ID = args.run_id
     from template_filling import online_answer
     online_answer.choose_provider(args.online)
 
@@ -403,6 +407,7 @@ def main():
                         filled[p["_KEY"]] = fill_product.fill_product_template(p, app.cache, providers, rec)
                         # compulsory cells still empty: search again for them (brand site first)
                         filled[p["_KEY"]] = gap_search.fill_gaps_by_search(p, app, rec, filled[p["_KEY"]], providers)
+                        fill_product.save_result(app.cache, filled[p["_KEY"]], config.RESULT_RUN_ID)
                         if fill_product.uses_batch(providers):
                             # what is still empty waits for the group call (one Gemini call per
                             # TEMPLATE_BATCH_SIZE products); the files are written after each call

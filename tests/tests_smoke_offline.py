@@ -2437,6 +2437,64 @@ assert _GS3.should_search(1, [], True) and not _GS3.should_search(1, [], False) 
 assert not _GS3.should_search(2, [], True)                                         # never a second round for pages
 print("page check ok")
 
+# ---- web run fills once (2026-12-09 log: two prompt folders, 13 Groq calls for 5 products); fresh state per run
+import run_service as _RS  # noqa: E402
+from template_filling import fill_product as _FP5, model_providers as _MP5, prompt_folder as _PF5  # noqa: E402
+_c5 = _CacheS(tmp / "webrun.sqlite")
+_wt5 = _TFILE.read_template("Watches")
+_dc5 = next(c for c in _wt5["columns"] if c["attribute"] == "Dial Color")
+_p5 = {"_KEY": "4974374276827", "BARCODE": "4974374276827", "ITEM_DESC": "CITIZEN MQ AQ MID BI5000-87E",
+       "ITEM": "111088427", "DDF_TEMPLATE": "Watches"}
+_r5 = {"product": _p5, "template": "Watches", "values": {_dc5["index"]: {"value": "Black", "method": "page"}},
+       "missing": [_dc5], "notes": ["n"], "pages": 3, "rules_filled": 9, "seconds": 2.5}
+_FP5.save_result(_c5, _r5, "web_1")
+_back = _FP5.load_result(_c5, _p5, "web_1")
+assert _back["values"] == _r5["values"] and _back["missing"][0]["index"] == _dc5["index"]   # int keys come back
+assert _FP5.load_result(_c5, _p5, "web_2") is None and _FP5.load_result(_c5, _p5, "") is None  # another run: nothing
+assert "--run-id" in _RS.search_command("in.xlsx", "items.txt", ["groq"], "off", "", "", run_id="web_1")
+# the server takes the child's result: fill_product_template is never called for a searched product
+class _FakeChild:
+    def __init__(self, cmd, **kw):
+        run_id = cmd[cmd.index("--run-id") + 1]
+        _FP5.save_result(_CacheS(config.DB_PATH), {**_r5, "notes": ["from main.py"]}, run_id)
+        self.stdout = iter([f"[1/1] BARCODE {_p5['_KEY']} -> DONE / VERIFIED in 9.0s\n"])
+        self.returncode = 0
+    def wait(self): return 0
+    def poll(self): return 0
+    def terminate(self): pass
+_fills5 = []
+_real5 = (_RS.subprocess.Popen, _RS.read_product_file, _RS.pick_products, _FP5.fill_product_template, _RS.write_outputs)
+_RS.subprocess.Popen = _FakeChild
+_RS.read_product_file = lambda path: None
+_RS.pick_products = lambda *a, **k: [dict(_p5)]
+_FP5.fill_product_template = lambda *a, **k: _fills5.append(1) or _r5
+_RS.write_outputs = lambda results: []
+_job5 = _RS.RunJob()
+_job5.start({"input_path": "x.xlsx", "templates": ["Watches"], "models": ["groq"], "online": "off", "search": True})
+_job5._thread.join(30)
+(_RS.subprocess.Popen, _RS.read_product_file, _RS.pick_products, _FP5.fill_product_template, _RS.write_outputs) = _real5
+_st5 = _job5.snapshot()
+assert _st5["status"] == "finished" and not _fills5, (_st5["status"], _st5["error"], _fills5)   # filled once
+assert _st5["results"][0]["notes"] == ["from main.py"] and _st5["filled"] == 1
+# a new run in the same process: Groq counters and used-up keys start again; prompt files are read again
+_MP5.groq_calls, _MP5.groq_stopped_why = 99, "all keys used up"
+_MP5.dead_groq_keys["k"] = "daily limit"
+_FP5.start_run()
+assert _MP5.groq_calls == 0 and not _MP5.groq_stopped_why and not _MP5.dead_groq_keys
+_old_pf5 = config.PROMPT_FOLDER
+config.PROMPT_FOLDER = tmp / "pf5"
+(tmp / "pf5" / "common").mkdir(parents=True)
+(tmp / "pf5" / "common" / "common_system_prompt.txt").write_text("first", encoding="utf-8")
+_PF5.reload()
+assert _PF5.common_system_prompt() == "first"
+(tmp / "pf5" / "common" / "common_system_prompt.txt").write_text("edited", encoding="utf-8")
+assert _PF5.common_system_prompt() == "first"                       # cached within a run
+_FP5.start_run()
+assert _PF5.common_system_prompt() == "edited"                      # the next run reads the edit
+config.PROMPT_FOLDER = _old_pf5
+_FP5.start_run()
+print("web run fills once ok")
+
 # ---- the web app's API (src/web_api.py, 2026-12-09): no run is started here
 import warnings as _wa
 with _wa.catch_warnings():

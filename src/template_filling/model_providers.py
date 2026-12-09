@@ -38,6 +38,18 @@ gemini_tokens = {"prompt": 0, "completion": 0, "calls": 0}
 dead_gemini_keys = {}
 
 
+def reset_run():
+    """A new run in the same process (the web app): call counters, used-up keys and the 'Groq stopped'
+    reason start again (a key at its daily limit yesterday is tried again today)."""
+    global groq_calls, groq_stopped_why, gemini_calls, last_answered_by
+    groq_calls = gemini_calls = 0
+    groq_stopped_why = last_answered_by = ""
+    for state in (groq_tokens, gemini_tokens):
+        state.update(prompt=0, completion=0, calls=0)
+    for state in (dead_groq_keys, calls_per_groq_key, dead_gemini_keys, last_usage):
+        state.clear()
+
+
 def model_name(provider) -> str:
     """The model a provider uses ('local' -> the Ollama model)."""
     from template_filling.llm_profiles import profile

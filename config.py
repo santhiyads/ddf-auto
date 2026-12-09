@@ -531,12 +531,16 @@ MARKETING_WRITER = "groq"
 # columns only the writer fills (user 2026-12-09): never copied from a page, never asked in the extraction,
 # the template search or the online step; empty when the writer cannot write them (with MARKETING_WRITER on)
 WRITTEN_COLUMNS = ("product marketing",)
+# set by main.py --run-id (the web app's run): each filled product is kept in the cache under this id, so
+# the web server shows it instead of filling it a second time ("" = a terminal run, nothing kept)
+RESULT_RUN_ID = ""
 MARKETING_RULES_FILE = PROMPT_FOLDER / "common" / "marketing_sentences"   # the writer's rules (system prompt)
 MARKETING_SOURCE_CHARS = 4000        # page description text given to the writer (brand site first)
 MARKETING_MAX_CHARS = 700            # a longer written text is not used
 # The web app (src/web_api.py, START_WEB.bat). 127.0.0.1 = this PC only; "0.0.0.0" opens it to the network
 # (only on a trusted network: the app has no login yet). Streamlit (START.bat) keeps port 8501.
 WEB_HOST = "127.0.0.1"
+WEB_WRITE_EVERY = 5                  # the web run writes its output files every N products (and at the end)
 WEB_PORT = 8600
 # ---- Template from the DESCRIPTION, for input rows with no (or an empty) Template label, e.g.
 # input\products.xlsx. A filled Template label always wins. Rules are tried in order (specific

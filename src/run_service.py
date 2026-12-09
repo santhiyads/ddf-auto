@@ -73,10 +73,14 @@ def pick_products(df, cache, templates, mode="sample", total=100, per=2, new_fir
     return image_search_run.sample_pick(rows, int(total))
 
 
-def search_command(input_path, items_path, providers, online, local_model, ollama_url, redo=False) -> list:
+def search_command(input_path, items_path, providers, online, local_model, ollama_url, redo=False,
+                   run_id="") -> list:
+    """main.py searches AND fills each product (with the template search, which needs its browser, and the
+    group steps); --run-id keeps every filled result in the cache, so the server never fills it again."""
     cmd = [sys.executable, str(ROOT / "src" / "main.py"), "--input", str(input_path), "--items-file", str(items_path),
            "--all", "--online", online,                    # never asked in the child process (no terminal)
-           "--llm", ",".join(providers), "--local-model", local_model or "", "--ollama-url", ollama_url or ""]
+           "--llm", ",".join(providers), "--local-model", local_model or "", "--ollama-url", ollama_url or "",
+           "--run-id", run_id]
     return cmd + (["--redo"] if redo else [])
 
 
@@ -182,6 +186,8 @@ class RunJob:
         from storage.cache import Cache
         cache = Cache()                            # sqlite: one connection per thread
         results = []
+        fill_product.start_run()                   # Groq keys / counters and prompt files start fresh
+        run_id = time.strftime("web_%Y%m%d_%H%M%S")
         try:
             providers = [m for m in options.get("models") or [] if m in MODEL_OPTIONS]
             config.ONLINE_ANSWER_PROVIDER = options.get("online") or "off"
@@ -197,37 +203,45 @@ class RunJob:
             self._set(picked=len(picked))
             self._say(f"===== RUN STARTED: {len(picked)} product(s) over "
                       f"{len({p['DDF_TEMPLATE'] for p in picked})} template(s) =====")
-            filled = set()
+            filled, filled_here = set(), []        # filled_here: filled by this server (not by main.py)
 
-            def fill(p, label):
-                self._set(label=label)
-                result = fill_product.fill_product_template(p, cache, providers)
+            def add(p, result, how):
                 results.append(result)
                 filled.add(p["_KEY"])
                 card = result_card(result, cache)
                 with self._lock:
                     self.state["results"].append(card)
                     self.state["filled"] = len(filled)
-                self._say(f"  >> template filled [{len(filled)}/{len(picked)}] {p['ITEM_DESC'][:60]}: "
+                self._say(f"  >> template {how} [{len(filled)}/{len(picked)}] {p['ITEM_DESC'][:60]}: "
                           f"{card['filled']}/{card['required']} cells")
-                try:
-                    self._set(outputs=write_outputs(results))
-                except PermissionError:
-                    self._say("  (a result file is open in Excel - it is updated after the next product)")
+                if len(results) % config.WEB_WRITE_EVERY == 0:
+                    self._write(results)
+
+            def fill(p, label):
+                self._set(label=label)
+                saved = fill_product.load_result(cache, p, run_id)      # filled by main.py in this run
+                if saved is not None:
+                    add(p, saved, "filled")
+                    return
+                result = fill_product.fill_product_template(p, cache, providers)
+                filled_here.append(result)
+                add(p, result, "filled from saved data")
 
             if options.get("search", True):
-                self._search(options, providers, by_key, filled, fill)
+                self._search(options, providers, by_key, filled, fill, run_id)
+                # main.py ran the group steps (online answers, marketing): show their values
+                results[:] = [fill_product.load_result(cache, r["product"], run_id) or r for r in results]
             for i, p in enumerate([p for p in picked if p["_KEY"] not in filled], 1):
                 if self._stop.is_set():
                     break
                 fill(p, f"Filling from saved data: {p['ITEM_DESC'][:50]} ...")
-            if results and not self._stop.is_set() and fill_product.uses_batch(providers):
+            if filled_here and not self._stop.is_set() and fill_product.uses_batch(providers):
                 self._set(label="Group steps: Gemini batch / online answers / product marketing ...")
-                fill_product.finish_group(results, cache, providers)
-                with self._lock:
-                    self.state["results"] = [result_card(r, cache) for r in results]
+                fill_product.finish_group(filled_here, cache, providers)     # only products main.py did not fill
+            with self._lock:
+                self.state["results"] = [result_card(r, cache) for r in results]
             if results:
-                self._set(outputs=write_outputs(results))
+                self._write(results)
             stopped = self._stop.is_set()
             self._set(status="stopped" if stopped else ("error" if self.state["error"] else "finished"),
                       label=("Stopped" if stopped else f"Done: {len(results)} product(s)"), finished=time.time())
@@ -236,14 +250,20 @@ class RunJob:
             self._say(f"RUN FAILED: {e}")
             self._set(status="error", error=str(e), label="The run failed", finished=time.time())
 
-    def _search(self, options, providers, by_key, filled, fill):
+    def _write(self, results):
+        try:
+            self._set(outputs=write_outputs(results))
+        except PermissionError:
+            self._say("  (a result file is open in Excel - it is written again later)")
+
+    def _search(self, options, providers, by_key, filled, fill, run_id):
         """The image search (main.py) as a child process; each product is filled as soon as it is searched."""
         items = UPLOAD_DIR / f"run_{time.strftime('%Y%m%d_%H%M%S')}.txt"
         items.parent.mkdir(parents=True, exist_ok=True)
         items.write_text("\n".join(by_key), encoding="utf-8")
         cmd = search_command(options["input_path"], items, providers, config.ONLINE_ANSWER_PROVIDER,
                              config.TEMPLATE_LLM_LOCAL_MODEL, config.TEMPLATE_LLM_LOCAL_URL or config.OLLAMA_URL,
-                             options.get("redo", False))
+                             options.get("redo", False), run_id)
         self._set(label="Starting the image search - Chrome opens in a few seconds ...")
         self._process = subprocess.Popen(cmd, cwd=str(ROOT), stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                                          text=True, encoding="utf-8", errors="replace")

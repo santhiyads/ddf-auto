@@ -14,6 +14,12 @@ import config
 from template_filling.template_file import normalize_text
 
 
+def reload():
+    """Read the prompt files again (the web app runs for days: an edited file is used by the next run)."""
+    for cached in (_lines, field_meanings, _knowledge):
+        cached.cache_clear()
+
+
 def is_used_by(profile_name) -> bool:
     """True when this model profile ('groq', 'local' ...) reads the prompt folder."""
     return profile_name in config.PROMPT_FOLDER_PROFILES

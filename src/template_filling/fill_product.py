@@ -106,6 +106,51 @@ def fill_product_template(product, cache, providers=("local", "groq"), saved_rec
             "rules_filled": rules_filled, "seconds": round(time.time() - started, 1)}
 
 
+def start_run():
+    """Before each run of a long-lived process (web app, Streamlit): per-run model state starts again
+    and every prompt file is read again, so an edited prompt is used without restarting the app."""
+    from template_filling import llm_profiles, online_answer, prompt_files, prompt_folder, prompt_log
+    model_providers.reset_run()
+    prompt_folder.reload()
+    for cached in (prompt_files.load_prompt_file, prompt_files.common_settings, llm_profiles._read_prompt_file):
+        cached.cache_clear()
+    prompt_log._run_folder["path"] = None             # this run's prompts in their own folder
+    online_answer._number["n"] = 0
+    online_answer._gemini_refused["why"] = ""
+
+
+# ---------------------------------------------------------------- results shared with the web app
+RESULT_KEY = "result|{run}|{key}"
+
+
+def save_result(cache, result, run_id):
+    """Keep a product's filled result in the cache for the web app that started this run
+    (config.RESULT_RUN_ID): the server shows it instead of filling the product a second time.
+    Only plain data is kept; the product row stays with the server."""
+    if not (cache and run_id):
+        return
+    cache.put_llm(RESULT_KEY.format(run=run_id, key=result["product"]["_KEY"]), {
+        "template": result["template"],
+        "values": {str(index): cell for index, cell in result["values"].items()},
+        "missing": [c["index"] for c in result.get("missing") or []],
+        "notes": [str(n) for n in result.get("notes") or []],
+        "pages": result.get("pages") or 0, "rules_filled": result.get("rules_filled") or 0,
+        "seconds": result.get("seconds") or 0})
+
+
+def load_result(cache, product, run_id):
+    """The result save_result kept for this product in THIS run, else None."""
+    saved = cache.get_llm(RESULT_KEY.format(run=run_id, key=product["_KEY"])) if (cache and run_id) else None
+    if not saved:
+        return None
+    columns = {c["index"]: c for c in read_template(saved["template"])["columns"]}
+    return {"product": product, "template": saved["template"],
+            "values": {int(index): cell for index, cell in saved["values"].items()},
+            "missing": [columns[i] for i in saved["missing"] if i in columns],
+            "notes": saved["notes"], "pages": saved["pages"], "rules_filled": saved["rules_filled"],
+            "seconds": saved["seconds"]}
+
+
 def write_templates_so_far(results_by_key: dict, template: str = None):
     """Write the templates of the products filled so far in this run, right after each product:
     only `template`'s file (the product just finished) and the review sheet. The end of the run
