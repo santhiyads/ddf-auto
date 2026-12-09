@@ -52,7 +52,9 @@ def columns_to_ask(template, provider="groq") -> list:
     """Columns a model may be asked for. With a template prompt file: the built-in choice below, minus
     columns the file marks auto / rules / never, plus (for Groq / Gemini) columns marked 'model' by hand.
     A generated file marks exactly the built-in choice 'model', so nothing changes until someone edits it."""
-    columns = [c for c in _built_in_columns_to_ask(template, provider) if not is_written_column(c)]
+    rule_filled = prompt_folder.rule_filled_columns(template.get("name", ""))   # rule_filled_fields.txt
+    columns = [c for c in _built_in_columns_to_ask(template, provider) if not is_written_column(c)
+               and normalize_text(c["attribute"]) not in rule_filled]
     if not prompt_files.load_prompt_file(template.get("name", "")):
         return columns
     columns = [c for c in columns if prompt_files.fill_mode(template, c) in (None, "model")]
@@ -60,7 +62,8 @@ def columns_to_ask(template, provider="groq") -> list:
         have = {c["index"] for c in columns}
         columns += [c for c in template["columns"] if c["index"] not in have
                     and prompt_files.fill_mode(template, c) == "model" and c["kind"] not in SKIPPED_COLUMN_KINDS]
-    return [c for c in columns if not is_brand_country(template, c) and not is_written_column(c)]
+    return [c for c in columns if not is_brand_country(template, c) and not is_written_column(c)
+            and normalize_text(c["attribute"]) not in rule_filled]
 
 
 def _built_in_columns_to_ask(template, provider="groq") -> list:

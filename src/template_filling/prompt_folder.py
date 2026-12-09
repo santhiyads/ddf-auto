@@ -4,7 +4,7 @@ config.PROMPT_FOLDER_PROFILES.
     data/prompt/common/common_system_prompt.txt      the system prompt (replaces data/llm_prompts/<file>)
     data/prompt/<Template>/field_aware.txt           'Field: what it is; what it is not' (one line per field)
     data/prompt/<Template>/domain_knowledge.txt      '[Field, Field] fact' (sent only for the fields asked)
-    data/prompt/<Template>/rule_filled_fields.txt    notes for people, never sent
+    data/prompt/<Template>/rule_filled_fields.txt    never sent; its columns are never asked (rule_filled_columns)
 
 Lines starting with # are notes. A missing file or field changes nothing: the old prompt text is used."""
 import re
@@ -16,7 +16,7 @@ from template_filling.template_file import normalize_text
 
 def reload():
     """Read the prompt files again (the web app runs for days: an edited file is used by the next run)."""
-    for cached in (_lines, field_meanings, _knowledge):
+    for cached in (_lines, field_meanings, _knowledge, rule_filled_columns):
         cached.cache_clear()
 
 
@@ -33,6 +33,24 @@ def _lines(relative_path) -> tuple:
     except OSError:
         return ()
     return tuple(line.rstrip() for line in text.splitlines() if line.strip() and not line.lstrip().startswith("#"))
+
+
+# a rule_filled_fields.txt line whose 'how it is filled' names a model or a page is a note only: that column
+# may still be asked (Gender: 'when no page states it')
+MAY_BE_ASKED = re.compile(r"\bmodels?\b|\bpages?\b", re.I)
+
+
+@lru_cache(maxsize=None)
+def rule_filled_columns(template_name) -> frozenset:
+    """Columns rule_filled_fields.txt lists as filled by rules or left empty ('Column | how | where'):
+    a model is never asked them. 'A, B', 'A / B' and 'A + B' name several columns. Empty when no file."""
+    names = set()
+    for line in _lines(f"{template_name}/rule_filled_fields.txt"):
+        parts = [x.strip() for x in line.split("|")]
+        if len(parts) < 2 or MAY_BE_ASKED.search(parts[1]):
+            continue
+        names |= {normalize_text(n) for n in re.split(r"[,/+]", parts[0]) if n.strip()}
+    return frozenset(names)
 
 
 SYSTEM_FILE_OF = {"local": "system_ollama.txt", "gemini_batch": "system_gemini_batch.txt"}

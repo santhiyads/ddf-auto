@@ -2649,6 +2649,26 @@ assert _d10.limits == [config.BRAND_PAGE_LOAD_TIMEOUT, config.PAGE_LOAD_TIMEOUT]
 config.BRAND_PAGE_WAIT = _wait10
 print("429 retry and brand page wait ok")
 
+# ---- watch rules in their own file; rule_filled_fields.txt columns are never asked (user 2026-12-09)
+import watch_rules as _WR12  # noqa: E402
+from template_filling import fill_by_model as _FBM12, prompt_folder as _PF12  # noqa: E402
+import temporary_rules as _TR  # noqa: E402
+assert _TR.split_watch_token is _WR12.split_watch_token and _TR.WATCH_GENDER_BY_CODE is _WR12.WATCH_GENDER_BY_CODE
+assert _TR.gender_from_code("Fossil", ["ES5490"]) == "Women's" and _TR.split_watch_token("SILDL") == "silver dial"
+_pf12 = tmp / "prompt12"; (_pf12 / "Watches").mkdir(parents=True)
+(_pf12 / "Watches" / "rule_filled_fields.txt").write_text(
+    "# notes\n## Filled by rules\nDial Color, Case Color | not filled |\nStrap Color | a model fills it when no code |\n"
+    "Dial Finish / Case Finish | left empty |\n", encoding="utf-8")
+_pfold12, config.PROMPT_FOLDER = config.PROMPT_FOLDER, _pf12
+_PF12.reload()
+assert _PF12.rule_filled_columns("Watches") == {"dial color", "case color", "dial finish", "case finish"}
+_ask12 = {c["attribute"].lower() for c in _FBM12.columns_to_ask(_TFILE.read_template("Watches"), "groq")}
+assert not _ask12 & {"dial color", "case color", "dial finish", "case finish"} and "strap color" in _ask12, _ask12
+config.PROMPT_FOLDER = _pfold12
+_PF12.reload()
+assert "dial color" in {c["attribute"].lower() for c in _FBM12.columns_to_ask(_TFILE.read_template("Watches"), "groq")}
+print("watch rules file ok")
+
 # ---- the web app's API (src/web_api.py, 2026-12-09): no run is started here
 import warnings as _wa
 with _wa.catch_warnings():
