@@ -784,6 +784,12 @@ def answer_fields(answer, columns) -> dict:
     wrapper out ({"Dial Color": {...}}) - about half the calls on 2026-12-06; both shapes are read,
     so a paid, correct answer is never thrown away. Keys are matched loosely: Groq also writes
     'country_of_origin' / 'Strap color' for 'country of origin' / 'Strap Color' (40-watch test)."""
+    if isinstance(answer, list):                 # Gemini sometimes wraps the object in a list: [{...}]
+        merged = {}
+        for part in answer:
+            if isinstance(part, dict):
+                merged.update(part)
+        answer = merged
     if not isinstance(answer, dict):
         return {}
     given = answer["fields"] if isinstance(answer.get("fields"), dict) else answer

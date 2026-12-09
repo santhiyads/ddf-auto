@@ -146,7 +146,9 @@ def build_prompt(group) -> str:
             "\n\nSearch the web for each product above (barcode or model code + brand). For every field "
             "you can find, give the value, the URL of the page that states it and the sentence copied "
             "exactly from that page. Leave out what you cannot find on a page. 'hq' only when asked."
-            f"\nJSON only: {shape}")
+            + (f" Open at most {config.ONLINE_MAX_PAGES} pages per product: the brand's own page first, then "
+               "one shop page that names the model code." if config.ONLINE_MAX_PAGES else "")
+            + f"\nJSON only: {shape}")
 
 
 # ---------------------------------------------------------------- 3. the request

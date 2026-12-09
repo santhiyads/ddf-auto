@@ -201,7 +201,7 @@ def ask_groq(prompt, columns, system=None):
 
 
 # ---------------------------------------------------------------- Gemini (Groq's backup)
-def ask_gemini(prompt, columns, profile_name="gemini", schema=None):
+def ask_gemini(prompt, columns, profile_name="gemini", schema=None, system=None):
     """Google Gemini (generateContent, JSON answer) - the backup when Groq is used up or fails
     (TEMPLATE_LLM_FALLBACK). A key at its daily quota or refused is set aside; the next key is used."""
     global gemini_calls, last_answered_by, last_usage
@@ -217,7 +217,7 @@ def ask_gemini(prompt, columns, profile_name="gemini", schema=None):
     models = [first] + [m for m in [config.GEMINI_MODEL] + config.GEMINI_MODELS_BACKUP if m != first]
     models = list(dict.fromkeys(models))
     model = models[0]
-    body = {"systemInstruction": {"parts": [{"text": system_prompt(profile_name)}]},
+    body = {"systemInstruction": {"parts": [{"text": system if system is not None else system_prompt(profile_name)}]},
             "contents": [{"role": "user", "parts": [{"text": prompt}]}],
             "generationConfig": {"temperature": settings["temperature"], "responseMimeType": "application/json",
                                  "maxOutputTokens": settings["max_answer_tokens"]}}

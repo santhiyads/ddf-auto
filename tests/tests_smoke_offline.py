@@ -2440,6 +2440,7 @@ _wm_values = {_wm_cols["case material"]["index"]: {"value": "Stainless Steel"},
               _wm_cols["dial finish"]["index"]: {"value": "Sunray"},
               _wm_cols["product marketing"]["index"]: {"value": "copied shop text", "method": "page"}}
 _wm_calls = []
+_wm_writer, config.MARKETING_WRITER = config.MARKETING_WRITER, "groq"   # these checks fake Groq
 _wm_old_ask = _MPW.ask_groq
 _MPW.ask_groq = lambda prompt, columns, system=None: (_wm_calls.append(system) or
                                                       {"value": _good.replace(" The 27 mm case keeps", " It keeps"), "line": 1})
@@ -2447,7 +2448,7 @@ _wm_result = {"product": _wm_product, "template": "Watches", "values": dict(_wm_
 _wm_cache = _WMCache()
 assert _WM.write_for([_wm_result], _wm_cache) == "written 1 of 1", _wm_result.get("notes")
 _wm_cell = _wm_result["values"][_wm_cols["product marketing"]["index"]]
-assert _wm_cell["method"] == "written-groq" and _wm_cell["source"] == "https://www.fossil.com/es5493", _wm_cell
+assert _wm_cell["method"] in ("written-groq", "written-gemini") and _wm_cell["source"] == "https://www.fossil.com/es5493", _wm_cell
 assert _wm_calls and "Write a short product description" in _wm_calls[0]                              # the rules = system prompt
 _wm_again = {"product": _wm_product, "template": "Watches", "values": dict(_wm_values)}
 assert _WM.write_for([_wm_again], _wm_cache) == "written 1 of 1" and len(_wm_calls) == 1   # saved: no 2nd call
@@ -2477,6 +2478,19 @@ _WM.write_for([{"product": _wm_product, "template": "Watches", "values": dict(_w
 _WM.rules_text = _real_rules
 assert len(_wm_calls) == 2, len(_wm_calls)                                 # new rules -> asked again
 _MPW.ask_groq = _wm_old_ask
+config.MARKETING_WRITER = _wm_writer
+# the writer of a run: the first of MARKETING_WRITER among its models; Gemini used up -> Groq writes it
+assert _WM.writer_for(["gemini", "online"]) == "gemini" and _WM.writer_for(["groq", "online"]) == "groq"
+from template_filling import fill_product as _FP15  # noqa: E402
+assert _WM.writer_for(["online"]) == "" and _FP15.writes_marketing(["gemini"]) and not _FP15.writes_marketing(["online"])
+_wm_saved2 = (_MPW.ask_gemini, _MPW.ask_groq)
+def _gem_out(*a, **k):
+    raise RuntimeError("all 5 Gemini key(s) used up for today")
+_MPW.ask_gemini = _gem_out
+_MPW.ask_groq = lambda prompt, columns, system=None: {"value": "from groq", "line": 1}
+assert _WM.ask_writer("gemini", "p", {"attribute": "Product Marketing"})[0] == {"value": "from groq", "line": 1}
+_MPW.ask_gemini, _MPW.ask_groq = _wm_saved2
+print("marketing writer ok")
 print("marketing writer ok")
 
 # ---- page junk (2026-12-09 log): CSS rules and shop contact details never reach a model

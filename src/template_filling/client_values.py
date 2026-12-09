@@ -83,8 +83,22 @@ def rule_says(template_name, column, value, quote) -> bool:
                for alternatives, target in _rules(template_name, column))
 
 
-def apply(template, values) -> list:
-    """Every free-text value of `values` in the client's wording (rules, pages, models). Returns notes."""
+def more_exact(template_name, column, client, about) -> str:
+    """A longer client value that starts with this one ('Quartz' -> 'Quartz Three-Hand'), when a page-word
+    rule for it fits the value + `about` (this product's page titles); else the value."""
+    if not about:
+        return client
+    longer = [v for v in choices(template_name, column) if v.lower().startswith(client.lower() + " ")]
+    text = f"{client} {about}"
+    for alternatives, target in _rules(template_name, column):
+        if target in longer and rule_says(template_name, column, target, text):
+            return target
+    return client
+
+
+def apply(template, values, about="") -> list:
+    """Every free-text value of `values` in the client's wording (rules, pages, models). Returns notes.
+    about: this product's page titles + descriptions (see more_exact)."""
     notes = []
     by_index = {c["index"]: c for c in template["columns"]}
     for index in list(values):
@@ -93,6 +107,8 @@ def apply(template, values) -> list:
         if not column or column.get("codes") or not isinstance(cell, dict) or not cell.get("value"):
             continue
         new, note = to_client(template.get("name", ""), column, cell["value"])
+        if new and not note:
+            new = more_exact(template.get("name", ""), column, new, about)
         if note:
             notes.append(note)
         if not new:

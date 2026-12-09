@@ -399,7 +399,9 @@ TEMPLATE_FILL_STATUSES = ("DONE", "LINK_ONLY", "SEARCH_FAILED", "NO_MATCH", "NO_
 # ---- Models for the columns rules can't fill (src/template_filling/fill_by_model.py): local first, then Groq
 # The per-model numbers below (context, characters, facts, tokens, timeouts) are used through LLM_PROFILES
 # further down - that block says what each model gets.
-TEMPLATE_LLM = "groq,online"   # user 2026-12-08: Ollama OFF by default (qwen2.5:3b on this CPU: 19% of fields, ~130 s
+TEMPLATE_LLM = "gemini,online"  # user 2026-12-10: Gemini (free keys, flash-lite) reads the saved pages and writes the
+                                 # marketing; Groq only for the online search (its tokens go there). Fallback both ways.
+                                 # Before: "groq,online". user 2026-12-08: Ollama OFF by default (qwen2.5:3b on this CPU: 19% of fields, ~130 s
                                  # a product). To use Ollama again (bigger model / GPU server): "local,groq,online",
                                  # or per run: main.py --llm local,groq,online --local-model <model> --ollama-url <url>
                                  # Was "local,groq,online": Ollama (all cached pages, chunk by chunk) -> Groq (all
@@ -454,7 +456,7 @@ GROQ_MAX_COMPLETION_TOKENS = 4000
 # Gemini = Groq's BACKUP: when every Groq key is used up for the day (or Groq fails), the same single
 # request goes to Gemini - never both for one product (no double tokens). Key in .env as
 # GEMINI_API_KEY=... (more: GEMINI_API_KEY_2 ...). Template filling only, same quote checks.
-TEMPLATE_LLM_FALLBACK = {"groq": "gemini"}
+TEMPLATE_LLM_FALLBACK = {"groq": "gemini", "gemini": "groq"}   # a model used up / failing -> the other one
 GEMINI_MODEL = "gemini-3.8-flash"    # Google retired 2.5-flash for new users (2026-12)
 GEMINI_MODELS_BACKUP = ["gemini-3.5-flash", "gemini-3.5-flash-lite"]   # tried in order when a model is busy (503) or silent
 GEMINI_MAX_CALLS_PER_RUN = 300       # per key
@@ -488,7 +490,9 @@ LLM_PROFILES = {
              "fields_per_call": 0, "source_chars": 16000, "facts_per_page": 200,
              "only_field_lines": False, "examples": 4, "max_answer_tokens": GROQ_MAX_COMPLETION_TOKENS,
              "temperature": 0, "reasoning": GROQ_REASONING, "timeout": GROQ_TIMEOUT, "system_prompt": "groq_system.txt"},
-    "gemini": {"model": None, "num_ctx": None,
+    # per product (--llm gemini): flash-lite, no thinking - 10 delivered watches 2026-12-10: 162 cells equal to the
+    # client in 150 s; gemini-3.8-flash 160 in 1515 s (its thinking cut one answer off); Groq 149
+    "gemini": {"model": "gemini-3.5-flash-lite", "num_ctx": None,
                "fields_per_call": 0, "source_chars": TEMPLATE_LLM_GROQ_CHARS, "facts_per_page": TEMPLATE_LLM_GROQ_MAX_FACTS,
                "only_field_lines": False, "examples": 4, "max_answer_tokens": GEMINI_MAX_OUTPUT_TOKENS,
                "temperature": 0, "reasoning": None, "timeout": GEMINI_TIMEOUT, "system_prompt": "gemini_system.txt"},
@@ -515,6 +519,8 @@ LLM_PROFILES = {
 ONLINE_ANSWER_PROVIDER = "groq"   # "groq" = Groq browser_search (free keys), one request per product;
                                   # "gemini" = Gemini + Google Search (needs a PAID key - the 5 keys of .env
                                   # refused it on 2026-12-08), ONLINE_BATCH_SIZE products a request; "off"
+ONLINE_MAX_PAGES = 2              # pages the online search is asked to open per product (each page it reads is
+                                  # ~8-10k input tokens: 3-4 pages cost ~36k a product on 2026-12-10); 0 = no limit
 ONLINE_BATCH_SIZE = 5             # products per Gemini request
 ONLINE_MAX_OPTIONS = 40           # a code field shows its options only when there are at most this many
 # ---- Gemini batch (template_filling/batch_fill.py): TEMPLATE_LLM "...,gemini-batch" = no model call per
@@ -529,7 +535,7 @@ LLM_PROMPTS_DIR = BASE_DIR / "data" / "llm_prompts"
 # <Template>/field_aware.txt and domain_knowledge.txt ('[Field] fact', only the asked fields' lines are sent).
 # Used by the model profiles listed here; () = the old prompts only. A template with no folder keeps its old texts.
 PROMPT_FOLDER = BASE_DIR / "data" / "prompt"
-PROMPT_FOLDER_PROFILES = ("groq", "local", "gemini_batch")   # each model its own system prompt (user 2026-12-09):
+PROMPT_FOLDER_PROFILES = ("groq", "gemini", "local", "gemini_batch")   # each model its own system prompt (user 2026-12-09):
 # common/system_<profile>.txt (system_ollama.txt for "local"), else common_system_prompt.txt for Groq and the
 # model's own data/llm_prompts file for the others. The local model gets SHORT field definitions and at most
 # PROMPT_FOLDER_LOCAL_FACTS knowledge lines (a 7B model, small context); Groq / Gemini get them in full.
@@ -537,7 +543,8 @@ PROMPT_FOLDER_LOCAL_FACTS = 4
 PROMPT_FOLDER_LOCAL_CHARS = 90       # a definition / knowledge line for the local model is cut to this length
 # Product Marketing WRITTEN from the verified values + page texts (user 2026-12-09), last step per product
 # (template_filling/write_marketing.py). "groq" = one Groq call per product; "" = off (the copied page text stays).
-MARKETING_WRITER = "groq"
+MARKETING_WRITER = "gemini,groq"   # the models that may write it, in order: the first one in this run's models
+                                   # writes (failing: its TEMPLATE_LLM_FALLBACK); "" = off
 # columns only the writer fills (user 2026-12-09): never copied from a page, never asked in the extraction,
 # the template search or the online step; empty when the writer cannot write them (with MARKETING_WRITER on)
 WRITTEN_COLUMNS = ("product marketing",)

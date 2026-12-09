@@ -28,7 +28,7 @@ from template_filling import fill_product, write_files  # noqa: E402
 from template_filling.template_file import read_template, required_columns  # noqa: E402
 
 UPLOAD_DIR = ROOT / "input" / "uploads"
-MODEL_OPTIONS = ["local", "groq", "gemini-batch", "online"]
+MODEL_OPTIONS = ["local", "gemini", "groq", "gemini-batch", "online"]
 ONLINE_OPTIONS = ["groq", "gemini", "off"]
 # main.py prints one line per finished product: '[3/10] BARCODE 4064092408409 -> FOUND / VERIFIED in 41.2s'
 SEARCH_DONE = re.compile(r"\[(\d+)/(\d+)\] BARCODE (\S+) -> (\S+) / (\S+)")

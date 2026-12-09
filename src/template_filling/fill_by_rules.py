@@ -45,7 +45,11 @@ def fill_by_rules(product, template, saved_record=None, pages=()) -> dict:
     fill_from_pages(product, template, records, values)
     fill_from_page_titles(product, template, records, values)
     fill_brand_rules(product, template, values, "gender")             # only when no page states it
-    notes = list(notes) + client_values.apply(template, values)       # the client's wording (client_values.txt)
+    # the client's wording (client_values.txt); this product's own page TITLES may make a short value exact
+    # ('Quartz' + 'Everett Three-Hand Watch' -> Quartz Three-Hand). Not descriptions: a shop's text about the
+    # brand's history ('flyback chronograph') made a Longines quartz a 'Quartz Chronograph' (2026-12-10)
+    about = " | ".join(str(r.get("title") or "") for r in records if isinstance(r, dict))
+    notes = list(notes) + client_values.apply(template, values, about)
     missing = [c for c in required_columns(template) if c["index"] not in values]
     return {"values": values, "missing": missing, "notes": notes}
 

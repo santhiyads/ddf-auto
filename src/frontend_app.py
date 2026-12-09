@@ -136,7 +136,7 @@ with st.container(border=True):
             else:
                 per = st.number_input("Products from each template", min_value=1, max_value=10, value=2, key="per",
                                       help="2 = two products of every chosen template")
-            model_options = ["local", "groq", "gemini-batch", "online"]
+            model_options = ["local", "gemini", "groq", "gemini-batch", "online"]
             models = st.pills("Models for empty cells", model_options,
                               default=[x.strip() for x in config.TEMPLATE_LLM.split(",") if x.strip() in model_options],
                               selection_mode="multi", key="models")

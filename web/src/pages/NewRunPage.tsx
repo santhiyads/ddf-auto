@@ -6,6 +6,7 @@ import type { FileSummary, Options, RunSettings } from "../types";
 
 const MODEL_INFO: Record<string, string> = {
   local: "Ollama on this PC (slow without a GPU)",
+  gemini: "Gemini reads all cached pages (free keys)",
   groq: "Groq reads all cached pages",
   "gemini-batch": "One Gemini call per group",
   online: "Web search with evidence",
