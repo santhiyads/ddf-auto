@@ -399,6 +399,12 @@ def fill_online(results, cache, provider=None, ask=None) -> dict:
     for i in range(0, len(questions), size):
         group = questions[i:i + size]
         provider = _ask_and_check(group, cache, ask, provider, stats)
+    for q in questions:                       # what the web could not prove: named, so a person can fill it
+        left = [c["attribute"] for c in q["result"]["missing"] if c["index"] not in q["result"]["values"]
+                and not is_written_column(c)]
+        if left:
+            q["result"].setdefault("notes", []).append("still empty after the online search (no page proves it): "
+                                                       + ", ".join(left))
     return stats
 
 

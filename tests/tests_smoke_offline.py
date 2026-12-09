@@ -2268,6 +2268,8 @@ _r5 = _res5("FOSSIL TOWNSMAN FS6190", "4064092407891")
 _st5 = _OA.fill_online([_r5], None, "groq", ask={"groq": _groq5})
 assert _r5["values"][_finish5["index"]]["value"] == "Sunray" and _r5["values"][_finish5["index"]]["source"] == "https://shop.example/fs6190"
 assert any("Dial Color" in n and "NOT USED: the sentence is not on the page" in n for n in _r5["notes"]), _r5["notes"]
+assert any(n.startswith("still empty after the online search") and "Dial Color" in n and "Dial Finish" not in n
+           for n in _r5["notes"]), _r5["notes"]                 # what the web could not prove is named
 # the brand's headquarters: proven sentence -> learned file + country cell; the next product needs no question
 _r6 = _res5("ZZBRAND CHRONO ZZ100", "1234567890128")
 _OA.fill_online([_r6], None, "groq", ask={"groq": _groq5})
