@@ -15,6 +15,7 @@ import config
 from search_queries.brand_websites import is_brand_host
 from template_filling import model_providers, prompt_log
 from template_filling.fill_by_model import saved_answer_key
+from template_filling.page_facts import clean_description
 from template_filling.template_file import normalize_text, read_template
 from template_filling.text_checks import is_latin_text, is_shop_text
 from template_filling.value_matching import make_value
@@ -115,7 +116,7 @@ def page_texts(product, cache) -> list:
     pages.sort(key=lambda p: not is_brand_host(p.get("url", ""), product.get("ITEM_DESC", "")))
     texts, total = [], 0
     for page in pages:
-        text = " ".join(str(page["description"]).split())
+        text = clean_description(page["description"])
         if is_shop_text(text) or not is_latin_text(text):
             continue
         text = text[:max(0, config.MARKETING_SOURCE_CHARS - total)]

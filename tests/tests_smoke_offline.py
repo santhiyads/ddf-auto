@@ -2230,8 +2230,10 @@ _pg9 = [{"url": "https://www.fossil.com/en-us/p/FS6190.html", "title": "Fossil T
          "facts": [(f"Fact {i}", f"value {i} " + "x" * 60) for i in range(80)] + [("Clasp Type", "Buckle")],
          "description": "", "gtins": []}]
 _p9 = {"BARCODE": "4064092407891", "ITEM_DESC": "FOSSIL TOWNSMAN FS6190", "DDF_TEMPLATE": "Watches"}
+_real_pages_of = _FBM8._pages_of_this_product
 _FBM8._pages_of_this_product = lambda product, pages, cache: pages
 _ch9 = _FBM8.source_chunks(_p9, _pg9, 3000, None)
+_FBM8._pages_of_this_product = _real_pages_of
 assert len(_ch9) >= 3 and all(len(c) <= 3200 for c in _ch9), [len(c) for c in _ch9]
 assert all(c.startswith("[1] fossil.com | Fossil Townsman") for c in _ch9)                 # title on every chunk
 assert sum(c.count("Fact ") for c in _ch9) == 80 and "Clasp Type: Buckle" in _ch9[-1]      # nothing left out
@@ -2375,6 +2377,26 @@ assert _wm_bad["values"][_wm_cols["product marketing"]["index"]]["value"] == "co
 assert any("brown" in n for n in _wm_bad["notes"])
 _MPW.ask_groq = _wm_old_ask
 print("marketing writer ok")
+
+# ---- page junk (2026-12-09 log): CSS rules and shop contact details never reach a model
+from template_filling import page_facts as _PJ, answer_checks as _ACJ  # noqa: E402
+assert _PJ.is_junk_fact("font-size", "12px") and _PJ.is_junk_fact("margin", "0")
+assert _PJ.is_junk_fact("height", "clamp(340px,53vw,680px)") and _PJ.is_junk_fact("color", "var(--sc-ink)")
+assert _PJ.is_junk_fact("Customer Care Number", "+91 93119 94315") and _PJ.is_junk_fact("Email Support", "[email protected]")
+for _ok in [("Height", "9.1 mm"), ("weight", "120"), ("color", "Black"), ("EAN", "4954628257468"),
+            ("Phone Compatibility", "iOS 14"), ("Headphone Type", "Over-ear"), ("size", "33 mm")]:
+    assert not _PJ.is_junk_fact(*_ok), _ok
+assert _PJ.clean_description(".a:has(.b){width:100%;padding:0} .b figure,.b p{margin:0} .b") == ""
+assert _PJ.clean_description("Water resistant to 100 m. Call +971 4 123 4567.") == "Water resistant to 100 m. Call ."
+_jp = {"_KEY": "jk1", "BARCODE": "4974374276827", "ITEM_DESC": "CITIZEN MQ AQ MID BI5000-87E"}
+_jpage = {"url": "https://s.com/bi5000-87e", "title": "Citizen BI5000-87E", "description": ".x{margin:0;gap:8px}",
+          "facts": [("font-size", "30px"), ("Dial Colour", "Black"), ("gap", "24px"), ("Case Size", "40 mm"),
+                    ("Telephone", "044-45614700 / 044-67415800")]}
+_js = _FM.source_text(_jp, [_jpage], 9000, all_lines=True)
+assert "px" not in _js and "044" not in _js and "margin" not in _js, _js
+_jn = _ACJ.numbered_source_lines(_js)                        # the numbers the answer check reads = the prompt's
+assert _jn[2] == "Dial Colour: Black" and _jn[3] == "Case Size: 40 mm", _jn
+print("page junk ok")
 
 # ---- the web app's API (src/web_api.py, 2026-12-09): no run is started here
 import warnings as _wa

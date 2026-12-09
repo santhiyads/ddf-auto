@@ -72,7 +72,8 @@ def read_page_facts(html, url="") -> dict:
             if m:
                 facts.append((m.group(1).strip(), m.group(2).strip()))
     best_description = max((clean_spaces(html_text.unescape(str(d)), 2000) for d in descriptions), key=len, default="")
-    return {"facts": _unique_facts(facts), "description": best_description, "title": title, "url": url}
+    return clean_record({"facts": _unique_facts(facts), "description": best_description, "title": title,
+                         "url": url})
 
 
 def _table_facts(soup) -> list:
@@ -161,6 +162,55 @@ def _is_page_chrome(element) -> bool:
         if names and PAGE_CHROME_NAMES.search(names):
             return True
     return False
+
+
+# ---------------------------------------------------------------- page junk (2026-12-09 log: CSS + phone lines)
+CSS_LABEL = re.compile(r"^-{0,2}[a-z]+(?:-[a-z]+)*$")                  # 'margin-inline', 'font-size', '--gap'
+CSS_VALUE = re.compile(r"\d(?:px|rem|em|vw|vh|fr)\b|\b(?:clamp|calc|var|repeat|minmax|rgba?)\(|!important"
+                       r"|^(?:0|auto|none|inherit|initial|unset)$", re.I)
+CSS_ONLY_LABELS = re.compile(r"^(?:font|grid|margin|padding|border|flex|align|justify|line|letter|z|inset|gap"
+                             r"|background|overflow|opacity|transform|transition|text-(?:align|transform|decoration))")
+CSS_BLOCK = re.compile(r"[^{}.;]{0,200}\{[^{}]*[:;][^{}]*\}")             # '.a:has(.b){width:100%;padding:0}'
+CSS_SELECTOR_WORD = re.compile(r"^[.#>*,]|:has\(|[{}]|^[a-z0-9]+[,.][.#]")     # '.strake-model-page', 'figure,.x'
+CONTACT_LABEL = re.compile(r"\be-?mail\b|\bphone (?:number|no)\b|\btel\b|telephone|whatsapp|\bfax\b"
+                           r"|customer (?:care|service)|concierge|contact (?:us|number|details)|call us|helpline"
+                           r"|hotline", re.I)
+EMAIL = re.compile(r"[\w.+-]+@[\w-]+\.[\w.]+|\[email\s*protected\]", re.I)
+PHONE = re.compile(r"\+\d{1,3}[\s-]?\(?\d[\d\s()-]{6,}\d")
+
+
+def is_junk_fact(label, value) -> bool:
+    """A 'label: value' that is not about the product: a CSS rule ('font-size: 12px', 'margin: 0') or
+    shop contact details ('Customer Care Number: +91 ...', 'Email Support: ...')."""
+    label, value = str(label or "").strip(), str(value or "").strip()
+    if "{" in label + value or ("}" in value and ";" in value):
+        return True
+    if CSS_LABEL.match(label) and (CSS_VALUE.search(value) or CSS_ONLY_LABELS.match(label)):
+        return True
+    return bool(CONTACT_LABEL.search(label) or EMAIL.search(value) or PHONE.search(value))
+
+
+def clean_description(text) -> str:
+    """A description without CSS (rule blocks and the selectors left around them), e-mail addresses and
+    phone numbers."""
+    text = str(text or "")
+    if CSS_BLOCK.search(text):
+        text = CSS_BLOCK.sub(" ", text)
+        text = " ".join(word for word in text.split() if not CSS_SELECTOR_WORD.search(word))
+    text = PHONE.sub(" ", EMAIL.sub(" ", text))
+    return clean_spaces(text, 2000) if text.strip() else ""
+
+
+def clean_record(record) -> dict:
+    """A page record ({'facts', 'description', ...}) without junk facts and with a clean description.
+    Used on every record before its lines are numbered for a model, so a saved record read from the
+    cache (made before this check existed) is cleaned too."""
+    if not isinstance(record, dict):
+        return record
+    clean = dict(record)
+    clean["facts"] = [(label, value) for label, value in record.get("facts") or [] if not is_junk_fact(label, value)]
+    clean["description"] = clean_description(record.get("description", ""))
+    return clean
 
 
 def _unique_facts(facts) -> list:
@@ -264,7 +314,7 @@ def product_page_records(product, pages, notes=None) -> list:
                 if notes is not None:
                     notes.append(f"page not used ({why}): {str(page.get('url', ''))[:90]}")
                 continue
-            records.append(page)
+            records.append(clean_record(page))
             continue
         url, html = page
         why = why_page_is_not_this_product(product, html, url)

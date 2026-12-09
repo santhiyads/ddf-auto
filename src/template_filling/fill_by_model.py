@@ -26,7 +26,7 @@ import temporary_rules as rules
 from template_filling import (llm_profiles, model_providers, prompt_files, prompt_folder, prompt_log,
                               translate_sources)
 from template_filling.answer_checks import accept_answer, is_not_a_finish, numbered_source_lines
-from template_filling.page_facts import (read_page_facts_cached, why_page_is_not_this_product,
+from template_filling.page_facts import (clean_record, read_page_facts_cached, why_page_is_not_this_product,
                                          why_record_is_not_this_product)
 from template_filling.template_file import allowed_labels, normalize_text, required_columns
 from template_filling.text_checks import cut_text, is_shop_sentence, is_shop_text, marketing_text
@@ -260,11 +260,11 @@ def _pages_of_this_product(product, pages, cache) -> list:
         if isinstance(page, dict):
             foreign = config.ENGLISH_PAGES_ONLY and translate_sources.needs_translation(page.get("title", ""))
             if not foreign and not why_record_is_not_this_product(product, page):
-                records.append(page)
+                records.append(clean_record(page))
         elif config.ENGLISH_PAGES_ONLY and not is_english_page(page[1]):
             continue
         elif not why_page_is_not_this_product(product, page[1], page[0]):
-            records.append(read_page_facts_cached(page[0], page[1], cache))
+            records.append(clean_record(read_page_facts_cached(page[0], page[1], cache)))
     return records
 
 
