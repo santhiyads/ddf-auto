@@ -35,9 +35,22 @@ def _lines(relative_path) -> tuple:
     return tuple(line.rstrip() for line in text.splitlines() if line.strip() and not line.lstrip().startswith("#"))
 
 
+SYSTEM_FILE_OF = {"local": "system_ollama.txt", "gemini_batch": "system_gemini_batch.txt"}
+
+
 def common_system_prompt() -> str:
     """The shared system prompt, '' when the file is missing or empty."""
     return "\n".join(_lines("common/common_system_prompt.txt"))
+
+
+def system_prompt(profile_name) -> str:
+    """The system prompt of one model in the folder: its own file (system_ollama.txt for the local model,
+    system_gemini_batch.txt for the Gemini batch), else common_system_prompt.txt for Groq; '' = none."""
+    own = SYSTEM_FILE_OF.get(profile_name, f"system_{profile_name}.txt")
+    text = "\n".join(_lines(f"common/{own}"))
+    if text or profile_name not in ("groq", "gemini"):
+        return text
+    return common_system_prompt()
 
 
 @lru_cache(maxsize=None)

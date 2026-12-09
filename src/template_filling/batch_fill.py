@@ -27,7 +27,7 @@ from datetime import datetime
 
 import config
 import fuzzy
-from template_filling import llm_profiles, model_providers, prompt_files, prompt_log
+from template_filling import llm_profiles, model_providers, prompt_files, prompt_folder, prompt_log
 from template_filling.fill_by_model import (_check_answers, build_prompt, columns_the_pages_mention, columns_to_ask,
                                             field_lines, fill_empty_columns_with_models, fit_token_budget,
                                             learn_examples, saved_answer_key, source_text)
@@ -77,10 +77,14 @@ def question_of(result, cache, translate=None):
     if not columns:
         return None
     model = llm_profiles.profile(PROFILE).get("model") or config.GEMINI_MODEL
-    key = saved_answer_key(f"gemini-batch-{BATCH_FORMAT}", model, build_prompt(product, columns, sources, []),
-                           prompt_files.prompt_version(template))
+    folder = prompt_folder.is_used_by(PROFILE)          # the user's field definitions + knowledge lines
+    prompt = build_prompt(product, columns, sources, [], template=template, folder=folder)
+    # with the folder its texts and the system prompt are in the key: editing them asks again
+    key_text = (prompt + "\nSYSTEM:" + llm_profiles.system_prompt(PROFILE) if folder
+                else build_prompt(product, columns, sources, []))
+    key = saved_answer_key(f"gemini-batch-{BATCH_FORMAT}", model, key_text, prompt_files.prompt_version(template))
     return {"result": result, "product": product, "template": template, "columns": columns, "sources": sources,
-            "prompt": build_prompt(product, columns, sources, [], template=template), "key": key}
+            "prompt": prompt, "key": key}
 
 
 # ---------------------------------------------------------------- 3. groups, 4. the prompt

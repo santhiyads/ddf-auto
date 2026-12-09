@@ -2495,6 +2495,24 @@ config.PROMPT_FOLDER = _old_pf5
 _FP5.start_run()
 print("web run fills once ok")
 
+# ---- a prompt per model (user 2026-12-09): Ollama 7B short, Groq full, Gemini batch its own system prompt
+from template_filling import llm_profiles as _LP6, batch_fill as _BF6  # noqa: E402
+_PF5.reload()
+assert "ONE product from numbered SOURCES" in _LP6.system_prompt("local")              # system_ollama.txt
+assert "SEVERAL products" in _LP6.system_prompt("gemini_batch")                       # system_gemini_batch.txt
+assert "for ONE product" in _LP6.system_prompt("groq")                               # common_system_prompt.txt
+_wt6 = _TFILE.read_template("Watches")
+_c6 = [c for c in _wt6["columns"] if c["attribute"] in ("Dial Color", "Case Material", "Clasp Type", "Dial Finish")]
+_lp6 = _FM.build_local_prompt({"ITEM_DESC": "X"}, _c6, "[1] a", (), _wt6)
+_k6 = _lp6.split("KNOWLEDGE:\n")[1].split("SOURCES:")[0].strip().splitlines()
+assert 0 < len(_k6) <= config.PROMPT_FOLDER_LOCAL_FACTS and all(len(k) <= config.PROMPT_FOLDER_LOCAL_CHARS + 2 for k in _k6)
+assert "colour of the dial" in _lp6 and len(_lp6) < 2000, len(_lp6)                   # short for a 7B model
+assert "KNOWLEDGE" not in _FM.build_local_prompt({"ITEM_DESC": "X"}, _c6, "[1] a", ())  # no folder: as before
+assert _FM.short_text("A b c; d e f g h i j k l m n o p", 12) == "A b c"
+_gp6 = _FM.build_prompt({"ITEM_DESC": "X"}, _c6, "[1] a", [], template=_wt6, folder=True)
+assert "KNOWLEDGE:" in _gp6 and len(_gp6) > len(_lp6) - 400                           # Groq / Gemini: in full
+print("prompt per model ok")
+
 # ---- the web app's API (src/web_api.py, 2026-12-09): no run is started here
 import warnings as _wa
 with _wa.catch_warnings():

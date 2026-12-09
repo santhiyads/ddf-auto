@@ -524,7 +524,12 @@ LLM_PROMPTS_DIR = BASE_DIR / "data" / "llm_prompts"
 # <Template>/field_aware.txt and domain_knowledge.txt ('[Field] fact', only the asked fields' lines are sent).
 # Used by the model profiles listed here; () = the old prompts only. A template with no folder keeps its old texts.
 PROMPT_FOLDER = BASE_DIR / "data" / "prompt"
-PROMPT_FOLDER_PROFILES = ("groq",)
+PROMPT_FOLDER_PROFILES = ("groq", "local", "gemini_batch")   # each model its own system prompt (user 2026-12-09):
+# common/system_<profile>.txt (system_ollama.txt for "local"), else common_system_prompt.txt for Groq and the
+# model's own data/llm_prompts file for the others. The local model gets SHORT field definitions and at most
+# PROMPT_FOLDER_LOCAL_FACTS knowledge lines (a 7B model, small context); Groq / Gemini get them in full.
+PROMPT_FOLDER_LOCAL_FACTS = 4
+PROMPT_FOLDER_LOCAL_CHARS = 90       # a definition / knowledge line for the local model is cut to this length
 # Product Marketing WRITTEN from the verified values + page texts (user 2026-12-09), last step per product
 # (template_filling/write_marketing.py). "groq" = one Groq call per product; "" = off (the copied page text stays).
 MARKETING_WRITER = "groq"

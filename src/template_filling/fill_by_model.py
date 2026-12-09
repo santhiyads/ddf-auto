@@ -311,14 +311,17 @@ def field_spec(column, template=None, folder=False) -> dict:
     return spec
 
 
-def field_lines(columns, template=None, folder=False) -> list:
-    """One line per field: '- Dial Color one of: Black|Blue|... (instruction)'."""
+def field_lines(columns, template=None, folder=False, guidance_chars=None) -> list:
+    """One line per field: '- Dial Color one of: Black|Blue|... (instruction)'.
+    guidance_chars: the instruction cut to this length (the small local model)."""
     lines = []
     for column in columns:
         spec = field_spec(column, template, folder)
         extra = (" (Yes/No)" if spec.get("one_of") and sorted(spec["one_of"]) == ["No", "Yes"] else
                  f" one of: {'|'.join(spec['one_of'])}" if spec.get("one_of") else "")
-        extra += f" ({spec['guidance']})" if spec.get("guidance") else ""
+        guidance = short_text(spec["guidance"], guidance_chars) if guidance_chars and spec.get("guidance") \
+            else spec.get("guidance")
+        extra += f" ({guidance})" if guidance else ""
         lines.append(f"- {spec['name']}{extra}")
     return lines
 
@@ -347,7 +350,17 @@ def build_prompt(product, columns, sources, examples=(), *, template=None, folde
         'JSON: {"fields":{"<field>":{"value":"","line":0}}}')
 
 
-def build_local_prompt(product, columns, sources, examples=()) -> str:
+def short_text(text, limit) -> str:
+    """A text for the small local model: whole when short, else its first clause (up to '; ' or '. ')
+    when that fits, else cut at a word."""
+    text = str(text or "").strip()
+    if len(text) <= limit:
+        return text
+    first = re.split(r"(?<=[.;])\s", text, maxsplit=1)[0].rstrip(";")
+    return first if len(first) <= limit else cut_text(text, limit)
+
+
+def build_local_prompt(product, columns, sources, examples=(), template=None) -> str:
     """The small local model's prompt (qwen2.5:3b, one chunk of sources). Written for a 3B model:
     numbered short rules, the most common mistake of the 58-watch test shown as a rule (53 of 152
     answers quoted a line about ANOTHER field: 'Case material finish' for Clasp Type), and the line
@@ -356,6 +369,13 @@ def build_local_prompt(product, columns, sources, examples=()) -> str:
     if examples:
         shown = "EXAMPLES (other products):\n" + "\n".join(
             f'- line "{line[:90]}" -> {field}: {value[:40]}' for field, line, value in examples) + "\n"
+    lines = field_lines(columns, None)
+    if template is not None:              # the user's prompt folder, SHORT (7B model, small context)
+        lines = field_lines(columns, template, True, config.PROMPT_FOLDER_LOCAL_CHARS)
+        facts = prompt_folder.knowledge_lines(template.get("name", ""), [c["attribute"] for c in columns])
+        if facts:
+            shown = "KNOWLEDGE:\n" + "\n".join(f"- {short_text(fact, config.PROMPT_FOLDER_LOCAL_CHARS)}"
+                                                for fact in facts[:config.PROMPT_FOLDER_LOCAL_FACTS]) + "\n" + shown
     return (
         f"PRODUCT: {product.get('ITEM_DESC', '')}\n"
         "TASK: for each FIELD, find the SOURCES line that states it.\n"
@@ -366,7 +386,7 @@ def build_local_prompt(product, columns, sources, examples=()) -> str:
         "option that means the same as the line.\n"
         "3. No line about the field -> line 0, value \"\". Never guess: empty is better than wrong.\n"
         "4. Numbers keep their unit as written (42 mm, 5 ATM, 100 ml).\n"
-        "FIELDS:\n" + "\n".join(field_lines(columns, None)) + "\n" + shown +
+        "FIELDS:\n" + "\n".join(lines) + "\n" + shown +
         f"SOURCES:\n{sources}\n"
         'JSON: {"fields":{"<field>":{"line":0,"value":""}}}')
 
@@ -530,9 +550,9 @@ def _ask_one_call(product, template, pages, values, notes, cache, provider, colu
     all_columns = columns
     # tokens: Groq/Gemini are asked an OPTIONAL column only when the page text mentions it (a Candy
     # prompt went from ~11,000 to ~1,200 tokens), and a prompt never exceeds TEMPLATE_PROMPT_MAX_TOKENS.
-    # The local model keeps its short built-in prompt (compulsory columns, no per-template notes).
+    # The local model keeps its short built-in prompt; with the prompt folder it gets short definitions too.
     prompt_template = None if local else template
-    folder = not local and prompt_folder.is_used_by(provider)     # the user's data/prompt/ texts
+    folder = prompt_folder.is_used_by(provider)                    # the user's data/prompt/ texts
     if not local:
         columns = columns_the_pages_mention(columns, sources)
     examples = examples_for(cache, template, columns, settings["examples"], sources, product)
@@ -541,7 +561,7 @@ def _ask_one_call(product, template, pages, values, notes, cache, provider, colu
     if not columns:
         return "nothing to ask"
     examples = examples_for(cache, template, columns, settings["examples"], sources, product)
-    prompt = (build_local_prompt(product, columns, sources, examples) if local
+    prompt = (build_local_prompt(product, columns, sources, examples, template if folder else None) if local
               else build_prompt(product, columns, sources, examples, template=prompt_template, folder=folder))
     save_sources_file(product, label or provider, sources, cache)
     answer, provider, columns, prompt, key = _saved_answer(product, template, cache, provider, columns, all_columns,
