@@ -713,6 +713,13 @@ for _n_more, _want in ((0, 1), (1, 2)):
                          [{"url": "https://a.example/aj6299x1", "title": "AJ6299X1", "relevance": 0.6,
                            "engine": "ecosia"}], {"ecosia:q": "ok"})
     assert _rm["IMAGE_COUNT"] == _want and _more_q == (["q more"] if _n_more else []), (_n_more, _rm["IMAGE_COUNT"], _more_q)
+_bs_saved = getattr(app, "brand_sites", None)
+app.brand_sites = type("B", (), {"lookup": lambda self, p: [{"url": "https://a.example/aj6299x1", "title": "AJ6299X1",
+                                                           "relevance": 0.9, "engine": "brandsite", "match": "exact"}]})()
+_more_q[:] = []
+app.process_product({**_mp, "_KEY": "48941387222997"}, brand_only=True)
+assert _more_q == [] and app.planned_queries == [], _more_q              # brand-sites-only: no search engine
+app.brand_sites = _bs_saved
 del app.get_ranked
 config.MORE_PHOTO_SEARCHES = 1
 print("more photo searches ok")

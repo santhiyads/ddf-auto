@@ -194,7 +194,8 @@ class App(PageScan):
         gives nothing - the product stays unprocessed for a later normal run."""
         t0 = time.time()
         brand_links = []
-        self.planned_queries = build_queries(p["BARCODE"], p["ITEM_DESC"])   # for more-photo searches
+        # for more-photo searches; none in a brand-sites-only run (no search engine there)
+        self.planned_queries = [] if brand_only else build_queries(p["BARCODE"], p["ITEM_DESC"])
         try:
             hits = self.brand_sites.lookup(p) if getattr(self, "brand_sites", None) else []
         except BrandSiteResting as e:
