@@ -1836,9 +1836,11 @@ _GS6.new_information_pages = lambda *a, **k: ([{"url": "https://x/spec", "facts"
                                                 ("Case shape", "Round")], "description": ""}] if len(_qasked) == 1 else [])
 _qcols = [{"attribute": "Country of Origin", "index": 1}, {"attribute": "Watch Case", "index": 2},
           {"attribute": "Strap Color", "index": 3}]
+_qmax, config.GAP_SEARCH_BROWSER_QUESTIONS = config.GAP_SEARCH_BROWSER_QUESTIONS, 4
 _qpages = _GS6.question_pages(_gp, _bapp, None, None, _qcols, {"pages": []}, {"LINKS": []})
-assert _qasked == ["what is the country of origin of the Tissot T1504103639100 watch",
-                   "what is the strap colour of the Tissot T1504103639100 watch"], _qasked
+config.GAP_SEARCH_BROWSER_QUESTIONS = _qmax
+assert _qasked == ["Tissot T1504103639100 watch specifications",              # 3 fields: one question for all
+                   "what is the strap colour of the Tissot T1504103639100 watch"], _qasked   # 1 left: its own
 assert len(_qpages) == 1
 _GS6.search, _GS6.new_information_pages = _q_saved_search, _q_saved_new
 # no browser: the Ecosia / Google round is skipped without an error
@@ -2514,6 +2516,30 @@ assert _FM.short_text("A b c; d e f g h i j k l m n o p", 12) == "A b c"
 _gp6 = _FM.build_prompt({"ITEM_DESC": "X"}, _c6, "[1] a", [], template=_wt6, folder=True)
 assert "KNOWLEDGE:" in _gp6 and len(_gp6) > len(_lp6) - 400                           # Groq / Gemini: in full
 print("prompt per model ok")
+
+# ---- fewer searches (user 2026-12-09: fewer robot checks): one question for all missing fields, no junk links
+from template_filling import gap_search as _GS7, info_pages as _IP7  # noqa: E402
+_wt7 = _TFILE.read_template("Watches")
+_c7 = [c for c in _wt7["columns"] if c["attribute"] in ("Dial Color", "Strap Color", "Watch Case")]
+_p7 = {"_KEY": "4974374276827", "BARCODE": "4974374276827", "ITEM_DESC": "CITIZEN MQ AQ MID BI5000-87E",
+       "DDF_TEMPLATE": "Watches"}
+_q7 = []
+_real7 = (_GS7.search, _GS7.new_information_pages)
+_GS7.search = lambda p, app, cache, queries, engine: _q7.extend(queries) or []
+_GS7.new_information_pages = lambda *a, **k: []
+_GS7.question_pages(_p7, None, None, _wt7, _c7, {"pages": []}, {})
+_GS7.question_pages(_p7, None, None, _wt7, _c7[:1], {"pages": []}, {})
+_GS7.search, _GS7.new_information_pages = _real7
+assert config.GAP_SEARCH_BROWSER_QUESTIONS == 1 and len(_q7) == 2, _q7
+assert _q7[0].endswith("specifications") and "BI5000-87E" in _q7[0], _q7        # several fields: one question
+assert _q7[1].startswith("what is the ") and _c7[0]["attribute"] in ("Watch Case", "Dial Color"), _q7   # one field: own
+_rec7 = {"LINKS": [{"URL": "https://bigbasket.com/hand-wash", "SCORE": 0.07, "OUTCOME": "not opened (score below 0.2)"},
+                   {"URL": "https://shop.com/bi5000-87e", "SCORE": 0.6, "OUTCOME": "opened"},
+                   {"URL": "https://shop.com/listing-product", "SCORE": "", "OUTCOME": ""},
+                   {"URL": "https://citizen.com/x", "SCORE": 0.1, "TRUSTED": "BRAND SITE", "OUTCOME": ""}]}
+_u7 = _IP7.candidate_urls(_rec7)
+assert "https://bigbasket.com/hand-wash" not in _u7 and len(_u7) == 3, _u7
+print("fewer searches ok")
 
 # ---- the web app's API (src/web_api.py, 2026-12-09): no run is started here
 import warnings as _wa

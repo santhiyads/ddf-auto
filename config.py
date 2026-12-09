@@ -38,7 +38,7 @@ RESULTS_WAIT_SECONDS = 20
 SEARCH_RETRIES = 2              # extra attempts after the first
 SEARCH_RETRIES_BY_ENGINE = {"google": 1}   # Google failures were ~8 min each with 3 attempts
 ENGINE_FAIL_LIMIT = 3           # this many failed searches in a row -> the engine rests (cooldown)
-SEARCH_DELAY = (1.0, 2.0)       # random pause (s) before each live search
+SEARCH_DELAY = (2.0, 4.0)       # random pause (s) before each live search
 LONG_BREAK_EVERY = 15           # after every N live searches ...
 LONG_BREAK_SECONDS = (10, 30) # ... take a longer random break
 
@@ -373,8 +373,9 @@ GAP_SEARCH_ENGINE = "browser"          # which engine each round uses (template_
                                         #   "both"    rounds 1-2 API (brand site, questions), round 3 the same
                                         #             questions on Ecosia (Google when Ecosia rests)
 GAP_SEARCH_QUESTIONS = 4                # questions per API round (wording: temporary_rules.SEARCH_QUESTIONS)
-GAP_SEARCH_BROWSER_QUESTIONS = 4        # questions on Ecosia / Google per product: one per missing compulsory
-                                        # field (user, 2026-12-06); stops early once they are filled
+GAP_SEARCH_BROWSER_QUESTIONS = 1        # questions on Ecosia / Google per product: ONE for all missing fields
+                                        # ('<product> specifications'), or the field's own question when only one
+                                        # is missing (user 2026-12-09: fewer searches = fewer robot checks)
 GAP_SEARCH_RARE_COLUMNS = ("dial finish",)   # pages seldom state these: asked in round 1, but alone they
                                         # do not start more rounds (2026-12-06: Dial Finish kept 5 of 8 busy)
 GAP_SEARCH_PAGES = 5                    # new pages opened (plain HTTP) per round

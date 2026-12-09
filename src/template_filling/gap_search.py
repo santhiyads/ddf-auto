@@ -238,7 +238,8 @@ def new_information_pages(p, template, ranked, known, rec, cache, app=None) -> l
     for r in ranked:
         if len(links) >= config.GAP_SEARCH_PAGES:
             break
-        if r["url"] in known or r.get("relevance", 0) <= 0 or r.get("is_listing") or not r.get("shows_code"):
+        if r["url"] in known or r.get("relevance", 0) < config.OPEN_MIN_RELEVANCE or r.get("is_listing") \
+                or not r.get("shows_code"):
             continue
         html = fetch_page(r["url"], cache)
         if (not html and app is not None and brand_websites.is_brand_host(r["url"], p.get("ITEM_DESC", ""))
@@ -337,7 +338,10 @@ def question_pages(p, app, cache, template, columns, info, rec) -> list:
     _, code, _ = product_parts(p)
     left, pages, asked = [c for c in columns if not is_rare(c)], [], 0
     while left and asked < config.GAP_SEARCH_BROWSER_QUESTIONS:
-        query = search_questions(p, [left[0]], code)[0]
+        # several fields missing: ONE question for all of them (a spec page names most) - fewer searches,
+        # fewer robot checks (user 2026-12-09); one field: its own question
+        query = (search_questions(p, [left[0]], code)[0] if len(left) == 1
+                 else rules.SEARCH_QUESTION_ALL.format(product=product_name_for_questions(p, code)))
         asked += 1
         ranked = search(p, app, cache, [query], "browser")
         new = new_information_pages(p, template, ranked, pages_already_known(info, rec) | {pg["url"] for pg in pages},

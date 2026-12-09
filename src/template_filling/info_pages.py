@@ -33,6 +33,16 @@ SKIPPED_LINK_OUTCOMES = ("dropped", "rejected", "not this product", "skipped: si
 COLUMNS_NOT_SCORED = ("gtin", "description", "brand name", "status", "barcode type", "target markets", "category")
 
 
+def _low_score(link) -> bool:
+    """A ranked search link below OPEN_MIN_RELEVANCE (not a trusted / brand site). Links saved without a
+    score (the product page linked from a winning listing) are kept."""
+    try:
+        score = float(link.get("SCORE"))
+    except (TypeError, ValueError):
+        return False
+    return score < config.OPEN_MIN_RELEVANCE and not link.get("TRUSTED")
+
+
 def candidate_urls(saved_record) -> list:
     """Search links worth opening for information, best first."""
     links = [link for link in (saved_record or {}).get("LINKS") or [] if link.get("URL")]
@@ -55,6 +65,8 @@ def candidate_urls(saved_record) -> list:
         outcome = str(link.get("OUTCOME", "")).lower()
         if any(s in outcome for s in SKIPPED_LINK_OUTCOMES) or link["URL"] in seen:
             continue
+        if _low_score(link):
+            continue                          # 2026-12-09: a hand-wash page (score 0.07) was opened for a watch
         seen.add(link["URL"])
         urls.append(link["URL"])
     return urls
