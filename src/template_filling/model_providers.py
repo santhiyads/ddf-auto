@@ -201,6 +201,15 @@ def ask_groq(prompt, columns, system=None):
 
 
 # ---------------------------------------------------------------- Gemini (Groq's backup)
+def gemini_models(own=None) -> list:
+    """The models to try in order. A profile naming its own model (per product: flash-lite) falls back to
+    GEMINI_MODELS_BACKUP only, never to the thinking GEMINI_MODEL: on 2026-12-10 that one took 1515 s for
+    10 watches and its thinking cut an answer off (MAX_TOKENS)."""
+    if own:
+        return list(dict.fromkeys([own] + [m for m in config.GEMINI_MODELS_BACKUP if m != config.GEMINI_MODEL]))
+    return list(dict.fromkeys([config.GEMINI_MODEL] + config.GEMINI_MODELS_BACKUP))
+
+
 def ask_gemini(prompt, columns, profile_name="gemini", schema=None, system=None):
     """Google Gemini (generateContent, JSON answer) - the backup when Groq is used up or fails
     (TEMPLATE_LLM_FALLBACK). A key at its daily quota or refused is set aside; the next key is used."""
@@ -213,9 +222,7 @@ def ask_gemini(prompt, columns, profile_name="gemini", schema=None, system=None)
         raise RuntimeError(f"Gemini budget reached ({gemini_calls} calls this run, GEMINI_MAX_CALLS_PER_RUN per key)")
     from template_filling.llm_profiles import profile, system_prompt
     settings = profile(profile_name)                 # "gemini_batch": a group of products in one call
-    first = settings.get("model") or config.GEMINI_MODEL          # a profile may name its own model
-    models = [first] + [m for m in [config.GEMINI_MODEL] + config.GEMINI_MODELS_BACKUP if m != first]
-    models = list(dict.fromkeys(models))
+    models = gemini_models(settings.get("model"))
     model = models[0]
     body = {"systemInstruction": {"parts": [{"text": system if system is not None else system_prompt(profile_name)}]},
             "contents": [{"role": "user", "parts": [{"text": prompt}]}],

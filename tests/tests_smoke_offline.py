@@ -2490,7 +2490,9 @@ _MPW.ask_gemini = _gem_out
 _MPW.ask_groq = lambda prompt, columns, system=None: {"value": "from groq", "line": 1}
 assert _WM.ask_writer("gemini", "p", {"attribute": "Product Marketing"})[0] == {"value": "from groq", "line": 1}
 _MPW.ask_gemini, _MPW.ask_groq = _wm_saved2
-print("marketing writer ok")
+# per-product Gemini (flash-lite) never falls back to the slow thinking model; answers saved under its own name
+assert _MPW.gemini_models("gemini-3.5-flash-lite") == ["gemini-3.5-flash-lite", "gemini-3.5-flash"], _MPW.gemini_models("gemini-3.5-flash-lite")
+assert _MPW.gemini_models()[0] == config.GEMINI_MODEL and _MPW.model_name("gemini") == config.LLM_PROFILES["gemini"]["model"]
 print("marketing writer ok")
 
 # ---- page junk (2026-12-09 log): CSS rules and shop contact details never reach a model
