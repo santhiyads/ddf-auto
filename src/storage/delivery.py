@@ -157,9 +157,7 @@ def make_delivery(df, cache, name="Products", out_dir=None, review_path=None, zi
     templates = sorted(t for t in rows["TEMPLATE"].unique() if t)
     for group, has_image, state in GROUPS:
         part = rows[rows["GROUP"] == group]
-        if part.empty:
-            continue
-        gdir = folder / group
+        gdir = folder / group                  # every group folder is made, an empty one too (user 2026-12-10)
         gdir.mkdir(exist_ok=True)
         _write_sheets(gdir / "products.xlsx", {"products": part[REPORT_COLUMNS]})
         if has_image:
