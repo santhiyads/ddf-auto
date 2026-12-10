@@ -82,3 +82,13 @@
 
 ## Dial Function (a template option list: only the page words that prove an option)
 [Dial Function] hour + minute hand, three hand, 3 hand, two hand, 2 hand, analog, analogue -> Analog
+# added 2026-12-11 (replay of the delivered watches: 'Display Type: Chronograph' was rejected, the client has Chronograph)
+[Dial Function] chronograph -> Chronograph
+
+## Watch Case (a template option list)
+# added 2026-12-11 (replay: 'Case Shape: Rectangular' rejected 4 times, the client has Rectangle each time)
+[Watch Case] rectangular -> Rectangle
+
+## Water Resistant (Yes/No: your definition says a rating or 'water resistant' = Yes)
+# added 2026-12-11 (Rado run: 'Waterproof up to: 10 ATM' was rejected as 'about another field')
+[Water Resistant] water resistant, water resistance, waterproof up to, atm -> Yes

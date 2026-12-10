@@ -194,14 +194,16 @@ def _accept_code(column, template, name, value, quote, method, values) -> str:
         return f"'{value}' is not an allowed value"
     # the quote must state THIS label: 'Parfum Intense' does not prove 'Eau de Parfum Intense'
     heard = f"{quote} {rules.translate_foreign_words(quote)}"
+    tname = (template or {}).get("name", "")
     if set(allowed_labels(column)) == {"Yes", "No"}:
-        why = why_yes_no_not_stated(column, labels[0], heard)
+        # a page-word rule of the client-values file ('[Water Resistant] waterproof up to, atm -> Yes') proves it
+        rule = client_values.rule_says(tname, column, labels[0], quote)
+        why = "" if rule else why_yes_no_not_stated(column, labels[0], heard)
         if why:
             return why
         values[column["index"]] = make_value(labels[0], encode_value(column, labels[0]), "sources", method,
                                              note=evidence_of(quote, value))
         return ""
-    tname = (template or {}).get("name", "")
     for label in labels:
         if client_values.rule_says(tname, column, label, quote):
             continue                       # page words that mean this option ('three hands' -> Analog), see the file

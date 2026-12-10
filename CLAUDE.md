@@ -30,6 +30,7 @@ python src\collect_info.py --search --template Watches --items-file <list.txt>  
 python src\ddf_product_category_mapper.py [--use-llm]  :: stand-alone: categories of every input row -> output\ddf_input_categorized.xlsx
 python tools\make_template_prompts.py        :: regenerate data/template_prompts/*.py
 python tools\show_sources.py <BARCODE>       :: the numbered source lines a model last saw for a product
+python tools\prompt_quality.py <prompt run> --replay [--delivered <client.xlsx>]   :: used / rejected / empty per field: saved answers re-checked with today's rules, no model call
 python tools\make_delivery.py --input <file.xlsx> --template Watches   :: DELIVERY.bat: delivery\ folder, products in 6 groups by image / template (+ zip)
 ```
 

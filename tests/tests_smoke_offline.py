@@ -2991,6 +2991,17 @@ _gcol = {"attribute": "Gender", "index": 5, "template": "Testing Kits", "codes":
 assert _LLB(_gcol) == ["target gender"]                                  # 'Unisex' / 'for men' are values
 _tcol = {"attribute": "Top Note", "index": 6, "template": "Testing Kits", "codes": {}}
 assert _FFC(_tcol, [("Head notes", "Bergamot, Lemon"), ("Base notes", "Musk")])[0][1] == "Bergamot, Lemon"
+# a page-word rule of client_values.txt proves a Yes/No option too ('Waterproof up to: 10 ATM' -> Water Resistant Yes)
+(tmp / "own_prompts" / "Testing Kits" / "client_values.txt").write_text("[Water Resistant] waterproof up to, atm -> Yes\n",
+                                                                       encoding="utf-8")
+_PFL.reload()
+from template_filling.answer_checks import accept_answer as _ACC  # noqa: E402
+_wr = {"attribute": "Water Resistant", "kind": "code", "codes": {"Yes": "1", "No": "2"}, "index": 7, "required": False,
+       "template": "Testing Kits"}
+_vals = {}
+assert _ACC(_wr, {"name": "Testing Kits"}, {"value": "Yes", "line": 1}, "[1] Waterproof up to: 10 ATM", "t", _vals) == ""
+assert _vals[7]["code"] == "1"
+assert _ACC(_wr, {"name": "Testing Kits"}, {"value": "Yes", "line": 1}, "[1] Case Material: Steel", "t", {}) != ""
 config.PROMPT_LIBRARY, config.PROMPT_FOLDER = _lib_saved
 _PFL.reload()
 print("prompt library ok")
