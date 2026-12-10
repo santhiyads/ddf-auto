@@ -1,0 +1,11 @@
+# Domain-specific extraction tips: send only tips relevant to requested fields.
+[Anklet Size, Item Type] Bracelet-and-anklet convertible designs require explicit dual use; do not treat bracelet length as anklet length.
+[Material, Metal Type, Carat, Metal Stamp] Gold-tone, gold finish, gold-plated, vermeil and rhodium plating do not establish solid precious metal. Karat/fineness measures metal purity; gemstone carat is mass. Require explicit hallmark for Metal Stamp.
+[Gem Type, Stone Creation Method, Lab Created, Stone Treatment Method] Crystal, cubic zirconia and diamond are not interchangeable. Lab-grown, natural, imitation and treatment require explicit product evidence.
+[Stone Cut, Stone Shape, Stone Clarity, Stone Color] Cut/faceting differs from shape; clarity and colour grades must be stated, never inferred from photos.
+[Stone Weight Value, Pearl Weight Value, Number Of Pearls] Preserve total vs per-stone or per-piece basis and original units.
+[Pearl Type, Pearl Lustre, Pearl Shape, Pearl Uniformity, Pearl Surface Markings And Blemishes, Pearl Stringing Method, Pearl Minimum Color, Pearl Size Value] Cultured/natural/imitation, shape, lustre, matching, surface and stringing are independent. Do not assign quality grades from appearance.
+[Certificate Type] Brand certificate of authenticity differs from laboratory grading report.
+[Setting Type] Closure, earring back, stone setting and chain-link style are independent; do not infer from motif.
+[Anklet Size, Lenght Value, Width Value, Height Value] Wearable length, adjustable range, charm dimensions and package size are different.
+[Color, Shapes, Regional Style, Occasions, Gender, Target Audience] Distinguish stone and metal colour and actual motif; intended wearer, occasion or region must be stated.

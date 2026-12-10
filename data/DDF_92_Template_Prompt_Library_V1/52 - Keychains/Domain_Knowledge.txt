@@ -1,0 +1,4 @@
+# Domain-specific extraction tips: send only tips relevant to requested fields.
+[Model Number, Product Marketing] Charm and key ring hardware may differ; no delivery example available, so proposed naming order requires client confirmation.
+[Model Number] The accessory's own identifier differs from compatible host device model, seller SKU and barcode.
+[Width, Length, Height, Weight] Product body, packaging, attached host device and cable dimensions differ; preserve labeled measurement scope.

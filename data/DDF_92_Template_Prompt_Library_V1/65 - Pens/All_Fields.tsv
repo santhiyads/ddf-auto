@@ -1,0 +1,93 @@
+﻿Column	Exact workbook header	Fill policy	Required	Kind	Workbook row 3 guidance	Sample coverage	Sample values	Review status
+A	Product ID	never	False	text	Please provide the product ID only if you intend to update the existing product	0/4		existing non-model policy
+B	category	auto	True	fixed	ID of product category. Must be 13818 for every product.	4/4	13818	existing non-model policy
+C	GTIN	auto	True	text		4/4	9009656781838; 9009656781821; 9009656781845	existing non-model policy
+D	status	auto	True	code	"Available choices:
+d for Draft
+l for Live"	4/4	Draft	existing non-model policy
+E	brand name	auto	True	text		4/4	Swarovski	existing non-model policy
+F	description	auto	True	text		4/4	Swarovski Crystal Shimmer Ballpoint Pen 5678183 White; Swarovski Crystal Shimmer Ballpoint Pen 5678182 Rose Gold; Swarovski Crystal Shimmer Ballpoint Pen 5678184 Black	existing non-model policy
+G	target markets	auto	True	code	"List of available choices can be found on ""Country Codes"" sheet."	4/4	World	existing non-model policy
+H	barcode type	auto	True	code	"One of the following:
+a for UPC-A
+b for EAN-13
+c for UPC-E
+d for EAN-8
+e for GS1 DataMatrix
+f for GS1-128
+g for ITF-14"	4/4	EAN-13	existing non-model policy
+I	country of origin	model	True	code	"List of available choices can be found on ""Country Codes"" sheet."	4/4	Austria	field guidance
+J	front face image	never	True	image	Name of the attached file.	0/4		existing non-model policy
+K	left of front image	never	False	image	Name of the attached file.	0/4		existing non-model policy
+L	top image	never	False	image	Name of the attached file.	0/4		existing non-model policy
+M	back image	never	False	image	Name of the attached file.	0/4		existing non-model policy
+N	right of front image	never	False	image	Name of the attached file.	0/4		existing non-model policy
+O	bottom image	never	False	image	Name of the attached file.	0/4		existing non-model policy
+P	[Product Details] Manufacturer Name (289 1794)	model	False	text		0/4		field guidance
+Q	[Product Details] Manufacturer SKU (289 1795)	model	True	text		4/4	5678183; 5678182; 5678184	field guidance
+R	[Product Details] Model Number (289 3770)	model	False	text		0/4		field guidance
+S	[Marketing Information] Product Marketing (290 1797)	model	True	text		4/4	Blending sleek elegance with modern simplicity, this exquisite ballpoint pen has; The luxurious Crystalline Lustre ballpoint pen takes inspiration from vivid colo	field guidance
+T	[Marketing Information] Manufacturer Marketing (290 1799)	rules	False	text		0/4		existing non-model policy
+U	[Marketing Information] Brand Marketing (290 1798)	rules	False	text		0/4		existing non-model policy
+V	[Marketing Information] Enhanced Marketing (290 1800)	rules	False	text		0/4		existing non-model policy
+W	[Marketing Information] Enhanced Product Marketing (290 1801)	rules	False	text		0/4		existing non-model policy
+X	[Feature] Type (291 1802)	model	True	code	"ID of selected value.
+List of available choices can be found in ""Type"" sheet."	4/4	Ballpoint	field guidance
+Y	[Feature] Available for Degrees of Writing (291 1804)	model	False	code	"Please enter comma-separated list of values' IDs, e.g. 1,3,5
+List of available choices can be found in ""Available for Degrees of Writi"" sheet."	0/4		field guidance
+Z	[Feature] Material (291 1803)	model	False	text		4/4	Crystals, White lacquered; Crystals, Rose gold-tone plated; Crystals, Black lacquered	field guidance
+AA	[Feature] Nib (291 1805)	model	False	text		0/4		field guidance
+AB	[Feature] Packaging (291 1806)	model	False	text		0/4		field guidance
+AC	[Feature] Filling system (291 1807)	model	False	text		0/4		field guidance
+AD	[Feature] Trim (291 1808)	model	False	text		0/4		field guidance
+AE	[Quantity, Dimension & Size] Width unit (288 1790 u)	rules	False	unit	"Allowed values:
+62 - centimeters
+61 - millimeters
+63 - meters
+64 - inches"	4/4	centimeters	existing non-model policy
+AF	[Quantity, Dimension & Size] Width Value (288 1790 v)	model	False	number		4/4	0.9; 1; 1.1	field guidance
+AG	[Quantity, Dimension & Size] Length unit (288 1791 u)	rules	False	unit	"Allowed values:
+62 - centimeters
+61 - millimeters
+63 - meters
+64 - inches"	4/4	centimeters	existing non-model policy
+AH	[Quantity, Dimension & Size] Length Value (288 1791 v)	model	False	number		4/4	14.5; 14.4	field guidance
+AI	[Quantity, Dimension & Size] Height unit (288 1792 u)	rules	False	unit	"Allowed values:
+62 - centimeters
+61 - millimeters
+63 - meters
+64 - inches"	0/4		existing non-model policy
+AJ	[Quantity, Dimension & Size] Height Value (288 1792 v)	model	False	number		0/4		field guidance
+AK	[Quantity, Dimension & Size] Weight unit (288 1793 u)	rules	False	unit	"Allowed values:
+21 - Gram(s)
+22 - Kilogram(s)
+59 - Pound(s)
+58 - Ounce(s)
+2295 - Milliliter(s)"	0/4		existing non-model policy
+AL	[Quantity, Dimension & Size] Weight Value (288 1793 v)	model	False	number		0/4		field guidance
+AM	[Media] Mobile Hero Image (45 325 0 f)	never	False	image	Name of the attached file.	0/4		existing non-model policy
+AN	[Media] Marketing Images (45 346 0 f)	never	False	image	Name of the attached file.	0/4		existing non-model policy
+AO	[Media] Marketing Images (45 346 1 f)	never	False	image	Name of the attached file.	0/4		existing non-model policy
+AP	[Media] Marketing Images (45 346 2 f)	never	False	image	Name of the attached file.	0/4		existing non-model policy
+AQ	[Media] Marketing Images (45 346 3 f)	never	False	image	Name of the attached file.	0/4		existing non-model policy
+AR	[Media] Marketing Images (45 346 4 f)	never	False	image	Name of the attached file.	0/4		existing non-model policy
+AS	[Media] Brand Logo (45 1212 0 f)	never	False	image	Name of the attached file.	0/4		existing non-model policy
+AT	[Media] Video (45 203 0 f)	never	False	image	Name of the attached file.	0/4		existing non-model policy
+AU	[Media] Video (45 203 1 f)	never	False	image	Name of the attached file.	0/4		existing non-model policy
+AV	[Media] Video (45 203 2 f)	never	False	image	Name of the attached file.	0/4		existing non-model policy
+AW	[Customer Service Information] Manufacturer's Address (18 321)	never	False	text		0/4		existing non-model policy
+AX	[Customer Service Information] Return To (18 322)	never	False	text		0/4		existing non-model policy
+AY	[Customer Service Information] Telephone Helpline (18 1025)	never	False	text		0/4		existing non-model policy
+AZ	[Customer Service Information] Email (18 159)	never	False	text		0/4		existing non-model policy
+BA	[Customer Service Information] Web Address (18 157)	never	False	text		0/4		existing non-model policy
+BB	[Distributors and Importers Information] Distributor Name (44 323)	never	False	text		0/4		existing non-model policy
+BC	[Distributors and Importers Information] Importer Name (44 324)	never	False	text		0/4		existing non-model policy
+BD	Product Variants 1	never	False	text	GTIN	0/4		existing non-model policy
+BE	Product Variants 2	never	False	text	GTIN	0/4		existing non-model policy
+BF	Product Variants 3	never	False	text	GTIN	0/4		existing non-model policy
+BG	Tertiary Packaging 1	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/4		existing non-model policy
+BH	Tertiary Packaging 2	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/4		existing non-model policy
+BI	Tertiary Packaging 3	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/4		existing non-model policy
+BJ	Primary Packaging 1	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/4		existing non-model policy
+BK	Primary Packaging 2	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/4		existing non-model policy
+BL	Primary Packaging 3	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/4		existing non-model policy

@@ -1,0 +1,20 @@
+country of origin: Explicit origin of the finished product, not brand headquarters, ingredient origin or design location.
+Product Marketing: Create 2–3 professional product marketing sentences for commercial and promotional use, using verified product information. Highlight key features and customer benefits in clear, engaging language. Write in your own words without copying source content or inventing claims. Use sentence case and correct grammar.
+Solution for Concern: Explicit concern the product is designed to address, not a medical diagnosis or assumed result.
+Skin Type: Explicit skin suitability; for hair products distinguish stated scalp suitability from hair type.
+Gender: Explicit intended wearer or target gender; never infer from colour, fragrance or appearance.
+Waterproof: Explicit waterproof claim; water-resistant or long-wear alone is insufficient.
+Free From: Only explicit absence claims; ingredient-list omission does not prove free-from or allergen-free.
+Best with: Explicit complementary products intended for joint use; exclude unrelated recommendations.
+SPF: Explicit SPF rating for exact variant/market; PA/UVA rating is separate.
+Product Series: Official product series, not shade, brand or product type.
+Color: Actual product colour or official shade for the selected variant; distinguish material and finish.
+How to Apply: Concise source-supported application directions, retaining frequency, area and warnings where material.
+Ingredients: Exact declared ingredient list for selected product/market, preserving order and chemical terminology; not just featured ingredients.
+Results: Explicit reported outcomes with test duration, conditions and qualifier; avoid guaranteed results.
+Effect: Stated immediate/cosmetic effect or functional benefit, not a guessed long-term outcome.
+Features: Distinct source-supported features of this exact product, retaining component and conditions.
+Size Value: Exact selected net content/size with original unit and scope; separate individual contents of a kit or multipack.
+Width Value: Explicit product width with unit and measurement scope; not package width unless group specifies it.
+Length Value: Explicit product length with unit and measurement scope; not strap/cable length unless specified.
+Height Value: Explicit product height with unit and measurement scope; not packaging height unless group specifies it.

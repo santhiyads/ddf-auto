@@ -1,0 +1,11 @@
+# Domain-specific extraction tips: send only tips relevant to requested fields.
+[Internal Memory Value, Internal Capacity Value, Voice Call, 3G, 4G] Wi-Fi and cellular variants differ; cellular data does not necessarily establish voice calls. Accessories in bundle differ by MPN.
+[Processor Model, Processor Family, Processor Frequency Value, Processor Boost Frequency Value, Processor Core(s)] Exact regional configuration matters. CPU family/model, physical cores, threads, base clock and turbo clock are separate. Hybrid cores may have different clocks.
+[Graphics Adapter, Graphics Adapter Family] Integrated and discrete GPU are distinct; shared system memory is not dedicated VRAM.
+[Internal Memory Value, Random Access Memory (RAM) Value, Maximum Internal Memory Value, Internal Memory Type] Installed RAM, maximum supported RAM, storage and virtual/extended memory differ. Soldered RAM does not imply empty slots.
+[Internal Capacity Value, Storage Media] Nominal storage, usable storage, installed SSD/HDD and maximum supported storage are distinct.
+[Display Resolution (In Pixels), Screen Size Value, Pixel Density Value] Native pixel matrix, diagonal, panel technology, refresh rate, brightness and pixel density are different.
+[USB 2.0 Port, USB 3.0 Port, Docking Connector Type] USB-C is a connector, not proof of data speed, charging or video output. Distinguish port count and supported protocol.
+[Rear Camera Resolution Value, Front Camera Resolution Value, Video Capturing Speed Value, Maximum Video Resolution (in Pixels)] Front/rear and multiple camera modules have separate sensors; still MP and video dimensions/fps differ.
+[Battery Capacity Value, Standby (Up To) Value] mAh, Wh and runtime differ; preserve typical/rated and mode/test conditions. Do not convert without voltage.
+[Operating System (OS)] Installed OS version/edition differs from upgrade eligibility and compatible software.

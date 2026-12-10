@@ -1,0 +1,3 @@
+# Domain-specific extraction tips: send only tips relevant to requested fields.
+[Lens Properties, Lens Type, Lens Technology, Lens Size Value, Temple Size Value, Bridge Size Value] Polarization, UV protection, photochromic, tint and lens material differ. Standard size triplet is labeled lens/bridge/temple; don't infer lens power.
+[Model Number] The accessory's own identifier differs from compatible host device model, seller SKU and barcode.

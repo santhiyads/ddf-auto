@@ -1,0 +1,5 @@
+# Domain-specific extraction tips: send only tips relevant to requested fields.
+[Capacity, Battery Type, Compatible] Cell capacity mAh and energy Wh are distinct; per-battery rating is not total pack capacity; charger compatibility is model-specific.
+[Model Number] The accessory's own identifier differs from compatible host device model, seller SKU and barcode.
+[Compatible] Compatibility does not establish inclusion; preserve exact host generation, connector, size and restrictions.
+[Width, Length, Height, Weight] Product body, packaging, attached host device and cable dimensions differ; preserve labeled measurement scope.

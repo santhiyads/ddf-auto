@@ -1,0 +1,11 @@
+# Domain-specific extraction tips: send only tips relevant to requested fields.
+[Camera Format, Sensor Type/Size, Included in the Box] Camera drone kits may include different controllers; drone flight time is not camera recording duration.
+[Pixels, Sensor Type/Size, Camera Format, Max Resolution] Effective vs total pixels, sensor type/format and output pixel resolution differ. Multiple lenses/cameras need separate labeled values.
+[Lens, Lens Mount, Filter Thread, Zoom, Focus Range, Diagonal Angle of View] Lens mount is not tripod thread. Optical/digital zoom, equivalent focal length, aperture, filter diameter and focus distance are distinct.
+[ISO Sensitivity, Shutter, Max Sync Speed, Exposure Compensation, Flash Compensation] Preserve mode-dependent ranges; base/native and extended ISO differ, as do flash sync and shutter speed.
+[Viewfinder Pixel Count, Viewfinder Size, Display Screen, Screen Coverage, Viewfinder Coverage] Viewfinder dots/pixels and rear display are not sensor megapixels; preserve stated terminology.
+[Image Stabilization, Focus] Lens optical stabilization, body stabilization, gimbal and electronic stabilization differ; distinguish modes.
+[Video Recording, Video Format, Bit Depth, Max Video Clip Length, Audio Recording, File Size] Frame rate, bitrate, container, codec and bit depth differ. Preserve resolution/mode and recording conditions.
+[Buffer/Continuous Shooting, Shutter Lag, Start-up Time] Burst frame rate, buffer capacity and response latency are distinct measurements.
+[Included in the Box, Includes Free, Battery, AC Power Adapter] Body-only and kit bundles differ; compatible accessories are not necessarily included.
+[Weight Value, Width Value, Height Value, Length Value, Lenght Value] Body-only, lens attached, battery/card included, folded, unfolded and packaging dimensions are separate.

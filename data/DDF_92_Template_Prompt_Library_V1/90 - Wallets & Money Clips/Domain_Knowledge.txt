@@ -1,0 +1,5 @@
+# Domain-specific extraction tips: send only tips relevant to requested fields.
+[Closure Type, Exterior Material, Interior Material] Card slots, note compartments and closure are distinct; lining material may differ from exterior.
+[Exterior Material, Interior Material] Coated canvas, synthetic leather, genuine leather, exterior, lining and hardware describe different materials; do not assume leather from appearance.
+[Closure Type] Decorative buckle, zipper and magnetic fastening are not automatically locks. TSA lock must be stated.
+[Width Value, Lenght Value, Height Value, Weight Value] Named S/M/L size, litres, external dimensions, handle drop and packed weight are different. Preserve dimension order and whether wheels/handles are included.

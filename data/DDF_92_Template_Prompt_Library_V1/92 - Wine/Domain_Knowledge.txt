@@ -1,0 +1,6 @@
+# Domain-specific extraction tips: send only tips relevant to requested fields.
+[Vintage Year, Grape Variety, Sub region, Tasting Notes] Same wine across vintages differs in ABV, blend and tasting descriptors; exact vintage/format is required.
+[Vintage Year, Region, Sub region, Grape Variety] Vintage is harvest year, not bottling/release date; producer location may differ from vineyard/appellation. A region alone does not establish grape variety.
+[Alcohol by Volume Value, Wine Type, Style, Product Color] ABV, wine colour, sweetness/style and sparkling/still classification are separate. Fruity tasting notes do not establish sweetness.
+[Allergens, Ingredients] Declared sulfites/allergens and ingredients differ from tasting notes; do not infer absence or composition.
+[Size Value, Awards, Tasting Notes] Selected bottle size and exact vintage matter. Critic ratings, awards and tasting descriptions can change by vintage; no cross-vintage transfer.

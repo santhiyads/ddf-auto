@@ -1,0 +1,128 @@
+﻿Column	Exact workbook header	Fill policy	Required	Kind	Workbook row 3 guidance	Sample coverage	Sample values	Review status
+A	Product ID	never	False	text	Please provide the product ID only if you intend to update the existing product	0/5		existing non-model policy
+B	category	auto	True	fixed	ID of product category. Must be 5604 for every product.	5/5	5604	existing non-model policy
+C	GTIN	auto	True	text		5/5	9780008435769; 9781785043673; 9780008379292	existing non-model policy
+D	status	auto	True	code	"Available choices:
+d for Draft
+l for Live"	5/5	Draft	existing non-model policy
+E	brand name	auto	True	text		5/5	Books	existing non-model policy
+F	description	auto	True	text		5/5	The Maid By Nita Prose; Surrounded By Narcissists By Thomas Erikson; The Guilty Couple By C.L. Taylor	existing non-model policy
+G	target markets	auto	True	code	"List of available choices can be found on ""Country Codes"" sheet."	5/5	World	existing non-model policy
+H	barcode type	auto	True	code	"One of the following:
+a for UPC-A
+b for EAN-13
+c for UPC-E
+d for EAN-8
+e for GS1 DataMatrix
+f for GS1-128
+g for ITF-14"	5/5	EAN-13	existing non-model policy
+I	country of origin	model	True	code	"List of available choices can be found on ""Country Codes"" sheet."	5/5	United Kingdom of Great Britain and Northern Ireland	field guidance
+J	front face image	never	True	image	Name of the attached file.	0/5		existing non-model policy
+K	left of front image	never	False	image	Name of the attached file.	0/5		existing non-model policy
+L	top image	never	False	image	Name of the attached file.	0/5		existing non-model policy
+M	back image	never	False	image	Name of the attached file.	0/5		existing non-model policy
+N	right of front image	never	False	image	Name of the attached file.	0/5		existing non-model policy
+O	bottom image	never	False	image	Name of the attached file.	0/5		existing non-model policy
+P	[Marketing Information] Product Marketing (351 2197)	model	True	text		5/5	It begins like any other day for Molly Gray, silently dusting her way through th; Are you overshadowed by the narcissists in your life? Are you worn out by their ; Wow. Addictive. And what an ending!' - Sunday Times bestselling author Claire Do	field guidance
+Q	[Marketing Information] Brand Marketing (351 2198)	rules	False	text		0/5		existing non-model policy
+R	[Marketing Information] Manufacturer Marketing (351 2199)	rules	False	text		0/5		existing non-model policy
+S	[Marketing Information] Enhanced Marketing (351 2200)	rules	False	text		0/5		existing non-model policy
+T	[Marketing Information] Enhanced Product Marketing (351 2201)	rules	False	text		0/5		existing non-model policy
+U	[Book Details] Author (352 2202)	model	True	text		5/5	Nita Prose; Thomas Erikson; C.L. Taylor	field guidance
+V	[Book Details] Type of Book (352 2203)	model	True	code	"ID of selected value.
+List of available choices can be found in ""Type of Book"" sheet."	5/5	Mystery, Thriller & Suspense; Self-Help; Contemporary Literature & Fiction	field guidance
+W	[Book Details] Book Format (352 2204)	model	True	code	"ID of selected value.
+List of available choices can be found in ""Book Format"" sheet."	5/5	Paperback	field guidance
+X	[Book Details] Book Language (352 2205)	model	True	code	"Please enter comma-separated list of values' IDs, e.g. 1,3,5
+List of available choices can be found in ""Book Language"" sheet."	5/5	English	field guidance
+Y	[Book Details] Book Series (352 2206)	model	False	text		0/5		field guidance
+Z	[Book Details] Condition (352 2211)	model	True	code	"ID of selected value.
+List of available choices can be found in ""Condition"" sheet."	5/5	New	field guidance
+AA	[Book Details] Paperback unit (352 2209 u)	rules	True	unit	"Allowed values:
+627 - Pages"	5/5	Pages	existing non-model policy
+AB	[Book Details] Paperback Value (352 2209 v)	model	True	number		5/5	352; 320; 432	field guidance
+AC	[Book Details] Publisher (352 2210)	model	False	text		5/5	HarperCollins Publishers; Vermilion; HarperCollins	field guidance
+AD	[Book Details] Award Winning (352 2212)	model	False	text		0/5		field guidance
+AE	[Book Details] Children's Books Age Range (352 2207)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Children's Books Age Range"" sheet."	0/5		field guidance
+AF	[Book Details] Children's Book Type (352 2208)	model	False	code	"Please enter comma-separated list of values' IDs, e.g. 1,3,5
+List of available choices can be found in ""Children's Book Type"" sheet."	0/5		field guidance
+AG	[Media] Mobile Hero Image (45 325 0 f)	never	False	image	Name of the attached file.	0/5		existing non-model policy
+AH	[Media] Marketing Images (45 346 0 f)	never	False	image	Name of the attached file.	0/5		existing non-model policy
+AI	[Media] Marketing Images (45 346 1 f)	never	False	image	Name of the attached file.	0/5		existing non-model policy
+AJ	[Media] Marketing Images (45 346 2 f)	never	False	image	Name of the attached file.	0/5		existing non-model policy
+AK	[Media] Marketing Images (45 346 3 f)	never	False	image	Name of the attached file.	0/5		existing non-model policy
+AL	[Media] Marketing Images (45 346 4 f)	never	False	image	Name of the attached file.	0/5		existing non-model policy
+AM	[Media] Brand Logo (45 1212 0 f)	never	False	image	Name of the attached file.	0/5		existing non-model policy
+AN	[Media] Video (45 203 0 f)	never	False	image	Name of the attached file.	0/5		existing non-model policy
+AO	[Media] Video (45 203 1 f)	never	False	image	Name of the attached file.	0/5		existing non-model policy
+AP	[Media] Video (45 203 2 f)	never	False	image	Name of the attached file.	0/5		existing non-model policy
+AQ	[Quantity, Dimension & Size] Net/Drained Weight unit (33 234 u)	rules	False	unit	"Allowed values:
+21 - Gram(s)
+22 - Kilogram(s)
+59 - Pound(s)
+2295 - Milliliter(s)
+58 - Ounce(s)"	0/5		existing non-model policy
+AR	[Quantity, Dimension & Size] Net/Drained Weight Value (33 234 v)	model	False	number		0/5		field guidance
+AS	[Quantity, Dimension & Size] Gross Weight unit (33 143 u)	rules	False	unit	"Allowed values:
+21 - Gram(s)
+22 - Kilogram(s)
+59 - Pound(s)
+2295 - Milliliter(s)
+58 - Ounce(s)"	0/5		existing non-model policy
+AT	[Quantity, Dimension & Size] Gross Weight Value (33 143 v)	model	False	number		0/5		field guidance
+AU	[Quantity, Dimension & Size] Width unit (33 144 u)	rules	False	unit	"Allowed values:
+62 - centimeters
+61 - millimeters
+63 - meters
+64 - inches"	0/5		existing non-model policy
+AV	[Quantity, Dimension & Size] Width Value (33 144 v)	model	False	number		0/5		field guidance
+AW	[Quantity, Dimension & Size] Height unit (33 145 u)	rules	False	unit	"Allowed values:
+62 - centimeters
+61 - millimeters
+63 - meters
+64 - inches"	0/5		existing non-model policy
+AX	[Quantity, Dimension & Size] Height Value (33 145 v)	model	False	number		0/5		field guidance
+AY	[Quantity, Dimension & Size] Depth unit (33 146 u)	rules	False	unit	"Allowed values:
+62 - centimeters
+61 - millimeters
+63 - meters
+64 - inches"	0/5		existing non-model policy
+AZ	[Quantity, Dimension & Size] Depth Value (33 146 v)	model	False	number		0/5		field guidance
+BA	[Quantity, Dimension & Size] Size unit (33 147 u)	rules	False	unit	"Allowed values:
+463 - Gram(s)
+464 - Kilogram(s)
+465 - Mililiter(s)
+466 - Liter(s)
+467 - Ounce(s)
+468 - Pound(s)
+469 - Piece(s)"	0/5		existing non-model policy
+BB	[Quantity, Dimension & Size] Size Value (33 147 v)	model	False	number		0/5		field guidance
+BC	[Quantity, Dimension & Size] Net Content unit (33 991 u)	rules	False	unit	"Allowed values:
+433 - Each
+434 - Milliliter
+435 - Liter
+436 - Gram
+569 - Milligram
+570 - International Units
+800 - Doses
+801 - Metered Inhalation
+837 - Metered Dose"	0/5		existing non-model policy
+BD	[Quantity, Dimension & Size] Net Content Value (33 991 v)	model	False	number		0/5		field guidance
+BE	[Packaging] Pack Type (34 142)	rules	False	code	"Please enter comma-separated list of values' IDs, e.g. 1,3,5
+List of available choices can be found in ""Pack Type"" sheet."	0/5		existing non-model policy
+BF	[Packaging] Languages On Pack (34 148)	rules	False	code	"Please enter comma-separated list of values' IDs, e.g. 1,3,5
+List of available choices can be found in ""Languages On Pack"" sheet."	0/5		existing non-model policy
+BG	[Packaging] Packed In (34 348)	rules	False	code	"ID of selected value.
+List of available choices can be found in ""Packed In"" sheet."	0/5		existing non-model policy
+BH	[Distributors and Importers Information] Distributor Name (44 323)	never	False	text		0/5		existing non-model policy
+BI	[Distributors and Importers Information] Importer Name (44 324)	never	False	text		0/5		existing non-model policy
+BJ	Product Variants 1	never	False	text	GTIN	0/5		existing non-model policy
+BK	Product Variants 2	never	False	text	GTIN	0/5		existing non-model policy
+BL	Product Variants 3	never	False	text	GTIN	0/5		existing non-model policy
+BM	Tertiary Packaging 1	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/5		existing non-model policy
+BN	Tertiary Packaging 2	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/5		existing non-model policy
+BO	Tertiary Packaging 3	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/5		existing non-model policy
+BP	Primary Packaging 1	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/5		existing non-model policy
+BQ	Primary Packaging 2	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/5		existing non-model policy
+BR	Primary Packaging 3	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/5		existing non-model policy

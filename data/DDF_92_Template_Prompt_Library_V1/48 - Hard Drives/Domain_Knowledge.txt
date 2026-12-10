@@ -1,0 +1,8 @@
+# Domain-specific extraction tips: send only tips relevant to requested fields.
+[Storage Capacity, Rotational Speed] An SSD sold in a hard-drive category is not an HDD; do not fabricate RPM or rotational technology.
+[Storage Capacity, Form Factor] Exact SKU capacity and physical format matter; SD/microSD and SDHC/SDXC differ. Adapter does not change card format.
+[Maximum Read Speed, Maximum Write Speed] UHS bus generation, minimum sustained class, maximum sequential read/write and theoretical interface speed differ. Preserve MB/s vs Mb/s and direction.
+[Internal Interface] USB-C/A describes physical connector; USB generation describes protocol. SATA, NVMe and USB are distinct layers.
+[Rotational Speed, Cache Memory] SSD has no spindle RPM; cache and capacity are separate.
+[Pre-Format] Factory format and supported formats differ. A write-protect switch on an SD adapter is not built into microSD.
+[Operating Temperature, Storage Temperature] Keep exact protection/test standard and operating/non-operating limits.

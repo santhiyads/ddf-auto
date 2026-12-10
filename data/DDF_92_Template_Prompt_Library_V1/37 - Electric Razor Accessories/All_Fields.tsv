@@ -1,0 +1,83 @@
+﻿Column	Exact workbook header	Fill policy	Required	Kind	Workbook row 3 guidance	Sample coverage	Sample values	Review status
+A	Product ID	never	False	text	Please provide the product ID only if you intend to update the existing product	0/1		existing non-model policy
+B	category	auto	True	fixed	ID of product category. Must be 11927 for every product.	1/1	11927	existing non-model policy
+C	GTIN	auto	True	text		1/1	8720689013918	existing non-model policy
+D	status	auto	True	code	"Available choices:
+d for Draft
+l for Live"	1/1	Draft	existing non-model policy
+E	brand name	auto	True	text		1/1	Philips	existing non-model policy
+F	description	auto	True	text		1/1	Philips Oneblade Replaceable Blade 3 And 1 Body Kit QP630/51	existing non-model policy
+G	target markets	auto	True	code	"List of available choices can be found on ""Country Codes"" sheet."	1/1	World	existing non-model policy
+H	barcode type	auto	True	code	"One of the following:
+a for UPC-A
+b for EAN-13
+c for UPC-E
+d for EAN-8
+e for GS1 DataMatrix
+f for GS1-128
+g for ITF-14"	1/1	EAN-13	existing non-model policy
+I	country of origin	model	True	code	"List of available choices can be found on ""Country Codes"" sheet."	1/1	Netherlands	field guidance
+J	front face image	never	True	image	Name of the attached file.	0/1		existing non-model policy
+K	left of front image	never	False	image	Name of the attached file.	0/1		existing non-model policy
+L	top image	never	False	image	Name of the attached file.	0/1		existing non-model policy
+M	back image	never	False	image	Name of the attached file.	0/1		existing non-model policy
+N	right of front image	never	False	image	Name of the attached file.	0/1		existing non-model policy
+O	bottom image	never	False	image	Name of the attached file.	0/1		existing non-model policy
+P	[Product Details] Manufacturer Name (313 1946)	model	False	text		0/1		field guidance
+Q	[Product Details] Manufacturer SKU (313 1947)	never	False	text		1/1	QP630/51	existing non-model policy
+R	[Marketing Information] Manufacturer Marketing (314 1951)	rules	False	text		0/1		existing non-model policy
+S	[Marketing Information] Enhanced Marketing (314 1952)	rules	False	text		0/1		existing non-model policy
+T	[Marketing Information] Product Marketing (314 1949)	model	False	text		1/1	The Philips OneBlade is a revolutionary new hybrid styler that can trim, shave a	field guidance
+U	[Marketing Information] Enhanced Product Marketing (314 1953)	rules	False	text		0/1		existing non-model policy
+V	[Marketing Information] Brand Marketing (314 1950)	rules	False	text		0/1		existing non-model policy
+W	[Quantity, Dimension & Size] Width unit (315 1954 u)	rules	False	unit	"Allowed values:
+62 - centimeters
+61 - millimeters
+63 - meters
+64 - inches"	0/1		existing non-model policy
+X	[Quantity, Dimension & Size] Width Value (315 1954 v)	model	False	number		0/1		field guidance
+Y	[Quantity, Dimension & Size] Lenght unit (315 1955 u)	rules	False	unit	"Allowed values:
+62 - centimeters
+61 - millimeters
+63 - meters
+64 - inches"	0/1		existing non-model policy
+Z	[Quantity, Dimension & Size] Lenght Value (315 1955 v)	model	False	number		0/1		field guidance
+AA	[Quantity, Dimension & Size] Height unit (315 1956 u)	rules	False	unit	"Allowed values:
+62 - centimeters
+61 - millimeters
+63 - meters
+64 - inches"	0/1		existing non-model policy
+AB	[Quantity, Dimension & Size] Height Value (315 1956 v)	model	False	number		0/1		field guidance
+AC	[Quantity, Dimension & Size] Weight unit (315 1957 u)	rules	False	unit	"Allowed values:
+21 - Gram(s)
+22 - Kilogram(s)
+59 - Pound(s)
+58 - Ounce(s)
+2295 - Milliliter(s)"	0/1		existing non-model policy
+AD	[Quantity, Dimension & Size] Weight Value (315 1957 v)	model	False	number		0/1		field guidance
+AE	[Media] Mobile Hero Image (45 325 0 f)	never	False	image	Name of the attached file.	0/1		existing non-model policy
+AF	[Media] Marketing Images (45 346 0 f)	never	False	image	Name of the attached file.	0/1		existing non-model policy
+AG	[Media] Marketing Images (45 346 1 f)	never	False	image	Name of the attached file.	0/1		existing non-model policy
+AH	[Media] Marketing Images (45 346 2 f)	never	False	image	Name of the attached file.	0/1		existing non-model policy
+AI	[Media] Marketing Images (45 346 3 f)	never	False	image	Name of the attached file.	0/1		existing non-model policy
+AJ	[Media] Marketing Images (45 346 4 f)	never	False	image	Name of the attached file.	0/1		existing non-model policy
+AK	[Media] Brand Logo (45 1212 0 f)	never	False	image	Name of the attached file.	0/1		existing non-model policy
+AL	[Media] Video (45 203 0 f)	never	False	image	Name of the attached file.	0/1		existing non-model policy
+AM	[Media] Video (45 203 1 f)	never	False	image	Name of the attached file.	0/1		existing non-model policy
+AN	[Media] Video (45 203 2 f)	never	False	image	Name of the attached file.	0/1		existing non-model policy
+AO	[Customer Service Information] Manufacturer's Address (18 321)	never	False	text		0/1		existing non-model policy
+AP	[Customer Service Information] Return To (18 322)	never	False	text		0/1		existing non-model policy
+AQ	[Customer Service Information] Telephone Helpline (18 1025)	never	False	text		0/1		existing non-model policy
+AR	[Customer Service Information] Email (18 159)	never	False	text		0/1		existing non-model policy
+AS	[Customer Service Information] Web Address (18 157)	never	False	text		0/1		existing non-model policy
+AT	[Distributors and Importers Information] Distributor Name (44 323)	never	False	text		0/1		existing non-model policy
+AU	[Distributors and Importers Information] Importer Name (44 324)	never	False	text		0/1		existing non-model policy
+AV	Product Variants 1	never	False	text	GTIN	0/1		existing non-model policy
+AW	Product Variants 2	never	False	text	GTIN	0/1		existing non-model policy
+AX	Product Variants 3	never	False	text	GTIN	0/1		existing non-model policy
+AY	Tertiary Packaging 1	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/1		existing non-model policy
+AZ	Tertiary Packaging 2	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/1		existing non-model policy
+BA	Tertiary Packaging 3	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/1		existing non-model policy
+BB	Primary Packaging 1	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/1		existing non-model policy
+BC	Primary Packaging 2	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/1		existing non-model policy
+BD	Primary Packaging 3	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/1		existing non-model policy

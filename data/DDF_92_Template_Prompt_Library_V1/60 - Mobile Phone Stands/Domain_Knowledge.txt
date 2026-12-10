@@ -1,0 +1,4 @@
+# Domain-specific extraction tips: send only tips relevant to requested fields.
+[Product Marketing] Magnetic attachment does not imply wireless charging; compatible device weight is not stand weight.
+[Suitable for] Compatibility does not establish inclusion; preserve exact host generation, connector, size and restrictions.
+[Width Value, Length Value, Height Value, Weight Value] Product body, packaging, attached host device and cable dimensions differ; preserve labeled measurement scope.

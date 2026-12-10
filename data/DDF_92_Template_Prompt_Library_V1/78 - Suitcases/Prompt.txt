@@ -1,0 +1,32 @@
+DOMAIN KNOWLEDGE
+# Domain-specific extraction tips: send only tips relevant to requested fields.
+[Number of Wheels, Lock, Width Value, Length Value, Height Value] Dual wheels may be counted by assemblies or individual wheels; use stated count. Expanded/external dimensions include wheels/handles only when stated.
+[Material, Material Composition] Coated canvas, synthetic leather, genuine leather, exterior, lining and hardware describe different materials; do not assume leather from appearance.
+[Lock] Decorative buckle, zipper and magnetic fastening are not automatically locks. TSA lock must be stated.
+[Number of Compartments] Main sections, pockets, card slots and dividers are different; do not sum indiscriminately.
+[Width Value, Length Value, Height Value, Weight Value] Named S/M/L size, litres, external dimensions, handle drop and packed weight are different. Preserve dimension order and whether wheels/handles are included.
+[Water Resistance] Water-repellent fabric is not full waterproof construction.
+[Line or Style Name] Official style, form factor, variant and colour code are distinct; preserve named colourways.
+
+CONTEXT-AWARE FIELDS
+country of origin: Explicit origin of the finished product, not brand headquarters, ingredient origin or design location.
+Manufacturer Name: Actual explicitly named manufacturer; exclude seller, importer and brand owner unless stated to be manufacturer.
+Model Number: Exact manufacturer product reference as written, not serial number, retailer SKU, barcode or component model.
+Material: Stated construction material; retain component and percentages; distinguish coating and finish.
+Number of Wheels: Number of wheel assemblies or wheels as specified, retaining dual-wheel distinction.
+Number of Compartments: Stated count of main compartments, not individual pockets or card slots.
+Lock: Stated lock type and inclusion; zipper closure is not itself a lock.
+Line or Style Name: Exact official product line/style name, not manufacturer reference or colour.
+Material Composition: Exact stated constituent materials and percentages, separating exterior, lining and trim.
+Handle: Stated handle type and construction; do not infer detachable or telescopic functionality.
+Water Resistance: Stated water resistance capability or rating, preserving terminology and conditions; not a waterproof guarantee.
+Product Marketing: Create 2–3 professional product marketing sentences for commercial and promotional use, using verified product information. Highlight key features and customer benefits in clear, engaging language. Write in your own words without copying source content or inventing claims. Use sentence case and correct grammar.
+Width Value: Explicit product width with unit and measurement scope; not package width unless group specifies it.
+Length Value: Explicit product length with unit and measurement scope; not strap/cable length unless specified.
+Height Value: Explicit product height with unit and measurement scope; not packaging height unless group specifies it.
+Weight Value: Product net weight with original unit and component scope; exclude shipping or gross weight.
+
+PRODUCT TITLE
+Generate a standardized product title from original ITEM_DESC and verified attributes.
+Title structure: Brand + Collection + Size + Trolley/Suitcase + Expandable Feature + Model + Colour.
+Preserve exact official names, model references, variants and meaningful pack quantities. Use Title Case while preserving official capitalization and technical abbreviations. Omit unavailable attributes, duplicates and unsupported claims; do not silently merge conflicting variants. Return the title as Description when requested.

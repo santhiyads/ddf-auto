@@ -1,0 +1,18 @@
+country of origin: Explicit origin of the finished product, not brand headquarters, ingredient origin or design location.
+Product Marketing: Create 2–3 professional product marketing sentences for commercial and promotional use, using verified product information. Highlight key features and customer benefits in clear, engaging language. Write in your own words without copying source content or inventing claims. Use sentence case and correct grammar.
+Alcohol by Volume Value: Explicit finished product alcohol by volume percentage, not an ingredient or concentration assumption.
+Ingredients: Exact declared ingredient list for selected product/market, preserving order and chemical terminology; not just featured ingredients.
+Allergens: Explicit allergen declaration with distinction between contains and cross-contact; preserve separate statuses.
+Width Value: Explicit product width with unit and measurement scope; not package width unless group specifies it.
+Height Value: Explicit product height with unit and measurement scope; not packaging height unless group specifies it.
+Depth Value: Explicit product depth with unit and measurement scope; not height or width.
+Size Value: Exact selected net content/size with original unit and scope; separate individual contents of a kit or multipack.
+Product Color: Actual stated product colour, not packaging colour unless explicitly specified.
+Wine Type: Stated wine classification; distinguish wine colour and sweetness/style.
+Style: Explicit style classification; do not infer sweetness from fruity tasting notes.
+Grape Variety: Stated grape variety or blend with percentages only when given.
+Vintage Year: Explicit harvest vintage of selected bottle, not release, bottling or review year.
+Region: Explicit wine-producing region/appellation; distinguish producer address.
+Sub region: Explicit subregion/appellation of exact wine; do not invent geographical hierarchy.
+Awards: Explicit award for this exact product/edition/vintage, with year and awarding body when stated.
+Tasting Notes: Concise source-supported tasting descriptors, preserving aroma/palate/finish distinction and avoiding copying long prose.

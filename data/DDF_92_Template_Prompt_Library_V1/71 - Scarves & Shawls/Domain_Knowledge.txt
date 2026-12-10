@@ -1,0 +1,3 @@
+# Domain-specific extraction tips: send only tips relevant to requested fields.
+[Material, Length, Width, Color] Textile composition, weave and dimensions are distinct; official size label and pattern/colourway must be preserved.
+[Material] Coated canvas, synthetic leather, genuine leather, exterior, lining and hardware describe different materials; do not assume leather from appearance.

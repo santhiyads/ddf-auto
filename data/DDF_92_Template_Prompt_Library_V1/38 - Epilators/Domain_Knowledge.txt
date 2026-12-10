@@ -1,0 +1,6 @@
+# Domain-specific extraction tips: send only tips relevant to requested fields.
+[Shaving System, Finishing] Epilator removes hair at root; shaver/trimmer heads are accessory mechanisms, not equivalent to epilation.
+[Shaving System, Contour-following, Finishing] Foil, rotary, trimming and epilation are different mechanisms; head movement and accessory type must be explicit.
+[Charging Time Value, Shaving Time Value, Battery Type, Charging] Charging duration, quick-charge time and cordless runtime are separate. Preserve mode and conditions.
+[Cleaning] Washable head, wet/dry use and fully waterproof device are not equivalent; retain stated component limits.
+[Automatic Voltage, Max Power Consumption, Stand-by Power] Input voltage/frequency, motor rating and standby power differ; do not infer from charger compatibility.

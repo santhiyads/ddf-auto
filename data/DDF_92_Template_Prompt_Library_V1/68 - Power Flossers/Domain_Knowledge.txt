@@ -1,0 +1,3 @@
+# Domain-specific extraction tips: send only tips relevant to requested fields.
+[Product Marketing, Weight Value] Reservoir volume, nozzle count and pressure modes differ from net product size; avoid unsupported dental treatment claims.
+[Width Value, Length Value, Height Value, Weight Value] Product body, packaging, attached host device and cable dimensions differ; preserve labeled measurement scope.

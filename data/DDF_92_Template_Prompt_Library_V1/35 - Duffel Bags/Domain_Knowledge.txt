@@ -1,0 +1,5 @@
+# Domain-specific extraction tips: send only tips relevant to requested fields.
+[Capacity, Dimension, Linear Inches Value] Airline linear dimensions are not compartment capacity; distinguish packed/expanded and empty/loaded dimensions.
+[Material Composition] Coated canvas, synthetic leather, genuine leather, exterior, lining and hardware describe different materials; do not assume leather from appearance.
+[Capacity, Size Value, Width Value, Length Value, Lenght Value, Height Value, Dimension, Linear Inches Value, Weight Value] Named S/M/L size, litres, external dimensions, handle drop and packed weight are different. Preserve dimension order and whether wheels/handles are included.
+[Line or Style Name, Style Name, Silhouette or Type, Color Code] Official style, form factor, variant and colour code are distinct; preserve named colourways.

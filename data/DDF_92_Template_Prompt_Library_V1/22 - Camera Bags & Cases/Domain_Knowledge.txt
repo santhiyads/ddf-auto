@@ -1,0 +1,6 @@
+# Domain-specific extraction tips: send only tips relevant to requested fields.
+[Suitable for, What's Included] A case for a camera does not include that camera. External and internal compartment dimensions differ.
+[Width Value, Lenght Value, Height Value, Weight Value] Named S/M/L size, litres, external dimensions, handle drop and packed weight are different. Preserve dimension order and whether wheels/handles are included.
+[Model Number] The accessory's own identifier differs from compatible host device model, seller SKU and barcode.
+[Suitable for, What's Included] Compatibility does not establish inclusion; preserve exact host generation, connector, size and restrictions.
+[Width Value, Lenght Value, Height Value, Weight Value] Product body, packaging, attached host device and cable dimensions differ; preserve labeled measurement scope.

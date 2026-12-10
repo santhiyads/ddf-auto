@@ -1,0 +1,181 @@
+﻿Column	Exact workbook header	Fill policy	Required	Kind	Workbook row 3 guidance	Sample coverage	Sample values	Review status
+A	Product ID	never	False	text	Please provide the product ID only if you intend to update the existing product	0/3		existing non-model policy
+B	category	auto	True	fixed	ID of product category. Must be 5942 for every product.	3/3	5942	existing non-model policy
+C	GTIN	auto	True	text		3/3	6941565989949; 6941565989925; 6941565989932	existing non-model policy
+D	status	auto	True	code	"Available choices:
+d for Draft
+l for Live"	3/3	Draft	existing non-model policy
+E	brand name	auto	True	text		3/3	DJI	existing non-model policy
+F	description	auto	True	text		3/3	DJI Air 3S With RC-N3 CP.MA.00000814.01 Grey; DJI Air 3S Fly More Combo With RC-N3 CP.MA.00000815.01 Grey; DJI Air 3S Fly More Combo With RC-2 CP.MA.00000816.01 Grey	existing non-model policy
+G	target markets	auto	True	code	"List of available choices can be found on ""Country Codes"" sheet."	3/3	World	existing non-model policy
+H	barcode type	auto	True	code	"One of the following:
+a for UPC-A
+b for EAN-13
+c for UPC-E
+d for EAN-8
+e for GS1 DataMatrix
+f for GS1-128
+g for ITF-14"	3/3	EAN-13	existing non-model policy
+I	country of origin	model	True	code	"List of available choices can be found on ""Country Codes"" sheet."	3/3	China	field guidance
+J	front face image	never	True	image	Name of the attached file.	0/3		existing non-model policy
+K	left of front image	never	False	image	Name of the attached file.	0/3		existing non-model policy
+L	top image	never	False	image	Name of the attached file.	0/3		existing non-model policy
+M	back image	never	False	image	Name of the attached file.	0/3		existing non-model policy
+N	right of front image	never	False	image	Name of the attached file.	0/3		existing non-model policy
+O	bottom image	never	False	image	Name of the attached file.	0/3		existing non-model policy
+P	[Product Details] Manufacturer Name (227 261)	model	False	text		0/3		field guidance
+Q	[Product Details] Manufacturer SKU (227 1)	model	True	text		3/3	CP.MA.00000814.01; CP.MA.00000815.01; CP.MA.00000816.01	field guidance
+R	[Marketing Information] Product Marketing (228 318)	model	True	text		3/3	1″ CMOS Primary Camera - 14 stops of dynamic range, [1] 3.2μm large pixel size, 	field guidance
+S	[Marketing Information] Brand Marketing (228 328)	rules	False	text		0/3		existing non-model policy
+T	[Marketing Information] Manufacturer Marketing (228 319)	rules	False	text		0/3		existing non-model policy
+U	[Marketing Information] Enhanced Marketing (228 350)	rules	False	text		0/3		existing non-model policy
+V	[Marketing Information] Enhanced Product Marketing (228 349)	rules	False	text		0/3		existing non-model policy
+W	[Product Overview] Product Highlights (186 1202)	model	False	text		0/3		field guidance
+X	[Product Overview] Included in the Box (186 1205)	model	False	text		3/3	DJI Air 3S x 1, DJI RC-N3 Remote Controller x 1, Intelligent Flight Battery x 1,	field guidance
+Y	[Product Overview] About the Brand (186 1204)	model	False	text		0/3		field guidance
+Z	[Product Overview] Includes Free (186 1203)	model	False	text		0/3		field guidance
+AA	[Imaging] Lens Mount (195 1266)	model	False	text		0/3		field guidance
+AB	[Imaging] Camera Format (195 1267)	model	False	text		0/3		field guidance
+AC	[Imaging] Pixels (195 1273)	model	True	text		3/3	100-6400 (12 MP) 100-3200 (48 MP and 50 MP)	field guidance
+AD	[Imaging] Max Resolution (195 1268)	model	True	text		3/3	4K	field guidance
+AE	[Imaging] Aspect Ratio (195 1206)	model	True	code	"Please enter comma-separated list of values' IDs, e.g. 1,3,5
+List of available choices can be found in ""Aspect Ratio"" sheet."	3/3	16:9	generic fallback; review
+AF	[Imaging] Sensor Type/Size (195 1269)	model	False	text		0/3		field guidance
+AG	[Imaging] File Formats (195 1270)	model	False	text		0/3		field guidance
+AH	[Imaging] Bit Depth (195 1271)	model	False	text		0/3		field guidance
+AI	[Imaging] Color Spaces (195 1272)	model	False	text		0/3		field guidance
+AJ	[Imaging] Dust Reduction System (195 1207)	model	True	code	"ID of selected value.
+List of available choices can be found in ""Dust Reduction System"" sheet."	3/3	No	field guidance
+AK	[Imaging] Memory Card Type (195 1208)	model	True	code	"Please enter comma-separated list of values' IDs, e.g. 1,3,5
+List of available choices can be found in ""Memory Card Type"" sheet."	3/3	SD	field guidance
+AL	[Imaging] Image Stabilization (195 1209)	model	True	code	"Please enter comma-separated list of values' IDs, e.g. 1,3,5
+List of available choices can be found in ""Image Stabilization"" sheet."	3/3	None	field guidance
+AM	[Optics] Lens (194 1262)	model	True	text		3/3	Wide-Angle Camera FOV: 84° Format Equivalent: 24 mm Aperture: f/1.8 Focus: 0.5 m	field guidance
+AN	[Optics] Filter Thread (194 1263)	model	False	text		0/3		field guidance
+AO	[Optics] Zoom (194 1264)	model	False	text		2/3	Wide-Angle Camera: 1-2.9x Medium Tele Camera: 3-9x	field guidance
+AP	[Optics] Focus Range (194 1265)	model	False	text		0/3		field guidance
+AQ	[Viewfinder/Display] Viewfinder Type (187 1213)	model	False	text		0/3		field guidance
+AR	[Viewfinder/Display] Viewfinder Size (187 1214)	model	False	text		0/3		field guidance
+AS	[Viewfinder/Display] Viewfinder Pixel Count (187 1215)	model	False	text		0/3		field guidance
+AT	[Viewfinder/Display] Viewfinder Eye Point (187 1216)	model	False	text		0/3		field guidance
+AU	[Viewfinder/Display] Viewfinder Coverage (187 1217)	model	False	text		0/3		field guidance
+AV	[Viewfinder/Display] Viewfinder Magnification (187 1218)	model	False	text		0/3		field guidance
+AW	[Viewfinder/Display] Diopter Adjustment (187 1219)	model	False	text		0/3		field guidance
+AX	[Viewfinder/Display] Display Screen (187 1220)	model	False	text		0/3		field guidance
+AY	[Viewfinder/Display] Screen Coverage (187 1221)	model	False	text		0/3		field guidance
+AZ	[Viewfinder/Display] Diagonal Angle of View (187 1222)	model	False	text		0/3		field guidance
+BA	[Exposure Control] ISO Sensitivity (188 1223)	model	False	text		0/3		field guidance
+BB	[Exposure Control] Shutter (188 1224)	model	True	text		3/3	Wide-Angle Camera 12MP Photo: 1/8000-2 s (2.5-8 s for simulated long exposure) 5	field guidance
+BC	[Exposure Control] Remote Control (188 1225)	model	False	text		0/3		field guidance
+BD	[Exposure Control] Mirror Lock-Up (188 1226)	model	True	code	"ID of selected value.
+List of available choices can be found in ""Mirror Lock-Up"" sheet."	3/3	No	field guidance
+BE	[Exposure Control] Metering Method (188 1227)	model	False	text		0/3		field guidance
+BF	[Exposure Control] Exposure Modes (188 1228)	model	False	text		0/3		field guidance
+BG	[Exposure Control] Buffer/Continuous Shooting (188 1229)	model	False	text		0/3		field guidance
+BH	[Exposure Control] White Balance Modes (188 1230)	model	False	text		0/3		field guidance
+BI	[Flash] Flash Modes (189 1235)	model	False	text		0/3		field guidance
+BJ	[Flash] Built-in-Flash (189 1236)	model	True	code	"ID of selected value.
+List of available choices can be found in ""Built-in-Flash"" sheet."	3/3	No	field guidance
+BK	[Flash] Max Sync Speed (189 1237)	model	False	text		0/3		field guidance
+BL	[Flash] Flash Compensation (189 1238)	model	False	text		0/3		field guidance
+BM	[Flash] Dedicated Flash System (189 1239)	model	False	text		0/3		field guidance
+BN	[Flash] External Flash Connection (189 1240)	model	False	text		0/3		field guidance
+BO	[AV Recording] Video Recording (190 1241)	model	False	text		0/3		field guidance
+BP	[AV Recording] File Size (190 1242)	model	False	text		0/3		field guidance
+BQ	[AV Recording] Video Format (190 1243)	model	False	text		0/3		field guidance
+BR	[AV Recording] Exposure Control (190 1244)	model	False	text		0/3		field guidance
+BS	[AV Recording] Exposure Compensation (190 1245)	model	False	text		0/3		field guidance
+BT	[AV Recording] Focus (190 1246)	model	False	text		0/3		field guidance
+BU	[AV Recording] Max Video Clip Length (190 1247)	model	False	text		0/3		field guidance
+BV	[AV Recording] Audio Recording (190 1248)	model	False	text		0/3		field guidance
+BW	[Performance] Start-up Time (191 1249)	model	False	text		0/3		field guidance
+BX	[Performance] Shutter Lag (191 1250)	model	False	text		0/3		field guidance
+BY	[Performance] Self Timer (191 1251)	model	False	text		0/3		field guidance
+BZ	[Performance] Interval Recording (191 1252)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Interval Recording"" sheet."	0/3		field guidance
+CA	[Performance] Connectivity (191 1253)	model	False	text		0/3		field guidance
+CB	[Performance] Wi-Fi Capable (191 1254)	model	True	code	"ID of selected value.
+List of available choices can be found in ""Wi-Fi Capable"" sheet."	3/3	Yes	field guidance
+CC	[Power] Battery (192 1255)	model	True	text		3/3	4276 mAh	field guidance
+CD	[Power] AC Power Adapter (192 1256)	model	True	text		3/3	USB-C Power Adapter	field guidance
+CE	[Power] Operating/Storage Temperature (192 1257)	model	False	text		0/3		field guidance
+CF	[Product Physical Size & Dimension] Width unit (193 1258 u)	rules	False	unit	"Allowed values:
+62 - centimeters
+61 - millimeters
+63 - meters
+64 - inches"	0/3		existing non-model policy
+CG	[Product Physical Size & Dimension] Width Value (193 1258 v)	model	False	number		0/3		field guidance
+CH	[Product Physical Size & Dimension] Height unit (193 1259 u)	rules	False	unit	"Allowed values:
+62 - centimeters
+61 - millimeters
+63 - meters
+64 - inches"	0/3		existing non-model policy
+CI	[Product Physical Size & Dimension] Height Value (193 1259 v)	model	False	number		0/3		field guidance
+CJ	[Product Physical Size & Dimension] Length unit (193 1260 u)	rules	False	unit	"Allowed values:
+62 - centimeters
+61 - millimeters
+63 - meters
+64 - inches"	0/3		existing non-model policy
+CK	[Product Physical Size & Dimension] Length Value (193 1260 v)	model	False	number		0/3		field guidance
+CL	[Product Physical Size & Dimension] Weight unit (193 1261 u)	rules	True	unit	"Allowed values:
+555 - Gram(s)
+556 - Kilogram(s)
+557 - Pound(s)"	3/3	Gram(s)	existing non-model policy
+CM	[Product Physical Size & Dimension] Weight Value (193 1261 v)	model	True	number		3/3	724	field guidance
+CN	[Packaging Size & Dimension] Width unit (234 1398 u)	rules	False	unit	"Allowed values:
+62 - centimeters
+61 - millimeters
+63 - meters
+64 - inches"	0/3		existing non-model policy
+CO	[Packaging Size & Dimension] Width Value (234 1398 v)	model	False	number		0/3		field guidance
+CP	[Packaging Size & Dimension] Lenght unit (234 1399 u)	rules	False	unit	"Allowed values:
+62 - centimeters
+61 - millimeters
+63 - meters
+64 - inches"	0/3		existing non-model policy
+CQ	[Packaging Size & Dimension] Lenght Value (234 1399 v)	model	False	number		0/3		field guidance
+CR	[Packaging Size & Dimension] Height unit (234 1400 u)	rules	False	unit	"Allowed values:
+62 - centimeters
+61 - millimeters
+63 - meters
+64 - inches"	0/3		existing non-model policy
+CS	[Packaging Size & Dimension] Height Value (234 1400 v)	model	False	number		0/3		field guidance
+CT	[Packaging Size & Dimension] Weight unit (234 1401 u)	rules	False	unit	"Allowed values:
+21 - Gram(s)
+22 - Kilogram(s)
+59 - Pound(s)
+58 - Ounce(s)
+2295 - Milliliter(s)"	0/3		existing non-model policy
+CU	[Packaging Size & Dimension] Weight Value (234 1401 v)	model	False	number		0/3		field guidance
+CV	[Packaging] Pack Type (34 142)	rules	False	code	"Please enter comma-separated list of values' IDs, e.g. 1,3,5
+List of available choices can be found in ""Pack Type"" sheet."	0/3		existing non-model policy
+CW	[Packaging] Languages On Pack (34 148)	rules	False	code	"Please enter comma-separated list of values' IDs, e.g. 1,3,5
+List of available choices can be found in ""Languages On Pack"" sheet."	0/3		existing non-model policy
+CX	[Packaging] Packed In (34 348)	rules	False	code	"ID of selected value.
+List of available choices can be found in ""Packed In"" sheet."	0/3		existing non-model policy
+CY	[Media] Mobile Hero Image (45 325 0 f)	never	False	image	Name of the attached file.	0/3		existing non-model policy
+CZ	[Media] Marketing Images (45 346 0 f)	never	False	image	Name of the attached file.	0/3		existing non-model policy
+DA	[Media] Marketing Images (45 346 1 f)	never	False	image	Name of the attached file.	0/3		existing non-model policy
+DB	[Media] Marketing Images (45 346 2 f)	never	False	image	Name of the attached file.	0/3		existing non-model policy
+DC	[Media] Marketing Images (45 346 3 f)	never	False	image	Name of the attached file.	0/3		existing non-model policy
+DD	[Media] Marketing Images (45 346 4 f)	never	False	image	Name of the attached file.	0/3		existing non-model policy
+DE	[Media] Brand Logo (45 1212 0 f)	never	False	image	Name of the attached file.	0/3		existing non-model policy
+DF	[Media] Video (45 203 0 f)	never	False	image	Name of the attached file.	0/3		existing non-model policy
+DG	[Media] Video (45 203 1 f)	never	False	image	Name of the attached file.	0/3		existing non-model policy
+DH	[Media] Video (45 203 2 f)	never	False	image	Name of the attached file.	0/3		existing non-model policy
+DI	[Customer Service Information] Manufacturer's Address (18 321)	never	False	text		0/3		existing non-model policy
+DJ	[Customer Service Information] Return To (18 322)	never	False	text		0/3		existing non-model policy
+DK	[Customer Service Information] Telephone Helpline (18 1025)	never	False	text		0/3		existing non-model policy
+DL	[Customer Service Information] Email (18 159)	never	False	text		0/3		existing non-model policy
+DM	[Customer Service Information] Web Address (18 157)	never	False	text		0/3		existing non-model policy
+DN	[Distributors and Importers Information] Distributor Name (44 323)	never	False	text		0/3		existing non-model policy
+DO	[Distributors and Importers Information] Importer Name (44 324)	never	False	text		0/3		existing non-model policy
+DP	Product Variants 1	never	False	text	GTIN	0/3		existing non-model policy
+DQ	Product Variants 2	never	False	text	GTIN	0/3		existing non-model policy
+DR	Product Variants 3	never	False	text	GTIN	0/3		existing non-model policy
+DS	Tertiary Packaging 1	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/3		existing non-model policy
+DT	Tertiary Packaging 2	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/3		existing non-model policy
+DU	Tertiary Packaging 3	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/3		existing non-model policy
+DV	Primary Packaging 1	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/3		existing non-model policy
+DW	Primary Packaging 2	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/3		existing non-model policy
+DX	Primary Packaging 3	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/3		existing non-model policy

@@ -1,0 +1,94 @@
+﻿Column	Exact workbook header	Fill policy	Required	Kind	Workbook row 3 guidance	Sample coverage	Sample values	Review status
+A	Product ID	never	False	text	Please provide the product ID only if you intend to update the existing product	0/2		existing non-model policy
+B	category	auto	True	fixed	ID of product category. Must be 5600 for every product.	2/2	5600	existing non-model policy
+C	GTIN	auto	True	text		2/2	8032803667137; 8032803687555	existing non-model policy
+D	status	auto	True	code	"Available choices:
+d for Draft
+l for Live"	2/2	Draft	existing non-model policy
+E	brand name	auto	True	text		2/2	Mandarina Duck	existing non-model policy
+F	description	auto	True	text		2/2	Mandarina Duck Logoduck Medium Expandable Trolley P10SZV3205J Yellow; Mandarina Duck Logoduck Medium Expandable Trolley P10SZV32466 Silver	existing non-model policy
+G	target markets	auto	True	code	"List of available choices can be found on ""Country Codes"" sheet."	2/2	World	existing non-model policy
+H	barcode type	auto	True	code	"One of the following:
+a for UPC-A
+b for EAN-13
+c for UPC-E
+d for EAN-8
+e for GS1 DataMatrix
+f for GS1-128
+g for ITF-14"	2/2	EAN-13	existing non-model policy
+I	country of origin	model	True	code	"List of available choices can be found on ""Country Codes"" sheet."	2/2	Italy	field guidance
+J	front face image	never	True	image	Name of the attached file.	0/2		existing non-model policy
+K	left of front image	never	False	image	Name of the attached file.	0/2		existing non-model policy
+L	top image	never	False	image	Name of the attached file.	0/2		existing non-model policy
+M	back image	never	False	image	Name of the attached file.	0/2		existing non-model policy
+N	right of front image	never	False	image	Name of the attached file.	0/2		existing non-model policy
+O	bottom image	never	False	image	Name of the attached file.	0/2		existing non-model policy
+P	[Product Details] Manufacturer Name (544 3258)	model	False	text		0/2		field guidance
+Q	[Product Details] Model Number (544 3259)	model	True	text		2/2	P10SZV3205J; P10SZV32466	field guidance
+R	[Product Details] Material (544 3260)	model	False	text		2/2	Polycarbonate	field guidance
+S	[Product Details] Number of Wheels (544 3261)	model	False	text		2/2	4	field guidance
+T	[Product Details] Number of Compartments (544 3262)	model	False	text		0/2		field guidance
+U	[Product Details] Lock (544 3263)	model	False	text		2/2	TSA Lock	field guidance
+V	[Product Details] Line or Style Name (544 3484)	model	False	text		0/2		field guidance
+W	[Product Details] Material Composition (544 3483)	model	False	text		0/2		field guidance
+X	[Product Details] Handle (544 3264)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Handle"" sheet."	2/2	Yes	field guidance
+Y	[Product Details] Water Resistance (544 3265)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Water Resistance"" sheet."	0/2		field guidance
+Z	[Product Details] Warranty (544 3266)	never	False	text		0/2		existing non-model policy
+AA	[Marketing Information] Product Marketing (545 3267)	model	True	text		2/2	This Logoduck Medium Expandable Trolley, expandable hard shell trolley in polyca	field guidance
+AB	[Marketing Information] Brand Marketing (545 3268)	rules	False	text		0/2		existing non-model policy
+AC	[Marketing Information] Manufacturer Marketing (545 3269)	rules	False	text		0/2		existing non-model policy
+AD	[Marketing Information] Enhanced Marketing (545 3270)	rules	False	text		0/2		existing non-model policy
+AE	[Marketing Information] Enhanced Product Marketing (545 3271)	rules	False	text		0/2		existing non-model policy
+AF	[Quantity Dimension and Size] Width unit (546 3272 u)	rules	False	unit	"Allowed values:
+62 - centimeters
+61 - millimeters
+63 - meters
+64 - inches"	2/2	centimeters	existing non-model policy
+AG	[Quantity Dimension and Size] Width Value (546 3272 v)	model	False	number		2/2	32	field guidance
+AH	[Quantity Dimension and Size] Length unit (546 3273 u)	rules	False	unit	"Allowed values:
+62 - centimeters
+61 - millimeters
+63 - meters
+64 - inches"	2/2	centimeters	existing non-model policy
+AI	[Quantity Dimension and Size] Length Value (546 3273 v)	model	False	number		2/2	45	field guidance
+AJ	[Quantity Dimension and Size] Height unit (546 3274 u)	rules	False	unit	"Allowed values:
+62 - centimeters
+61 - millimeters
+63 - meters
+64 - inches"	2/2	centimeters	existing non-model policy
+AK	[Quantity Dimension and Size] Height Value (546 3274 v)	model	False	number		2/2	69	field guidance
+AL	[Quantity Dimension and Size] Weight unit (546 3275 u)	rules	False	unit	"Allowed values:
+21 - Gram(s)
+22 - Kilogram(s)
+59 - Pound(s)
+58 - Ounce(s)
+2295 - Milliliter(s)"	2/2	Kilogram(s)	existing non-model policy
+AM	[Quantity Dimension and Size] Weight Value (546 3275 v)	model	False	number		2/2	3.8	field guidance
+AN	[Media] Mobile Hero Image (45 325 0 f)	never	False	image	Name of the attached file.	0/2		existing non-model policy
+AO	[Media] Marketing Images (45 346 0 f)	never	False	image	Name of the attached file.	0/2		existing non-model policy
+AP	[Media] Marketing Images (45 346 1 f)	never	False	image	Name of the attached file.	0/2		existing non-model policy
+AQ	[Media] Marketing Images (45 346 2 f)	never	False	image	Name of the attached file.	0/2		existing non-model policy
+AR	[Media] Marketing Images (45 346 3 f)	never	False	image	Name of the attached file.	0/2		existing non-model policy
+AS	[Media] Marketing Images (45 346 4 f)	never	False	image	Name of the attached file.	0/2		existing non-model policy
+AT	[Media] Brand Logo (45 1212 0 f)	never	False	image	Name of the attached file.	0/2		existing non-model policy
+AU	[Media] Video (45 203 0 f)	never	False	image	Name of the attached file.	0/2		existing non-model policy
+AV	[Media] Video (45 203 1 f)	never	False	image	Name of the attached file.	0/2		existing non-model policy
+AW	[Media] Video (45 203 2 f)	never	False	image	Name of the attached file.	0/2		existing non-model policy
+AX	[Customer Service Information] Manufacturer's Address (18 321)	never	False	text		0/2		existing non-model policy
+AY	[Customer Service Information] Return To (18 322)	never	False	text		0/2		existing non-model policy
+AZ	[Customer Service Information] Telephone Helpline (18 1025)	never	False	text		0/2		existing non-model policy
+BA	[Customer Service Information] Email (18 159)	never	False	text		0/2		existing non-model policy
+BB	[Customer Service Information] Web Address (18 157)	never	False	text		0/2		existing non-model policy
+BC	[Distributors and Importers Information] Distributor Name (44 323)	never	False	text		0/2		existing non-model policy
+BD	[Distributors and Importers Information] Importer Name (44 324)	never	False	text		0/2		existing non-model policy
+BE	Product Variants 1	never	False	text	GTIN	0/2		existing non-model policy
+BF	Product Variants 2	never	False	text	GTIN	0/2		existing non-model policy
+BG	Product Variants 3	never	False	text	GTIN	0/2		existing non-model policy
+BH	Tertiary Packaging 1	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/2		existing non-model policy
+BI	Tertiary Packaging 2	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/2		existing non-model policy
+BJ	Tertiary Packaging 3	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/2		existing non-model policy
+BK	Primary Packaging 1	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/2		existing non-model policy
+BL	Primary Packaging 2	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/2		existing non-model policy
+BM	Primary Packaging 3	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/2		existing non-model policy

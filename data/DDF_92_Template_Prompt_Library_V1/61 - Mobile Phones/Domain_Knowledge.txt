@@ -1,0 +1,9 @@
+# Domain-specific extraction tips: send only tips relevant to requested fields.
+[Rear Camera Value, Battery Capacity Value] Exact regional RAM/storage/network configuration matters. Virtual RAM differs from physical RAM; multiple cameras have distinct MP.
+[Processor model, Processor family] Exact regional configuration matters. CPU family/model, physical cores, threads, base clock and turbo clock are separate. Hybrid cores may have different clocks.
+[Memory (RAM) Value] Installed RAM, maximum supported RAM, storage and virtual/extended memory differ. Soldered RAM does not imply empty slots.
+[Internal Capacity Value] Nominal storage, usable storage, installed SSD/HDD and maximum supported storage are distinct.
+[Screen Size Value, Display Type] Native pixel matrix, diagonal, panel technology, refresh rate, brightness and pixel density are different.
+[Front Camera Value, Rear Camera Value] Front/rear and multiple camera modules have separate sensors; still MP and video dimensions/fps differ.
+[Battery Capacity Value, Standby (Up To) Value] mAh, Wh and runtime differ; preserve typical/rated and mode/test conditions. Do not convert without voltage.
+[Operating System] Installed OS version/edition differs from upgrade eligibility and compatible software.

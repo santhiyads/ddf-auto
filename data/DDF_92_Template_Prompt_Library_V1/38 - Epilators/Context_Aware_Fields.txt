@@ -1,0 +1,22 @@
+country of origin: Explicit origin of the finished product, not brand headquarters, ingredient origin or design location.
+Manufacturer Name: Actual explicitly named manufacturer; exclude seller, importer and brand owner unless stated to be manufacturer.
+Model Number: Exact manufacturer product reference as written, not serial number, retailer SKU, barcode or component model.
+Product Marketing: Create 2–3 professional product marketing sentences for commercial and promotional use, using verified product information. Highlight key features and customer benefits in clear, engaging language. Write in your own words without copying source content or inventing claims. Use sentence case and correct grammar.
+Shaving System: Stated shaving/cutting head technology, not accessory count or battery type.
+Contour-following: Explicit head movement or contour-adapting capability; do not infer from appearance.
+Finishing: Stated finishing/cutting feature as applicable; do not confuse surface color with cutting technology.
+Color: Actual product colour or official shade for the selected variant; distinguish material and finish.
+Handle: Stated handle type and construction; do not infer detachable or telescopic functionality.
+Automatic Voltage: Explicit automatic voltage support or stated input range; do not infer adapter compatibility.
+Battery Type: Stated battery chemistry/technology, not charger type or battery capacity.
+Max Power Consumption: Stated maximum input consumption and unit; not motor output or adapter capability.
+Stand-by Power: Stated standby consumption with unit and mode; not operating power.
+Display: Stated display technology or presence, as applicable; distinguish device display from indicator lights.
+Charging: Stated charging technology and included charging hardware, distinguishing capability from bundle contents.
+Cleaning: Stated cleaning method and restrictions; washable head does not prove whole-device immersion.
+Shaving Time Value: Stated operating/shaving duration with unit and mode; not recharge time.
+Charging Time Value: Stated charging duration and unit with conditions; distinguish full vs quick charge.
+Width Value: Explicit product width with unit and measurement scope; not package width unless group specifies it.
+Lenght Value: Explicit product length with unit and measurement scope; retain label; do not swap depth, length and width.
+Height Value: Explicit product height with unit and measurement scope; not packaging height unless group specifies it.
+Weight Value: Product net weight with original unit and component scope; exclude shipping or gross weight.

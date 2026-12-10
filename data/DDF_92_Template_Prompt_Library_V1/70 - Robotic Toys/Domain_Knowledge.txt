@@ -1,0 +1,5 @@
+# Domain-specific extraction tips: send only tips relevant to requested fields.
+[Features, Materials, Age Range] Programmable kit may require app/device; included motor/sensors and assembly count are not assumed from family range.
+[Age Range, Minimum Manufacturer Age Recommended Value, Maximum Manufacturer Age Recommended Value, Cpsia Warning] Recommended age and regulatory choking-hazard warning are independent. Ages X+ gives a minimum, not maximum. Do not fabricate warnings or compliance.
+[Features, Materials, Target Audience, Genre] Included physical components differ from optional app, subscription and accessories. Describe supported gameplay/learning claims only.
+[Width Value, Length Value, Height Value, Weight Value, Size Map] Assembled item, playing surface, individual piece and box dimensions differ.

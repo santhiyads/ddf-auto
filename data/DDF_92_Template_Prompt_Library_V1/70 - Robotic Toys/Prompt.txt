@@ -1,0 +1,31 @@
+DOMAIN KNOWLEDGE
+# Domain-specific extraction tips: send only tips relevant to requested fields.
+[Features, Materials, Age Range] Programmable kit may require app/device; included motor/sensors and assembly count are not assumed from family range.
+[Age Range, Minimum Manufacturer Age Recommended Value, Maximum Manufacturer Age Recommended Value, Cpsia Warning] Recommended age and regulatory choking-hazard warning are independent. Ages X+ gives a minimum, not maximum. Do not fabricate warnings or compliance.
+[Features, Materials, Target Audience, Genre] Included physical components differ from optional app, subscription and accessories. Describe supported gameplay/learning claims only.
+[Width Value, Length Value, Height Value, Weight Value, Size Map] Assembled item, playing surface, individual piece and box dimensions differ.
+
+CONTEXT-AWARE FIELDS
+country of origin: Explicit origin of the finished product, not brand headquarters, ingredient origin or design location.
+Manufacturer Name: Actual explicitly named manufacturer; exclude seller, importer and brand owner unless stated to be manufacturer.
+Model Number: Exact manufacturer product reference as written, not serial number, retailer SKU, barcode or component model.
+Product Marketing: Create 2–3 professional product marketing sentences for commercial and promotional use, using verified product information. Highlight key features and customer benefits in clear, engaging language. Write in your own words without copying source content or inventing claims. Use sentence case and correct grammar.
+Features: Distinct source-supported features of this exact product, retaining component and conditions.
+Target Audience: Explicit target user group, not inferred from packaging appearance.
+Age Range: Stated user age range, not a safety warning substituted for recommendation.
+Cpsia Warning: Explicit applicable warning text for exact product; never invent regulatory compliance or warning status.
+Minimum Manufacturer Age Recommended Value: Manufacturer's explicit minimum recommended age with unit; not a generic warning cutoff.
+Maximum Manufacturer Age Recommended Value: Manufacturer's explicit upper recommended age with unit; do not infer an upper limit from X+.
+Materials: Stated materials for the product, with components; exclude packaging unless field explicitly refers to it.
+Size Map: Stated size classification; not box dimensions.
+Genre: Explicit classification of the content/game; avoid guessing from title alone.
+Colour: Actual product colour for selected SKU; preserve official colour name.
+Width Value: Explicit product width with unit and measurement scope; not package width unless group specifies it.
+Length Value: Explicit product length with unit and measurement scope; not strap/cable length unless specified.
+Height Value: Explicit product height with unit and measurement scope; not packaging height unless group specifies it.
+Weight Value: Product net weight with original unit and component scope; exclude shipping or gross weight.
+
+PRODUCT TITLE
+Generate a standardized product title from original ITEM_DESC and verified attributes.
+Title structure: Brand + Series + Robot/Building Kit + Model + Colour.
+Preserve exact official names, model references, variants and meaningful pack quantities. Use Title Case while preserving official capitalization and technical abbreviations. Omit unavailable attributes, duplicates and unsupported claims; do not silently merge conflicting variants. Return the title as Description when requested.

@@ -1,0 +1,6 @@
+# Domain-specific extraction tips: send only tips relevant to requested fields.
+[Shaving System, Charging, Cleaning] Clipper/trimmer length settings differ from blade size; a shaver bundled with trimmer is not automatically a hair clipper.
+[Shaving System, Contour-following, Finishing] Foil, rotary, trimming and epilation are different mechanisms; head movement and accessory type must be explicit.
+[Charging Time Value, Shaving Time Value, Battery Type, Charging] Charging duration, quick-charge time and cordless runtime are separate. Preserve mode and conditions.
+[Cleaning] Washable head, wet/dry use and fully waterproof device are not equivalent; retain stated component limits.
+[Automatic Voltage, Max Power Consumption, Stand-by Power] Input voltage/frequency, motor rating and standby power differ; do not infer from charger compatibility.

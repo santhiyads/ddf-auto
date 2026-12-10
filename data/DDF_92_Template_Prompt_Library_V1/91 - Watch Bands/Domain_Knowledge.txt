@@ -1,0 +1,5 @@
+# Domain-specific extraction tips: send only tips relevant to requested fields.
+[Product Marketing, Model Number, Width Value, Length Value] Case compatibility size and wrist band fit size differ. S/M and M/L are distinct variants; watch is not included.
+[Model Number] Dotted and undotted maker references may represent the same model; retain the source spelling. Calibre, retailer SKU and barcode are not model number.
+[Model Number] The accessory's own identifier differs from compatible host device model, seller SKU and barcode.
+[Width Value, Length Value, Height Value, Weight Value] Product body, packaging, attached host device and cable dimensions differ; preserve labeled measurement scope.

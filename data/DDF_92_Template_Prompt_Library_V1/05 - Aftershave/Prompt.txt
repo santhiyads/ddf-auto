@@ -1,0 +1,44 @@
+DOMAIN KNOWLEDGE
+# Domain-specific extraction tips: send only tips relevant to requested fields.
+[Fragrance Type, Features, Ingredients] Aftershave balm, splash and lotion differ from perfume concentration. Soothing claim is not a treatment guarantee.
+[Fragrance Type] EDT, EDP, EDC, parfum and extrait identify formulations/designations; Elixir, Intense and Absolu are not universally standardized concentration labels.
+[Fragrance Type, Size Value] Refillable bottle and replacement refill are distinct. A shower gel, balm, lotion, deodorant, hair mist, fragrance oil or diffuser sharing a scent name is not the perfume spray.
+[Fragrance Family] A note alone does not establish family; preserve multiple explicitly stated olfactive families.
+[Fragrance Top Note, Fragrance Middle Note, Fragrance Base Note] Head/opening, heart/middle and base/dry-down are distinct stages. Generic key notes or accords do not establish a stage.
+[Ingredients] INCI declaration differs from fragrance notes and featured ingredients; do not merge concentration variants or regional reformulations.
+[Alcohol By Volume Value] ABV is not fragrance oil percentage; alcohol denat. in INCI does not establish its concentration.
+[Scent Intensity, Scent Longevity] Projection, sillage, intensity and duration are different. EDP/EDT or Intense does not independently establish performance. Longevity is not shelf life.
+[Gender] Floral, woody, fresh and sweet do not establish intended gender.
+[Best With] Actual layering/routine recommendations differ from generic related items.
+[Size Value, Weight Value] Selected SKU net content, set components and sample sizes must remain separate; fl oz is volume, oz may be mass.
+[country of origin] Origin of an ingredient, inspiration or brand is not finished-product origin.
+[Ingredients] Featured/hero ingredients are not the complete INCI declaration. Shade and regional reformulation may change ingredients; preserve exact list and order.
+[Best With] Instructions and explicit routine products are not generic upsells.
+[Size Value, Weight Value] Net contents per item differ from package weight and total set contents. Preserve mixed g/ml and quantities.
+
+CONTEXT-AWARE FIELDS
+country of origin: Explicit origin of the finished product, not brand headquarters, ingredient origin or design location.
+Product Marketing: Create 2–3 professional product marketing sentences for commercial and promotional use, using verified product information. Highlight key features and customer benefits in clear, engaging language. Write in your own words without copying source content or inventing claims. Use sentence case and correct grammar.
+Fragrance Range: Official fragrance collection or product line; not brand, concentration or ingredient name.
+Best With: Explicit complementary products intended for joint use; exclude unrelated recommendations.
+Features: Distinct source-supported features of this exact product, retaining component and conditions.
+Ingredients: Exact declared ingredient list for selected product/market, preserving order and chemical terminology; not just featured ingredients.
+Alcohol By Volume Value: Explicit finished product alcohol by volume percentage, not an ingredient or concentration assumption.
+Fragrance Family: All explicitly stated families; do not infer family from individual notes or ingredients.
+Gender: Explicit intended wearer or target gender; never infer from colour, fragrance or appearance.
+Fragrance Type: Exact manufacturer-designated formulation/product type; preserve edition, refill and form distinctions.
+Scent Intensity: Explicit intensity or strength classification, retaining conditions; not inferred from EDP/EDT.
+Scent Longevity: Explicit wear duration/classification and conditions; not shelf life or fragrance concentration.
+Fragrance Top Note: Only notes/accords explicitly identified as top/head/opening; not generic key notes.
+Fragrance Middle Note: Only notes/accords explicitly identified as middle/heart; not full ingredients.
+Fragrance Base Note: Only notes/accords explicitly assigned to base/dry-down; do not invent stage.
+Weight Value: Product net weight with original unit and component scope; exclude shipping or gross weight.
+Height Value: Explicit product height with unit and measurement scope; not packaging height unless group specifies it.
+Length Value: Explicit product length with unit and measurement scope; not strap/cable length unless specified.
+Width Value: Explicit product width with unit and measurement scope; not package width unless group specifies it.
+Size Value: Exact selected net content/size with original unit and scope; separate individual contents of a kit or multipack.
+
+PRODUCT TITLE
+Generate a standardized product title from original ITEM_DESC and verified attributes.
+Title structure: Brand + Range + Aftershave Form + Variant + Size.
+Preserve exact official names, model references, variants and meaningful pack quantities. Use Title Case while preserving official capitalization and technical abbreviations. Omit unavailable attributes, duplicates and unsupported claims; do not silently merge conflicting variants. Return the title as Description when requested.

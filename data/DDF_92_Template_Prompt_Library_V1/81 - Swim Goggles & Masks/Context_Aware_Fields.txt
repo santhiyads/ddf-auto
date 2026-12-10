@@ -1,0 +1,14 @@
+country of origin: Explicit origin of the finished product, not brand headquarters, ingredient origin or design location.
+Nutritional Information] Per100Carbohydrates: Return null: nutrition test field is inappropriate for swim equipment; flag template for review.
+Nutritional Information] Per100Protein: Return null: nutrition test field is inappropriate for swim equipment; flag template for review.
+Nutritional Information] Per100EnergyinkJ: Return null: nutrition test field is inappropriate for swim equipment; flag template for review.
+Nutritional Information] Per100Fibre: Return null: nutrition test field is inappropriate for swim equipment; flag template for review.
+Nutritional Information] Per100Salt: Return null: nutrition test field is inappropriate for swim equipment; flag template for review.
+Height Value [V]: Explicit product height with unit and measurement scope; not packaging height unless group specifies it.
+Length Value [X]: Explicit product length with unit and measurement scope; not strap/cable length unless specified.
+Width Value [Z]: Explicit product width with unit and measurement scope; not package width unless group specifies it.
+Weight Value [AB]: Product net weight with original unit and component scope; exclude shipping or gross weight.
+Height Value [AD]: Explicit product height with unit and measurement scope; not packaging height unless group specifies it.
+Length Value [AF]: Explicit product length with unit and measurement scope; not strap/cable length unless specified.
+Width Value [AH]: Explicit product width with unit and measurement scope; not package width unless group specifies it.
+Weight Value [AJ]: Product net weight with original unit and component scope; exclude shipping or gross weight.

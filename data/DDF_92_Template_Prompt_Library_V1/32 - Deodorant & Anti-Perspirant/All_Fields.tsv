@@ -1,0 +1,112 @@
+﻿Column	Exact workbook header	Fill policy	Required	Kind	Workbook row 3 guidance	Sample coverage	Sample values	Review status
+A	Product ID	never	False	text	Please provide the product ID only if you intend to update the existing product	0/1		existing non-model policy
+B	category	auto	True	fixed	ID of product category. Must be 6433 for every product.	1/1	6433	existing non-model policy
+C	GTIN	auto	True	text		1/1	8719134163490	existing non-model policy
+D	status	auto	True	code	"Available choices:
+d for Draft
+l for Live"	1/1	Draft	existing non-model policy
+E	brand name	auto	True	text		1/1	Rituals	existing non-model policy
+F	description	auto	True	text		1/1	Rituals The Ritual of Jing Anti-Perspirant Spray 150ml	existing non-model policy
+G	target markets	auto	True	code	"List of available choices can be found on ""Country Codes"" sheet."	1/1	World	existing non-model policy
+H	barcode type	auto	True	code	"One of the following:
+a for UPC-A
+b for EAN-13
+c for UPC-E
+d for EAN-8
+e for GS1 DataMatrix
+f for GS1-128
+g for ITF-14"	1/1	EAN-13	existing non-model policy
+I	country of origin	model	True	code	"List of available choices can be found on ""Country Codes"" sheet."	1/1	Netherlands	field guidance
+J	front face image	never	True	image	Name of the attached file.	0/1		existing non-model policy
+K	left of front image	never	False	image	Name of the attached file.	0/1		existing non-model policy
+L	top image	never	False	image	Name of the attached file.	0/1		existing non-model policy
+M	back image	never	False	image	Name of the attached file.	0/1		existing non-model policy
+N	right of front image	never	False	image	Name of the attached file.	1/1	114129085_2.jpg	existing non-model policy
+O	bottom image	never	False	image	Name of the attached file.	0/1		existing non-model policy
+P	[Marketing Information] Product Marketing (183 318)	model	False	text		1/1	Spray your way to ultimate relaxation with this anti-perspirant spray from The R	field guidance
+Q	[Marketing Information] Brand Marketing (183 328)	rules	False	text		0/1		existing non-model policy
+R	[Marketing Information] Manufacturer Marketing (183 319)	rules	False	text		0/1		existing non-model policy
+S	[Marketing Information] Enhanced Marketing (183 350)	rules	False	text		0/1		existing non-model policy
+T	[Marketing Information] Enhanced Product Marketing (183 349)	rules	False	text		0/1		existing non-model policy
+U	[Feature] Manufacturer SKU (184 1)	never	False	text		0/1		existing non-model policy
+V	[Feature] How to Use (184 382)	model	False	text		0/1		field guidance
+W	[Feature] Ingredients (184 140)	model	False	text		1/1	Butane, Propane, Aluminum Chlorohydrate, Undecane, Isobutane, Tridecane, C12-15 	field guidance
+X	[Feature] Effect (184 1201)	model	False	text		0/1		field guidance
+Y	[Feature] Product Series (184 1195)	model	False	text		0/1		field guidance
+Z	[Feature] Features (184 385)	model	False	text		0/1		field guidance
+AA	[Feature] Fragrance Family (184 2435)	model	False	code	"Please enter comma-separated list of values' IDs, e.g. 1,3,5
+List of available choices can be found in ""Fragrance Family"" sheet."	1/1	Floral	field guidance
+AB	[Feature] Gender (184 2437)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Gender"" sheet."	1/1	Women's	field guidance
+AC	[Feature] Fragrance Type (184 2436)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Fragrance Type"" sheet."	1/1	Deodorant	field guidance
+AD	[Feature] Best with (184 2438)	model	False	text		0/1		field guidance
+AE	[Feature] Fragrance Top Note (184 2447)	model	False	text		0/1		field guidance
+AF	[Feature] Fragrance Middle Note (184 2448)	model	False	text		0/1		field guidance
+AG	[Feature] Fragrance Base Note (184 2449)	model	False	text		0/1		field guidance
+AH	[Media] Mobile Hero Image (45 325 0 f)	never	False	image	Name of the attached file.	0/1		existing non-model policy
+AI	[Media] Marketing Images (45 346 0 f)	never	False	image	Name of the attached file.	0/1		existing non-model policy
+AJ	[Media] Marketing Images (45 346 1 f)	never	False	image	Name of the attached file.	0/1		existing non-model policy
+AK	[Media] Marketing Images (45 346 2 f)	never	False	image	Name of the attached file.	0/1		existing non-model policy
+AL	[Media] Marketing Images (45 346 3 f)	never	False	image	Name of the attached file.	0/1		existing non-model policy
+AM	[Media] Marketing Images (45 346 4 f)	never	False	image	Name of the attached file.	0/1		existing non-model policy
+AN	[Media] Brand Logo (45 1212 0 f)	never	False	image	Name of the attached file.	0/1		existing non-model policy
+AO	[Media] Video (45 203 0 f)	never	False	image	Name of the attached file.	0/1		existing non-model policy
+AP	[Media] Video (45 203 1 f)	never	False	image	Name of the attached file.	0/1		existing non-model policy
+AQ	[Media] Video (45 203 2 f)	never	False	image	Name of the attached file.	0/1		existing non-model policy
+AR	[Product Size Information] Width unit (185 1196 u)	rules	False	unit	"Allowed values:
+62 - centimeters
+61 - millimeters
+63 - meters
+64 - inches"	0/1		existing non-model policy
+AS	[Product Size Information] Width Value (185 1196 v)	model	False	number		0/1		field guidance
+AT	[Product Size Information] Length unit (185 1197 u)	rules	False	unit	"Allowed values:
+62 - centimeters
+61 - millimeters
+63 - meters
+64 - inches"	0/1		existing non-model policy
+AU	[Product Size Information] Length Value (185 1197 v)	model	False	number		0/1		field guidance
+AV	[Product Size Information] Height unit (185 1198 u)	rules	False	unit	"Allowed values:
+62 - centimeters
+61 - millimeters
+63 - meters
+64 - inches"	0/1		existing non-model policy
+AW	[Product Size Information] Height Value (185 1198 v)	model	False	number		0/1		field guidance
+AX	[Product Size Information] Weight unit (185 1200 u)	rules	False	unit	"Allowed values:
+21 - Gram(s)
+22 - Kilogram(s)
+59 - Pound(s)
+58 - Ounce(s)
+2295 - Milliliter(s)"	0/1		existing non-model policy
+AY	[Product Size Information] Weight Value (185 1200 v)	model	False	number		0/1		field guidance
+AZ	[Product Size Information] Size unit (185 1199 u)	rules	False	unit	"Allowed values:
+551 - Milliliter
+2030 - Grams
+553 - Liter
+554 - Ounce
+819 - Set
+2027 - Pieces
+552 - Centiliter"	1/1	Milliliter	existing non-model policy
+BA	[Product Size Information] Size Value (185 1199 v)	model	False	number		1/1	150	field guidance
+BB	[Packaging] Pack Type (34 142)	rules	False	code	"Please enter comma-separated list of values' IDs, e.g. 1,3,5
+List of available choices can be found in ""Pack Type"" sheet."	0/1		existing non-model policy
+BC	[Packaging] Languages On Pack (34 148)	rules	False	code	"Please enter comma-separated list of values' IDs, e.g. 1,3,5
+List of available choices can be found in ""Languages On Pack"" sheet."	0/1		existing non-model policy
+BD	[Packaging] Packed In (34 348)	rules	False	code	"ID of selected value.
+List of available choices can be found in ""Packed In"" sheet."	0/1		existing non-model policy
+BE	[Customer Service Information] Manufacturer's Address (18 321)	never	False	text		0/1		existing non-model policy
+BF	[Customer Service Information] Return To (18 322)	never	False	text		0/1		existing non-model policy
+BG	[Customer Service Information] Telephone Helpline (18 1025)	never	False	text		0/1		existing non-model policy
+BH	[Customer Service Information] Email (18 159)	never	False	text		0/1		existing non-model policy
+BI	[Customer Service Information] Web Address (18 157)	never	False	text		0/1		existing non-model policy
+BJ	[Distributors and Importers Information] Distributor Name (44 323)	never	False	text		0/1		existing non-model policy
+BK	[Distributors and Importers Information] Importer Name (44 324)	never	False	text		0/1		existing non-model policy
+BL	Product Variants 1	never	False	text	GTIN	0/1		existing non-model policy
+BM	Product Variants 2	never	False	text	GTIN	0/1		existing non-model policy
+BN	Product Variants 3	never	False	text	GTIN	0/1		existing non-model policy
+BO	Tertiary Packaging 1	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/1		existing non-model policy
+BP	Tertiary Packaging 2	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/1		existing non-model policy
+BQ	Tertiary Packaging 3	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/1		existing non-model policy
+BR	Primary Packaging 1	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/1		existing non-model policy
+BS	Primary Packaging 2	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/1		existing non-model policy
+BT	Primary Packaging 3	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/1		existing non-model policy

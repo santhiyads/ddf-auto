@@ -1,0 +1,137 @@
+# Domain-specific extraction tips: send only tips relevant to requested fields.
+[Flavour, Ingredients] Enrobed coating, filling and biscuit base are different; miniature pack count is not serving count.
+[Servings, 1 portion =, Portion per Pack] Nutrition can be per 100 g/ml, per serving, as sold or as prepared; preserve basis. Serving size and pack weight differ. Do not mix rows/bases.
+[Ingredients, Colours, Preservatives, Antioxidants, Sweeteners, Others] Ingredient declarations may include compound ingredients and additive numbers. Preserve order and nested lists. Do not classify an additive without label evidence.
+[Nutritional Claims, Dietary & Lifestyle Claims] Do not infer sugar-free, gluten-free, vegan, halal, kosher or certification from appearance or partial ingredients.
+[Net/Drained Weight Value, Gross Weight Value, Net Content Value, Size Value, Quantity Per Pack] Net, drained, gross and serving weights differ. Multipack counts and individual size are distinct; preserve both.
+[Shelf Life Value, For Best Before, Storage, Storage Type, Max Temp °C Value, Min Temp °C Value] Best-before date/location differs from shelf-life duration. Storage before and after opening/preparation may differ.
+[Nutrient Portion size] Extract Portion size for the declared nutrition basis; preserve units, inequality and basis. Do not confuse percentage daily value with nutrient amount or per-serving with per-100 data.
+[Nutrient Type] Extract Type for the declared nutrition basis; preserve units, inequality and basis. Do not confuse percentage daily value with nutrient amount or per-serving with per-100 data.
+[Nutrient Energy (kcal)] Extract Energy (kcal) for the declared nutrition basis; preserve units, inequality and basis. Do not confuse percentage daily value with nutrient amount or per-serving with per-100 data.
+[Nutrient Fat (g)] Extract Fat (g) for the declared nutrition basis; preserve units, inequality and basis. Do not confuse percentage daily value with nutrient amount or per-serving with per-100 data.
+[Nutrient of which cholesterol (mg)] Extract of which cholesterol (mg) for the declared nutrition basis; preserve units, inequality and basis. Do not confuse percentage daily value with nutrient amount or per-serving with per-100 data.
+[Nutrient Energy (kJ)] Extract Energy (kJ) for the declared nutrition basis; preserve units, inequality and basis. Do not confuse percentage daily value with nutrient amount or per-serving with per-100 data.
+[Nutrient of which polyols (g)] Extract of which polyols (g) for the declared nutrition basis; preserve units, inequality and basis. Do not confuse percentage daily value with nutrient amount or per-serving with per-100 data.
+[Nutrient of which sugars (g)] Extract of which sugars (g) for the declared nutrition basis; preserve units, inequality and basis. Do not confuse percentage daily value with nutrient amount or per-serving with per-100 data.
+[Nutrient of which starch (g)] Extract of which starch (g) for the declared nutrition basis; preserve units, inequality and basis. Do not confuse percentage daily value with nutrient amount or per-serving with per-100 data.
+[Nutrient of which saturates (g)] Extract of which saturates (g) for the declared nutrition basis; preserve units, inequality and basis. Do not confuse percentage daily value with nutrient amount or per-serving with per-100 data.
+[Nutrient of which polyunsaturates (g)] Extract of which polyunsaturates (g) for the declared nutrition basis; preserve units, inequality and basis. Do not confuse percentage daily value with nutrient amount or per-serving with per-100 data.
+[Nutrient of which mono-unsaturates (g)] Extract of which mono-unsaturates (g) for the declared nutrition basis; preserve units, inequality and basis. Do not confuse percentage daily value with nutrient amount or per-serving with per-100 data.
+[Nutrient of which trans (g)] Extract of which trans (g) for the declared nutrition basis; preserve units, inequality and basis. Do not confuse percentage daily value with nutrient amount or per-serving with per-100 data.
+[Nutrient Iron (mg)] Extract Iron (mg) for the declared nutrition basis; preserve units, inequality and basis. Do not confuse percentage daily value with nutrient amount or per-serving with per-100 data.
+[Nutrient Magnesium (mg)] Extract Magnesium (mg) for the declared nutrition basis; preserve units, inequality and basis. Do not confuse percentage daily value with nutrient amount or per-serving with per-100 data.
+[Nutrient Zinc (mg)] Extract Zinc (mg) for the declared nutrition basis; preserve units, inequality and basis. Do not confuse percentage daily value with nutrient amount or per-serving with per-100 data.
+[Nutrient Copper (mg)] Extract Copper (mg) for the declared nutrition basis; preserve units, inequality and basis. Do not confuse percentage daily value with nutrient amount or per-serving with per-100 data.
+[Nutrient Manganese (mg)] Extract Manganese (mg) for the declared nutrition basis; preserve units, inequality and basis. Do not confuse percentage daily value with nutrient amount or per-serving with per-100 data.
+[Nutrient Fluoride (mg)] Extract Fluoride (mg) for the declared nutrition basis; preserve units, inequality and basis. Do not confuse percentage daily value with nutrient amount or per-serving with per-100 data.
+[Nutrient Selenium (µg)] Extract Selenium (µg) for the declared nutrition basis; preserve units, inequality and basis. Do not confuse percentage daily value with nutrient amount or per-serving with per-100 data.
+[Nutrient Chromium (µg)] Extract Chromium (µg) for the declared nutrition basis; preserve units, inequality and basis. Do not confuse percentage daily value with nutrient amount or per-serving with per-100 data.
+[Nutrient Molybdenum (µg)] Extract Molybdenum (µg) for the declared nutrition basis; preserve units, inequality and basis. Do not confuse percentage daily value with nutrient amount or per-serving with per-100 data.
+[Nutrient Iodine (µg)] Extract Iodine (µg) for the declared nutrition basis; preserve units, inequality and basis. Do not confuse percentage daily value with nutrient amount or per-serving with per-100 data.
+[Nutrient Salt Equivalent (g)] Extract Salt Equivalent (g) for the declared nutrition basis; preserve units, inequality and basis. Do not confuse percentage daily value with nutrient amount or per-serving with per-100 data.
+[Nutrient Protein] Extract Protein for the declared nutrition basis; preserve units, inequality and basis. Do not confuse percentage daily value with nutrient amount or per-serving with per-100 data.
+[Nutrient Carbohydrates] Extract Carbohydrates for the declared nutrition basis; preserve units, inequality and basis. Do not confuse percentage daily value with nutrient amount or per-serving with per-100 data.
+[Nutrient Fibre] Extract Fibre for the declared nutrition basis; preserve units, inequality and basis. Do not confuse percentage daily value with nutrient amount or per-serving with per-100 data.
+[Nutrient Vitamin A (µg)] Extract Vitamin A (µg) for the declared nutrition basis; preserve units, inequality and basis. Do not confuse percentage daily value with nutrient amount or per-serving with per-100 data.
+[Nutrient Vitamin D (µg)] Extract Vitamin D (µg) for the declared nutrition basis; preserve units, inequality and basis. Do not confuse percentage daily value with nutrient amount or per-serving with per-100 data.
+[Nutrient Vitamin K (µg)] Extract Vitamin K (µg) for the declared nutrition basis; preserve units, inequality and basis. Do not confuse percentage daily value with nutrient amount or per-serving with per-100 data.
+[Nutrient Riboflavin (B2) (mg)] Extract Riboflavin (B2) (mg) for the declared nutrition basis; preserve units, inequality and basis. Do not confuse percentage daily value with nutrient amount or per-serving with per-100 data.
+[Nutrient Vitamin C (mg)] Extract Vitamin C (mg) for the declared nutrition basis; preserve units, inequality and basis. Do not confuse percentage daily value with nutrient amount or per-serving with per-100 data.
+[Nutrient Thiamin (B1) (mg)] Extract Thiamin (B1) (mg) for the declared nutrition basis; preserve units, inequality and basis. Do not confuse percentage daily value with nutrient amount or per-serving with per-100 data.
+[Nutrient Niacin (mg)] Extract Niacin (mg) for the declared nutrition basis; preserve units, inequality and basis. Do not confuse percentage daily value with nutrient amount or per-serving with per-100 data.
+[Nutrient Vitamin B6 (mg)] Extract Vitamin B6 (mg) for the declared nutrition basis; preserve units, inequality and basis. Do not confuse percentage daily value with nutrient amount or per-serving with per-100 data.
+[Nutrient Potassium (mg)] Extract Potassium (mg) for the declared nutrition basis; preserve units, inequality and basis. Do not confuse percentage daily value with nutrient amount or per-serving with per-100 data.
+[Nutrient Calcium (mg)] Extract Calcium (mg) for the declared nutrition basis; preserve units, inequality and basis. Do not confuse percentage daily value with nutrient amount or per-serving with per-100 data.
+[Nutrient Phosphorus (mg)] Extract Phosphorus (mg) for the declared nutrition basis; preserve units, inequality and basis. Do not confuse percentage daily value with nutrient amount or per-serving with per-100 data.
+[Nutrient Pantothenic acid (mg)] Extract Pantothenic acid (mg) for the declared nutrition basis; preserve units, inequality and basis. Do not confuse percentage daily value with nutrient amount or per-serving with per-100 data.
+[Nutrient Biotin (mg)] Extract Biotin (mg) for the declared nutrition basis; preserve units, inequality and basis. Do not confuse percentage daily value with nutrient amount or per-serving with per-100 data.
+[Nutrient Sodium] Extract Sodium for the declared nutrition basis; preserve units, inequality and basis. Do not confuse percentage daily value with nutrient amount or per-serving with per-100 data.
+[Nutrient Vitamin E (mg)] Extract Vitamin E (mg) for the declared nutrition basis; preserve units, inequality and basis. Do not confuse percentage daily value with nutrient amount or per-serving with per-100 data.
+[Nutrient Biotin (µg)] Extract Biotin (µg) for the declared nutrition basis; preserve units, inequality and basis. Do not confuse percentage daily value with nutrient amount or per-serving with per-100 data.
+[Nutrient Chloride (mg)] Extract Chloride (mg) for the declared nutrition basis; preserve units, inequality and basis. Do not confuse percentage daily value with nutrient amount or per-serving with per-100 data.
+[Nutrient Folic Acid (µg)] Extract Folic Acid (µg) for the declared nutrition basis; preserve units, inequality and basis. Do not confuse percentage daily value with nutrient amount or per-serving with per-100 data.
+[Nutrient Vitamin B12 (µg)] Extract Vitamin B12 (µg) for the declared nutrition basis; preserve units, inequality and basis. Do not confuse percentage daily value with nutrient amount or per-serving with per-100 data.
+[Nutrient Salt] Extract Salt for the declared nutrition basis; preserve units, inequality and basis. Do not confuse percentage daily value with nutrient amount or per-serving with per-100 data.
+[Allergy Advise (Almonds)] Extract explicit allergen status for Almonds. Distinguish contains, may contain and explicit absence; missing warning is not proof of absence.
+[Allergy Advise (Barley)] Extract explicit allergen status for Barley. Distinguish contains, may contain and explicit absence; missing warning is not proof of absence.
+[Allergy Advise (Brazil Nuts)] Extract explicit allergen status for Brazil Nuts. Distinguish contains, may contain and explicit absence; missing warning is not proof of absence.
+[Allergy Advise (Carrot)] Extract explicit allergen status for Carrot. Distinguish contains, may contain and explicit absence; missing warning is not proof of absence.
+[Allergy Advise (Cashew Nuts)] Extract explicit allergen status for Cashew Nuts. Distinguish contains, may contain and explicit absence; missing warning is not proof of absence.
+[Allergy Advise (Celeriac)] Extract explicit allergen status for Celeriac. Distinguish contains, may contain and explicit absence; missing warning is not proof of absence.
+[Allergy Advise (Celery)] Extract explicit allergen status for Celery. Distinguish contains, may contain and explicit absence; missing warning is not proof of absence.
+[Allergy Advise (Cereals Containing Gluten)] Extract explicit allergen status for Cereals Containing Gluten. Distinguish contains, may contain and explicit absence; missing warning is not proof of absence.
+[Allergy Advise (Cocoa)] Extract explicit allergen status for Cocoa. Distinguish contains, may contain and explicit absence; missing warning is not proof of absence.
+[Allergy Advise (Coconut)] Extract explicit allergen status for Coconut. Distinguish contains, may contain and explicit absence; missing warning is not proof of absence.
+[Allergy Advise (Coriander)] Extract explicit allergen status for Coriander. Distinguish contains, may contain and explicit absence; missing warning is not proof of absence.
+[Allergy Advise (Corn (Maize))] Extract explicit allergen status for Corn (Maize. Distinguish contains, may contain and explicit absence; missing warning is not proof of absence.
+[Allergy Advise (Crustaceans)] Extract explicit allergen status for Crustaceans. Distinguish contains, may contain and explicit absence; missing warning is not proof of absence.
+[Allergy Advise (Dairy)] Extract explicit allergen status for Dairy. Distinguish contains, may contain and explicit absence; missing warning is not proof of absence.
+[Allergy Advise (Eggs)] Extract explicit allergen status for Eggs. Distinguish contains, may contain and explicit absence; missing warning is not proof of absence.
+[Allergy Advise (Fish)] Extract explicit allergen status for Fish. Distinguish contains, may contain and explicit absence; missing warning is not proof of absence.
+[Allergy Advise (Gluten)] Extract explicit allergen status for Gluten. Distinguish contains, may contain and explicit absence; missing warning is not proof of absence.
+[Allergy Advise (Hazelnuts)] Extract explicit allergen status for Hazelnuts. Distinguish contains, may contain and explicit absence; missing warning is not proof of absence.
+[Allergy Advise (Kamut)] Extract explicit allergen status for Kamut. Distinguish contains, may contain and explicit absence; missing warning is not proof of absence.
+[Allergy Advise (Lactose)] Extract explicit allergen status for Lactose. Distinguish contains, may contain and explicit absence; missing warning is not proof of absence.
+[Allergy Advise (Lupin)] Extract explicit allergen status for Lupin. Distinguish contains, may contain and explicit absence; missing warning is not proof of absence.
+[Allergy Advise (Macadamia Nut)] Extract explicit allergen status for Macadamia Nut. Distinguish contains, may contain and explicit absence; missing warning is not proof of absence.
+[Allergy Advise (Milk)] Extract explicit allergen status for Milk. Distinguish contains, may contain and explicit absence; missing warning is not proof of absence.
+[Allergy Advise (Molluscs)] Extract explicit allergen status for Molluscs. Distinguish contains, may contain and explicit absence; missing warning is not proof of absence.
+[Allergy Advise (Mustard)] Extract explicit allergen status for Mustard. Distinguish contains, may contain and explicit absence; missing warning is not proof of absence.
+[Allergy Advise (Nuts)] Extract explicit allergen status for Nuts. Distinguish contains, may contain and explicit absence; missing warning is not proof of absence.
+[Allergy Advise (Oats)] Extract explicit allergen status for Oats. Distinguish contains, may contain and explicit absence; missing warning is not proof of absence.
+[Allergy Advise (Peanuts)] Extract explicit allergen status for Peanuts. Distinguish contains, may contain and explicit absence; missing warning is not proof of absence.
+[Allergy Advise (Pecan Nuts)] Extract explicit allergen status for Pecan Nuts. Distinguish contains, may contain and explicit absence; missing warning is not proof of absence.
+[Allergy Advise (Pine Nuts & Pine Kernels)] Extract explicit allergen status for Pine Nuts & Pine Kernels. Distinguish contains, may contain and explicit absence; missing warning is not proof of absence.
+[Allergy Advise (Pistachio Nuts)] Extract explicit allergen status for Pistachio Nuts. Distinguish contains, may contain and explicit absence; missing warning is not proof of absence.
+[Allergy Advise (Pod Fruits)] Extract explicit allergen status for Pod Fruits. Distinguish contains, may contain and explicit absence; missing warning is not proof of absence.
+[Allergy Advise (Queensland Nut)] Extract explicit allergen status for Queensland Nut. Distinguish contains, may contain and explicit absence; missing warning is not proof of absence.
+[Allergy Advise (Rye)] Extract explicit allergen status for Rye. Distinguish contains, may contain and explicit absence; missing warning is not proof of absence.
+[Allergy Advise (Seafood)] Extract explicit allergen status for Seafood. Distinguish contains, may contain and explicit absence; missing warning is not proof of absence.
+[Allergy Advise (Sesame)] Extract explicit allergen status for Sesame. Distinguish contains, may contain and explicit absence; missing warning is not proof of absence.
+[Allergy Advise (Shellfish)] Extract explicit allergen status for Shellfish. Distinguish contains, may contain and explicit absence; missing warning is not proof of absence.
+[Allergy Advise (Soya)] Extract explicit allergen status for Soya. Distinguish contains, may contain and explicit absence; missing warning is not proof of absence.
+[Allergy Advise (Spelt)] Extract explicit allergen status for Spelt. Distinguish contains, may contain and explicit absence; missing warning is not proof of absence.
+[Allergy Advise (Sulphur Dioxide/Sulphites)] Extract explicit allergen status for Sulphur Dioxide/Sulphites. Distinguish contains, may contain and explicit absence; missing warning is not proof of absence.
+[Allergy Advise (Tree Nuts)] Extract explicit allergen status for Tree Nuts. Distinguish contains, may contain and explicit absence; missing warning is not proof of absence.
+[Allergy Advise (Walnuts)] Extract explicit allergen status for Walnuts. Distinguish contains, may contain and explicit absence; missing warning is not proof of absence.
+[Allergy Advise (Wheat)] Extract explicit allergen status for Wheat. Distinguish contains, may contain and explicit absence; missing warning is not proof of absence.
+[Aerosol] Extract explicitly stated recycling or disposal designation for the Aerosol component of this pack; do not infer material or recyclability from appearance.
+[Bag] Extract explicitly stated recycling or disposal designation for the Bag component of this pack; do not infer material or recyclability from appearance.
+[Band] Extract explicitly stated recycling or disposal designation for the Band component of this pack; do not infer material or recyclability from appearance.
+[Base] Extract explicitly stated recycling or disposal designation for the Base component of this pack; do not infer material or recyclability from appearance.
+[Blister] Extract explicitly stated recycling or disposal designation for the Blister component of this pack; do not infer material or recyclability from appearance.
+[Booklet] Extract explicitly stated recycling or disposal designation for the Booklet component of this pack; do not infer material or recyclability from appearance.
+[Bottle] Extract explicitly stated recycling or disposal designation for the Bottle component of this pack; do not infer material or recyclability from appearance.
+[Box] Extract explicitly stated recycling or disposal designation for the Box component of this pack; do not infer material or recyclability from appearance.
+[Can] Extract explicitly stated recycling or disposal designation for the Can component of this pack; do not infer material or recyclability from appearance.
+[Cap] Extract explicitly stated recycling or disposal designation for the Cap component of this pack; do not infer material or recyclability from appearance.
+[Card] Extract explicitly stated recycling or disposal designation for the Card component of this pack; do not infer material or recyclability from appearance.
+[Carton] Extract explicitly stated recycling or disposal designation for the Carton component of this pack; do not infer material or recyclability from appearance.
+[Clip] Extract explicitly stated recycling or disposal designation for the Clip component of this pack; do not infer material or recyclability from appearance.
+[Closure] Extract explicitly stated recycling or disposal designation for the Closure component of this pack; do not infer material or recyclability from appearance.
+[Collar] Extract explicitly stated recycling or disposal designation for the Collar component of this pack; do not infer material or recyclability from appearance.
+[Cover] Extract explicitly stated recycling or disposal designation for the Cover component of this pack; do not infer material or recyclability from appearance.
+[Cup] Extract explicitly stated recycling or disposal designation for the Cup component of this pack; do not infer material or recyclability from appearance.
+[Film] Extract explicitly stated recycling or disposal designation for the Film component of this pack; do not infer material or recyclability from appearance.
+[Foil] Extract explicitly stated recycling or disposal designation for the Foil component of this pack; do not infer material or recyclability from appearance.
+[Handle/Hook] Extract explicitly stated recycling or disposal designation for the Handle/Hook component of this pack; do not infer material or recyclability from appearance.
+[Insert] Extract explicitly stated recycling or disposal designation for the Insert component of this pack; do not infer material or recyclability from appearance.
+[Jar] Extract explicitly stated recycling or disposal designation for the Jar component of this pack; do not infer material or recyclability from appearance.
+[Label - loose] Extract explicitly stated recycling or disposal designation for the Label - loose component of this pack; do not infer material or recyclability from appearance.
+[Label - glued] Extract explicitly stated recycling or disposal designation for the Label - glued component of this pack; do not infer material or recyclability from appearance.
+[Leaflet] Extract explicitly stated recycling or disposal designation for the Leaflet component of this pack; do not infer material or recyclability from appearance.
+[Lid] Extract explicitly stated recycling or disposal designation for the Lid component of this pack; do not infer material or recyclability from appearance.
+[Net] Extract explicitly stated recycling or disposal designation for the Net component of this pack; do not infer material or recyclability from appearance.
+[Packing] Extract explicitly stated recycling or disposal designation for the Packing component of this pack; do not infer material or recyclability from appearance.
+[Pad] Extract explicitly stated recycling or disposal designation for the Pad component of this pack; do not infer material or recyclability from appearance.
+[Paint cans] Extract explicitly stated recycling or disposal designation for the Paint cans component of this pack; do not infer material or recyclability from appearance.
+[Pot] Extract explicitly stated recycling or disposal designation for the Pot component of this pack; do not infer material or recyclability from appearance.
+[Pouch] Extract explicitly stated recycling or disposal designation for the Pouch component of this pack; do not infer material or recyclability from appearance.
+[Pump] Extract explicitly stated recycling or disposal designation for the Pump component of this pack; do not infer material or recyclability from appearance.
+[Sachet] Extract explicitly stated recycling or disposal designation for the Sachet component of this pack; do not infer material or recyclability from appearance.
+[Sleeve] Extract explicitly stated recycling or disposal designation for the Sleeve component of this pack; do not infer material or recyclability from appearance.
+[Tag] Extract explicitly stated recycling or disposal designation for the Tag component of this pack; do not infer material or recyclability from appearance.
+[Tape] Extract explicitly stated recycling or disposal designation for the Tape component of this pack; do not infer material or recyclability from appearance.
+[Tin] Extract explicitly stated recycling or disposal designation for the Tin component of this pack; do not infer material or recyclability from appearance.
+[Tissue] Extract explicitly stated recycling or disposal designation for the Tissue component of this pack; do not infer material or recyclability from appearance.
+[Tray] Extract explicitly stated recycling or disposal designation for the Tray component of this pack; do not infer material or recyclability from appearance.

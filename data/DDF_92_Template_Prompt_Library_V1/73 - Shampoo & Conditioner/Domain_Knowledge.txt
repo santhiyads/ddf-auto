@@ -1,0 +1,10 @@
+# Domain-specific extraction tips: send only tips relevant to requested fields.
+[Skin Type, How to Apply, Ingredients] Hair type/scalp concern and skin type differ; shampoo/conditioner formulas and rinse directions must not be merged.
+[Color] Select the exact shade code/name and formulation; a shade family, undertone, finish and coverage are distinct. Packaging colour is not product shade.
+[Ingredients] Featured/hero ingredients are not the complete INCI declaration. Shade and regional reformulation may change ingredients; preserve exact list and order.
+[Free From] Do not infer free-from, vegan, cruelty-free, fragrance-free or allergen-free from absence of one ingredient.
+[SPF, Waterproof] SPF and PA/UVA claims are distinct; waterproof, water-resistant, smudge-proof, transfer-proof and long-wear are different.
+[Effect, Results, Solution for Concern] Distinguish cosmetic finish/instant effect, intended concern and measured outcomes. Preserve test qualifiers and time; do not create treatment or medical claims.
+[Skin Type] Explicit skin/scalp suitability is separate from colour, coverage and targeted concern.
+[How to Apply, Best with] Instructions and explicit routine products are not generic upsells.
+[Size Value, Weight Value] Net contents per item differ from package weight and total set contents. Preserve mixed g/ml and quantities.

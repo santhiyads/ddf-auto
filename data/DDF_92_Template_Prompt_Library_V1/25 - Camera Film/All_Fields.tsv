@@ -1,0 +1,86 @@
+﻿Column	Exact workbook header	Fill policy	Required	Kind	Workbook row 3 guidance	Sample coverage	Sample values	Review status
+A	Product ID	never	False	text	Please provide the product ID only if you intend to update the existing product	0/6		existing non-model policy
+B	category	auto	True	fixed	ID of product category. Must be 11189 for every product.	6/6	11189	existing non-model policy
+C	GTIN	auto	True	text		6/6	9120096770630; 9120096770821; 9120096773785	existing non-model policy
+D	status	auto	True	code	"Available choices:
+d for Draft
+l for Live"	6/6	Draft	existing non-model policy
+E	brand name	auto	True	text		6/6	Polaroid	existing non-model policy
+F	description	auto	True	text		6/6	Polaroid i-Type Color Film 8pcs - White Frame; Polaroid i-Type Color Film 8pcs - Black Frame; Polaroid i-Type Color Film 8pcs - Color Frame	existing non-model policy
+G	target markets	auto	True	code	"List of available choices can be found on ""Country Codes"" sheet."	6/6	World	existing non-model policy
+H	barcode type	auto	True	code	"One of the following:
+a for UPC-A
+b for EAN-13
+c for UPC-E
+d for EAN-8
+e for GS1 DataMatrix
+f for GS1-128
+g for ITF-14"	6/6	EAN-13	existing non-model policy
+I	country of origin	model	True	code	"List of available choices can be found on ""Country Codes"" sheet."	6/6	China	field guidance
+J	front face image	never	True	image	Name of the attached file.	0/6		existing non-model policy
+K	left of front image	never	False	image	Name of the attached file.	0/6		existing non-model policy
+L	top image	never	False	image	Name of the attached file.	0/6		existing non-model policy
+M	back image	never	False	image	Name of the attached file.	0/6		existing non-model policy
+N	right of front image	never	False	image	Name of the attached file.	0/6		existing non-model policy
+O	bottom image	never	False	image	Name of the attached file.	0/6		existing non-model policy
+P	[Product Details] Manufacturer Name (458 2824)	model	False	text		0/6		field guidance
+Q	[Product Details] Model Number (458 2825)	model	False	text		0/6		field guidance
+R	[Marketing Information] Product Marketing (459 2826)	model	False	text		6/6	When the rich colors of real life mix with Polaroid’s one-of-a-kind film chemist; Add an edge to your photography. Our Black Frame Edition color i-Type film creat; Eight instant color photos with mixed coloured frames. For use in I-type cameras	field guidance
+S	[Marketing Information] Brand Marketing (459 2827)	rules	False	text		0/6		existing non-model policy
+T	[Marketing Information] Manufacturer Marketing (459 2828)	rules	False	text		0/6		existing non-model policy
+U	[Marketing Information] Enhanced Marketing (459 2829)	rules	False	text		0/6		existing non-model policy
+V	[Marketing Information] Enhanced Product Marketing (459 2830)	rules	False	text		0/6		existing non-model policy
+W	[Feature Specifications] Features (461 2835)	model	False	text		0/6		field guidance
+X	[Feature Specifications] ISO (461 2837)	model	False	text		0/6		field guidance
+Y	[Feature Specifications] Film Sizes (461 2836)	model	False	text		0/6		field guidance
+Z	[Media] Mobile Hero Image (45 325 0 f)	never	False	image	Name of the attached file.	0/6		existing non-model policy
+AA	[Media] Marketing Images (45 346 0 f)	never	False	image	Name of the attached file.	0/6		existing non-model policy
+AB	[Media] Marketing Images (45 346 1 f)	never	False	image	Name of the attached file.	0/6		existing non-model policy
+AC	[Media] Marketing Images (45 346 2 f)	never	False	image	Name of the attached file.	0/6		existing non-model policy
+AD	[Media] Marketing Images (45 346 3 f)	never	False	image	Name of the attached file.	0/6		existing non-model policy
+AE	[Media] Marketing Images (45 346 4 f)	never	False	image	Name of the attached file.	0/6		existing non-model policy
+AF	[Media] Brand Logo (45 1212 0 f)	never	False	image	Name of the attached file.	0/6		existing non-model policy
+AG	[Media] Video (45 203 0 f)	never	False	image	Name of the attached file.	0/6		existing non-model policy
+AH	[Media] Video (45 203 1 f)	never	False	image	Name of the attached file.	0/6		existing non-model policy
+AI	[Media] Video (45 203 2 f)	never	False	image	Name of the attached file.	0/6		existing non-model policy
+AJ	[Quantity Dimension and Size] Width unit (460 2831 u)	rules	False	unit	"Allowed values:
+62 - centimeters
+61 - millimeters
+63 - meters
+64 - inches"	0/6		existing non-model policy
+AK	[Quantity Dimension and Size] Width Value (460 2831 v)	model	False	number		0/6		field guidance
+AL	[Quantity Dimension and Size] Lenght unit (460 2832 u)	rules	False	unit	"Allowed values:
+62 - centimeters
+61 - millimeters
+63 - meters
+64 - inches"	0/6		existing non-model policy
+AM	[Quantity Dimension and Size] Lenght Value (460 2832 v)	model	False	number		0/6		field guidance
+AN	[Quantity Dimension and Size] Height unit (460 2833 u)	rules	False	unit	"Allowed values:
+62 - centimeters
+61 - millimeters
+63 - meters
+64 - inches"	0/6		existing non-model policy
+AO	[Quantity Dimension and Size] Height Value (460 2833 v)	model	False	number		0/6		field guidance
+AP	[Quantity Dimension and Size] Weight unit (460 2834 u)	rules	False	unit	"Allowed values:
+21 - Gram(s)
+22 - Kilogram(s)
+59 - Pound(s)
+58 - Ounce(s)
+2295 - Milliliter(s)"	0/6		existing non-model policy
+AQ	[Quantity Dimension and Size] Weight Value (460 2834 v)	model	False	number		0/6		field guidance
+AR	[Customer Service Information] Manufacturer's Address (18 321)	never	False	text		0/6		existing non-model policy
+AS	[Customer Service Information] Return To (18 322)	never	False	text		0/6		existing non-model policy
+AT	[Customer Service Information] Telephone Helpline (18 1025)	never	False	text		0/6		existing non-model policy
+AU	[Customer Service Information] Email (18 159)	never	False	text		0/6		existing non-model policy
+AV	[Customer Service Information] Web Address (18 157)	never	False	text		0/6		existing non-model policy
+AW	[Distributors and Importers Information] Distributor Name (44 323)	never	False	text		0/6		existing non-model policy
+AX	[Distributors and Importers Information] Importer Name (44 324)	never	False	text		0/6		existing non-model policy
+AY	Product Variants 1	never	False	text	GTIN	0/6		existing non-model policy
+AZ	Product Variants 2	never	False	text	GTIN	0/6		existing non-model policy
+BA	Product Variants 3	never	False	text	GTIN	0/6		existing non-model policy
+BB	Tertiary Packaging 1	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/6		existing non-model policy
+BC	Tertiary Packaging 2	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/6		existing non-model policy
+BD	Tertiary Packaging 3	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/6		existing non-model policy
+BE	Primary Packaging 1	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/6		existing non-model policy
+BF	Primary Packaging 2	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/6		existing non-model policy
+BG	Primary Packaging 3	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/6		existing non-model policy

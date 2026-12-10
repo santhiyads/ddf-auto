@@ -1,0 +1,11 @@
+# Domain-specific extraction tips: send only tips relevant to requested fields.
+[Processor Model, Internal Memory Value, Total Capacity Value] Regional MPN may change CPU, memory, storage, display or OS; family maximum specs are not installed configuration.
+[Processor Model, Processor Family, Processor Frequency Value, Processor Boost Frequency Value, Processor Threads] Exact regional configuration matters. CPU family/model, physical cores, threads, base clock and turbo clock are separate. Hybrid cores may have different clocks.
+[Discrete Graphics Adapter (Video Card), On-Board Graphics Adapter, Discrete Graphics Adapter Memory Value] Integrated and discrete GPU are distinct; shared system memory is not dedicated VRAM.
+[Internal Memory Value, Maximum Internal Memory Value, Memory Slots, Internal Memory Type] Installed RAM, maximum supported RAM, storage and virtual/extended memory differ. Soldered RAM does not imply empty slots.
+[Total Capacity Value, Hard Drive Capacity Value, Solid State Drive(s) (SSD) Capacity Value, Storage Media] Nominal storage, usable storage, installed SSD/HDD and maximum supported storage are distinct.
+[Display Resolution (In Pixels)] Native pixel matrix, diagonal, panel technology, refresh rate, brightness and pixel density are different.
+[USB 2.0 Port Slot, USB 3.0 (3.0 Gen 1) Type-A Port Slot] USB-C is a connector, not proof of data speed, charging or video output. Distinguish port count and supported protocol.
+[Video Capturing Speed Value] Front/rear and multiple camera modules have separate sensors; still MP and video dimensions/fps differ.
+[Battery Capacity (Watt Hours) Value, Maximum Battery Life Value] mAh, Wh and runtime differ; preserve typical/rated and mode/test conditions. Do not convert without voltage.
+[Installed Operating System (OS)] Installed OS version/edition differs from upgrade eligibility and compatible software.

@@ -1,0 +1,105 @@
+﻿Column	Exact workbook header	Fill policy	Required	Kind	Workbook row 3 guidance	Sample coverage	Sample values	Review status
+A	Product ID	never	False	text	Please provide the product ID only if you intend to update the existing product	0/2		existing non-model policy
+B	category	auto	True	fixed	ID of product category. Must be 13501 for every product.	2/2	13501	existing non-model policy
+C	GTIN	auto	True	text		2/2	8057971189151; 8057971189120	existing non-model policy
+D	status	auto	True	code	"Available choices:
+d for Draft
+l for Live"	2/2	Draft	existing non-model policy
+E	brand name	auto	True	text		2/2	Dolce&Gabbana	existing non-model policy
+F	description	auto	True	text		2/2	Dolce&Gabbana Nailed It! Quick Dry Lasting Nail Lacquer 02 Holographic Idol; Dolce&Gabbana Nailed It! Quick Dry Lasting Nail Lacquer 03 Gold Legend	existing non-model policy
+G	target markets	auto	True	code	"List of available choices can be found on ""Country Codes"" sheet."	2/2	World	existing non-model policy
+H	barcode type	auto	True	code	"One of the following:
+a for UPC-A
+b for EAN-13
+c for UPC-E
+d for EAN-8
+e for GS1 DataMatrix
+f for GS1-128
+g for ITF-14"	2/2	UPC-A	existing non-model policy
+I	country of origin	model	True	code	"List of available choices can be found on ""Country Codes"" sheet."	2/2	Italy	field guidance
+J	front face image	never	True	image	Name of the attached file.	0/2		existing non-model policy
+K	left of front image	never	False	image	Name of the attached file.	0/2		existing non-model policy
+L	top image	never	False	image	Name of the attached file.	0/2		existing non-model policy
+M	back image	never	False	image	Name of the attached file.	0/2		existing non-model policy
+N	right of front image	never	False	image	Name of the attached file.	0/2		existing non-model policy
+O	bottom image	never	False	image	Name of the attached file.	0/2		existing non-model policy
+P	[Marketing Information] Product Marketing (348 2175)	model	True	text		2/2	Nailed It! is a quick-dry, lasting nail lacquer that elevates your manicure game	field guidance
+Q	[Marketing Information] Brand Marketing (348 2176)	rules	False	text		0/2		existing non-model policy
+R	[Marketing Information] Manufacturer Marketing (348 2177)	rules	False	text		0/2		existing non-model policy
+S	[Marketing Information] Enhanced Marketing (348 2178)	rules	False	text		0/2		existing non-model policy
+T	[Marketing Information] Enhanced Product Marketing (348 2179)	rules	False	text		0/2		existing non-model policy
+U	[Features] Manufacturer SKU (349 2180)	never	False	text		2/2	P5SF1005; P5SF1002	existing non-model policy
+V	[Features] Solution for Concern (349 2181)	model	True	text		2/2	Dry Nails	field guidance
+W	[Features] Skin Type (349 2182)	model	True	code	"Please enter comma-separated list of values' IDs, e.g. 1,3,5
+List of available choices can be found in ""Skin Type"" sheet."	2/2	Normal, Dry, Oily, Sensitive, Combination, Not Applicable	field guidance
+X	[Features] Gender (349 2183)	model	True	code	"ID of selected value.
+List of available choices can be found in ""Gender"" sheet."	2/2	Women	field guidance
+Y	[Features] Waterproof (349 2184)	model	False	code	Allowed values: yes/no	0/2		field guidance
+Z	[Features] Best with (349 2185)	model	False	text		0/2		field guidance
+AA	[Features] SPF (349 2186)	model	False	text		0/2		field guidance
+AB	[Features] Product Series (349 2187)	model	False	text		0/2		field guidance
+AC	[Features] Color (349 2188)	model	False	text		2/2	02 Holographic Idol; 03 Gold Legend	field guidance
+AD	[Features] How to Apply (349 2189)	model	False	text		0/2		field guidance
+AE	[Features] Results (349 2190)	model	False	text		0/2		field guidance
+AF	[Features] Effect (349 2191)	model	False	text		0/2		field guidance
+AG	[Features] Features (349 2192)	model	False	text		0/2		field guidance
+AH	[Media] Mobile Hero Image (45 325 0 f)	never	False	image	Name of the attached file.	0/2		existing non-model policy
+AI	[Media] Marketing Images (45 346 0 f)	never	False	image	Name of the attached file.	0/2		existing non-model policy
+AJ	[Media] Marketing Images (45 346 1 f)	never	False	image	Name of the attached file.	0/2		existing non-model policy
+AK	[Media] Marketing Images (45 346 2 f)	never	False	image	Name of the attached file.	0/2		existing non-model policy
+AL	[Media] Marketing Images (45 346 3 f)	never	False	image	Name of the attached file.	0/2		existing non-model policy
+AM	[Media] Marketing Images (45 346 4 f)	never	False	image	Name of the attached file.	0/2		existing non-model policy
+AN	[Media] Brand Logo (45 1212 0 f)	never	False	image	Name of the attached file.	0/2		existing non-model policy
+AO	[Media] Video (45 203 0 f)	never	False	image	Name of the attached file.	0/2		existing non-model policy
+AP	[Media] Video (45 203 1 f)	never	False	image	Name of the attached file.	0/2		existing non-model policy
+AQ	[Media] Video (45 203 2 f)	never	False	image	Name of the attached file.	0/2		existing non-model policy
+AR	[Product Size Information] Size unit (350 2193 u)	rules	True	unit	"Allowed values:
+615 - Gram
+616 - Kilogram
+617 - Pounce
+618 - Milliliter
+619 - Liter
+620 - Centiliter
+621 - Ounce
+838 - Pieces"	2/2	Milliliter	existing non-model policy
+AS	[Product Size Information] Size Value (350 2193 v)	model	True	number		2/2	7	field guidance
+AT	[Product Size Information] Width unit (350 2194 u)	rules	False	unit	"Allowed values:
+599 - Centimeter
+600 - Millimeter
+601 - Meter
+602 - Inch"	0/2		existing non-model policy
+AU	[Product Size Information] Width Value (350 2194 v)	model	False	number		0/2		field guidance
+AV	[Product Size Information] Length unit (350 2195 u)	rules	False	unit	"Allowed values:
+607 - Centimeter
+608 - Millimeter
+609 - Meter
+610 - Inch"	0/2		existing non-model policy
+AW	[Product Size Information] Length Value (350 2195 v)	model	False	number		0/2		field guidance
+AX	[Product Size Information] Height unit (350 2196 u)	rules	False	unit	"Allowed values:
+611 - Centimeter
+612 - Millimeter
+613 - Meter
+614 - Inch"	0/2		existing non-model policy
+AY	[Product Size Information] Height Value (350 2196 v)	model	False	number		0/2		field guidance
+AZ	[Packaging] Pack Type (34 142)	rules	False	code	"Please enter comma-separated list of values' IDs, e.g. 1,3,5
+List of available choices can be found in ""Pack Type"" sheet."	0/2		existing non-model policy
+BA	[Packaging] Languages On Pack (34 148)	rules	False	code	"Please enter comma-separated list of values' IDs, e.g. 1,3,5
+List of available choices can be found in ""Languages On Pack"" sheet."	0/2		existing non-model policy
+BB	[Packaging] Packed In (34 348)	rules	False	code	"ID of selected value.
+List of available choices can be found in ""Packed In"" sheet."	0/2		existing non-model policy
+BC	[Customer Service Information] Manufacturer's Address (18 321)	never	False	text		0/2		existing non-model policy
+BD	[Customer Service Information] Return To (18 322)	never	False	text		0/2		existing non-model policy
+BE	[Customer Service Information] Telephone Helpline (18 1025)	never	False	text		0/2		existing non-model policy
+BF	[Customer Service Information] Email (18 159)	never	False	text		0/2		existing non-model policy
+BG	[Customer Service Information] Web Address (18 157)	never	False	text		0/2		existing non-model policy
+BH	[Distributors and Importers Information] Distributor Name (44 323)	never	False	text		0/2		existing non-model policy
+BI	[Distributors and Importers Information] Importer Name (44 324)	never	False	text		0/2		existing non-model policy
+BJ	Product Variants 1	never	False	text	GTIN	0/2		existing non-model policy
+BK	Product Variants 2	never	False	text	GTIN	0/2		existing non-model policy
+BL	Product Variants 3	never	False	text	GTIN	0/2		existing non-model policy
+BM	Tertiary Packaging 1	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/2		existing non-model policy
+BN	Tertiary Packaging 2	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/2		existing non-model policy
+BO	Tertiary Packaging 3	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/2		existing non-model policy
+BP	Primary Packaging 1	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/2		existing non-model policy
+BQ	Primary Packaging 2	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/2		existing non-model policy
+BR	Primary Packaging 3	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/2		existing non-model policy

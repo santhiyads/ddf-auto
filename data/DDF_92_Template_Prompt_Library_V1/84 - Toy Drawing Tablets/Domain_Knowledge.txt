@@ -1,0 +1,7 @@
+# Domain-specific extraction tips: send only tips relevant to requested fields.
+[Features, Age Range, Materials] LCD writing tablet is not necessarily a computer/tablet; writing area, product dimensions and replaceable battery are different.
+[Age Range, Minimum Manufacturer Age Recommended Value, Maximum Manufacturer Age Recommended Value, Cpsia Warning] Recommended age and regulatory choking-hazard warning are independent. Ages X+ gives a minimum, not maximum. Do not fabricate warnings or compliance.
+[Features, Materials, Target Audience, Genre] Included physical components differ from optional app, subscription and accessories. Describe supported gameplay/learning claims only.
+[Width Value, Length Value, Height Value, Weight Value, Size Map] Assembled item, playing surface, individual piece and box dimensions differ.
+[Model Number] The accessory's own identifier differs from compatible host device model, seller SKU and barcode.
+[Width Value, Length Value, Height Value, Weight Value] Product body, packaging, attached host device and cable dimensions differ; preserve labeled measurement scope.

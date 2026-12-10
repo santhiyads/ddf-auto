@@ -1,0 +1,3 @@
+# Domain-specific extraction tips: send only tips relevant to requested fields.
+[Is Bundle, Multipack, sale price, availability] Sample is magnetic car bracket; retail offer fields need dated seller context. Magnetic mount does not establish wireless charging.
+[Manufacturer Part Number] The accessory's own identifier differs from compatible host device model, seller SKU and barcode.

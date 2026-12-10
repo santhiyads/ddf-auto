@@ -1,0 +1,92 @@
+DOMAIN KNOWLEDGE
+# Domain-specific extraction tips: send only tips relevant to requested fields.
+[Camera Format, Sensor Type/Size, Included in the Box] Camera drone kits may include different controllers; drone flight time is not camera recording duration.
+[Pixels, Sensor Type/Size, Camera Format, Max Resolution] Effective vs total pixels, sensor type/format and output pixel resolution differ. Multiple lenses/cameras need separate labeled values.
+[Lens, Lens Mount, Filter Thread, Zoom, Focus Range, Diagonal Angle of View] Lens mount is not tripod thread. Optical/digital zoom, equivalent focal length, aperture, filter diameter and focus distance are distinct.
+[ISO Sensitivity, Shutter, Max Sync Speed, Exposure Compensation, Flash Compensation] Preserve mode-dependent ranges; base/native and extended ISO differ, as do flash sync and shutter speed.
+[Viewfinder Pixel Count, Viewfinder Size, Display Screen, Screen Coverage, Viewfinder Coverage] Viewfinder dots/pixels and rear display are not sensor megapixels; preserve stated terminology.
+[Image Stabilization, Focus] Lens optical stabilization, body stabilization, gimbal and electronic stabilization differ; distinguish modes.
+[Video Recording, Video Format, Bit Depth, Max Video Clip Length, Audio Recording, File Size] Frame rate, bitrate, container, codec and bit depth differ. Preserve resolution/mode and recording conditions.
+[Buffer/Continuous Shooting, Shutter Lag, Start-up Time] Burst frame rate, buffer capacity and response latency are distinct measurements.
+[Included in the Box, Includes Free, Battery, AC Power Adapter] Body-only and kit bundles differ; compatible accessories are not necessarily included.
+[Weight Value, Width Value, Height Value, Length Value, Lenght Value] Body-only, lens attached, battery/card included, folded, unfolded and packaging dimensions are separate.
+
+CONTEXT-AWARE FIELDS
+country of origin: Explicit origin of the finished product, not brand headquarters, ingredient origin or design location.
+Manufacturer Name: Actual explicitly named manufacturer; exclude seller, importer and brand owner unless stated to be manufacturer.
+Manufacturer SKU: Exact maker-issued SKU for the selected configuration; exclude retailer identifiers.
+Product Marketing: Create 2–3 professional product marketing sentences for commercial and promotional use, using verified product information. Highlight key features and customer benefits in clear, engaging language. Write in your own words without copying source content or inventing claims. Use sentence case and correct grammar.
+Product Highlights: Verified distinguishing features of the selected product, not optional accessories.
+Included in the Box: Exact contents and quantities of the selected package; exclude shown but separately sold items.
+About the Brand: Relevant factual brand information; do not copy a lengthy brand story.
+Includes Free: Explicit included free item in the selected bundle, not a temporary unrelated offer.
+Lens Mount: Actual camera lens mount/interface; not accessory mounting thread.
+Camera Format: Stated camera/sensor format or device category; not file format.
+Pixels: Stated effective or total pixel count retaining label; do not merge separate cameras.
+Max Resolution: Stated maximum image/output resolution and applicable mode; distinguish sensor, video and display.
+Aspect Ratio: Extract explicitly labelled Aspect Ratio for the exact product in the Imaging context; preserve original value, qualifiers and units; null if ambiguous.
+Sensor Type/Size: Stated sensor type and format/dimensions, with camera/lens scope.
+File Formats: Explicit supported image/file formats, not compression codec assumed from extension.
+Bit Depth: Stated bit depth and imaging/video mode; not resolution.
+Color Spaces: Stated color space or gamut and conditions, not picture profile name alone.
+Dust Reduction System: Explicit sensor cleaning/dust reduction system; weather sealing alone is insufficient.
+Memory Card Type: Stated supported card types/standards and restrictions; not included card.
+Image Stabilization: Stated stabilization technology and applicable lens/body/mode; do not infer optical from digital.
+Lens: Stated lens configuration, focal length and/or aperture as labeled; preserve separate cameras.
+Filter Thread: Explicit lens filter thread size and unit; not lens barrel diameter.
+Zoom: Stated zoom capability and factor with optical/digital distinction.
+Focus Range: Stated focus range or minimum focus distance with unit and lens/mode.
+Viewfinder Type: Explicit viewfinder type; rear display not a viewfinder.
+Viewfinder Size: Stated viewfinder display size and unit; not rear monitor size.
+Viewfinder Pixel Count: Stated viewfinder dots/pixels with original label, not sensor pixels.
+Viewfinder Eye Point: Stated viewfinder eyepoint/eye relief with unit and conditions.
+Viewfinder Coverage: Stated frame coverage percentage, not display brightness.
+Viewfinder Magnification: Stated magnification and reference lens/conditions if supplied.
+Diopter Adjustment: Stated diopter range and unit; not lens power of product.
+Display Screen: Stated rear display technology, size, resolution and articulation as available.
+Screen Coverage: Stated display/frame coverage percentage; not viewfinder unless expressly labeled.
+Diagonal Angle of View: Stated diagonal field of view and lens/mode; not horizontal/vertical angle.
+ISO Sensitivity: Stated ISO range with normal/extended and still/video mode distinction.
+Shutter: Stated shutter technology and speed range with mode context.
+Remote Control: Explicit remote-control capability and supported mechanism; included controller separately.
+Mirror Lock-Up: Explicit mirror lock-up feature; do not assume from camera type.
+Metering Method: Stated exposure metering methods.
+Exposure Modes: Stated exposure control modes, not scene modes unless labeled exposure modes.
+Buffer/Continuous Shooting: Stated burst rate/capacity and file/shutter mode conditions.
+White Balance Modes: Stated white-balance modes, not color space.
+Flash Modes: Stated flash modes and supported conditions.
+Built-in-Flash: Explicit integrated flash presence; external flash compatibility is separate.
+Max Sync Speed: Stated maximum flash synchronization speed and unit; not maximum shutter speed.
+Flash Compensation: Stated compensation range with EV and steps; not ambient exposure compensation.
+Dedicated Flash System: Stated dedicated flash compatibility/system and modes.
+External Flash Connection: Stated external flash connector or system; do not assume based on body shape.
+Video Recording: Stated video capability; retain resolution, mode and limits where relevant.
+File Size: Stated file-size limit or typical size with basis; not memory capacity.
+Video Format: Stated video formats/codecs with distinctions between container and compression.
+Exposure Control: Stated exposure control mechanism/settings; preserve mode context.
+Exposure Compensation: Stated EV range and increment, not flash compensation.
+Focus: Stated focusing mechanism/modes and relevant camera/lens.
+Max Video Clip Length: Stated maximum clip duration and conditions; not battery runtime.
+Audio Recording: Stated audio capture capability, format or microphone configuration.
+Start-up Time: Explicit start-up latency and measurement conditions; not shutter lag.
+Shutter Lag: Stated shutter lag with original unit and conditions.
+Self Timer: Stated self-timer delays/modes; not recording duration.
+Interval Recording: Stated interval capture support and settings; not burst rate.
+Connectivity: Stated connectivity interfaces/protocols with exact generation and role.
+Wi-Fi Capable: Explicit Wi-Fi capability; phone app compatibility alone does not establish Wi-Fi.
+Battery: Stated battery type/capacity and scope; distinguish device battery from accessory.
+AC Power Adapter: Stated power adapter support/model/input; distinguish included from optional.
+Operating/Storage Temperature: Separate labeled operating and storage temperature ranges and units.
+Width Value [CG]: Explicit product width with unit and measurement scope; not package width unless group specifies it.
+Height Value [CI]: Explicit product height with unit and measurement scope; not packaging height unless group specifies it.
+Length Value: Explicit product length with unit and measurement scope; not strap/cable length unless specified.
+Weight Value [CM]: Product net weight with original unit and component scope; exclude shipping or gross weight.
+Width Value [CO]: Explicit product width with unit and measurement scope; not package width unless group specifies it.
+Lenght Value: Explicit product length with unit and measurement scope; retain label; do not swap depth, length and width.
+Height Value [CS]: Explicit product height with unit and measurement scope; not packaging height unless group specifies it.
+Weight Value [CU]: Product net weight with original unit and component scope; exclude shipping or gross weight.
+
+PRODUCT TITLE
+Generate a standardized product title from original ITEM_DESC and verified attributes.
+Title structure: Brand + Camera/Drone Series + Kit/Controller + Model + Colour.
+Preserve exact official names, model references, variants and meaningful pack quantities. Use Title Case while preserving official capitalization and technical abbreviations. Omit unavailable attributes, duplicates and unsupported claims; do not silently merge conflicting variants. Return the title as Description when requested.

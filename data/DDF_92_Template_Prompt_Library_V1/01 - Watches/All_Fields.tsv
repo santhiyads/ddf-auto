@@ -1,0 +1,121 @@
+﻿Column	Exact workbook header	Fill policy	Required	Kind	Workbook row 3 guidance	Sample coverage	Sample values	Review status
+A	Product ID	never	False	text	Please provide the product ID only if you intend to update the existing product	0/3		existing non-model policy
+B	category	auto	True	fixed	ID of product category. Must be 5759 for every product.	3/3	5759	existing non-model policy
+C	GTIN	auto	True	text		3/3	7612356225858; 7612356226671; 7612356229054	existing non-model policy
+D	status	auto	True	code	"Available choices:
+d for Draft
+l for Live"	3/3	Draft	existing non-model policy
+E	brand name	auto	True	text		3/3	Longines	existing non-model policy
+F	description	auto	True	text		3/3	Longines Mens Automatic Spirit Flyback Blue Dial 42mm Steel L38214936 Grey; Longines Ladies Quartz Mini Dolcevita White Dial 29mm Leather Strap L52004752 Bl; Longines Mens Automatic Conquest Marco Odermatt 42mm L38354912 Blue	existing non-model policy
+G	target markets	auto	True	code	"List of available choices can be found on ""Country Codes"" sheet."	3/3	World	existing non-model policy
+H	barcode type	auto	True	code	"One of the following:
+a for UPC-A
+b for EAN-13
+c for UPC-E
+d for EAN-8
+e for GS1 DataMatrix
+f for GS1-128
+g for ITF-14"	3/3	EAN-13	existing non-model policy
+I	country of origin	model	True	code	"List of available choices can be found on ""Country Codes"" sheet."	3/3	Switzerland	field guidance
+J	front face image	never	True	image	Name of the attached file.	0/3		existing non-model policy
+K	left of front image	never	False	image	Name of the attached file.	0/3		existing non-model policy
+L	top image	never	False	image	Name of the attached file.	0/3		existing non-model policy
+M	back image	never	False	image	Name of the attached file.	0/3		existing non-model policy
+N	right of front image	never	False	image	Name of the attached file.	0/3		existing non-model policy
+O	bottom image	never	False	image	Name of the attached file.	0/3		existing non-model policy
+P	[Marketing Information] Product Marketing (201 318)	model	True	text		3/3	Brand New Authentic Longines Spirit Flyback Blue Dial Steel Men's Watch Model L3; With its discreet profile, classic styling, and aesthetic variations that are at; Looking for a high-quality men's watch? Then the Longines “Sport Conquest Marco 	field guidance
+Q	[Marketing Information] Brand Marketing (201 328)	rules	False	text		0/3		existing non-model policy
+R	[Marketing Information] Manufacturer Marketing (201 319)	rules	False	text		0/3		existing non-model policy
+S	[Marketing Information] Enhanced Marketing (201 350)	rules	False	text		0/3		existing non-model policy
+T	[Marketing Information] Enhanced Product Marketing (201 349)	rules	False	text		0/3		existing non-model policy
+U	[Details & Materials] Gender (61 367)	model	True	code	"ID of selected value.
+List of available choices can be found in ""Gender"" sheet."	3/3	Men's; Women's	field guidance
+V	[Details & Materials] Model Number (61 1032)	model	True	text		3/3	L38214936; L52004752; L38354912	field guidance
+W	[Details & Materials] Movement (61 1375)	model	True	text		3/3	Automatic; Quartz	field guidance
+X	[Details & Materials] Watch Case (61 411)	model	True	code	"ID of selected value.
+List of available choices can be found in ""Watch Case"" sheet."	3/3	Round; Rectangle	field guidance
+Y	[Details & Materials] Case Color (61 423)	model	False	text		3/3	Grey/Blue; Grey	field guidance
+Z	[Details & Materials] Case Material (61 412)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Case Material"" sheet."	3/3	Stainless Steel	field guidance
+AA	[Details & Materials] Case Thickness unit (61 431 u)	rules	False	unit	"Allowed values:
+87 - Millimeters"	3/3	Millimeters	existing non-model policy
+AB	[Details & Materials] Case Thickness Value (61 431 v)	model	False	number		3/3	17; 6.75; 14.3	field guidance
+AC	[Details & Materials] Case Size unit (61 2106 u)	rules	True	unit	"Allowed values:
+598 - Millimeters"	3/3	Millimeters	existing non-model policy
+AD	[Details & Materials] Case Size Value (61 2106 v)	model	True	number		3/3	42; 29	field guidance
+AE	[Details & Materials] Case Finish (61 1370)	model	False	text		0/3		field guidance
+AF	[Details & Materials] Top Ring Material (61 1371)	model	False	text		0/3		field guidance
+AG	[Details & Materials] Top Ring Color (61 1372)	model	False	text		0/3		field guidance
+AH	[Details & Materials] Dial Color (61 1048)	model	True	text		3/3	Blue; White	field guidance
+AI	[Details & Materials] Dial Finish (61 1374)	model	True	text		3/3	Sunray Dial	field guidance
+AJ	[Details & Materials] Lifestyle (61 430)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Lifestyle"" sheet."	0/3		field guidance
+AK	[Details & Materials] Family / Platform (61 1376)	model	False	text		0/3		field guidance
+AL	[Details & Materials] Lug Width unit (61 1318 u)	rules	False	unit	"Allowed values:
+87 - Millimeters"	3/3	Millimeters	existing non-model policy
+AM	[Details & Materials] Lug Width Value (61 1318 v)	model	False	number		3/3	22; 16	field guidance
+AN	[Details & Materials] Buckle Type (61 415)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Buckle Type"" sheet."	3/3	Deployment Buckle; Ardillon Buckle	field guidance
+AO	[Details & Materials] Strap Color (61 424)	model	True	text		3/3	Grey; Black; Blue	field guidance
+AP	[Details & Materials] Strap Size unit (61 428 u)	rules	False	unit	"Allowed values:
+85 - Millimeters"	0/3		existing non-model policy
+AQ	[Details & Materials] Strap Size Value (61 428 v)	model	False	number		0/3		field guidance
+AR	[Details & Materials] Strap Material (61 1377)	model	True	text		3/3	Stainless Steel; Leather; Synthetic Strap	field guidance
+AS	[Details & Materials] Strap Finish (61 1373)	model	False	text		0/3		field guidance
+AT	[Details & Materials] Strap Type (61 429)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Strap Type"" sheet."	3/3	Link; Aviator; Contrast Stitching	field guidance
+AU	[Details & Materials] Clasp Type (61 427)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Clasp Type"" sheet."	3/3	Deployment Clasp with Safety; Deployment Clasp; Push Button Deployment Clasp	field guidance
+AV	[Details & Materials] Model Year (61 435)	model	False	text		0/3		field guidance
+AW	[Details & Materials] Warranty unit (61 433 u)	rules	False	unit	"Allowed values:
+88 - Months
+89 - Years"	0/3		existing non-model policy
+AX	[Details & Materials] Warranty Value (61 433 v)	never	False	number		0/3		existing non-model policy
+AY	[Watch Feature] Shock Resistance (62 1231)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Shock Resistance"" sheet."	0/3		field guidance
+AZ	[Watch Feature] Water Resistant (62 1234)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Water Resistant"" sheet."	3/3	Yes	field guidance
+BA	[Watch Feature] Water Resistance unit (62 425 u)	rules	False	unit	"Allowed values:
+84 - Meters
+86 - Feet
+558 - Atmospheres"	3/3	Meters	existing non-model policy
+BB	[Watch Feature] Water Resistance Value (62 425 v)	model	False	number		3/3	100; 30	field guidance
+BC	[Watch Feature] Water Proof (62 1232)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Water Proof"" sheet."	0/3		field guidance
+BD	[Watch Feature] Alarm (62 1233)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Alarm"" sheet."	0/3		field guidance
+BE	[Watch Feature] Date Display (62 419)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Date Display"" sheet."	3/3	None	field guidance
+BF	[Watch Feature] Other Complications (62 421)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Other Complications"" sheet."	0/3		field guidance
+BG	[Watch Feature] Dial Function (62 432)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Dial Function"" sheet."	3/3	Chronograph; Analog	field guidance
+BH	[Watch Feature] Time Zone (62 420)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Time Zone"" sheet."	0/3		field guidance
+BI	[Watch Feature] Other Feature (62 1001)	model	False	text		0/3		field guidance
+BJ	[Media] Mobile Hero Image (45 325 0 f)	never	False	image	Name of the attached file.	0/3		existing non-model policy
+BK	[Media] Marketing Images (45 346 0 f)	never	False	image	Name of the attached file.	0/3		existing non-model policy
+BL	[Media] Marketing Images (45 346 1 f)	never	False	image	Name of the attached file.	0/3		existing non-model policy
+BM	[Media] Marketing Images (45 346 2 f)	never	False	image	Name of the attached file.	0/3		existing non-model policy
+BN	[Media] Marketing Images (45 346 3 f)	never	False	image	Name of the attached file.	0/3		existing non-model policy
+BO	[Media] Marketing Images (45 346 4 f)	never	False	image	Name of the attached file.	0/3		existing non-model policy
+BP	[Media] Brand Logo (45 1212 0 f)	never	False	image	Name of the attached file.	0/3		existing non-model policy
+BQ	[Media] Video (45 203 0 f)	never	False	image	Name of the attached file.	0/3		existing non-model policy
+BR	[Media] Video (45 203 1 f)	never	False	image	Name of the attached file.	0/3		existing non-model policy
+BS	[Media] Video (45 203 2 f)	never	False	image	Name of the attached file.	0/3		existing non-model policy
+BT	[Customer Service Information] Manufacturer's Address (18 321)	never	False	text		0/3		existing non-model policy
+BU	[Customer Service Information] Return To (18 322)	never	False	text		0/3		existing non-model policy
+BV	[Customer Service Information] Telephone Helpline (18 1025)	never	False	text		0/3		existing non-model policy
+BW	[Customer Service Information] Email (18 159)	never	False	text		0/3		existing non-model policy
+BX	[Customer Service Information] Web Address (18 157)	never	False	text		0/3		existing non-model policy
+BY	[Distributors and Importers Information] Distributor Name (44 323)	never	False	text		0/3		existing non-model policy
+BZ	[Distributors and Importers Information] Importer Name (44 324)	never	False	text		0/3		existing non-model policy
+CA	Product Variants 1	never	False	text	GTIN	0/3		existing non-model policy
+CB	Product Variants 2	never	False	text	GTIN	0/3		existing non-model policy
+CC	Product Variants 3	never	False	text	GTIN	0/3		existing non-model policy
+CD	Tertiary Packaging 1	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/3		existing non-model policy
+CE	Tertiary Packaging 2	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/3		existing non-model policy
+CF	Tertiary Packaging 3	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/3		existing non-model policy
+CG	Primary Packaging 1	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/3		existing non-model policy
+CH	Primary Packaging 2	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/3		existing non-model policy
+CI	Primary Packaging 3	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/3		existing non-model policy

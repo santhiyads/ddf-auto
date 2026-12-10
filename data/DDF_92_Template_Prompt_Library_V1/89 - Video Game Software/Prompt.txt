@@ -1,0 +1,24 @@
+DOMAIN KNOWLEDGE
+# Domain-specific extraction tips: send only tips relevant to requested fields.
+[Processor, Graphics, Memory, Disk space, System] Minimum and recommended PC requirements are separate groups; console edition does not have PC requirements unless specifically stated. Don't copy requirements from another platform.
+[Processor] Exact regional configuration matters. CPU family/model, physical cores, threads, base clock and turbo clock are separate. Hybrid cores may have different clocks.
+
+CONTEXT-AWARE FIELDS
+country of origin: Explicit origin of the finished product, not brand headquarters, ingredient origin or design location.
+Manufacturer Name: Actual explicitly named manufacturer; exclude seller, importer and brand owner unless stated to be manufacturer.
+Product Marketing: Create 2–3 professional product marketing sentences for commercial and promotional use, using verified product information. Highlight key features and customer benefits in clear, engaging language. Write in your own words without copying source content or inventing claims. Use sentence case and correct grammar.
+Processor [W]: Exact installed or required processor as applicable; preserve configuration or minimum/recommended basis.
+Graphics [X]: Stated GPU specification or requirement with context; not inferred from CPU.
+Memory [Y]: Stated memory requirement or installed RAM with unit and minimum/recommended distinction.
+Disk space [Z]: Stated required disk space with unit; not installed capacity.
+System [AA]: Stated supported/required system or platform for selected edition, with version and minimum/recommended context.
+Processor [AB]: Exact installed or required processor as applicable; preserve configuration or minimum/recommended basis.
+Graphics [AC]: Stated GPU specification or requirement with context; not inferred from CPU.
+Memory [AD]: Stated memory requirement or installed RAM with unit and minimum/recommended distinction.
+Disk space [AE]: Stated required disk space with unit; not installed capacity.
+System [AF]: Stated supported/required system or platform for selected edition, with version and minimum/recommended context.
+
+PRODUCT TITLE
+Generate a standardized product title from original ITEM_DESC and verified attributes.
+Title structure: Game Title + Edition + Platform.
+Preserve exact official names, model references, variants and meaningful pack quantities. Use Title Case while preserving official capitalization and technical abbreviations. Omit unavailable attributes, duplicates and unsupported claims; do not silently merge conflicting variants. Return the title as Description when requested.

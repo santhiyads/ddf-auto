@@ -1,0 +1,32 @@
+country of origin: Explicit origin of the finished product, not brand headquarters, ingredient origin or design location.
+Manufacturer Name: Actual explicitly named manufacturer; exclude seller, importer and brand owner unless stated to be manufacturer.
+Model Number: Exact manufacturer product reference as written, not serial number, retailer SKU, barcode or component model.
+Product Marketing: Create 2–3 professional product marketing sentences for commercial and promotional use, using verified product information. Highlight key features and customer benefits in clear, engaging language. Write in your own words without copying source content or inventing claims. Use sentence case and correct grammar.
+Driver Type: Explicit audio driver technology; retain hybrid technologies, not diaphragm or magnet material alone.
+Impedance: Audio driver/speaker impedance with unit and operating mode; exclude microphone impedance.
+Sensitivity: Audio output sensitivity with unit and measurement reference; distinguish microphone sensitivity and maximum SPL.
+Frequency Response: Audio playback frequency range and units, with operating mode; not RF or microphone frequency range.
+Color: Actual product colour or official shade for the selected variant; distinguish material and finish.
+Resonance: Stated resonance frequency and relevant component/unit, not audio frequency response range.
+Nominal Power: Stated rated/continuous power with units and channel conditions, not peak/program power.
+Program Power: Stated program power with unit; not nominal/RMS or peak power.
+Magnet Weight Value: Stated magnet weight and unit; not whole speaker weight.
+Gap Height Value: Stated magnetic gap height with unit; not voice coil height.
+Enclosure: Stated cabinet/enclosure design, not driver type.
+Voice Coil Diameter Value: Explicit voice coil diameter with unit; not cone/driver diameter.
+Required Apps: Explicit required/compatible apps; distinguish required from optional.
+Wireless Connectivity: Stated wireless protocols and features, distinguishing network and audio transport.
+Wired Connectivity: Stated physical wired interfaces, preserving connector and protocol.
+Top Panel Controls: Stated top-panel control functions; not remote controls alone.
+WiFi: Explicit Wi-Fi capability and supported band/mode if stated.
+WiFi Standard: Exact Wi-Fi standard/generation, not bandwidth or radio frequency alone.
+Voice Command: Explicit voice assistant/control support and requirements; microphone alone is insufficient.
+Microphone System: Stated microphone configuration and role, not speaker driver.
+Main Input Voltage: Stated mains input voltage/range, not internal battery voltage.
+Mains Frequency: Stated mains frequency/range in Hz, not playback frequency range.
+Network Standby Power Consumption: Stated consumption in network standby mode, with units; not ordinary operating power.
+Product Awards Name: Name of an award granted to the exact product, not a brand award or nomination.
+Width Value: Explicit product width with unit and measurement scope; not package width unless group specifies it.
+Lenght Value: Explicit product length with unit and measurement scope; retain label; do not swap depth, length and width.
+Height Value: Explicit product height with unit and measurement scope; not packaging height unless group specifies it.
+Weight Value: Product net weight with original unit and component scope; exclude shipping or gross weight.

@@ -1,0 +1,123 @@
+﻿Column	Exact workbook header	Fill policy	Required	Kind	Workbook row 3 guidance	Sample coverage	Sample values	Review status
+A	Product ID	never	False	text	Please provide the product ID only if you intend to update the existing product	0/3		existing non-model policy
+B	category	auto	True	fixed	ID of product category. Must be 11391 for every product.	3/3	11391	existing non-model policy
+C	GTIN	auto	True	text		3/3	3803014102503; 3803014102497; 3803014102510	existing non-model policy
+D	status	auto	True	code	"Available choices:
+d for Draft
+l for Live"	3/3	Draft	existing non-model policy
+E	brand name	auto	True	text		3/3	Merlin	existing non-model policy
+F	description	auto	True	text		3/3	Merlin Smart Android Portable HD Projector 410250 White; Merlin Pocket Sized Ultra Mini Wireless Projector 410249 Gray; Merlin Ultracast Short Throw Projector 631940 Black	existing non-model policy
+G	target markets	auto	True	code	"List of available choices can be found on ""Country Codes"" sheet."	3/3	World	existing non-model policy
+H	barcode type	auto	True	code	"One of the following:
+a for UPC-A
+b for EAN-13
+c for UPC-E
+d for EAN-8
+e for GS1 DataMatrix
+f for GS1-128
+g for ITF-14"	3/3	EAN-13	existing non-model policy
+I	country of origin	model	True	code	"List of available choices can be found on ""Country Codes"" sheet."	3/3	United Arab Emirates	field guidance
+J	front face image	never	True	image	Name of the attached file.	0/3		existing non-model policy
+K	left of front image	never	False	image	Name of the attached file.	0/3		existing non-model policy
+L	top image	never	False	image	Name of the attached file.	0/3		existing non-model policy
+M	back image	never	False	image	Name of the attached file.	0/3		existing non-model policy
+N	right of front image	never	False	image	Name of the attached file.	0/3		existing non-model policy
+O	bottom image	never	False	image	Name of the attached file.	0/3		existing non-model policy
+P	[Product Details] Manufacturer Name (431 2670)	model	False	text		0/3		field guidance
+Q	[Product Details] Model Number (431 2671)	model	True	text		3/3	410250; 410249; 631940	field guidance
+R	[Marketing Information] Product Marketing (432 2672)	model	True	text		3/3	Versatile Entertainment Hub Experience the ultimate in portable entertainment wi; Discover big-screen entertainment on the go with our portable mini projector. Co; Experience large, vivid displays from a short distance with our ultra short thro	field guidance
+S	[Marketing Information] Brand Marketing (432 2673)	rules	False	text		0/3		existing non-model policy
+T	[Marketing Information] Manufacturer Marketing (432 2674)	rules	False	text		0/3		existing non-model policy
+U	[Marketing Information] Enhanced Marketing (432 2675)	rules	False	text		0/3		existing non-model policy
+V	[Marketing Information] Enhanced Product Marketing (432 2676)	rules	False	text		0/3		existing non-model policy
+W	[Panel] Type (425 2629)	model	False	text		0/3		field guidance
+X	[Panel] Size and Number (425 2630)	model	False	text		0/3		generic fallback; review
+Y	[Panel] Aspect Ratio (425 2631)	model	False	text		3/3	Aspect Ratio : 16:9 & 4:3; Aspect Ratio : 16:9	generic fallback; review
+Z	[Panel] Native Resolution (425 2632)	model	False	text		3/3	1280 x 720; 640 x 360; 1920 x 1080	field guidance
+AA	[Optics] Lamp Type (426 2633)	model	False	text		0/3		generic fallback; review
+AB	[Optics] Lens F Number and Focal Length (426 2634)	model	False	text		0/3		generic fallback; review
+AC	[Optics] Zoom Magnification and Control (426 2635)	model	False	text		0/3		generic fallback; review
+AD	[Optics] Focus Control (426 2636)	model	False	text		1/3	Manual focus	generic fallback; review
+AE	[Optics] Lens Shift (426 2637)	model	False	text		0/3		generic fallback; review
+AF	[Optics] Lamp Life (426 2638)	model	False	text		3/3	50000 Hours; 30000 Hours; 30000+ Hours	generic fallback; review
+AG	[Image and Audio] Brightness (427 2639)	model	False	text		3/3	200 ANSI lumens; 100 ANSI lumens; 350 ANSI Lumens	field guidance
+AH	[Image and Audio] Brightness Uniformity (427 2640)	model	False	text		0/3		generic fallback; review
+AI	[Image and Audio] Contrast Ratio (427 2641)	model	False	text		1/3	Contrast Ratio : 1500:1	field guidance
+AJ	[Image and Audio] Projection Distance Coverage (427 2642)	model	False	text		0/3		generic fallback; review
+AK	[Image and Audio] Screen Size (427 2643)	model	False	text		0/3		field guidance
+AL	[Image and Audio] Projection Ratio (427 2644)	model	False	text		1/3	Projection Ratio : 4:3/16:9	generic fallback; review
+AM	[Image and Audio] Digital Zoom Magnification (427 2645)	model	False	text		0/3		generic fallback; review
+AN	[Image and Audio] Keystone Correction Range (427 2646)	model	False	text		3/3	Auto; Auto keystone, vertical +- 40°; Autokeystone correction & Screen Mirroring	generic fallback; review
+AO	[Image and Audio] Digital RGB Compatibility (427 2647)	model	False	text		0/3		generic fallback; review
+AP	[Image and Audio] Analogue RGB Compatibility (427 2648)	model	False	text		0/3		generic fallback; review
+AQ	[Image and Audio] Digital Video Scan Systems (427 2649)	model	False	text		0/3		generic fallback; review
+AR	[Image and Audio] MHL Input (427 2650)	model	False	text		0/3		generic fallback; review
+AS	[Image and Audio] Component Video Scan Systems (427 2651)	model	False	text		0/3		generic fallback; review
+AT	[Image and Audio] Video / S-Video Colour Systems (427 2652)	model	False	text		0/3		generic fallback; review
+AU	[Image and Audio] Built-in Speaker (427 2653)	model	False	text		3/3	Yes	generic fallback; review
+AV	[Ports and Connectors] Digital RGB / Digital Video / MHL (428 2654)	model	False	text		0/3		generic fallback; review
+AW	[Ports and Connectors] Analogue RGB Input 1 (428 2655)	model	False	text		0/3		generic fallback; review
+AX	[Ports and Connectors] Analogue RGB Input 2 (428 2656)	model	False	text		0/3		generic fallback; review
+AY	[Ports and Connectors] S Video input (428 2657)	model	False	text		0/3		generic fallback; review
+AZ	[Ports and Connectors] Audio Input 1 (428 2658)	model	False	text		0/3		generic fallback; review
+BA	[Ports and Connectors] Audio Output (428 2659)	model	False	text		0/3		generic fallback; review
+BB	[Ports and Connectors] USB Port (428 2660)	model	False	text		3/3	Yes	generic fallback; review
+BC	[Ports and Connectors] Projector Control (428 2661)	model	False	text		0/3		generic fallback; review
+BD	[Ports and Connectors] LAN Network Port (428 2662)	model	False	text		0/3		generic fallback; review
+BE	[Mechanisms] Elevation Mechanism (429 2664)	model	False	text		0/3		generic fallback; review
+BF	[Ratings] Power Source (430 2665)	model	False	text		0/3		field guidance
+BG	[Ratings] Power Consumption (430 2666)	model	False	text		0/3		generic fallback; review
+BH	[Ratings] Noise Level (430 2667)	model	False	text		0/3		field guidance
+BI	[Ratings] Operating Environment (430 2668)	model	False	text		0/3		generic fallback; review
+BJ	[Ratings] Storage Environment (430 2669)	model	False	text		0/3		generic fallback; review
+BK	[Quantity Dimension and Size] Width unit (433 2677 u)	rules	False	unit	"Allowed values:
+62 - centimeters
+61 - millimeters
+63 - meters
+64 - inches"	0/3		existing non-model policy
+BL	[Quantity Dimension and Size] Width Value (433 2677 v)	model	False	number		0/3		field guidance
+BM	[Quantity Dimension and Size] Length unit (433 2678 u)	rules	False	unit	"Allowed values:
+62 - centimeters
+61 - millimeters
+63 - meters
+64 - inches"	0/3		existing non-model policy
+BN	[Quantity Dimension and Size] Length Value (433 2678 v)	model	False	number		0/3		field guidance
+BO	[Quantity Dimension and Size] Height unit (433 2679 u)	rules	False	unit	"Allowed values:
+62 - centimeters
+61 - millimeters
+63 - meters
+64 - inches"	0/3		existing non-model policy
+BP	[Quantity Dimension and Size] Height Value (433 2679 v)	model	False	number		0/3		field guidance
+BQ	[Quantity Dimension and Size] Weight unit (433 2680 u)	rules	False	unit	"Allowed values:
+21 - Gram(s)
+22 - Kilogram(s)
+59 - Pound(s)
+58 - Ounce(s)
+2295 - Milliliter(s)"	2/3	Kilogram(s)	existing non-model policy
+BR	[Quantity Dimension and Size] Weight Value (433 2680 v)	model	False	number		2/3	0.8; 1.2	field guidance
+BS	[Media] Mobile Hero Image (45 325 0 f)	never	False	image	Name of the attached file.	0/3		existing non-model policy
+BT	[Media] Marketing Images (45 346 0 f)	never	False	image	Name of the attached file.	0/3		existing non-model policy
+BU	[Media] Marketing Images (45 346 1 f)	never	False	image	Name of the attached file.	0/3		existing non-model policy
+BV	[Media] Marketing Images (45 346 2 f)	never	False	image	Name of the attached file.	0/3		existing non-model policy
+BW	[Media] Marketing Images (45 346 3 f)	never	False	image	Name of the attached file.	0/3		existing non-model policy
+BX	[Media] Marketing Images (45 346 4 f)	never	False	image	Name of the attached file.	0/3		existing non-model policy
+BY	[Media] Brand Logo (45 1212 0 f)	never	False	image	Name of the attached file.	0/3		existing non-model policy
+BZ	[Media] Video (45 203 0 f)	never	False	image	Name of the attached file.	0/3		existing non-model policy
+CA	[Media] Video (45 203 1 f)	never	False	image	Name of the attached file.	0/3		existing non-model policy
+CB	[Media] Video (45 203 2 f)	never	False	image	Name of the attached file.	0/3		existing non-model policy
+CC	[Customer Service Information] Manufacturer's Address (18 321)	never	False	text		0/3		existing non-model policy
+CD	[Customer Service Information] Return To (18 322)	never	False	text		0/3		existing non-model policy
+CE	[Customer Service Information] Telephone Helpline (18 1025)	never	False	text		0/3		existing non-model policy
+CF	[Customer Service Information] Email (18 159)	never	False	text		0/3		existing non-model policy
+CG	[Customer Service Information] Web Address (18 157)	never	False	text		0/3		existing non-model policy
+CH	[Distributors and Importers Information] Distributor Name (44 323)	never	False	text		0/3		existing non-model policy
+CI	[Distributors and Importers Information] Importer Name (44 324)	never	False	text		0/3		existing non-model policy
+CJ	Product Variants 1	never	False	text	GTIN	0/3		existing non-model policy
+CK	Product Variants 2	never	False	text	GTIN	0/3		existing non-model policy
+CL	Product Variants 3	never	False	text	GTIN	0/3		existing non-model policy
+CM	Tertiary Packaging 1	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/3		existing non-model policy
+CN	Tertiary Packaging 2	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/3		existing non-model policy
+CO	Tertiary Packaging 3	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/3		existing non-model policy
+CP	Primary Packaging 1	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/3		existing non-model policy
+CQ	Primary Packaging 2	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/3		existing non-model policy
+CR	Primary Packaging 3	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/3		existing non-model policy

@@ -1,0 +1,4 @@
+# Domain-specific extraction tips: send only tips relevant to requested fields.
+[Type, Nib, Filling system, Trim] Fountain, rollerball and ballpoint use distinct refill/ink systems; nib grade differs from body material and ink colour.
+[Model Number, Manufacturer SKU] The accessory's own identifier differs from compatible host device model, seller SKU and barcode.
+[Width Value, Length Value, Height Value, Weight Value] Product body, packaging, attached host device and cable dimensions differ; preserve labeled measurement scope.

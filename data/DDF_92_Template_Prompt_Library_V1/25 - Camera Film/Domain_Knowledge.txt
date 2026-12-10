@@ -1,0 +1,4 @@
+# Domain-specific extraction tips: send only tips relevant to requested fields.
+[ISO, Film Sizes, Features] Film format, image area and outer dimensions differ; black border does not mean black-and-white chemistry; ISO/ASA is film speed.
+[Model Number] The accessory's own identifier differs from compatible host device model, seller SKU and barcode.
+[Width Value, Lenght Value, Height Value, Weight Value] Product body, packaging, attached host device and cable dimensions differ; preserve labeled measurement scope.

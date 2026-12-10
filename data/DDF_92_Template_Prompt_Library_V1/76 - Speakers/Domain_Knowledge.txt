@@ -1,0 +1,8 @@
+# Domain-specific extraction tips: send only tips relevant to requested fields.
+[Nominal Power, Program Power, Driver Type, Sensitivity, Microphone System] RMS/continuous, program and peak power differ; mono/stereo channel values and per-driver ratings are distinct. Bluetooth and Wi-Fi are independent.
+[Driver Type] Dynamic, planar magnetic, balanced armature and electrostatic are technologies. Neodymium is magnet material; titanium/graphene may be diaphragm coating. Hybrid systems may contain different drivers. Driver size is not microphone/earcup size.
+[Impedance, Sensitivity] Powered, passive and wired modes may differ. Preserve measurement basis: dB/mW, dB/V and maximum SPL are not interchangeable. Exclude mic specifications.
+[Frequency Response] Audio playback range is distinct from Bluetooth RF, microphone response, codec sample rate and range.
+[Weight Value, Width Value, Lenght Value, Height Value] Distinguish one earbud, pair, charging case, headset, cable and package. Cable length is not device length.
+[Model Number] The accessory's own identifier differs from compatible host device model, seller SKU and barcode.
+[Width Value, Lenght Value, Height Value, Weight Value] Product body, packaging, attached host device and cable dimensions differ; preserve labeled measurement scope.

@@ -1,0 +1,140 @@
+﻿Column	Exact workbook header	Fill policy	Required	Kind	Workbook row 3 guidance	Sample coverage	Sample values	Review status
+A	Product ID	never	False	text	Please provide the product ID only if you intend to update the existing product	0/3		existing non-model policy
+B	category	auto	True	fixed	ID of product category. Must be 11256 for every product.	3/3	11256	existing non-model policy
+C	GTIN	auto	True	text		3/3	194644154141; 194644158668; 194644171223	existing non-model policy
+D	status	auto	True	code	"Available choices:
+d for Draft
+l for Live"	3/3	Draft	existing non-model policy
+E	brand name	auto	True	text		3/3	Anker	existing non-model policy
+F	description	auto	True	text		3/3	Anker Soundcore Motion N300 Bluetooth Speaker A3135011 Black; Anker Soundcore Glow Mini Bluetooth Speaker A3136011 Black; Anker Soundcore Glow Bluetooth Speaker A3166011 Black	existing non-model policy
+G	target markets	auto	True	code	"List of available choices can be found on ""Country Codes"" sheet."	3/3	World	existing non-model policy
+H	barcode type	auto	True	code	"One of the following:
+a for UPC-A
+b for EAN-13
+c for UPC-E
+d for EAN-8
+e for GS1 DataMatrix
+f for GS1-128
+g for ITF-14"	3/3	EAN-13	existing non-model policy
+I	country of origin	model	True	code	"List of available choices can be found on ""Country Codes"" sheet."	3/3	Switzerland	field guidance
+J	front face image	never	True	image	Name of the attached file.	0/3		existing non-model policy
+K	left of front image	never	False	image	Name of the attached file.	0/3		existing non-model policy
+L	top image	never	False	image	Name of the attached file.	0/3		existing non-model policy
+M	back image	never	False	image	Name of the attached file.	0/3		existing non-model policy
+N	right of front image	never	False	image	Name of the attached file.	0/3		existing non-model policy
+O	bottom image	never	False	image	Name of the attached file.	0/3		existing non-model policy
+P	[Product Details] Manufacturer Name (167 2555)	model	False	text		0/3		field guidance
+Q	[Product Details] Model Number (167 2556)	model	True	text		3/3	A3135011; A3136011; A3166011	field guidance
+R	[Product Details] Price (167 2557)	never	False	text	Comma-separated list of prices, e.g. 119.99USD,99.99EUR	0/3		existing non-model policy
+S	[Marketing Information] Product Marketing (168 318)	model	True	text		3/3	Wireless Hi-Res Sound With 3X More Detail: Elevate your outdoor audio experience; 360° Immersive Sound: An 8W speaker combined with a bass-enhancing passive radia; 360° Sound, 30W Power: A 2.5-inch full-range speaker packs 30W of power and comb	field guidance
+T	[Marketing Information] Brand Marketing (168 328)	rules	False	text		0/3		existing non-model policy
+U	[Marketing Information] Manufacturer Marketing (168 319)	rules	False	text		0/3		existing non-model policy
+V	[Marketing Information] Enhanced Marketing (168 350)	rules	False	text		0/3		existing non-model policy
+W	[Marketing Information] Enhanced Product Marketing (168 349)	rules	False	text		0/3		existing non-model policy
+X	[Speaker Specification] Driver Type (305 1905)	model	True	code	"Please enter comma-separated list of values' IDs, e.g. 1,3,5
+List of available choices can be found in ""Driver Type"" sheet."	3/3	Full Range	field guidance
+Y	[Speaker Specification] Impedance (305 1903)	model	False	text		0/3		field guidance
+Z	[Speaker Specification] Sensitivity (305 1913)	model	False	text		0/3		field guidance
+AA	[Speaker Specification] Frequency Response (305 1904)	model	False	text		3/3	20 Hz-20,000 Hz; 90Hz - 20kHz	field guidance
+AB	[Speaker Specification] Color (305 2322)	model	True	text		3/3	Black	field guidance
+AC	[Speaker Specification] Resonance (305 1909)	model	False	text		0/3		field guidance
+AD	[Speaker Specification] Nominal Power (305 1908)	model	False	text		0/3		field guidance
+AE	[Speaker Specification] Program Power (305 1907)	model	False	text		0/3		field guidance
+AF	[Speaker Specification] Magnet Weight unit (305 1910 u)	rules	False	unit	"Allowed values:
+21 - Gram(s)
+22 - Kilogram(s)
+59 - Pound(s)
+58 - Ounce(s)
+2295 - Milliliter(s)"	0/3		existing non-model policy
+AG	[Speaker Specification] Magnet Weight Value (305 1910 v)	model	False	number		0/3		field guidance
+AH	[Speaker Specification] Gap Height unit (305 1911 u)	rules	False	unit	"Allowed values:
+65 - Feet
+66 - Inche(s)
+67 - Meter(s)
+68 - Centimeter(s)
+69 - Millimeter(s)"	0/3		existing non-model policy
+AI	[Speaker Specification] Gap Height Value (305 1911 v)	model	False	number		0/3		field guidance
+AJ	[Speaker Specification] Enclosure (305 1906)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Enclosure"" sheet."	0/3		field guidance
+AK	[Speaker Specification] Voice Coil Diameter unit (305 1912 u)	rules	False	unit	"Allowed values:
+62 - centimeters
+61 - millimeters
+63 - meters
+64 - inches"	0/3		existing non-model policy
+AL	[Speaker Specification] Voice Coil Diameter Value (305 1912 v)	model	False	number		0/3		field guidance
+AM	[Speaker Specification] Required Apps (305 2333)	model	False	code	"Please enter comma-separated list of values' IDs, e.g. 1,3,5
+List of available choices can be found in ""Required Apps"" sheet."	0/3		field guidance
+AN	[Controls and Connectivity] Wireless Connectivity (369 2323)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Wireless Connectivity"" sheet."	3/3	Bluetooth	field guidance
+AO	[Controls and Connectivity] Wired Connectivity (369 2324)	model	False	text		0/3		field guidance
+AP	[Controls and Connectivity] Top Panel Controls (369 2325)	model	False	text		0/3		field guidance
+AQ	[Controls and Connectivity] WiFi (369 2326)	model	True	code	"ID of selected value.
+List of available choices can be found in ""WiFi"" sheet."	3/3	No	field guidance
+AR	[Controls and Connectivity] WiFi Standard (369 2327)	model	False	text		0/3		field guidance
+AS	[Controls and Connectivity] Voice Command (369 2328)	model	True	code	"ID of selected value.
+List of available choices can be found in ""Voice Command"" sheet."	3/3	No	field guidance
+AT	[Controls and Connectivity] Microphone System (369 2329)	model	False	text		0/3		field guidance
+AU	[Power] Main Input Voltage (370 2330)	model	False	text		0/3		field guidance
+AV	[Power] Mains Frequency (370 2331)	model	False	text		0/3		field guidance
+AW	[Power] Network Standby Power Consumption (370 2332)	model	False	text		0/3		field guidance
+AX	[Media] Mobile Hero Image (45 325 0 f)	never	False	image	Name of the attached file.	0/3		existing non-model policy
+AY	[Media] Marketing Images (45 346 0 f)	never	False	image	Name of the attached file.	0/3		existing non-model policy
+AZ	[Media] Marketing Images (45 346 1 f)	never	False	image	Name of the attached file.	0/3		existing non-model policy
+BA	[Media] Marketing Images (45 346 2 f)	never	False	image	Name of the attached file.	0/3		existing non-model policy
+BB	[Media] Marketing Images (45 346 3 f)	never	False	image	Name of the attached file.	0/3		existing non-model policy
+BC	[Media] Marketing Images (45 346 4 f)	never	False	image	Name of the attached file.	0/3		existing non-model policy
+BD	[Media] Brand Logo (45 1212 0 f)	never	False	image	Name of the attached file.	0/3		existing non-model policy
+BE	[Media] Video (45 203 0 f)	never	False	image	Name of the attached file.	0/3		existing non-model policy
+BF	[Media] Video (45 203 1 f)	never	False	image	Name of the attached file.	0/3		existing non-model policy
+BG	[Media] Video (45 203 2 f)	never	False	image	Name of the attached file.	0/3		existing non-model policy
+BH	[Product Awards] Product Awards Name (32 238)	model	False	text		0/3		field guidance
+BI	[Product Awards] Product Awards Description (32 239)	rules	False	text		0/3		existing non-model policy
+BJ	[Product Awards] Product Awards Year (32 241)	rules	False	text	Date format: YYYY-MM-DD	0/3		existing non-model policy
+BK	[Product Awards] Product Awards Jury (32 242)	rules	False	text		0/3		existing non-model policy
+BL	[Quantity, Dimension & Size] Width unit (258 1505 u)	rules	False	unit	"Allowed values:
+62 - centimeters
+61 - millimeters
+63 - meters
+64 - inches"	2/3	centimeters	existing non-model policy
+BM	[Quantity, Dimension & Size] Width Value (258 1505 v)	model	False	number		2/3	5; 9.3	field guidance
+BN	[Quantity, Dimension & Size] Lenght unit (258 1506 u)	rules	False	unit	"Allowed values:
+62 - centimeters
+61 - millimeters
+63 - meters
+64 - inches"	2/3	centimeters	existing non-model policy
+BO	[Quantity, Dimension & Size] Lenght Value (258 1506 v)	model	False	number		2/3	20; 7.6	field guidance
+BP	[Quantity, Dimension & Size] Height unit (258 1507 u)	rules	False	unit	"Allowed values:
+62 - centimeters
+61 - millimeters
+63 - meters
+64 - inches"	2/3	centimeters	existing non-model policy
+BQ	[Quantity, Dimension & Size] Height Value (258 1507 v)	model	False	number		2/3	9.2; 7.6	field guidance
+BR	[Quantity, Dimension & Size] Weight unit (258 1508 u)	rules	False	unit	"Allowed values:
+21 - Gram(s)
+22 - Kilogram(s)
+59 - Pound(s)
+58 - Ounce(s)
+2295 - Milliliter(s)"	0/3		existing non-model policy
+BS	[Quantity, Dimension & Size] Weight Value (258 1508 v)	model	False	number		0/3		field guidance
+BT	[Packaging] Pack Type (34 142)	rules	False	code	"Please enter comma-separated list of values' IDs, e.g. 1,3,5
+List of available choices can be found in ""Pack Type"" sheet."	0/3		existing non-model policy
+BU	[Packaging] Languages On Pack (34 148)	rules	False	code	"Please enter comma-separated list of values' IDs, e.g. 1,3,5
+List of available choices can be found in ""Languages On Pack"" sheet."	0/3		existing non-model policy
+BV	[Packaging] Packed In (34 348)	rules	False	code	"ID of selected value.
+List of available choices can be found in ""Packed In"" sheet."	0/3		existing non-model policy
+BW	[Customer Service Information] Manufacturer's Address (18 321)	never	False	text		0/3		existing non-model policy
+BX	[Customer Service Information] Return To (18 322)	never	False	text		0/3		existing non-model policy
+BY	[Customer Service Information] Telephone Helpline (18 1025)	never	False	text		0/3		existing non-model policy
+BZ	[Customer Service Information] Email (18 159)	never	False	text		0/3		existing non-model policy
+CA	[Customer Service Information] Web Address (18 157)	never	False	text		0/3		existing non-model policy
+CB	[Distributors and Importers Information] Distributor Name (44 323)	never	False	text		0/3		existing non-model policy
+CC	[Distributors and Importers Information] Importer Name (44 324)	never	False	text		0/3		existing non-model policy
+CD	Product Variants 1	never	False	text	GTIN	0/3		existing non-model policy
+CE	Product Variants 2	never	False	text	GTIN	0/3		existing non-model policy
+CF	Product Variants 3	never	False	text	GTIN	0/3		existing non-model policy
+CG	Tertiary Packaging 1	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/3		existing non-model policy
+CH	Tertiary Packaging 2	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/3		existing non-model policy
+CI	Tertiary Packaging 3	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/3		existing non-model policy
+CJ	Primary Packaging 1	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/3		existing non-model policy
+CK	Primary Packaging 2	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/3		existing non-model policy
+CL	Primary Packaging 3	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/3		existing non-model policy

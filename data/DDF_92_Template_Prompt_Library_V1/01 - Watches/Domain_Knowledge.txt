@@ -1,0 +1,14 @@
+# Domain-specific extraction tips: send only tips relevant to requested fields.
+[Case Size Value, Strap Size Value, Top Ring Material] Watch case dimensions and strap fit remain separate; Top Ring interpreted as bezel provisionally. Preserve all labeled dimensions for later mapping.
+[Case Material, Strap Material, Top Ring Material] Gold-tone, rose-gold-tone, silver-tone, IP, PVD and DLC describe colour/coating, not base material. A karat may describe plating; solid gold requires explicit construction evidence.
+[Case Color, Strap Color, Top Ring Color] Two-tone means two colours; preserve both raw colours for local mapping.
+[Dial Finish, Case Finish, Strap Finish, Dial Color] Sunray, brushed, matte, polished and guilloché describe finishes; mother-of-pearl can be a dial material or appearance. Keep colour separate.
+[Model Number] Dotted and undotted maker references may represent the same model; retain the source spelling. Calibre, retailer SKU and barcode are not model number.
+[Movement] Self-winding means automatic; hand-wound mechanical means manual winding. Solar and kinetic are power technologies; retain combined mechanism when stated. Chronograph is not a movement type.
+[Case Size Value, Case Thickness Value, Lug Width Value, Strap Size Value] Diameter, thickness, lug-to-lug distance, strap width and strap length are independent. Rectangular cases may have two dimensions. Do not identify dimensions using typical ranges or numeric magnitude.
+[Water Resistance Value, Water Resistant, Water Proof] Preserve original rating. Watch-label 5 bar/5 ATM/50 m are conventionally related but not exact universal physical conversions or safe-use depth. Resistance alone is not waterproof.
+[Shock Resistance] Durable, robust and scratch-resistant are not explicit shock-resistance evidence.
+[Dial Function, Other Complications] A chronograph measures elapsed time. Multifunction day/date/24-hour subdials and pushers alone do not prove chronograph. Analog/digital may coexist with complications.
+[Time Zone] GMT, dual time and world time concern extra zones; a 24-hour subdial alone does not establish it.
+[Strap Type, Strap Material, Clasp Type, Buckle Type] Mesh/Milanese is construction, not a material. Deployant/deployment is folding closure; butterfly folds both ways; ardillon means pin/tang buckle.
+[Gender, Lifestyle, Model Year] Use explicit intended wearer/use/release year; do not infer from colour, design or copyright year.

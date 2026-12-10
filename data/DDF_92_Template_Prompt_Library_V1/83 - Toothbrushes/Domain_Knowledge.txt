@@ -1,0 +1,3 @@
+# Domain-specific extraction tips: send only tips relevant to requested fields.
+[Speed, Pressure Feedback, Pressure Sensor, Brush Lead Recognition] Oscillations, pulsations and brush strokes use different units. Sensor presence differs from feedback and head recognition.
+[Handle Compatibility] Replacement head compatibility differs from included parts or entire handle.

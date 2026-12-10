@@ -1,0 +1,16 @@
+# Domain-specific extraction tips: send only tips relevant to requested fields.
+[Fragrance Type, Features, Ingredients] Aftershave balm, splash and lotion differ from perfume concentration. Soothing claim is not a treatment guarantee.
+[Fragrance Type] EDT, EDP, EDC, parfum and extrait identify formulations/designations; Elixir, Intense and Absolu are not universally standardized concentration labels.
+[Fragrance Type, Size Value] Refillable bottle and replacement refill are distinct. A shower gel, balm, lotion, deodorant, hair mist, fragrance oil or diffuser sharing a scent name is not the perfume spray.
+[Fragrance Family] A note alone does not establish family; preserve multiple explicitly stated olfactive families.
+[Fragrance Top Note, Fragrance Middle Note, Fragrance Base Note] Head/opening, heart/middle and base/dry-down are distinct stages. Generic key notes or accords do not establish a stage.
+[Ingredients] INCI declaration differs from fragrance notes and featured ingredients; do not merge concentration variants or regional reformulations.
+[Alcohol By Volume Value] ABV is not fragrance oil percentage; alcohol denat. in INCI does not establish its concentration.
+[Scent Intensity, Scent Longevity] Projection, sillage, intensity and duration are different. EDP/EDT or Intense does not independently establish performance. Longevity is not shelf life.
+[Gender] Floral, woody, fresh and sweet do not establish intended gender.
+[Best With] Actual layering/routine recommendations differ from generic related items.
+[Size Value, Weight Value] Selected SKU net content, set components and sample sizes must remain separate; fl oz is volume, oz may be mass.
+[country of origin] Origin of an ingredient, inspiration or brand is not finished-product origin.
+[Ingredients] Featured/hero ingredients are not the complete INCI declaration. Shade and regional reformulation may change ingredients; preserve exact list and order.
+[Best With] Instructions and explicit routine products are not generic upsells.
+[Size Value, Weight Value] Net contents per item differ from package weight and total set contents. Preserve mixed g/ml and quantities.

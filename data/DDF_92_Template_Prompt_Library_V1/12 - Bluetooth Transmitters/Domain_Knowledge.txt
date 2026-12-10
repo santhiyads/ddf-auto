@@ -1,0 +1,4 @@
+# Domain-specific extraction tips: send only tips relevant to requested fields.
+[Weight, Width, Length, Height] Transmitter, receiver and charging case are separate devices; a wireless microphone TX should not inherit RX specs.
+[Model Number] The accessory's own identifier differs from compatible host device model, seller SKU and barcode.
+[Width, Length, Height, Weight] Product body, packaging, attached host device and cable dimensions differ; preserve labeled measurement scope.

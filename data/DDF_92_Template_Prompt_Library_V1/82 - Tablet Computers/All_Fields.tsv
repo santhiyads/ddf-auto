@@ -1,0 +1,266 @@
+﻿Column	Exact workbook header	Fill policy	Required	Kind	Workbook row 3 guidance	Sample coverage	Sample values	Review status
+A	Product ID	never	False	text	Please provide the product ID only if you intend to update the existing product	0/3		existing non-model policy
+B	category	auto	True	fixed	ID of product category. Must be 5998 for every product.	3/3	5998	existing non-model policy
+C	GTIN	auto	True	text		3/3	198153359707; 197530441752; 198153054237	existing non-model policy
+D	status	auto	True	code	"Available choices:
+d for Draft
+l for Live"	3/3	Draft	existing non-model policy
+E	brand name	auto	True	text		3/3	Lenovo	existing non-model policy
+F	description	auto	True	text		3/3	"Lenovo Tab M11 11"" Wi-Fi 8GB 128GB With Folio Case + Tab Pen ZADA0351AE Luna Gre; Lenovo Tab K11 11"" Wi-Fi 8GB 128GB With Folio Keyboard + Tab Pen ZADL0069AE Luna; Lenovo Tab Plus 11"" Wi-Fi 8GB 256GB With Sleeve ZADX0108AE Luna Grey"	existing non-model policy
+G	target markets	auto	True	code	"List of available choices can be found on ""Country Codes"" sheet."	3/3	World	existing non-model policy
+H	barcode type	auto	True	code	"One of the following:
+a for UPC-A
+b for EAN-13
+c for UPC-E
+d for EAN-8
+e for GS1 DataMatrix
+f for GS1-128
+g for ITF-14"	3/3	EAN-13	existing non-model policy
+I	country of origin	model	True	code	"List of available choices can be found on ""Country Codes"" sheet."	3/3	China	field guidance
+J	front face image	never	True	image	Name of the attached file.	0/3		existing non-model policy
+K	left of front image	never	False	image	Name of the attached file.	0/3		existing non-model policy
+L	top image	never	False	image	Name of the attached file.	0/3		existing non-model policy
+M	back image	never	False	image	Name of the attached file.	0/3		existing non-model policy
+N	right of front image	never	False	image	Name of the attached file.	0/3		existing non-model policy
+O	bottom image	never	False	image	Name of the attached file.	0/3		existing non-model policy
+P	[Marketing Information] Product Marketing (267 1598)	model	True	text		3/3	Discover the Lenovo Tab M11, designed to enhance your multimedia experience with; Discover the Lenovo Tab K11, designed to enhance your multimedia experience with; Joy in Every Beat. The Lenovo Tab Plus is a whole vibe! Immerse in crisp highs a	field guidance
+Q	[Marketing Information] Manufacturer Marketing (267 1600)	rules	False	text		0/3		existing non-model policy
+R	[Marketing Information] Brand Marketing (267 1599)	rules	False	text		0/3		existing non-model policy
+S	[Marketing Information] Enhanced Marketing (267 1601)	rules	False	text		0/3		existing non-model policy
+T	[Marketing Information] Enhanced Product Marketing (267 1602)	rules	False	text		0/3		existing non-model policy
+U	[Product Detail] Manufacturer SKU (116 1)	never	False	text		3/3	ZADA0351AE; ZADL0069AE; ZADX0108AE	existing non-model policy
+V	[Product Detail] Price (116 268)	never	False	text	Comma-separated list of prices, e.g. 119.99USD,99.99EUR	0/3		existing non-model policy
+W	[Product Detail] Graphics Adapter (116 812)	model	False	text		0/3		generic fallback; review
+X	[Product Detail] Graphics Adapter Family (116 811)	model	False	text		0/3		generic fallback; review
+Y	[Product Detail] Tablet Type (116 857)	model	False	text		0/3		generic fallback; review
+Z	[Product Detail] Operating System (OS) (116 858)	model	False	text		0/3		generic fallback; review
+AA	[Product Detail] Color (116 856)	model	True	text		3/3	Luna Grey	field guidance
+AB	[Product Detail] Default Application(s) (116 859)	model	False	text		0/3		generic fallback; review
+AC	[Product Detail] Finger Print Reader (116 1651)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Finger Print Reader"" sheet."	0/3		boolean rule
+AD	[Product Detail] Instant Messaging (IM) (116 1652)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Instant Messaging (IM)"" sheet."	0/3		boolean rule
+AE	[Product Detail] E-mailAccess (116 1653)	model	False	code	"ID of selected value.
+List of available choices can be found in ""E-mailAccess"" sheet."	0/3		boolean rule
+AF	[Product Detail] Voice Call (116 1654)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Voice Call"" sheet."	0/3		boolean rule
+AG	[Display] Screen Size unit (107 467 u)	rules	True	unit	"Allowed values:
+102 - Inch"	3/3	Inch	existing non-model policy
+AH	[Display] Screen Size Value (107 467 v)	model	True	number		3/3	11	field guidance
+AI	[Display] Display Resolution (In Pixels) (107 771)	model	True	text		3/3	1920 x 1200; 2000 x 1200	field guidance
+AJ	[Display] Touchscreen (107 1655)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Touchscreen"" sheet."	3/3	Yes	boolean rule
+AK	[Display] LED Backlight (107 1656)	model	False	code	"ID of selected value.
+List of available choices can be found in ""LED Backlight"" sheet."	0/3		boolean rule
+AL	[Display] Multi-Touch (107 1657)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Multi-Touch"" sheet."	0/3		boolean rule
+AM	[Display] Dual-Touch (107 1658)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Dual-Touch"" sheet."	0/3		boolean rule
+AN	[Display] Pixel Density unit (107 775 u)	rules	False	unit	"Allowed values:
+216 - Pixels Per Inch"	0/3		existing non-model policy
+AO	[Display] Pixel Density Value (107 775 v)	model	False	number		0/3		field guidance
+AP	[Processor] Processor Frequency unit (108 777 u)	rules	False	unit	"Allowed values:
+124 - Gigahertz"	0/3		existing non-model policy
+AQ	[Processor] Processor Frequency Value (108 777 v)	model	False	number		0/3		measurement rule
+AR	[Processor] Processor Boost Frequency unit (108 798 u)	rules	False	unit	"Allowed values:
+125 - Gigahertz"	0/3		existing non-model policy
+AS	[Processor] Processor Boost Frequency Value (108 798 v)	model	False	number		0/3		measurement rule
+AT	[Processor] Processor Family (108 778)	model	False	text		3/3	MediaTek Helio G88; MediaTek SoC Platform; MediaTek G99	generic fallback; review
+AU	[Processor] Processor Model (108 796)	model	False	text		3/3	MediaTek Helio G88; MediaTek SoC Platform; MediaTek G99	generic fallback; review
+AV	[Processor] Processor Core(s) (108 797)	model	False	text		3/3	8	generic fallback; review
+AW	[Processor] Processor Operating Mode (108 799)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Processor Operating Mode"" sheet."	0/3		generic fallback; review
+AX	[Processor] Coprocessor (108 1659)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Coprocessor"" sheet."	0/3		boolean rule
+AY	[Processor] Processor (Other Detail/s) (108 801)	model	False	text		3/3	CPU : Octa-Core GPU : ARM Mali-G52 MC2 GPU; MediaTek G99 Octa-Core	generic fallback; review
+AZ	[Internal Memory] Internal Memory unit (110 802 u)	rules	True	unit	"Allowed values:
+131 - Megabyte
+132 - Gigabyte"	3/3	Gigabyte	existing non-model policy
+BA	[Internal Memory] Internal Memory Value (110 802 v)	model	True	number		3/3	128; 256	measurement rule
+BB	[Internal Memory] Maximum Internal Memory unit (110 805 u)	rules	False	unit	"Allowed values:
+131 - Megabyte
+132 - Gigabyte"	0/3		existing non-model policy
+BC	[Internal Memory] Maximum Internal Memory Value (110 805 v)	model	False	number		0/3		measurement rule
+BD	[Internal Memory] Random Access Memory (RAM) unit (110 803 u)	rules	False	unit	"Allowed values:
+96 - Megabyte
+217 - Gigabyte"	3/3	Gigabyte	existing non-model policy
+BE	[Internal Memory] Random Access Memory (RAM) Value (110 803 v)	model	False	number		3/3	8	measurement rule
+BF	[Internal Memory] Internal Memory Type (110 804)	model	False	text		0/3		generic fallback; review
+BG	[Storage & Capacity] Internal Capacity unit (111 806 u)	rules	True	unit	"Allowed values:
+97 - Megabyte
+98 - Gigabyte
+2284 - Terabyte"	3/3	Gigabyte	existing non-model policy
+BH	[Storage & Capacity] Internal Capacity Value (111 806 v)	model	True	number		3/3	128; 256	measurement rule
+BI	[Storage & Capacity] External Capacity (Up To) unit (111 807 u)	rules	False	unit	"Allowed values:
+99 - None
+100 - Megabyte
+101 - Gigabyte"	0/3		existing non-model policy
+BJ	[Storage & Capacity] External Capacity (Up To) Value (111 807 v)	model	False	number		0/3		measurement rule
+BK	[Storage & Capacity] Storage Media (111 808)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Storage Media"" sheet."	0/3		generic fallback; review
+BL	[Storage & Capacity] Card Reader Integrated (111 1660)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Card Reader Integrated"" sheet."	0/3		boolean rule
+BM	[Storage & Capacity] Compatible Memory Cards (111 810)	model	False	code	"Please enter comma-separated list of values' IDs, e.g. 1,3,5
+List of available choices can be found in ""Compatible Memory Cards"" sheet."	0/3		generic fallback; review
+BN	[Audio] Built-in Speaker(s) (112 1661)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Built-in Speaker(s)"" sheet."	3/3	Yes	boolean rule
+BO	[Audio] Number(s) of Built-in Speaker (112 815)	model	False	text		0/3		generic fallback; review
+BP	[Audio] Built-in Microphone (112 1662)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Built-in Microphone"" sheet."	3/3	Yes	boolean rule
+BQ	[Audio] Audio Playback Format (112 851)	model	False	code	"Please enter comma-separated list of values' IDs, e.g. 1,3,5
+List of available choices can be found in ""Audio Playback Format"" sheet."	0/3		generic fallback; review
+BR	[Audio] Audio System (112 816)	model	False	text		0/3		generic fallback; review
+BS	[Camera] Rear Camera (113 1663)	model	True	code	"ID of selected value.
+List of available choices can be found in ""Rear Camera"" sheet."	3/3	Yes	boolean rule
+BT	[Camera] Rear Camera Resolution unit (113 818 u)	rules	False	unit	"Allowed values:
+103 - Mega Pixel"	3/3	Mega Pixel	existing non-model policy
+BU	[Camera] Rear Camera Resolution Value (113 818 v)	model	False	number		3/3	8; 13	measurement rule
+BV	[Camera] Front Camera (113 1664)	model	True	code	"ID of selected value.
+List of available choices can be found in ""Front Camera"" sheet."	3/3	Yes	boolean rule
+BW	[Camera] Front Camera Resolution unit (113 820 u)	rules	False	unit	"Allowed values:
+104 - Mega Pixel"	3/3	Mega Pixel	existing non-model policy
+BX	[Camera] Front Camera Resolution Value (113 820 v)	model	False	number		3/3	8	measurement rule
+BY	[Camera] Digital Zoom (113 821)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Digital Zoom"" sheet."	0/3		generic fallback; review
+BZ	[Camera] Auto Focus (113 1665)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Auto Focus"" sheet."	0/3		boolean rule
+CA	[Camera] Face Detection (113 1666)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Face Detection"" sheet."	0/3		boolean rule
+CB	[Camera] Video Recording (113 1667)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Video Recording"" sheet."	0/3		field guidance
+CC	[Camera] Maximum Video Resolution (in Pixels) (113 825)	model	False	text		0/3		generic fallback; review
+CD	[Camera] Video Recording Modes (113 826)	model	False	code	"Please enter comma-separated list of values' IDs, e.g. 1,3,5
+List of available choices can be found in ""Video Recording Modes"" sheet."	0/3		generic fallback; review
+CE	[Camera] Video Capturing Speed unit (113 827 u)	rules	False	unit	"Allowed values:
+158 - Frame Per Second"	0/3		existing non-model policy
+CF	[Camera] Video Capturing Speed Value (113 827 v)	model	False	number		0/3		measurement rule
+CG	[Camera] Video Stabilizer (113 1668)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Video Stabilizer"" sheet."	0/3		boolean rule
+CH	[Camera] Swivel Camera (113 1669)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Swivel Camera"" sheet."	0/3		boolean rule
+CI	[Camera] Geo-tagging (113 1670)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Geo-tagging"" sheet."	0/3		boolean rule
+CJ	[Ports & Interface] MicrophoneIn (115 1671)	model	False	code	"ID of selected value.
+List of available choices can be found in ""MicrophoneIn"" sheet."	0/3		boolean rule
+CK	[Ports & Interface] HeadphoneOut (115 1672)	model	False	code	"ID of selected value.
+List of available choices can be found in ""HeadphoneOut"" sheet."	0/3		boolean rule
+CL	[Ports & Interface] Headphone Connectivity unit (115 841 u)	rules	False	unit	"Allowed values:
+218 - Millimeters"	0/3		existing non-model policy
+CM	[Ports & Interface] Headphone Connectivity Value (115 841 v)	model	False	number		0/3		measurement rule
+CN	[Ports & Interface] MobileHigh-DefinitionLink(MHL) (115 1673)	model	False	code	"ID of selected value.
+List of available choices can be found in ""MobileHigh-DefinitionLink(MHL)"" sheet."	0/3		boolean rule
+CO	[Ports & Interface] DC-InJack (115 1674)	model	False	code	"ID of selected value.
+List of available choices can be found in ""DC-InJack"" sheet."	0/3		boolean rule
+CP	[Ports & Interface] Lightning Connector (115 1675)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Lightning Connector"" sheet."	0/3		boolean rule
+CQ	[Ports & Interface] USB 2.0 Port (115 1676)	model	False	code	"ID of selected value.
+List of available choices can be found in ""USB 2.0 Port"" sheet."	0/3		boolean rule
+CR	[Ports & Interface] Maximum USB 2.0 Port(s) Slot (115 845)	model	False	text		0/3		generic fallback; review
+CS	[Ports & Interface] USB 3.0 Port (115 1677)	model	False	code	"ID of selected value.
+List of available choices can be found in ""USB 3.0 Port"" sheet."	0/3		boolean rule
+CT	[Ports & Interface] Maximum USB 3.0 Port Slot(s) (115 846)	model	False	text		0/3		generic fallback; review
+CU	[Ports & Interface] Maximum Serial Port(s) (115 849)	model	False	text		0/3		generic fallback; review
+CV	[Ports & Interface] Docking Connector Type (115 847)	model	False	text		0/3		generic fallback; review
+CW	[Network & Connectivity] 3G (114 1678)	model	False	code	"ID of selected value.
+List of available choices can be found in ""3G"" sheet."	0/3		boolean rule
+CX	[Network & Connectivity] 4G (114 1679)	model	False	code	"ID of selected value.
+List of available choices can be found in ""4G"" sheet."	0/3		boolean rule
+CY	[Network & Connectivity] Bluetooth (114 1680)	model	True	code	"ID of selected value.
+List of available choices can be found in ""Bluetooth"" sheet."	3/3	Yes	field guidance
+CZ	[Network & Connectivity] Bluetooth Version (114 836)	model	False	text		0/3		field guidance
+DA	[Network & Connectivity] WiFi Direct (114 1681)	model	True	code	"ID of selected value.
+List of available choices can be found in ""WiFi Direct"" sheet."	3/3	Yes	boolean rule
+DB	[Network & Connectivity] WiFi Standards (114 835)	model	False	text		0/3		generic fallback; review
+DC	[Network & Connectivity] Airplay (114 1682)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Airplay"" sheet."	0/3		boolean rule
+DD	[Power & Battery] Charging (70 2393)	model	False	text		0/3		field guidance
+DE	[Power & Battery] Battery Capacity unit (70 455 u)	rules	True	unit	"Allowed values:
+95 - Milliamp Hour"	3/3	Milliamp Hour	existing non-model policy
+DF	[Power & Battery] Battery Capacity Value (70 455 v)	model	True	number		3/3	7040; 8600	measurement rule
+DG	[Power & Battery] Standby (Up To) unit (70 498 u)	rules	False	unit	"Allowed values:
+107 - Minutes
+108 - Hours
+109 - Days"	0/3		existing non-model policy
+DH	[Power & Battery] Standby (Up To) Value (70 498 v)	model	False	number		0/3		measurement rule
+DI	[Power & Battery] Wireless Talk Time (Up To) unit (70 497 u)	rules	False	unit	"Allowed values:
+105 - Minutes
+106 - Hours"	0/3		existing non-model policy
+DJ	[Power & Battery] Wireless Talk Time (Up To) Value (70 497 v)	model	False	number		0/3		measurement rule
+DK	[Power & Battery] Wire Audio Playback (Up To) unit (70 503 u)	rules	False	unit	"Allowed values:
+118 - Minutes
+119 - Hours"	0/3		existing non-model policy
+DL	[Power & Battery] Wire Audio Playback (Up To) Value (70 503 v)	model	False	number		0/3		measurement rule
+DM	[Power & Battery] Wireless Video Playback (Up To) unit (70 502 u)	rules	False	unit	"Allowed values:
+116 - Minutes
+117 - Hours"	0/3		existing non-model policy
+DN	[Power & Battery] Wireless Video Playback (Up To) Value (70 502 v)	model	False	number		0/3		measurement rule
+DO	[Power & Battery] Internet Use on 3G (Up To) unit (70 499 u)	rules	False	unit	"Allowed values:
+110 - Minutes
+111 - Hours"	0/3		existing non-model policy
+DP	[Power & Battery] Internet Use on 3G (Up To) Value (70 499 v)	model	False	number		0/3		measurement rule
+DQ	[Power & Battery] Internet Use on 4G LTE (Up To) unit (70 500 u)	rules	False	unit	"Allowed values:
+112 - Minutes
+113 - Hours"	0/3		existing non-model policy
+DR	[Power & Battery] Internet Use on 4G LTE (Up To) Value (70 500 v)	model	False	number		0/3		measurement rule
+DS	[Power & Battery] Internet Use on WiFi (Up To) unit (70 501 u)	rules	False	unit	"Allowed values:
+114 - Minutes
+115 - Hours"	0/3		existing non-model policy
+DT	[Power & Battery] Internet Use on WiFi (Up To) Value (70 501 v)	model	False	number		0/3		measurement rule
+DU	[Power & Battery] Battery (Other Details) (70 504)	model	False	text		0/3		generic fallback; review
+DV	[Quantity, Dimension & Size] Width unit (266 1594 u)	rules	False	unit	"Allowed values:
+62 - centimeters
+61 - millimeters
+63 - meters
+64 - inches"	3/3	millimeters	existing non-model policy
+DW	[Quantity, Dimension & Size] Width Value (266 1594 v)	model	False	number		3/3	7.15; 7.77	field guidance
+DX	[Quantity, Dimension & Size] Lenght unit (266 1595 u)	rules	False	unit	"Allowed values:
+62 - centimeters
+61 - millimeters
+63 - meters
+64 - inches"	3/3	millimeters	existing non-model policy
+DY	[Quantity, Dimension & Size] Lenght Value (266 1595 v)	model	False	number		3/3	166.31; 174.25	field guidance
+DZ	[Quantity, Dimension & Size] Height unit (266 1596 u)	rules	False	unit	"Allowed values:
+62 - centimeters
+61 - millimeters
+63 - meters
+64 - inches"	3/3	millimeters	existing non-model policy
+EA	[Quantity, Dimension & Size] Height Value (266 1596 v)	model	False	number		3/3	255.26; 268.3	field guidance
+EB	[Quantity, Dimension & Size] Weight unit (266 1597 u)	rules	False	unit	"Allowed values:
+21 - Gram(s)
+22 - Kilogram(s)
+59 - Pound(s)
+58 - Ounce(s)
+2295 - Milliliter(s)"	3/3	Gram(s)	existing non-model policy
+EC	[Quantity, Dimension & Size] Weight Value (266 1597 v)	model	False	number		3/3	465; 496; 650	field guidance
+ED	[Packaging] Pack Type (34 142)	rules	False	code	"Please enter comma-separated list of values' IDs, e.g. 1,3,5
+List of available choices can be found in ""Pack Type"" sheet."	0/3		existing non-model policy
+EE	[Packaging] Languages On Pack (34 148)	rules	False	code	"Please enter comma-separated list of values' IDs, e.g. 1,3,5
+List of available choices can be found in ""Languages On Pack"" sheet."	0/3		existing non-model policy
+EF	[Packaging] Packed In (34 348)	rules	False	code	"ID of selected value.
+List of available choices can be found in ""Packed In"" sheet."	0/3		existing non-model policy
+EG	[Media] Mobile Hero Image (45 325 0 f)	never	False	image	Name of the attached file.	0/3		existing non-model policy
+EH	[Media] Marketing Images (45 346 0 f)	never	False	image	Name of the attached file.	0/3		existing non-model policy
+EI	[Media] Marketing Images (45 346 1 f)	never	False	image	Name of the attached file.	0/3		existing non-model policy
+EJ	[Media] Marketing Images (45 346 2 f)	never	False	image	Name of the attached file.	0/3		existing non-model policy
+EK	[Media] Marketing Images (45 346 3 f)	never	False	image	Name of the attached file.	0/3		existing non-model policy
+EL	[Media] Marketing Images (45 346 4 f)	never	False	image	Name of the attached file.	0/3		existing non-model policy
+EM	[Media] Brand Logo (45 1212 0 f)	never	False	image	Name of the attached file.	0/3		existing non-model policy
+EN	[Media] Video (45 203 0 f)	never	False	image	Name of the attached file.	0/3		existing non-model policy
+EO	[Media] Video (45 203 1 f)	never	False	image	Name of the attached file.	0/3		existing non-model policy
+EP	[Media] Video (45 203 2 f)	never	False	image	Name of the attached file.	0/3		existing non-model policy
+EQ	[Customer Service Information] Manufacturer's Address (18 321)	never	False	text		0/3		existing non-model policy
+ER	[Customer Service Information] Return To (18 322)	never	False	text		0/3		existing non-model policy
+ES	[Customer Service Information] Telephone Helpline (18 1025)	never	False	text		0/3		existing non-model policy
+ET	[Customer Service Information] Email (18 159)	never	False	text		0/3		existing non-model policy
+EU	[Customer Service Information] Web Address (18 157)	never	False	text		0/3		existing non-model policy
+EV	[Distributors and Importers Information] Distributor Name (44 323)	never	False	text		0/3		existing non-model policy
+EW	[Distributors and Importers Information] Importer Name (44 324)	never	False	text		0/3		existing non-model policy
+EX	Product Variants 1	never	False	text	GTIN	0/3		existing non-model policy
+EY	Product Variants 2	never	False	text	GTIN	0/3		existing non-model policy
+EZ	Product Variants 3	never	False	text	GTIN	0/3		existing non-model policy
+FA	Tertiary Packaging 1	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/3		existing non-model policy
+FB	Tertiary Packaging 2	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/3		existing non-model policy
+FC	Tertiary Packaging 3	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/3		existing non-model policy
+FD	Primary Packaging 1	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/3		existing non-model policy
+FE	Primary Packaging 2	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/3		existing non-model policy
+FF	Primary Packaging 3	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/3		existing non-model policy

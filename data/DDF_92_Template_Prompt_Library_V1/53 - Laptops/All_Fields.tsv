@@ -1,0 +1,348 @@
+﻿Column	Exact workbook header	Fill policy	Required	Kind	Workbook row 3 guidance	Sample coverage	Sample values	Review status
+A	Product ID	never	False	text	Please provide the product ID only if you intend to update the existing product	0/1		existing non-model policy
+B	category	auto	True	fixed	ID of product category. Must be 5996 for every product.	1/1	5996	existing non-model policy
+C	GTIN	auto	True	text		1/1	197531821126	existing non-model policy
+D	status	auto	True	code	"Available choices:
+d for Draft
+l for Live"	1/1	Draft	existing non-model policy
+E	brand name	auto	True	text		1/1	Lenovo	existing non-model policy
+F	description	auto	True	text		1/1	"Lenovo IdeaPad Slim 5 14"" Intel Core U7-155H 16GB 512GB SSD W11 83DA002AAX Cloud"	existing non-model policy
+G	target markets	auto	True	code	"List of available choices can be found on ""Country Codes"" sheet."	1/1	World	existing non-model policy
+H	barcode type	auto	True	code	"One of the following:
+a for UPC-A
+b for EAN-13
+c for UPC-E
+d for EAN-8
+e for GS1 DataMatrix
+f for GS1-128
+g for ITF-14"	1/1	EAN-13	existing non-model policy
+I	country of origin	model	True	code	"List of available choices can be found on ""Country Codes"" sheet."	1/1	China	field guidance
+J	front face image	never	True	image	Name of the attached file.	0/1		existing non-model policy
+K	left of front image	never	False	image	Name of the attached file.	0/1		existing non-model policy
+L	top image	never	False	image	Name of the attached file.	0/1		existing non-model policy
+M	back image	never	False	image	Name of the attached file.	0/1		existing non-model policy
+N	right of front image	never	False	image	Name of the attached file.	0/1		existing non-model policy
+O	bottom image	never	False	image	Name of the attached file.	0/1		existing non-model policy
+P	[Marketing Information] Product Marketing (264 1529)	model	True	text		1/1	Wherever you go with Lenovo IdeaPad Slim 5, amazing times follow.The thin and li	field guidance
+Q	[Marketing Information] Brand Marketing (264 1530)	rules	False	text		0/1		existing non-model policy
+R	[Marketing Information] Manufacturer Marketing (264 1531)	rules	False	text		0/1		existing non-model policy
+S	[Marketing Information] Enhanced Marketing (264 1532)	rules	False	text		0/1		existing non-model policy
+T	[Marketing Information] Enhanced Product Marketing (264 1533)	rules	False	text		0/1		existing non-model policy
+U	[Product Detail] Manufacturer Name (105 1534)	model	False	text		0/1		field guidance
+V	[Product Detail] Manufacturer SKU (105 1535)	never	False	text		0/1		existing non-model policy
+W	[Product Detail] Price (105 268)	never	False	text	Comma-separated list of prices, e.g. 119.99USD,99.99EUR	0/1		existing non-model policy
+X	[Design] Color (74 377)	model	True	text		1/1	Cloud Grey	field guidance
+Y	[Design] Laptop Type (74 1537)	model	True	text		1/1	Ideapad Slim 5	generic fallback; review
+Z	[Design] Gaming Series (74 523)	model	False	text		0/1		generic fallback; review
+AA	[Design] Design & Shape (74 522)	model	False	text		0/1		generic fallback; review
+AB	[Display] Retina Display (75 1555)	model	True	code	"ID of selected value.
+List of available choices can be found in ""Retina Display"" sheet."	1/1	No	boolean rule
+AC	[Display] Display Size (75 569)	model	True	code	"ID of selected value.
+List of available choices can be found in ""Display Size"" sheet."	1/1	"14.0"""	field guidance
+AD	[Display] Display Resolution (In Pixels) (75 771)	model	True	text		1/1	1920 x 1200	field guidance
+AE	[Display] Pixel Size unit (75 570 u)	rules	False	unit	"Allowed values:
+123 - Millimeters"	0/1		existing non-model policy
+AF	[Display] Pixel Size Value (75 570 v)	model	False	number		0/1		measurement rule
+AG	[Display] Aspect Ratio (75 568)	model	True	code	"ID of selected value.
+List of available choices can be found in ""Aspect Ratio"" sheet."	1/1	16:10	generic fallback; review
+AH	[Display] Display Brightness unit (75 612 u)	rules	False	unit	"Allowed values:
+149 - Visible-Light Intensity"	0/1		existing non-model policy
+AI	[Display] Display Brightness Value (75 612 v)	model	False	number		0/1		field guidance
+AJ	[Display] High Definition Type (75 551)	model	True	code	"ID of selected value.
+List of available choices can be found in ""High Definition Type"" sheet."	1/1	WUXGA	generic fallback; review
+AK	[Display] Touchscreen (75 1556)	model	True	code	"ID of selected value.
+List of available choices can be found in ""Touchscreen"" sheet."	1/1	No	boolean rule
+AL	[Display] LED Backlight (75 1557)	model	False	code	"ID of selected value.
+List of available choices can be found in ""LED Backlight"" sheet."	0/1		boolean rule
+AM	[Display] Panel Type (75 608)	model	False	text		0/1		field guidance
+AN	[Memory] Internal Memory unit (77 593 u)	rules	True	unit	"Allowed values:
+131 - Megabyte
+132 - Gigabyte"	1/1	Gigabyte	existing non-model policy
+AO	[Memory] Internal Memory Value (77 593 v)	model	True	number		1/1	16	measurement rule
+AP	[Memory] Maximum Internal Memory unit (77 594 u)	rules	False	unit	"Allowed values:
+133 - Megabyte
+134 - Gigabyte"	0/1		existing non-model policy
+AQ	[Memory] Maximum Internal Memory Value (77 594 v)	model	False	number		0/1		measurement rule
+AR	[Memory] eDRAM unit (77 611 u)	rules	False	unit	"Allowed values:
+147 - Megabyte
+148 - Gigabyte"	0/1		existing non-model policy
+AS	[Memory] eDRAM Value (77 611 v)	model	False	number		0/1		measurement rule
+AT	[Memory] Internal Memory Type (77 596)	model	False	text		0/1		generic fallback; review
+AU	[Memory] Memory Clock Speed unit (77 595 u)	rules	False	unit	"Allowed values:
+135 - Megahertz"	0/1		existing non-model policy
+AV	[Memory] Memory Clock Speed Value (77 595 v)	model	False	number		0/1		measurement rule
+AW	[Memory] Memory Layout (Slot(s) x Size) unit (77 607 u)	rules	False	unit	"Allowed values:
+145 - Megabyte
+146 - Gigabyte"	0/1		existing non-model policy
+AX	[Memory] Memory Layout (Slot(s) x Size) Value (77 607 v)	model	False	number		0/1		measurement rule
+AY	[Memory] Memory Slots (77 597)	model	True	text		1/1	16GB Unified Memory	generic fallback; review
+AZ	[Memory] Memory Form Factor (77 598)	model	False	text		0/1		generic fallback; review
+BA	[Processor] Processor Frequency unit (76 571 u)	rules	False	unit	"Allowed values:
+124 - Gigahertz"	0/1		existing non-model policy
+BB	[Processor] Processor Frequency Value (76 571 v)	model	False	number		0/1		measurement rule
+BC	[Processor] Processor Family (76 572)	model	True	text		1/1	Intel Core	generic fallback; review
+BD	[Processor] Processor Model (76 573)	model	True	text		1/1	Intel Core Ultra 7 155H	generic fallback; review
+BE	[Processor] Processor Boost Frequency unit (76 574 u)	rules	False	unit	"Allowed values:
+125 - Gigahertz"	0/1		existing non-model policy
+BF	[Processor] Processor Boost Frequency Value (76 574 v)	model	False	number		0/1		measurement rule
+BG	[Processor] Core Processor (76 1538)	model	True	text		1/1	Intel Core Ultra 7 155H, 16C (6P + 8E + 2LPE) / 22T, Max Turbo up to 4.8GHz, 24M	generic fallback; review
+BH	[Processor] Processor Threads (76 1539)	model	False	text		0/1		generic fallback; review
+BI	[Processor] Processor Cache unit (76 578 u)	rules	False	unit	"Allowed values:
+127 - Megabyte"	0/1		existing non-model policy
+BJ	[Processor] Processor Cache Value (76 578 v)	model	False	number		0/1		measurement rule
+BK	[Processor] Processor Cache Type (76 579)	model	False	text		0/1		generic fallback; review
+BL	[Processor] Processor Lithography unit (76 581 u)	rules	False	unit	"Allowed values:
+128 - Nanometer"	0/1		existing non-model policy
+BM	[Processor] Processor Lithography Value (76 581 v)	model	False	number		0/1		measurement rule
+BN	[Processor] Processor Operating Modes (76 582)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Processor Operating Modes"" sheet."	0/1		generic fallback; review
+BO	[Processor] Processor Code Name (76 584)	model	False	text		0/1		generic fallback; review
+BP	[Processor] Processor Series (76 586)	model	False	text		0/1		generic fallback; review
+BQ	[Processor] Conflict Free Processor (76 1558)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Conflict Free Processor"" sheet."	0/1		boolean rule
+BR	[Processor] ECC Supported by Processor (76 1559)	model	False	code	"ID of selected value.
+List of available choices can be found in ""ECC Supported by Processor"" sheet."	0/1		boolean rule
+BS	[Processor] Motherboard Chipset (76 580)	model	True	text		1/1	Intel Core Ultra 7 155H	generic fallback; review
+BT	[Processor] Bus Type (76 583)	model	False	text		0/1		field guidance
+BU	[Processor] System Bus Rate unit (76 577 u)	rules	False	unit	"Allowed values:
+126 - Gigabits per Second"	0/1		existing non-model policy
+BV	[Processor] System Bus Rate Value (76 577 v)	model	False	number		0/1		measurement rule
+BW	[Processor] Tjunction unit (76 590 u)	rules	False	unit	"Allowed values:
+130 - Degree Celsius"	0/1		existing non-model policy
+BX	[Processor] Tjunction Value (76 590 v)	model	False	number		0/1		measurement rule
+BY	[Processor] Thermal Design Power (TDP) unit (76 585 u)	rules	False	unit	"Allowed values:
+129 - Watts"	0/1		existing non-model policy
+BZ	[Processor] Thermal Design Power (TDP) Value (76 585 v)	model	False	number		0/1		measurement rule
+CA	[Processor] PCI Express Configurations (76 589)	model	False	code	"Please enter comma-separated list of values' IDs, e.g. 1,3,5
+List of available choices can be found in ""PCI Express Configurations"" sheet."	0/1		generic fallback; review
+CB	[Processor] PCI Express Slots Version (76 1540)	model	False	text		0/1		generic fallback; review
+CC	[Processor] Maximum PCI Express Lanes (76 1541)	model	False	text		0/1		generic fallback; review
+CD	[Processor] Processor Special Features (76 770)	model	False	code	"Please enter comma-separated list of values' IDs, e.g. 1,3,5
+List of available choices can be found in ""Processor Special Features"" sheet."	0/1		generic fallback; review
+CE	[Power & Battery] Power Adapter (100 711)	model	True	text		1/1	65W USB-C (3-pin)	generic fallback; review
+CF	[Power & Battery] AC Adapter Power unit (100 716 u)	rules	True	unit	"Allowed values:
+171 - Watts"	1/1	Watts	existing non-model policy
+CG	[Power & Battery] AC Adapter Power Value (100 716 v)	model	True	number		1/1	65	measurement rule
+CH	[Power & Battery] AC Adapter Input Voltage unit (100 718 u)	rules	False	unit	"Allowed values:
+173 - Volts"	0/1		existing non-model policy
+CI	[Power & Battery] AC Adapter Input Voltage Value (100 718 v)	model	False	number		0/1		measurement rule
+CJ	[Power & Battery] AC Adapter Frequency unit (100 717 u)	rules	False	unit	"Allowed values:
+172 - Hertz"	0/1		existing non-model policy
+CK	[Power & Battery] AC Adapter Frequency Value (100 717 v)	model	False	number		0/1		measurement rule
+CL	[Power & Battery] Battery Cells (100 1542)	model	False	text		0/1		generic fallback; review
+CM	[Power & Battery] Wireless Web (Up To) unit (100 712 u)	rules	False	unit	"Allowed values:
+163 - Minutes
+164 - Hours"	0/1		existing non-model policy
+CN	[Power & Battery] Wireless Web (Up To) Value (100 712 v)	model	False	number		0/1		measurement rule
+CO	[Power & Battery] Movie Playback (Up To) unit (100 713 u)	rules	False	unit	"Allowed values:
+165 - Minutes
+166 - Hours"	0/1		existing non-model policy
+CP	[Power & Battery] Movie Playback (Up To) Value (100 713 v)	model	False	number		0/1		measurement rule
+CQ	[Power & Battery] Stand By (Up To) unit (100 714 u)	rules	False	unit	"Allowed values:
+167 - Minutes
+168 - Hours
+169 - Days"	0/1		existing non-model policy
+CR	[Power & Battery] Stand By (Up To) Value (100 714 v)	model	False	number		0/1		measurement rule
+CS	[Power & Battery] Maximum Battery Life unit (100 720 u)	rules	False	unit	"Allowed values:
+174 - Minutes
+175 - Hours
+176 - Days"	0/1		existing non-model policy
+CT	[Power & Battery] Maximum Battery Life Value (100 720 v)	model	False	number		0/1		measurement rule
+CU	[Power & Battery] Battery Capacity (Watt Hours) unit (100 715 u)	rules	False	unit	"Allowed values:
+170 - Watt Hours"	0/1		existing non-model policy
+CV	[Power & Battery] Battery Capacity (Watt Hours) Value (100 715 v)	model	False	number		0/1		measurement rule
+CW	[Network & Connectivity] Bluetooth (83 1560)	model	True	code	"ID of selected value.
+List of available choices can be found in ""Bluetooth"" sheet."	1/1	Yes	field guidance
+CX	[Network & Connectivity] Bluetooth Version (83 658)	model	False	text		0/1		field guidance
+CY	[Network & Connectivity] 3G (83 1561)	model	False	code	"ID of selected value.
+List of available choices can be found in ""3G"" sheet."	0/1		boolean rule
+CZ	[Network & Connectivity] 4G (83 1562)	model	False	code	"ID of selected value.
+List of available choices can be found in ""4G"" sheet."	0/1		boolean rule
+DA	[Network & Connectivity] WiFi (83 1563)	model	True	code	"ID of selected value.
+List of available choices can be found in ""WiFi"" sheet."	1/1	Yes	field guidance
+DB	[Network & Connectivity] WiFi Standards (83 654)	model	False	text		0/1		generic fallback; review
+DC	[Network & Connectivity] Local Area Network (LAN) (83 1564)	model	True	code	"ID of selected value.
+List of available choices can be found in ""Local Area Network (LAN)"" sheet."	1/1	No	boolean rule
+DD	[Network & Connectivity] Ethernet LAN Data Rates (83 657)	model	False	code	"Please enter comma-separated list of values' IDs, e.g. 1,3,5
+List of available choices can be found in ""Ethernet LAN Data Rates"" sheet."	0/1		generic fallback; review
+DE	[Software] Installed Operating System (OS) (99 707)	model	False	text		0/1		generic fallback; review
+DF	[Software] Included Software(s) (99 709)	model	False	text		0/1		generic fallback; review
+DG	[Software] Built-in Apps (99 710)	model	False	text		0/1		generic fallback; review
+DH	[Security] Fingerprint Reader (101 1565)	model	True	code	"ID of selected value.
+List of available choices can be found in ""Fingerprint Reader"" sheet."	1/1	No	boolean rule
+DI	[Security] Eye Scan (101 1566)	model	True	code	"ID of selected value.
+List of available choices can be found in ""Eye Scan"" sheet."	1/1	No	boolean rule
+DJ	[Security] Face Recognition (101 1567)	model	True	code	"ID of selected value.
+List of available choices can be found in ""Face Recognition"" sheet."	1/1	No	boolean rule
+DK	[Audio] Built-In Microphone (80 1568)	model	True	code	"ID of selected value.
+List of available choices can be found in ""Built-In Microphone"" sheet."	1/1	Yes	boolean rule
+DL	[Audio] Built-In Speakers (80 1543)	model	True	text		1/1	Yes	generic fallback; review
+DM	[Audio] Speaker Power unit (80 631 u)	rules	False	unit	"Allowed values:
+156 - Watts"	0/1		existing non-model policy
+DN	[Audio] Speaker Power Value (80 631 v)	model	False	number		0/1		measurement rule
+DO	[Audio] Audio (Other Details) (80 633)	model	False	text		0/1		generic fallback; review
+DP	[Graphics] On-Board Graphics Adapter (79 1569)	model	False	code	"ID of selected value.
+List of available choices can be found in ""On-Board Graphics Adapter"" sheet."	0/1		boolean rule
+DQ	[Graphics] On-Board Graphics Adapter Model (79 615)	model	False	text		0/1		generic fallback; review
+DR	[Graphics] Maximum On-Board Graphics Adapter Memory unit (79 619 u)	rules	False	unit	"Allowed values:
+152 - Megabyte
+153 - Gigabyte"	0/1		existing non-model policy
+DS	[Graphics] Maximum On-Board Graphics Adapter Memory Value (79 619 v)	model	False	number		0/1		measurement rule
+DT	[Graphics] On-Board Graphics Adapter Base Frequency unit (79 617 u)	rules	False	unit	"Allowed values:
+150 - Megahertz"	0/1		existing non-model policy
+DU	[Graphics] On-Board Graphics Adapter Base Frequency Value (79 617 v)	model	False	number		0/1		measurement rule
+DV	[Graphics] Maximum On-Board Graphics Adapter Dynamic Frequency unit (79 618 u)	rules	False	unit	"Allowed values:
+151 - Megahertz"	0/1		existing non-model policy
+DW	[Graphics] Maximum On-Board Graphics Adapter Dynamic Frequency Value (79 618 v)	model	False	number		0/1		measurement rule
+DX	[Graphics] Number of Displays Supported (On-Board Graphics) (79 620)	model	False	text		0/1		generic fallback; review
+DY	[Graphics] On-Board Graphics Adapter DirectX Version (79 1544)	model	False	text		0/1		generic fallback; review
+DZ	[Graphics] On-Board Graphics Adapter OpenGL Version (79 1545)	model	False	text		0/1		generic fallback; review
+EA	[Graphics] On-Board Graphics Adapter ID (79 628)	model	False	text		0/1		generic fallback; review
+EB	[Graphics] On-Board Graphics Adapter Family (79 629)	model	False	text		0/1		generic fallback; review
+EC	[Graphics] Discrete Graphics Adapter (Video Card) (79 1570)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Discrete Graphics Adapter (Vid"" sheet."	0/1		boolean rule
+ED	[Graphics] Discrete Graphics Adapter Model (Video Card Model) (79 616)	model	False	text		0/1		generic fallback; review
+EE	[Graphics] Discrete Graphics Memory Type (79 623)	model	False	text		0/1		generic fallback; review
+EF	[Graphics] Discrete Graphics Adapter Memory unit (79 622 u)	rules	False	unit	"Allowed values:
+154 - Megabyte
+155 - Gigabyte"	0/1		existing non-model policy
+EG	[Graphics] Discrete Graphics Adapter Memory Value (79 622 v)	model	False	number		0/1		measurement rule
+EH	[Graphics] Discrete Graphics Adapters Installed (79 1546)	model	False	text		0/1		generic fallback; review
+EI	[Graphics] Compute Unified Device Architecture (CUDA) (79 1571)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Compute Unified Device Archite"" sheet."	0/1		boolean rule
+EJ	[Camera] Front Camera (81 1572)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Front Camera"" sheet."	0/1		boolean rule
+EK	[Camera] Video Capturing Speed unit (81 638 u)	rules	False	unit	"Allowed values:
+158 - Frame Per Second"	0/1		existing non-model policy
+EL	[Camera] Video Capturing Speed Value (81 638 v)	model	False	number		0/1		measurement rule
+EM	[Camera] Video Support (81 636)	model	False	text		0/1		generic fallback; review
+EN	[Camera] Camera (Other Detail) (81 637)	model	False	text		0/1		generic fallback; review
+EO	[Keyboard] Numeric Keypad (98 1573)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Numeric Keypad"" sheet."	0/1		boolean rule
+EP	[Keyboard] Pointing Device (98 700)	model	False	text		0/1		generic fallback; review
+EQ	[Keyboard] Number of Keys (98 1547)	model	False	text		0/1		generic fallback; review
+ER	[Keyboard] Island-Style Keyboard (98 1574)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Island-Style Keyboard"" sheet."	0/1		boolean rule
+ES	[Keyboard] Full-Size Keyboard (98 1575)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Full-Size Keyboard"" sheet."	0/1		boolean rule
+ET	[Keyboard] Windows Keys (98 1576)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Windows Keys"" sheet."	0/1		boolean rule
+EU	[Keyboard] Keyboard Back-lit (98 1577)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Keyboard Back-lit"" sheet."	0/1		boolean rule
+EV	[Ports & Interface] USB 2.0 Port Slot (96 1548)	model	True	text		1/1	1 x USB-A (USB 5Gbps / USB 3.2 Gen 1), 1 x USB-A (USB 5Gbps / USB 3.2 Gen 1), Al	generic fallback; review
+EW	[Ports & Interface] USB 3.0 (3.0 Gen 1) Type-A Port Slot (96 1549)	model	True	text		1/1	USB PD 3.0 and DisplayPort 1.4	generic fallback; review
+EX	[Ports & Interface] USB 3.1 (3.1 Gen 2) Type-A Port Slot (96 1550)	model	False	text		0/1		generic fallback; review
+EY	[Ports & Interface] HDMI Port Slot (96 1551)	model	False	text		0/1		generic fallback; review
+EZ	[Ports & Interface] DVI Port (96 1578)	model	False	code	"ID of selected value.
+List of available choices can be found in ""DVI Port"" sheet."	0/1		boolean rule
+FA	[Ports & Interface] Thunderbolt 3 Port Slot (96 1552)	model	False	text		0/1		generic fallback; review
+FB	[Ports & Interface] Ethernet LAN (RJ-45) Port (96 1579)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Ethernet LAN (RJ-45) Port"" sheet."	0/1		boolean rule
+FC	[Ports & Interface] S/PDIF Out Port (96 1580)	model	False	code	"ID of selected value.
+List of available choices can be found in ""S PDIF Out Port"" sheet."	0/1		boolean rule
+FD	[Ports & Interface] Mini Display Port Slot (96 1553)	model	False	text		0/1		generic fallback; review
+FE	[Ports & Interface] Combo Headphone/Mic Port (96 1581)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Combo Headphone Mic Port"" sheet."	0/1		boolean rule
+FF	[Ports & Interface] Headphone Outputs (96 1554)	model	False	text		0/1		generic fallback; review
+FG	[Ports & Interface] Microphone In (96 1582)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Microphone In"" sheet."	0/1		boolean rule
+FH	[Ports & Interface] Express Card Slot (96 1583)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Express Card Slot"" sheet."	0/1		boolean rule
+FI	[Ports & Interface] Smart Card Slot (96 1584)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Smart Card Slot"" sheet."	0/1		boolean rule
+FJ	[Ports & Interface] Docking Connector (96 1585)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Docking Connector"" sheet."	0/1		boolean rule
+FK	[Ports & Interface] DC-In Jack (96 1586)	model	False	code	"ID of selected value.
+List of available choices can be found in ""DC-In Jack"" sheet."	0/1		boolean rule
+FL	[Optical Drive] Optical Drive (82 1587)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Optical Drive"" sheet."	0/1		boolean rule
+FM	[Optical Drive] Optical Drive Type (82 640)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Optical Drive Type"" sheet."	0/1		generic fallback; review
+FN	[Optical Drive] Light Scribe (82 1588)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Light Scribe"" sheet."	0/1		boolean rule
+FO	[Storage & Capacity] Total Capacity unit (78 603 u)	rules	False	unit	"Allowed values:
+136 - Megabyte
+137 - Gigabyte
+138 - Terabyte"	0/1		existing non-model policy
+FP	[Storage & Capacity] Total Capacity Value (78 603 v)	model	False	number		0/1		measurement rule
+FQ	[Storage & Capacity] Hard Drive Capacity unit (78 604 u)	rules	True	unit	"Allowed values:
+142 - Megabyte
+143 - Gigabyte
+144 - Terabyte"	1/1	Gigabyte	existing non-model policy
+FR	[Storage & Capacity] Hard Drive Capacity Value (78 604 v)	model	True	number		1/1	16	measurement rule
+FS	[Storage & Capacity] Solid State Drive(s) (SSD) Capacity unit (78 768 u)	rules	True	unit	"Allowed values:
+186 - Megabyte
+187 - Gigabyte
+188 - Terabyte"	1/1	Gigabyte	existing non-model policy
+FT	[Storage & Capacity] Solid State Drive(s) (SSD) Capacity Value (78 768 v)	model	True	number		1/1	512	measurement rule
+FU	[Storage & Capacity] Flash Memory unit (78 606 u)	rules	False	unit	"Allowed values:
+139 - Megabyte
+140 - Gigabyte
+141 - Terabyte"	0/1		existing non-model policy
+FV	[Storage & Capacity] Flash Memory Value (78 606 v)	model	False	number		0/1		measurement rule
+FW	[Storage & Capacity] Storage Media (78 599)	model	False	code	"Please enter comma-separated list of values' IDs, e.g. 1,3,5
+List of available choices can be found in ""Storage Media"" sheet."	0/1		generic fallback; review
+FX	[Storage & Capacity] Card Reader Integrated (78 1589)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Card Reader Integrated"" sheet."	0/1		boolean rule
+FY	[Storage & Capacity] Number of Hard Drive(s) Installed (78 601)	model	True	text		1/1	1	generic fallback; review
+FZ	[Storage & Capacity] Number of Solid State Drive(s) (SSD) Installed (78 769)	model	True	text		1/1	1	generic fallback; review
+GA	[Storage & Capacity] Flash Drive Interface (78 602)	model	False	text		0/1		field guidance
+GB	[Storage & Capacity] Compatible Memory Cards (78 605)	model	False	code	"Please enter comma-separated list of values' IDs, e.g. 1,3,5
+List of available choices can be found in ""Compatible Memory Cards"" sheet."	0/1		generic fallback; review
+GC	[Quantity, Dimension & Size] Width unit (265 1590 u)	rules	False	unit	"Allowed values:
+62 - centimeters
+61 - millimeters
+63 - meters
+64 - inches"	0/1		existing non-model policy
+GD	[Quantity, Dimension & Size] Width Value (265 1590 v)	model	False	number		0/1		field guidance
+GE	[Quantity, Dimension & Size] Lenght unit (265 1591 u)	rules	False	unit	"Allowed values:
+62 - centimeters
+61 - millimeters
+63 - meters
+64 - inches"	0/1		existing non-model policy
+GF	[Quantity, Dimension & Size] Lenght Value (265 1591 v)	model	False	number		0/1		field guidance
+GG	[Quantity, Dimension & Size] Height unit (265 1592 u)	rules	False	unit	"Allowed values:
+62 - centimeters
+61 - millimeters
+63 - meters
+64 - inches"	0/1		existing non-model policy
+GH	[Quantity, Dimension & Size] Height Value (265 1592 v)	model	False	number		0/1		field guidance
+GI	[Quantity, Dimension & Size] Weight unit (265 1593 u)	rules	True	unit	"Allowed values:
+21 - Gram(s)
+22 - Kilogram(s)
+59 - Pound(s)
+58 - Ounce(s)
+2295 - Milliliter(s)"	1/1	Kilogram(s)	existing non-model policy
+GJ	[Quantity, Dimension & Size] Weight Value (265 1593 v)	model	True	number		1/1	1.89	field guidance
+GK	[Media] Mobile Hero Image (45 325 0 f)	never	False	image	Name of the attached file.	0/1		existing non-model policy
+GL	[Media] Marketing Images (45 346 0 f)	never	False	image	Name of the attached file.	0/1		existing non-model policy
+GM	[Media] Marketing Images (45 346 1 f)	never	False	image	Name of the attached file.	0/1		existing non-model policy
+GN	[Media] Marketing Images (45 346 2 f)	never	False	image	Name of the attached file.	0/1		existing non-model policy
+GO	[Media] Marketing Images (45 346 3 f)	never	False	image	Name of the attached file.	0/1		existing non-model policy
+GP	[Media] Marketing Images (45 346 4 f)	never	False	image	Name of the attached file.	0/1		existing non-model policy
+GQ	[Media] Brand Logo (45 1212 0 f)	never	False	image	Name of the attached file.	0/1		existing non-model policy
+GR	[Media] Video (45 203 0 f)	never	False	image	Name of the attached file.	0/1		existing non-model policy
+GS	[Media] Video (45 203 1 f)	never	False	image	Name of the attached file.	0/1		existing non-model policy
+GT	[Media] Video (45 203 2 f)	never	False	image	Name of the attached file.	0/1		existing non-model policy
+GU	[Packaging] Pack Type (34 142)	rules	False	code	"Please enter comma-separated list of values' IDs, e.g. 1,3,5
+List of available choices can be found in ""Pack Type"" sheet."	0/1		existing non-model policy
+GV	[Packaging] Languages On Pack (34 148)	rules	False	code	"Please enter comma-separated list of values' IDs, e.g. 1,3,5
+List of available choices can be found in ""Languages On Pack"" sheet."	0/1		existing non-model policy
+GW	[Packaging] Packed In (34 348)	rules	False	code	"ID of selected value.
+List of available choices can be found in ""Packed In"" sheet."	0/1		existing non-model policy
+GX	[Customer Service Information] Manufacturer's Address (18 321)	never	False	text		0/1		existing non-model policy
+GY	[Customer Service Information] Return To (18 322)	never	False	text		0/1		existing non-model policy
+GZ	[Customer Service Information] Telephone Helpline (18 1025)	never	False	text		0/1		existing non-model policy
+HA	[Customer Service Information] Email (18 159)	never	False	text		0/1		existing non-model policy
+HB	[Customer Service Information] Web Address (18 157)	never	False	text		0/1		existing non-model policy
+HC	[Distributors and Importers Information] Distributor Name (44 323)	never	False	text		0/1		existing non-model policy
+HD	[Distributors and Importers Information] Importer Name (44 324)	never	False	text		0/1		existing non-model policy
+HE	Product Variants 1	never	False	text	GTIN	0/1		existing non-model policy
+HF	Product Variants 2	never	False	text	GTIN	0/1		existing non-model policy
+HG	Product Variants 3	never	False	text	GTIN	0/1		existing non-model policy
+HH	Tertiary Packaging 1	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/1		existing non-model policy
+HI	Tertiary Packaging 2	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/1		existing non-model policy
+HJ	Tertiary Packaging 3	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/1		existing non-model policy
+HK	Primary Packaging 1	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/1		existing non-model policy
+HL	Primary Packaging 2	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/1		existing non-model policy
+HM	Primary Packaging 3	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/1		existing non-model policy

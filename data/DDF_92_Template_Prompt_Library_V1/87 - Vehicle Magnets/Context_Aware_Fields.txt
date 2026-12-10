@@ -1,0 +1,21 @@
+country of origin: Explicit origin of the finished product, not brand headquarters, ingredient origin or design location.
+availability: Explicit seller/market-specific availability at source observation time; do not infer from active page.
+availability date: Explicit availability date for selected offer and market.
+expiration date: Explicit applicable date and scope; do not confuse product expiry and offer end.
+sale price: Explicit selected SKU sale price with currency and offer date/context; not list price.
+sale ​​price ​​effective ​​date: Explicit offer validity period, preserving both dates when given.
+unit ​​pricing measure Value: Declared quantity and unit used for unit-price calculation, not inferred pack measure.
+Manufacturer Part Number: Exact part number assigned by the maker; preserve punctuation and leading zeros.
+Identifier Exists: Use only explicit catalog identifier status; absence on one page is not proof no identifier exists.
+Condition: Explicit item condition; do not assume new from catalogue placement.
+Adult: Explicit applicable age restriction or adult-content classification, not guessed from product type.
+Multipack: Stated count of identical products sold as one pack; not distinct items in a bundle.
+Is Bundle: Explicit grouping of distinct items; distinguish multiple identical products.
+Energy Efficiency Class: Explicit applicable energy class and labeling scheme; not inferred from low power use.
+Age Group: Explicit target age group; not inferred from design.
+Color: Actual product colour or official shade for the selected variant; distinguish material and finish.
+Gender: Explicit intended wearer or target gender; never infer from colour, fragrance or appearance.
+Material: Stated construction material; retain component and percentages; distinguish coating and finish.
+Pattern: Stated actual pattern or motif; not colour or product category.
+Size Type: Explicit size classification system, not physical dimensions.
+Size System: Explicit size-system designation; no inference from seller locale.

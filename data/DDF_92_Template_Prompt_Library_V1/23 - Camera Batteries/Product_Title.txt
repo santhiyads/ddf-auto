@@ -1,0 +1,3 @@
+Generate a standardized product title from original ITEM_DESC and verified attributes.
+Title structure: Brand + Battery Series + Compatible Camera + Pack Count + Model.
+Preserve exact official names, model references, variants and meaningful pack quantities. Use Title Case while preserving official capitalization and technical abbreviations. Omit unavailable attributes, duplicates and unsupported claims; do not silently merge conflicting variants. Return the title as Description when requested.

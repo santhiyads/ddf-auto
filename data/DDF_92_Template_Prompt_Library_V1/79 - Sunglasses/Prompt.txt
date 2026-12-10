@@ -1,0 +1,30 @@
+DOMAIN KNOWLEDGE
+# Domain-specific extraction tips: send only tips relevant to requested fields.
+[Lens Properties, Lens Type, Lens Technology, Lens Size Value, Temple Size Value, Bridge Size Value] Polarization, UV protection, photochromic, tint and lens material differ. Standard size triplet is labeled lens/bridge/temple; don't infer lens power.
+[Model Number] The accessory's own identifier differs from compatible host device model, seller SKU and barcode.
+
+CONTEXT-AWARE FIELDS
+country of origin: Explicit origin of the finished product, not brand headquarters, ingredient origin or design location.
+Product Marketing: Create 2–3 professional product marketing sentences for commercial and promotional use, using verified product information. Highlight key features and customer benefits in clear, engaging language. Write in your own words without copying source content or inventing claims. Use sentence case and correct grammar.
+Manufacturer Name: Actual explicitly named manufacturer; exclude seller, importer and brand owner unless stated to be manufacturer.
+Model Number: Exact manufacturer product reference as written, not serial number, retailer SKU, barcode or component model.
+Lens Properties: Explicit optical property or filter classification, not lens material or tint alone.
+Lens Power: Stated optical correction power with unit; do not infer zero from absence.
+Lens Technology: Stated optical technology/coating and capabilities; separate from lens material.
+Frame Type: Stated structural frame type; not frame shape.
+Frame Style: Stated frame silhouette/style, not material or rim construction.
+Gender: Explicit intended wearer or target gender; never infer from colour, fragrance or appearance.
+Size: Explicit size designation of selected SKU; do not substitute physical dimensions for a size label without evidence.
+Lens Size Value: Explicit lens width/dimension with unit; not total frame width.
+Temple Size Value: Stated temple arm length and unit; not bridge or lens width.
+Bridge Size Value: Stated bridge width with unit; not nose-pad size or frame width.
+Frame Material: Stated actual frame material; not lens material or coating alone.
+Frame Color: Stated frame colour, not lens tint.
+Lens Color: Stated lens colour/tint, not frame colour; preserve gradient/mirror qualifier.
+Lens Type: Stated lens material/optical type as labeled; distinguish from polarization and tint.
+Type: Explicit relevant product classification; preserve independent supported characteristics for mapping rather than forcing a dropdown.
+
+PRODUCT TITLE
+Generate a standardized product title from original ITEM_DESC and verified attributes.
+Title structure: Brand + Collection + Frame/Smart Sunglasses Type + Model + Lens/Frame Colour.
+Preserve exact official names, model references, variants and meaningful pack quantities. Use Title Case while preserving official capitalization and technical abbreviations. Omit unavailable attributes, duplicates and unsupported claims; do not silently merge conflicting variants. Return the title as Description when requested.

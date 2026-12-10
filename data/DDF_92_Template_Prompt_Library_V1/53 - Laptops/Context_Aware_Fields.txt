@@ -1,0 +1,136 @@
+country of origin: Explicit origin of the finished product, not brand headquarters, ingredient origin or design location.
+Product Marketing: Create 2–3 professional product marketing sentences for commercial and promotional use, using verified product information. Highlight key features and customer benefits in clear, engaging language. Write in your own words without copying source content or inventing claims. Use sentence case and correct grammar.
+Manufacturer Name: Actual explicitly named manufacturer; exclude seller, importer and brand owner unless stated to be manufacturer.
+Color: Actual product colour or official shade for the selected variant; distinguish material and finish.
+Laptop Type: Extract explicitly labelled Laptop Type for the exact product in the Design context; preserve original value, qualifiers and units; null if ambiguous.
+Gaming Series: Extract explicitly labelled Gaming Series for the exact product in the Design context; preserve original value, qualifiers and units; null if ambiguous.
+Design & Shape: Extract explicitly labelled Design & Shape for the exact product in the Design context; preserve original value, qualifiers and units; null if ambiguous.
+Retina Display: Extract explicit presence or absence of Retina Display; Yes or No only with evidence; absence of mention is null. Do not substitute a related capability.
+Display Size: Stated display diagonal with units; not device dimensions.
+Display Resolution (In Pixels): Exact display pixel matrix, not camera resolution or marketing-only HD label.
+Pixel Size Value: Extract the stated Pixel Size measurement for the exact product, preserving unit, component and conditions; never use a related measurement.
+Aspect Ratio: Extract explicitly labelled Aspect Ratio for the exact product in the Display context; preserve original value, qualifiers and units; null if ambiguous.
+Display Brightness Value: Stated display luminance and unit; distinguish typical vs peak.
+High Definition Type: Extract explicitly labelled High Definition Type for the exact product in the Display context; preserve original value, qualifiers and units; null if ambiguous.
+Touchscreen: Extract explicit presence or absence of Touchscreen; Yes or No only with evidence; absence of mention is null. Do not substitute a related capability.
+LED Backlight: Extract explicit presence or absence of LED Backlight; Yes or No only with evidence; absence of mention is null. Do not substitute a related capability.
+Panel Type: Stated display panel technology; do not infer from marketing name.
+Internal Memory Value: Extract the stated Internal Memory measurement for the exact product, preserving unit, component and conditions; never use a related measurement.
+Maximum Internal Memory Value: Extract the stated Maximum Internal Memory measurement for the exact product, preserving unit, component and conditions; never use a related measurement.
+eDRAM Value: Extract the stated eDRAM measurement for the exact product, preserving unit, component and conditions; never use a related measurement.
+Internal Memory Type: Extract explicitly labelled Internal Memory Type for the exact product in the Memory context; preserve original value, qualifiers and units; null if ambiguous.
+Memory Clock Speed Value: Extract the stated Memory Clock Speed measurement for the exact product, preserving unit, component and conditions; never use a related measurement.
+Memory Layout (Slot(s) x Size) Value: Extract the stated Memory Layout (Slot(s) x Size) measurement for the exact product, preserving unit, component and conditions; never use a related measurement.
+Memory Slots: Extract explicitly labelled Memory Slots for the exact product in the Memory context; preserve original value, qualifiers and units; null if ambiguous.
+Memory Form Factor: Extract explicitly labelled Memory Form Factor for the exact product in the Memory context; preserve original value, qualifiers and units; null if ambiguous.
+Processor Frequency Value: Extract the stated Processor Frequency measurement for the exact product, preserving unit, component and conditions; never use a related measurement.
+Processor Family: Extract explicitly labelled Processor Family for the exact product in the Processor context; preserve original value, qualifiers and units; null if ambiguous.
+Processor Model: Extract explicitly labelled Processor Model for the exact product in the Processor context; preserve original value, qualifiers and units; null if ambiguous.
+Processor Boost Frequency Value: Extract the stated Processor Boost Frequency measurement for the exact product, preserving unit, component and conditions; never use a related measurement.
+Core Processor: Extract explicitly labelled Core Processor for the exact product in the Processor context; preserve original value, qualifiers and units; null if ambiguous.
+Processor Threads: Extract explicitly labelled Processor Threads for the exact product in the Processor context; preserve original value, qualifiers and units; null if ambiguous.
+Processor Cache Value: Extract the stated Processor Cache measurement for the exact product, preserving unit, component and conditions; never use a related measurement.
+Processor Cache Type: Extract explicitly labelled Processor Cache Type for the exact product in the Processor context; preserve original value, qualifiers and units; null if ambiguous.
+Processor Lithography Value: Extract the stated Processor Lithography measurement for the exact product, preserving unit, component and conditions; never use a related measurement.
+Processor Operating Modes: Extract explicitly labelled Processor Operating Modes for the exact product in the Processor context; preserve original value, qualifiers and units; null if ambiguous.
+Processor Code Name: Extract explicitly labelled Processor Code Name for the exact product in the Processor context; preserve original value, qualifiers and units; null if ambiguous.
+Processor Series: Extract explicitly labelled Processor Series for the exact product in the Processor context; preserve original value, qualifiers and units; null if ambiguous.
+Conflict Free Processor: Extract explicit presence or absence of Conflict Free Processor; Yes or No only with evidence; absence of mention is null. Do not substitute a related capability.
+ECC Supported by Processor: Extract explicit presence or absence of ECC Supported by Processor; Yes or No only with evidence; absence of mention is null. Do not substitute a related capability.
+Motherboard Chipset: Extract explicitly labelled Motherboard Chipset for the exact product in the Processor context; preserve original value, qualifiers and units; null if ambiguous.
+Bus Type: Stated bus architecture/generation; not performance class.
+System Bus Rate Value: Extract the stated System Bus Rate measurement for the exact product, preserving unit, component and conditions; never use a related measurement.
+Tjunction Value: Extract the stated Tjunction measurement for the exact product, preserving unit, component and conditions; never use a related measurement.
+Thermal Design Power (TDP) Value: Extract the stated Thermal Design Power (TDP) measurement for the exact product, preserving unit, component and conditions; never use a related measurement.
+PCI Express Configurations: Extract explicitly labelled PCI Express Configurations for the exact product in the Processor context; preserve original value, qualifiers and units; null if ambiguous.
+PCI Express Slots Version: Extract explicitly labelled PCI Express Slots Version for the exact product in the Processor context; preserve original value, qualifiers and units; null if ambiguous.
+Maximum PCI Express Lanes: Extract explicitly labelled Maximum PCI Express Lanes for the exact product in the Processor context; preserve original value, qualifiers and units; null if ambiguous.
+Processor Special Features: Extract explicitly labelled Processor Special Features for the exact product in the Processor context; preserve original value, qualifiers and units; null if ambiguous.
+Power Adapter: Extract explicitly labelled Power Adapter for the exact product in the Power & Battery context; preserve original value, qualifiers and units; null if ambiguous.
+AC Adapter Power Value: Extract the stated AC Adapter Power measurement for the exact product, preserving unit, component and conditions; never use a related measurement.
+AC Adapter Input Voltage Value: Extract the stated AC Adapter Input Voltage measurement for the exact product, preserving unit, component and conditions; never use a related measurement.
+AC Adapter Frequency Value: Extract the stated AC Adapter Frequency measurement for the exact product, preserving unit, component and conditions; never use a related measurement.
+Battery Cells: Extract explicitly labelled Battery Cells for the exact product in the Power & Battery context; preserve original value, qualifiers and units; null if ambiguous.
+Wireless Web (Up To) Value: Extract the stated Wireless Web (Up To) measurement for the exact product, preserving unit, component and conditions; never use a related measurement.
+Movie Playback (Up To) Value: Extract the stated Movie Playback (Up To) measurement for the exact product, preserving unit, component and conditions; never use a related measurement.
+Stand By (Up To) Value: Extract the stated Stand By (Up To) measurement for the exact product, preserving unit, component and conditions; never use a related measurement.
+Maximum Battery Life Value: Extract the stated Maximum Battery Life measurement for the exact product, preserving unit, component and conditions; never use a related measurement.
+Battery Capacity (Watt Hours) Value: Extract the stated Battery Capacity (Watt Hours) measurement for the exact product, preserving unit, component and conditions; never use a related measurement.
+Bluetooth: Explicit Bluetooth capability; preserve version when separately stated.
+Bluetooth Version: Stated Bluetooth version, not codec or profile.
+3G: Extract explicit presence or absence of 3G; Yes or No only with evidence; absence of mention is null. Do not substitute a related capability.
+4G: Extract explicit presence or absence of 4G; Yes or No only with evidence; absence of mention is null. Do not substitute a related capability.
+WiFi: Explicit Wi-Fi capability and supported band/mode if stated.
+WiFi Standards: Extract explicitly labelled WiFi Standards for the exact product in the Network & Connectivity context; preserve original value, qualifiers and units; null if ambiguous.
+Local Area Network (LAN): Extract explicit presence or absence of Local Area Network (LAN); Yes or No only with evidence; absence of mention is null. Do not substitute a related capability.
+Ethernet LAN Data Rates: Extract explicitly labelled Ethernet LAN Data Rates for the exact product in the Network & Connectivity context; preserve original value, qualifiers and units; null if ambiguous.
+Installed Operating System (OS): Extract explicitly labelled Installed Operating System (OS) for the exact product in the Software context; preserve original value, qualifiers and units; null if ambiguous.
+Included Software(s): Extract explicitly labelled Included Software(s) for the exact product in the Software context; preserve original value, qualifiers and units; null if ambiguous.
+Built-in Apps: Extract explicitly labelled Built-in Apps for the exact product in the Software context; preserve original value, qualifiers and units; null if ambiguous.
+Fingerprint Reader: Extract explicit presence or absence of Fingerprint Reader; Yes or No only with evidence; absence of mention is null. Do not substitute a related capability.
+Eye Scan: Extract explicit presence or absence of Eye Scan; Yes or No only with evidence; absence of mention is null. Do not substitute a related capability.
+Face Recognition: Extract explicit presence or absence of Face Recognition; Yes or No only with evidence; absence of mention is null. Do not substitute a related capability.
+Built-In Microphone: Extract explicit presence or absence of Built-In Microphone; Yes or No only with evidence; absence of mention is null. Do not substitute a related capability.
+Built-In Speakers: Extract explicitly labelled Built-In Speakers for the exact product in the Audio context; preserve original value, qualifiers and units; null if ambiguous.
+Speaker Power Value: Extract the stated Speaker Power measurement for the exact product, preserving unit, component and conditions; never use a related measurement.
+Audio (Other Details): Extract explicitly labelled Audio (Other Details) for the exact product in the Audio context; preserve original value, qualifiers and units; null if ambiguous.
+On-Board Graphics Adapter: Extract explicit presence or absence of On-Board Graphics Adapter; Yes or No only with evidence; absence of mention is null. Do not substitute a related capability.
+On-Board Graphics Adapter Model: Extract explicitly labelled On-Board Graphics Adapter Model for the exact product in the Graphics context; preserve original value, qualifiers and units; null if ambiguous.
+Maximum On-Board Graphics Adapter Memory Value: Extract the stated Maximum On-Board Graphics Adapter Memory measurement for the exact product, preserving unit, component and conditions; never use a related measurement.
+On-Board Graphics Adapter Base Frequency Value: Extract the stated On-Board Graphics Adapter Base Frequency measurement for the exact product, preserving unit, component and conditions; never use a related measurement.
+Maximum On-Board Graphics Adapter Dynamic Frequency Value: Extract the stated Maximum On-Board Graphics Adapter Dynamic Frequency measurement for the exact product, preserving unit, component and conditions; never use a related measurement.
+Number of Displays Supported (On-Board Graphics): Extract explicitly labelled Number of Displays Supported (On-Board Graphics) for the exact product in the Graphics context; preserve original value, qualifiers and units; null if ambiguous.
+On-Board Graphics Adapter DirectX Version: Extract explicitly labelled On-Board Graphics Adapter DirectX Version for the exact product in the Graphics context; preserve original value, qualifiers and units; null if ambiguous.
+On-Board Graphics Adapter OpenGL Version: Extract explicitly labelled On-Board Graphics Adapter OpenGL Version for the exact product in the Graphics context; preserve original value, qualifiers and units; null if ambiguous.
+On-Board Graphics Adapter ID: Extract explicitly labelled On-Board Graphics Adapter ID for the exact product in the Graphics context; preserve original value, qualifiers and units; null if ambiguous.
+On-Board Graphics Adapter Family: Extract explicitly labelled On-Board Graphics Adapter Family for the exact product in the Graphics context; preserve original value, qualifiers and units; null if ambiguous.
+Discrete Graphics Adapter (Video Card): Extract explicit presence or absence of Discrete Graphics Adapter (Video Card); Yes or No only with evidence; absence of mention is null. Do not substitute a related capability.
+Discrete Graphics Adapter Model (Video Card Model): Extract explicitly labelled Discrete Graphics Adapter Model (Video Card Model) for the exact product in the Graphics context; preserve original value, qualifiers and units; null if ambiguous.
+Discrete Graphics Memory Type: Extract explicitly labelled Discrete Graphics Memory Type for the exact product in the Graphics context; preserve original value, qualifiers and units; null if ambiguous.
+Discrete Graphics Adapter Memory Value: Extract the stated Discrete Graphics Adapter Memory measurement for the exact product, preserving unit, component and conditions; never use a related measurement.
+Discrete Graphics Adapters Installed: Extract explicitly labelled Discrete Graphics Adapters Installed for the exact product in the Graphics context; preserve original value, qualifiers and units; null if ambiguous.
+Compute Unified Device Architecture (CUDA): Extract explicit presence or absence of Compute Unified Device Architecture (CUDA); Yes or No only with evidence; absence of mention is null. Do not substitute a related capability.
+Front Camera: Extract explicit presence or absence of Front Camera; Yes or No only with evidence; absence of mention is null. Do not substitute a related capability.
+Video Capturing Speed Value: Extract the stated Video Capturing Speed measurement for the exact product, preserving unit, component and conditions; never use a related measurement.
+Video Support: Extract explicitly labelled Video Support for the exact product in the Camera context; preserve original value, qualifiers and units; null if ambiguous.
+Camera (Other Detail): Extract explicitly labelled Camera (Other Detail) for the exact product in the Camera context; preserve original value, qualifiers and units; null if ambiguous.
+Numeric Keypad: Extract explicit presence or absence of Numeric Keypad; Yes or No only with evidence; absence of mention is null. Do not substitute a related capability.
+Pointing Device: Extract explicitly labelled Pointing Device for the exact product in the Keyboard context; preserve original value, qualifiers and units; null if ambiguous.
+Number of Keys: Extract explicitly labelled Number of Keys for the exact product in the Keyboard context; preserve original value, qualifiers and units; null if ambiguous.
+Island-Style Keyboard: Extract explicit presence or absence of Island-Style Keyboard; Yes or No only with evidence; absence of mention is null. Do not substitute a related capability.
+Full-Size Keyboard: Extract explicit presence or absence of Full-Size Keyboard; Yes or No only with evidence; absence of mention is null. Do not substitute a related capability.
+Windows Keys: Extract explicit presence or absence of Windows Keys; Yes or No only with evidence; absence of mention is null. Do not substitute a related capability.
+Keyboard Back-lit: Extract explicit presence or absence of Keyboard Back-lit; Yes or No only with evidence; absence of mention is null. Do not substitute a related capability.
+USB 2.0 Port Slot: Extract explicitly labelled USB 2.0 Port Slot for the exact product in the Ports & Interface context; preserve original value, qualifiers and units; null if ambiguous.
+USB 3.0 (3.0 Gen 1) Type-A Port Slot: Extract explicitly labelled USB 3.0 (3.0 Gen 1) Type-A Port Slot for the exact product in the Ports & Interface context; preserve original value, qualifiers and units; null if ambiguous.
+USB 3.1 (3.1 Gen 2) Type-A Port Slot: Extract explicitly labelled USB 3.1 (3.1 Gen 2) Type-A Port Slot for the exact product in the Ports & Interface context; preserve original value, qualifiers and units; null if ambiguous.
+HDMI Port Slot: Extract explicitly labelled HDMI Port Slot for the exact product in the Ports & Interface context; preserve original value, qualifiers and units; null if ambiguous.
+DVI Port: Extract explicit presence or absence of DVI Port; Yes or No only with evidence; absence of mention is null. Do not substitute a related capability.
+Thunderbolt 3 Port Slot: Extract explicitly labelled Thunderbolt 3 Port Slot for the exact product in the Ports & Interface context; preserve original value, qualifiers and units; null if ambiguous.
+Ethernet LAN (RJ-45) Port: Extract explicit presence or absence of Ethernet LAN (RJ-45) Port; Yes or No only with evidence; absence of mention is null. Do not substitute a related capability.
+S/PDIF Out Port: Extract explicit presence or absence of S/PDIF Out Port; Yes or No only with evidence; absence of mention is null. Do not substitute a related capability.
+Mini Display Port Slot: Extract explicitly labelled Mini Display Port Slot for the exact product in the Ports & Interface context; preserve original value, qualifiers and units; null if ambiguous.
+Combo Headphone/Mic Port: Extract explicit presence or absence of Combo Headphone/Mic Port; Yes or No only with evidence; absence of mention is null. Do not substitute a related capability.
+Headphone Outputs: Extract explicitly labelled Headphone Outputs for the exact product in the Ports & Interface context; preserve original value, qualifiers and units; null if ambiguous.
+Microphone In: Extract explicit presence or absence of Microphone In; Yes or No only with evidence; absence of mention is null. Do not substitute a related capability.
+Express Card Slot: Extract explicit presence or absence of Express Card Slot; Yes or No only with evidence; absence of mention is null. Do not substitute a related capability.
+Smart Card Slot: Extract explicit presence or absence of Smart Card Slot; Yes or No only with evidence; absence of mention is null. Do not substitute a related capability.
+Docking Connector: Extract explicit presence or absence of Docking Connector; Yes or No only with evidence; absence of mention is null. Do not substitute a related capability.
+DC-In Jack: Extract explicit presence or absence of DC-In Jack; Yes or No only with evidence; absence of mention is null. Do not substitute a related capability.
+Optical Drive: Extract explicit presence or absence of Optical Drive; Yes or No only with evidence; absence of mention is null. Do not substitute a related capability.
+Optical Drive Type: Extract explicitly labelled Optical Drive Type for the exact product in the Optical Drive context; preserve original value, qualifiers and units; null if ambiguous.
+Light Scribe: Extract explicit presence or absence of Light Scribe; Yes or No only with evidence; absence of mention is null. Do not substitute a related capability.
+Total Capacity Value: Extract the stated Total Capacity measurement for the exact product, preserving unit, component and conditions; never use a related measurement.
+Hard Drive Capacity Value: Extract the stated Hard Drive Capacity measurement for the exact product, preserving unit, component and conditions; never use a related measurement.
+Solid State Drive(s) (SSD) Capacity Value: Extract the stated Solid State Drive(s) (SSD) Capacity measurement for the exact product, preserving unit, component and conditions; never use a related measurement.
+Flash Memory Value: Extract the stated Flash Memory measurement for the exact product, preserving unit, component and conditions; never use a related measurement.
+Storage Media: Extract explicitly labelled Storage Media for the exact product in the Storage & Capacity context; preserve original value, qualifiers and units; null if ambiguous.
+Card Reader Integrated: Extract explicit presence or absence of Card Reader Integrated; Yes or No only with evidence; absence of mention is null. Do not substitute a related capability.
+Number of Hard Drive(s) Installed: Extract explicitly labelled Number of Hard Drive(s) Installed for the exact product in the Storage & Capacity context; preserve original value, qualifiers and units; null if ambiguous.
+Number of Solid State Drive(s) (SSD) Installed: Extract explicitly labelled Number of Solid State Drive(s) (SSD) Installed for the exact product in the Storage & Capacity context; preserve original value, qualifiers and units; null if ambiguous.
+Flash Drive Interface: Stated USB connector/protocol generation; USB-C does not establish USB speed.
+Compatible Memory Cards: Extract explicitly labelled Compatible Memory Cards for the exact product in the Storage & Capacity context; preserve original value, qualifiers and units; null if ambiguous.
+Width Value: Explicit product width with unit and measurement scope; not package width unless group specifies it.
+Lenght Value: Explicit product length with unit and measurement scope; retain label; do not swap depth, length and width.
+Height Value: Explicit product height with unit and measurement scope; not packaging height unless group specifies it.
+Weight Value: Product net weight with original unit and component scope; exclude shipping or gross weight.

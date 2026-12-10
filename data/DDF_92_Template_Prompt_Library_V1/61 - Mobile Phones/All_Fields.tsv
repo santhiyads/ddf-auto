@@ -1,0 +1,217 @@
+﻿Column	Exact workbook header	Fill policy	Required	Kind	Workbook row 3 guidance	Sample coverage	Sample values	Review status
+A	Product ID	never	False	text	Please provide the product ID only if you intend to update the existing product	0/6		existing non-model policy
+B	category	auto	True	fixed	ID of product category. Must be 11300 for every product.	6/6	11300	existing non-model policy
+C	GTIN	auto	True	text		6/6	8806095511245; 8806095511153; 8806095511061	existing non-model policy
+D	status	auto	True	code	"Available choices:
+d for Draft
+l for Live"	6/6	Draft	existing non-model policy
+E	brand name	auto	True	text		6/6	Samsung	existing non-model policy
+F	description	auto	True	text		6/6	Samsung Galaxy A35 8GB 128GB 5G SM-A356ELBPMEA Ice Blue; Samsung Galaxy A35 8GB 128GB 5G SM-A356ELVPMEA Lilac; Samsung Galaxy A35 8GB 128GB 5G SM-A356EZKPMEA Navy	existing non-model policy
+G	target markets	auto	True	code	"List of available choices can be found on ""Country Codes"" sheet."	6/6	World	existing non-model policy
+H	barcode type	auto	True	code	"One of the following:
+a for UPC-A
+b for EAN-13
+c for UPC-E
+d for EAN-8
+e for GS1 DataMatrix
+f for GS1-128
+g for ITF-14"	6/6	EAN-13	existing non-model policy
+I	country of origin	model	True	code	"List of available choices can be found on ""Country Codes"" sheet."	6/6	Korea (the Republic of)	field guidance
+J	front face image	never	True	image	Name of the attached file.	0/6		existing non-model policy
+K	left of front image	never	False	image	Name of the attached file.	0/6		existing non-model policy
+L	top image	never	False	image	Name of the attached file.	0/6		existing non-model policy
+M	back image	never	False	image	Name of the attached file.	0/6		existing non-model policy
+N	right of front image	never	False	image	Name of the attached file.	0/6		existing non-model policy
+O	bottom image	never	False	image	Name of the attached file.	0/6		existing non-model policy
+P	[Marketing Information] Product Marketing (196 318)	model	True	text		6/6	A delightful blend of simplicity and enjoyment. The iconic Galaxy A35 5G design 	field guidance
+Q	[Marketing Information] Brand Marketing (196 328)	rules	False	text		0/6		existing non-model policy
+R	[Marketing Information] Manufacturer Marketing (196 319)	rules	False	text		0/6		existing non-model policy
+S	[Marketing Information] Enhanced Marketing (196 350)	rules	False	text		0/6		existing non-model policy
+T	[Marketing Information] Enhanced Product Marketing (196 349)	rules	False	text		0/6		existing non-model policy
+U	[Product Detail] Manufacturer SKU (69 1)	never	False	text		6/6	SM-A356ELBPMEA; SM-A356ELVPMEA; SM-A356EZKPMEA	existing non-model policy
+V	[Product Detail] Price (69 268)	never	False	text	Comma-separated list of prices, e.g. 119.99USD,99.99EUR	0/6		existing non-model policy
+W	[Product Detail] Brand Description (69 358)	model	False	text		0/6		field guidance
+X	[Product Detail] Water Resistance unit (69 1303 u)	rules	False	unit	"Allowed values:
+84 - Meters
+86 - Feet
+558 - Atmospheres"	0/6		existing non-model policy
+Y	[Product Detail] Water Resistance Value (69 1303 v)	model	False	number		0/6		field guidance
+Z	[Product Detail] Touch ID (69 476)	model	False	text		0/6		generic fallback; review
+AA	[Product Detail] External Buttons & Connections (69 492)	model	False	text		0/6		generic fallback; review
+AB	[Product Detail] System Requirements (69 493)	model	False	text		0/6		field guidance
+AC	[Product Detail] Sensors (69 494)	model	False	text		0/6		generic fallback; review
+AD	[Product Detail] Operating System (69 496)	model	False	text		6/6	Android 14	generic fallback; review
+AE	[Product Detail] Features (69 1125)	model	False	text		0/6		field guidance
+AF	[Product Detail] Intelligent Personal Assistant (69 1130)	model	False	text		0/6		generic fallback; review
+AG	[Product Detail] Built-In Apps (69 1126)	model	False	text		0/6		generic fallback; review
+AH	[Product Detail] Free Apps (69 1127)	model	False	text		0/6		generic fallback; review
+AI	[Processor] Processor family (155 1118)	model	True	text		6/6	Exynos 1380	generic fallback; review
+AJ	[Processor] Processor model (155 1119)	model	True	text		6/6	Exynos 1380	generic fallback; review
+AK	[Processor] Processor cores (155 1120)	model	True	text		6/6	Octa-Core	generic fallback; review
+AL	[Processor] Other Processor Details (155 1129)	model	False	text		6/6	CPU Speed : 2.4GHz, 2GHz	generic fallback; review
+AM	[Storage & Capacity] Internal Capacity unit (64 464 u)	rules	True	unit	"Allowed values:
+97 - Megabyte
+98 - Gigabyte
+2284 - Terabyte"	6/6	Gigabyte	existing non-model policy
+AN	[Storage & Capacity] Internal Capacity Value (64 464 v)	model	True	number		6/6	128; 256	measurement rule
+AO	[Storage & Capacity] External Capacity (Up to): unit (64 465 u)	rules	False	unit	"Allowed values:
+99 - None
+100 - Megabyte
+101 - Gigabyte"	0/6		existing non-model policy
+AP	[Storage & Capacity] External Capacity (Up to): Value (64 465 v)	model	False	number		0/6		measurement rule
+AQ	[Storage & Capacity] Memory (RAM) unit (64 458 u)	rules	True	unit	"Allowed values:
+96 - Megabyte
+217 - Gigabyte"	6/6	Gigabyte	existing non-model policy
+AR	[Storage & Capacity] Memory (RAM) Value (64 458 v)	model	True	number		6/6	8	measurement rule
+AS	[Display] Display Type (65 466)	model	True	code	"ID of selected value.
+List of available choices can be found in ""Display Type"" sheet."	6/6	Super AMOLED	field guidance
+AT	[Display] Screen Size unit (65 467 u)	rules	True	unit	"Allowed values:
+102 - Inch"	6/6	Inch	existing non-model policy
+AU	[Display] Screen Size Value (65 467 v)	model	True	number		6/6	6.6	field guidance
+AV	[Display] Resolution (65 469)	model	True	text		6/6	1080 x 2340	field guidance
+AW	[Display] Multi-Touch (65 2965)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Multi-Touch"" sheet."	6/6	No	boolean rule
+AX	[Camera] Rear Camera unit (66 472 u)	rules	True	unit	"Allowed values:
+103 - Mega Pixel"	6/6	Mega Pixel	existing non-model policy
+AY	[Camera] Rear Camera Value (66 472 v)	model	True	number		6/6	50	measurement rule
+AZ	[Camera] Rear Camera (Other Feature) (66 470)	model	True	text		6/6	Rear Camera - Resolution (Multiple) : 50.0 MP + 8.0 MP + 5.0 MP Rear Camera - F 	generic fallback; review
+BA	[Camera] Front Camera unit (66 473 u)	rules	False	unit	"Allowed values:
+103 - Mega Pixel"	6/6	Mega Pixel	existing non-model policy
+BB	[Camera] Front Camera Value (66 473 v)	model	False	number		6/6	13	measurement rule
+BC	[Camera] Flash (66 2395)	model	False	text		0/6		generic fallback; review
+BD	[Camera] Front Camera (Other Feature) (66 471)	model	True	text		6/6	Front Camera - Resolution : 13.0 MP Front Camera - F Number : F2.2 Front Camera 	generic fallback; review
+BE	[Camera] Retina Flash (66 2967)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Retina Flash"" sheet."	0/6		boolean rule
+BF	[Camera] Panorama (66 2966)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Panorama"" sheet."	0/6		boolean rule
+BG	[Audio] Speaker (67 2394)	model	False	text		0/6		generic fallback; review
+BH	[Audio] Audio Playback Format (67 482)	model	False	code	"Please enter comma-separated list of values' IDs, e.g. 1,3,5
+List of available choices can be found in ""Audio Playback Format"" sheet."	6/6	M4A, 3GA, AAC, OGG, OGA, WAV, AMR, AWB, FLAC, MID, MIDI, XMF, MXMF, IMY, RTTTL, 	generic fallback; review
+BI	[Audio] Headphones/Earphones (67 485)	model	False	text		0/6		generic fallback; review
+BJ	[Audio] Bluetooth (67 483)	model	False	text		0/6		field guidance
+BK	[Audio] Audio Recording (67 484)	model	False	text		0/6		field guidance
+BL	[Audio] Audio Playback (67 479)	model	False	text		0/6		generic fallback; review
+BM	[Audio] Audio Calling (67 478)	model	False	text		0/6		generic fallback; review
+BN	[Audio] Audio (Other Detail/Feature) (67 486)	model	False	text		0/6		generic fallback; review
+BO	[Network & Connectivity] WiFi (Other Details) (73 515)	model	False	text		6/6	802.11a/b/g/n/ac/ax 2.4GHz+5GHz, HE80, MIMO, 1024-QAM	generic fallback; review
+BP	[Network & Connectivity] 4G LTE (Other Details) (73 516)	model	False	text		0/6		generic fallback; review
+BQ	[Network & Connectivity] Bluetooth (Other Details) (73 519)	model	False	text		6/6	Bluetooth v5.3	generic fallback; review
+BR	[Network & Connectivity] Network  & Connectivity (Other Details) (73 518)	model	False	text		6/6	USB Interface : USB Type-C USB Version : USB 2.0 Location Technology : GPS, Glon	generic fallback; review
+BS	[Network & Connectivity] GPRS (73 2971)	model	False	code	"ID of selected value.
+List of available choices can be found in ""GPRS"" sheet."	0/6		boolean rule
+BT	[Network & Connectivity] Bluetooth (73 2970)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Bluetooth"" sheet."	6/6	Yes	field guidance
+BU	[Network & Connectivity] 4G LTE (73 2969)	model	False	code	"ID of selected value.
+List of available choices can be found in ""4G LTE"" sheet."	0/6		boolean rule
+BV	[Network & Connectivity] WiFi (73 2968)	model	False	code	"ID of selected value.
+List of available choices can be found in ""WiFi"" sheet."	6/6	Yes	field guidance
+BW	[Video & TV] Video Playback Format (68 487)	model	False	code	"Please enter comma-separated list of values' IDs, e.g. 1,3,5
+List of available choices can be found in ""Video Playback Format"" sheet."	6/6	MP4, M4V, 3GP, 3G2, AVI, FLV, MKV, WEBM	generic fallback; review
+BX	[Video & TV] Video Recording (68 488)	model	False	text		0/6		field guidance
+BY	[Video & TV] TV Connection (68 490)	model	False	code	"Please enter comma-separated list of values' IDs, e.g. 1,3,5
+List of available choices can be found in ""TV Connection"" sheet."	0/6		generic fallback; review
+BZ	[Video & TV] TV Connection (Other Details) (68 491)	model	False	text		0/6		generic fallback; review
+CA	[Power & Battery] Charging (70 2393)	model	False	text		0/6		field guidance
+CB	[Power & Battery] Battery Capacity unit (70 455 u)	rules	True	unit	"Allowed values:
+95 - Milliamp Hour"	6/6	Milliamp Hour	existing non-model policy
+CC	[Power & Battery] Battery Capacity Value (70 455 v)	model	True	number		6/6	5000	measurement rule
+CD	[Power & Battery] Standby (Up To) unit (70 498 u)	rules	False	unit	"Allowed values:
+107 - Minutes
+108 - Hours
+109 - Days"	0/6		existing non-model policy
+CE	[Power & Battery] Standby (Up To) Value (70 498 v)	model	False	number		0/6		measurement rule
+CF	[Power & Battery] Wireless Talk Time (Up To) unit (70 497 u)	rules	False	unit	"Allowed values:
+105 - Minutes
+106 - Hours"	6/6	Hours	existing non-model policy
+CG	[Power & Battery] Wireless Talk Time (Up To) Value (70 497 v)	model	False	number		6/6	83	measurement rule
+CH	[Power & Battery] Wire Audio Playback (Up To) unit (70 503 u)	rules	False	unit	"Allowed values:
+118 - Minutes
+119 - Hours"	0/6		existing non-model policy
+CI	[Power & Battery] Wire Audio Playback (Up To) Value (70 503 v)	model	False	number		0/6		measurement rule
+CJ	[Power & Battery] Wireless Video Playback (Up To) unit (70 502 u)	rules	False	unit	"Allowed values:
+116 - Minutes
+117 - Hours"	6/6	Hours	existing non-model policy
+CK	[Power & Battery] Wireless Video Playback (Up To) Value (70 502 v)	model	False	number		6/6	26	measurement rule
+CL	[Power & Battery] Internet Use on 3G (Up To) unit (70 499 u)	rules	False	unit	"Allowed values:
+110 - Minutes
+111 - Hours"	0/6		existing non-model policy
+CM	[Power & Battery] Internet Use on 3G (Up To) Value (70 499 v)	model	False	number		0/6		measurement rule
+CN	[Power & Battery] Internet Use on 4G LTE (Up To) unit (70 500 u)	rules	False	unit	"Allowed values:
+112 - Minutes
+113 - Hours"	6/6	Hours	existing non-model policy
+CO	[Power & Battery] Internet Use on 4G LTE (Up To) Value (70 500 v)	model	False	number		6/6	23	measurement rule
+CP	[Power & Battery] Internet Use on WiFi (Up To) unit (70 501 u)	rules	False	unit	"Allowed values:
+114 - Minutes
+115 - Hours"	6/6	Hours	existing non-model policy
+CQ	[Power & Battery] Internet Use on WiFi (Up To) Value (70 501 v)	model	False	number		6/6	22	measurement rule
+CR	[Power & Battery] Battery (Other Details) (70 504)	model	False	text		0/6		generic fallback; review
+CS	[Media] Mobile Hero Image (45 325 0 f)	never	False	image	Name of the attached file.	0/6		existing non-model policy
+CT	[Media] Marketing Images (45 346 0 f)	never	False	image	Name of the attached file.	0/6		existing non-model policy
+CU	[Media] Marketing Images (45 346 1 f)	never	False	image	Name of the attached file.	0/6		existing non-model policy
+CV	[Media] Marketing Images (45 346 2 f)	never	False	image	Name of the attached file.	0/6		existing non-model policy
+CW	[Media] Marketing Images (45 346 3 f)	never	False	image	Name of the attached file.	0/6		existing non-model policy
+CX	[Media] Marketing Images (45 346 4 f)	never	False	image	Name of the attached file.	0/6		existing non-model policy
+CY	[Media] Brand Logo (45 1212 0 f)	never	False	image	Name of the attached file.	0/6		existing non-model policy
+CZ	[Media] Video (45 203 0 f)	never	False	image	Name of the attached file.	0/6		existing non-model policy
+DA	[Media] Video (45 203 1 f)	never	False	image	Name of the attached file.	0/6		existing non-model policy
+DB	[Media] Video (45 203 2 f)	never	False	image	Name of the attached file.	0/6		existing non-model policy
+DC	[Environment Requirements] Operating temperature (156 1121)	model	False	text		0/6		field guidance
+DD	[Environment Requirements] Non Operating Temperature (156 1122)	model	False	text		0/6		generic fallback; review
+DE	[Environment Requirements] Relative humidity (156 1123)	model	False	text		0/6		generic fallback; review
+DF	[Environment Requirements] Operating altitude (156 1124)	model	False	text		0/6		generic fallback; review
+DG	[Product Size Information] Weight unit (199 1295 u)	rules	False	unit	"Allowed values:
+21 - Gram(s)
+22 - Kilogram(s)
+59 - Pound(s)
+58 - Ounce(s)
+2295 - Milliliter(s)"	6/6	Gram(s)	existing non-model policy
+DH	[Product Size Information] Weight Value (199 1295 v)	model	False	number		6/6	209	field guidance
+DI	[Product Size Information] Height unit (199 1296 u)	rules	False	unit	"Allowed values:
+62 - centimeters
+61 - millimeters
+63 - meters
+64 - inches"	6/6	millimeters	existing non-model policy
+DJ	[Product Size Information] Height Value (199 1296 v)	model	False	number		6/6	161.7	field guidance
+DK	[Product Size Information] Length unit (199 1297 u)	rules	False	unit	"Allowed values:
+62 - centimeters
+61 - millimeters
+63 - meters
+64 - inches"	6/6	millimeters	existing non-model policy
+DL	[Product Size Information] Length Value (199 1297 v)	model	False	number		6/6	78	field guidance
+DM	[Product Size Information] Width unit (199 1298 u)	rules	False	unit	"Allowed values:
+62 - centimeters
+61 - millimeters
+63 - meters
+64 - inches"	6/6	millimeters	existing non-model policy
+DN	[Product Size Information] Width Value (199 1298 v)	model	False	number		6/6	8.2	field guidance
+DO	[Storage & Usage] Storage Type (200 1299)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Storage Type"" sheet."	0/6		field guidance
+DP	[Storage & Usage] Minimum Temperature unit (200 1300 u)	rules	False	unit	"Allowed values:
+178 - Degree Celsius"	0/6		existing non-model policy
+DQ	[Storage & Usage] Minimum Temperature Value (200 1300 v)	model	False	number		0/6		measurement rule
+DR	[Storage & Usage] Maximum Temperature unit (200 1301 u)	rules	False	unit	"Allowed values:
+178 - Degree Celsius"	0/6		existing non-model policy
+DS	[Storage & Usage] Maximum Temperature Value (200 1301 v)	model	False	number		0/6		measurement rule
+DT	[Storage & Usage] Safety Warnings (200 1302)	model	False	text		0/6		field guidance
+DU	[Packaging] Pack Type (34 142)	rules	False	code	"Please enter comma-separated list of values' IDs, e.g. 1,3,5
+List of available choices can be found in ""Pack Type"" sheet."	0/6		existing non-model policy
+DV	[Packaging] Languages On Pack (34 148)	rules	False	code	"Please enter comma-separated list of values' IDs, e.g. 1,3,5
+List of available choices can be found in ""Languages On Pack"" sheet."	0/6		existing non-model policy
+DW	[Packaging] Packed In (34 348)	rules	False	code	"ID of selected value.
+List of available choices can be found in ""Packed In"" sheet."	0/6		existing non-model policy
+DX	[Customer Service Information] Manufacturer's Address (18 321)	never	False	text		0/6		existing non-model policy
+DY	[Customer Service Information] Return To (18 322)	never	False	text		0/6		existing non-model policy
+DZ	[Customer Service Information] Telephone Helpline (18 1025)	never	False	text		0/6		existing non-model policy
+EA	[Customer Service Information] Email (18 159)	never	False	text		0/6		existing non-model policy
+EB	[Customer Service Information] Web Address (18 157)	never	False	text		0/6		existing non-model policy
+EC	[Distributors and Importers Information] Distributor Name (44 323)	never	False	text		0/6		existing non-model policy
+ED	[Distributors and Importers Information] Importer Name (44 324)	never	False	text		0/6		existing non-model policy
+EE	Product Variants 1	never	False	text	GTIN	0/6		existing non-model policy
+EF	Product Variants 2	never	False	text	GTIN	0/6		existing non-model policy
+EG	Product Variants 3	never	False	text	GTIN	0/6		existing non-model policy
+EH	Tertiary Packaging 1	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/6		existing non-model policy
+EI	Tertiary Packaging 2	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/6		existing non-model policy
+EJ	Tertiary Packaging 3	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/6		existing non-model policy
+EK	Primary Packaging 1	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/6		existing non-model policy
+EL	Primary Packaging 2	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/6		existing non-model policy
+EM	Primary Packaging 3	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/6		existing non-model policy

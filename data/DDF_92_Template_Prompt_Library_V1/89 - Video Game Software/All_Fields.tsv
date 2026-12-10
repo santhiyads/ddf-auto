@@ -1,0 +1,69 @@
+﻿Column	Exact workbook header	Fill policy	Required	Kind	Workbook row 3 guidance	Sample coverage	Sample values	Review status
+A	Product ID	never	False	text	Please provide the product ID only if you intend to update the existing product	0/1		existing non-model policy
+B	category	auto	True	fixed	ID of product category. Must be 5630 for every product.	1/1	5630	existing non-model policy
+C	GTIN	auto	True	text		1/1	3307216255772	existing non-model policy
+D	status	auto	True	code	"Available choices:
+d for Draft
+l for Live"	1/1	Draft	existing non-model policy
+E	brand name	auto	True	text		1/1	Games	existing non-model policy
+F	description	auto	True	text		1/1	Skull & Bones Special Edition - Sony PlayStation 5	existing non-model policy
+G	target markets	auto	True	code	"List of available choices can be found on ""Country Codes"" sheet."	1/1	World	existing non-model policy
+H	barcode type	auto	True	code	"One of the following:
+a for UPC-A
+b for EAN-13
+c for UPC-E
+d for EAN-8
+e for GS1 DataMatrix
+f for GS1-128
+g for ITF-14"	1/1	EAN-13	existing non-model policy
+I	country of origin	model	True	code	"List of available choices can be found on ""Country Codes"" sheet."	1/1	Japan	field guidance
+J	front face image	never	True	image	Name of the attached file.	0/1		existing non-model policy
+K	left of front image	never	False	image	Name of the attached file.	0/1		existing non-model policy
+L	top image	never	False	image	Name of the attached file.	0/1		existing non-model policy
+M	back image	never	False	image	Name of the attached file.	0/1		existing non-model policy
+N	right of front image	never	False	image	Name of the attached file.	0/1		existing non-model policy
+O	bottom image	never	False	image	Name of the attached file.	0/1		existing non-model policy
+P	[Product Details] Manufacturer Name (204 261)	model	False	text		0/1		field guidance
+Q	[Product Details] Manufacturer SKU (204 1)	never	False	text		0/1		existing non-model policy
+R	[Marketing Information] Product Marketing (205 318)	model	False	text		1/1	Enter the perilous paradise of Skull and Bones, inspired by the Indian Ocean dur	field guidance
+S	[Marketing Information] Brand Marketing (205 328)	rules	False	text		0/1		existing non-model policy
+T	[Marketing Information] Manufacturer Marketing (205 319)	rules	False	text		0/1		existing non-model policy
+U	[Marketing Information] Enhanced Marketing (205 350)	rules	False	text		0/1		existing non-model policy
+V	[Marketing Information] Enhanced Product Marketing (205 349)	rules	False	text		0/1		existing non-model policy
+W	[Minimal requirements] Processor (206 1319)	model	False	text		0/1		field guidance
+X	[Minimal requirements] Graphics (206 1320)	model	False	text		0/1		field guidance
+Y	[Minimal requirements] Memory (206 1321)	model	False	text		0/1		field guidance
+Z	[Minimal requirements] Disk space (206 1322)	model	False	text		0/1		field guidance
+AA	[Minimal requirements] System (206 1323)	model	False	text		0/1		field guidance
+AB	[Recommended requirements] Processor (207 1324)	model	False	text		0/1		field guidance
+AC	[Recommended requirements] Graphics (207 1325)	model	False	text		0/1		field guidance
+AD	[Recommended requirements] Memory (207 1326)	model	False	text		0/1		field guidance
+AE	[Recommended requirements] Disk space (207 1327)	model	False	text		0/1		field guidance
+AF	[Recommended requirements] System (207 1328)	model	False	text		0/1		field guidance
+AG	[Packaging] Pack Type (34 142)	rules	False	code	"Please enter comma-separated list of values' IDs, e.g. 1,3,5
+List of available choices can be found in ""Pack Type"" sheet."	0/1		existing non-model policy
+AH	[Packaging] Languages On Pack (34 148)	rules	False	code	"Please enter comma-separated list of values' IDs, e.g. 1,3,5
+List of available choices can be found in ""Languages On Pack"" sheet."	0/1		existing non-model policy
+AI	[Packaging] Packed In (34 348)	rules	False	code	"ID of selected value.
+List of available choices can be found in ""Packed In"" sheet."	0/1		existing non-model policy
+AJ	[Media] Mobile Hero Image (45 325 0 f)	never	False	image	Name of the attached file.	0/1		existing non-model policy
+AK	[Media] Marketing Images (45 346 0 f)	never	False	image	Name of the attached file.	0/1		existing non-model policy
+AL	[Media] Marketing Images (45 346 1 f)	never	False	image	Name of the attached file.	0/1		existing non-model policy
+AM	[Media] Marketing Images (45 346 2 f)	never	False	image	Name of the attached file.	0/1		existing non-model policy
+AN	[Media] Marketing Images (45 346 3 f)	never	False	image	Name of the attached file.	0/1		existing non-model policy
+AO	[Media] Marketing Images (45 346 4 f)	never	False	image	Name of the attached file.	0/1		existing non-model policy
+AP	[Media] Brand Logo (45 1212 0 f)	never	False	image	Name of the attached file.	0/1		existing non-model policy
+AQ	[Media] Video (45 203 0 f)	never	False	image	Name of the attached file.	0/1		existing non-model policy
+AR	[Media] Video (45 203 1 f)	never	False	image	Name of the attached file.	0/1		existing non-model policy
+AS	[Media] Video (45 203 2 f)	never	False	image	Name of the attached file.	0/1		existing non-model policy
+AT	[Distributors and Importers Information] Distributor Name (44 323)	never	False	text		0/1		existing non-model policy
+AU	[Distributors and Importers Information] Importer Name (44 324)	never	False	text		0/1		existing non-model policy
+AV	Product Variants 1	never	False	text	GTIN	0/1		existing non-model policy
+AW	Product Variants 2	never	False	text	GTIN	0/1		existing non-model policy
+AX	Product Variants 3	never	False	text	GTIN	0/1		existing non-model policy
+AY	Tertiary Packaging 1	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/1		existing non-model policy
+AZ	Tertiary Packaging 2	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/1		existing non-model policy
+BA	Tertiary Packaging 3	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/1		existing non-model policy
+BB	Primary Packaging 1	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/1		existing non-model policy
+BC	Primary Packaging 2	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/1		existing non-model policy
+BD	Primary Packaging 3	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/1		existing non-model policy

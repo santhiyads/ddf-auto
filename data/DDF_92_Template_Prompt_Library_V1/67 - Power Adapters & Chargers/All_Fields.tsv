@@ -1,0 +1,101 @@
+﻿Column	Exact workbook header	Fill policy	Required	Kind	Workbook row 3 guidance	Sample coverage	Sample values	Review status
+A	Product ID	never	False	text	Please provide the product ID only if you intend to update the existing product	0/3		existing non-model policy
+B	category	auto	True	fixed	ID of product category. Must be 11371 for every product.	3/3	11371	existing non-model policy
+C	GTIN	auto	True	text		3/3	194644155001; 194644130886; 194644108557	existing non-model policy
+D	status	auto	True	code	"Available choices:
+d for Draft
+l for Live"	3/3	Draft	existing non-model policy
+E	brand name	auto	True	text		3/3	Anker	existing non-model policy
+F	description	auto	True	text		3/3	Anker Powerbank Powercore Nano Built In USB-C Cable 10000 mAh 30W A1259 Blue; Anker Powerbank Powercore 737 27650 mAh 250W A1340 Black; Anker Cables Powerline 542 USB-C To Lightning Cable Bio-Based 30W 6Ft A80B1H11 B	existing non-model policy
+G	target markets	auto	True	code	"List of available choices can be found on ""Country Codes"" sheet."	3/3	World	existing non-model policy
+H	barcode type	auto	True	code	"One of the following:
+a for UPC-A
+b for EAN-13
+c for UPC-E
+d for EAN-8
+e for GS1 DataMatrix
+f for GS1-128
+g for ITF-14"	3/3	EAN-13	existing non-model policy
+I	country of origin	model	True	code	"List of available choices can be found on ""Country Codes"" sheet."	3/3	Switzerland	field guidance
+J	front face image	never	True	image	Name of the attached file.	0/3		existing non-model policy
+K	left of front image	never	False	image	Name of the attached file.	0/3		existing non-model policy
+L	top image	never	False	image	Name of the attached file.	0/3		existing non-model policy
+M	back image	never	False	image	Name of the attached file.	0/3		existing non-model policy
+N	right of front image	never	False	image	Name of the attached file.	0/3		existing non-model policy
+O	bottom image	never	False	image	Name of the attached file.	0/3		existing non-model policy
+P	[Product Details] Manufacturer Name (268 1603)	model	False	text		0/3		field guidance
+Q	[Product Details] Model Number (268 1604)	model	True	text		3/3	A1259; A1340; A80B1H11	field guidance
+R	[Marketing Information] Product Marketing (269 1606)	model	True	text		3/3	Built-In USB-C Cable: Use the integrated USB-C cable to charge your phones, tabl; 250W Multi-Device Fast Charging: Powered by the latest PD 3.1 technology, the po; Bio-Based Design: The exterior of the cable body is built using bio-based materi	field guidance
+S	[Marketing Information] Manufacturer Marketing (269 1608)	rules	False	text		0/3		existing non-model policy
+T	[Marketing Information] Brand Marketing (269 1607)	rules	False	text		0/3		existing non-model policy
+U	[Marketing Information] Enhanced Marketing (269 1609)	rules	False	text		0/3		existing non-model policy
+V	[Marketing Information] Enhanced Product Marketing (269 1610)	rules	False	text		0/3		existing non-model policy
+W	[Feature and Specification] Capacity unit (282 2214 u)	rules	False	unit	"Allowed values:
+788 - Milliampere"	0/3		existing non-model policy
+X	[Feature and Specification] Capacity Value (282 2214 v)	model	False	number		0/3		field guidance
+Y	[Feature and Specification] Power Input (282 1760)	model	False	text		1/3	USB-C Cable: 30W Max (5V⎓3A / 9V⎓3A / 15V⎓2A / 20V⎓1.5A） USB-C: 30W Max (5V⎓3A /	field guidance
+Z	[Feature and Specification] Power Output (282 1761)	model	False	text		1/3	USB-C Cable: 30W Max (5V⎓3A / 9V⎓3A / 10V⎓2.25A / 12V⎓2.5A / 15V⎓2A / 20V⎓1.5A） 	field guidance
+AA	[Feature and Specification] Charging Time (282 1762)	model	False	text		0/3		field guidance
+AB	[Feature and Specification] Operating Temperature (282 1763)	model	False	text		0/3		field guidance
+AC	[Feature and Specification] Storage Temperature (282 1764)	model	False	text		0/3		field guidance
+AD	[Feature and Specification] Additional Output (282 1765)	model	False	text		0/3		field guidance
+AE	[Feature and Specification] Compatibility (282 1766)	model	False	text		1/3	All Lightning devices, including iPhone, iPad, and more.	field guidance
+AF	[Feature and Specification] Ports and Connectors (282 1767)	model	False	text		0/3		field guidance
+AG	[Feature and Specification] Type (282 2396)	model	True	text		3/3	USB-C & USB-A; 2 USB-C & 1 USB-A; USB-C To Lightning	field guidance
+AH	[Quantity, Dimension & Size] Width unit (273 1623 u)	rules	False	unit	"Allowed values:
+62 - centimeters
+61 - millimeters
+63 - meters
+64 - inches"	0/3		existing non-model policy
+AI	[Quantity, Dimension & Size] Width Value (273 1623 v)	model	False	number		0/3		field guidance
+AJ	[Quantity, Dimension & Size] Lenght unit (273 1624 u)	rules	False	unit	"Allowed values:
+62 - centimeters
+61 - millimeters
+63 - meters
+64 - inches"	0/3		existing non-model policy
+AK	[Quantity, Dimension & Size] Lenght Value (273 1624 v)	model	False	number		0/3		field guidance
+AL	[Quantity, Dimension & Size] Height unit (273 1625 u)	rules	False	unit	"Allowed values:
+62 - centimeters
+61 - millimeters
+63 - meters
+64 - inches"	0/3		existing non-model policy
+AM	[Quantity, Dimension & Size] Height Value (273 1625 v)	model	False	number		0/3		field guidance
+AN	[Quantity, Dimension & Size] Weight unit (273 1626 u)	rules	False	unit	"Allowed values:
+21 - Gram(s)
+22 - Kilogram(s)
+59 - Pound(s)
+58 - Ounce(s)
+2295 - Milliliter(s)"	0/3		existing non-model policy
+AO	[Quantity, Dimension & Size] Weight Value (273 1626 v)	model	False	number		0/3		field guidance
+AP	[Media] Mobile Hero Image (45 325 0 f)	never	False	image	Name of the attached file.	0/3		existing non-model policy
+AQ	[Media] Marketing Images (45 346 0 f)	never	False	image	Name of the attached file.	0/3		existing non-model policy
+AR	[Media] Marketing Images (45 346 1 f)	never	False	image	Name of the attached file.	0/3		existing non-model policy
+AS	[Media] Marketing Images (45 346 2 f)	never	False	image	Name of the attached file.	0/3		existing non-model policy
+AT	[Media] Marketing Images (45 346 3 f)	never	False	image	Name of the attached file.	0/3		existing non-model policy
+AU	[Media] Marketing Images (45 346 4 f)	never	False	image	Name of the attached file.	0/3		existing non-model policy
+AV	[Media] Brand Logo (45 1212 0 f)	never	False	image	Name of the attached file.	0/3		existing non-model policy
+AW	[Media] Video (45 203 0 f)	never	False	image	Name of the attached file.	0/3		existing non-model policy
+AX	[Media] Video (45 203 1 f)	never	False	image	Name of the attached file.	0/3		existing non-model policy
+AY	[Media] Video (45 203 2 f)	never	False	image	Name of the attached file.	0/3		existing non-model policy
+AZ	[Packaging] Pack Type (34 142)	rules	False	code	"Please enter comma-separated list of values' IDs, e.g. 1,3,5
+List of available choices can be found in ""Pack Type"" sheet."	0/3		existing non-model policy
+BA	[Packaging] Languages On Pack (34 148)	rules	False	code	"Please enter comma-separated list of values' IDs, e.g. 1,3,5
+List of available choices can be found in ""Languages On Pack"" sheet."	0/3		existing non-model policy
+BB	[Packaging] Packed In (34 348)	rules	False	code	"ID of selected value.
+List of available choices can be found in ""Packed In"" sheet."	0/3		existing non-model policy
+BC	[Distributors and Importers Information] Distributor Name (44 323)	never	False	text		0/3		existing non-model policy
+BD	[Distributors and Importers Information] Importer Name (44 324)	never	False	text		0/3		existing non-model policy
+BE	[Customer Service Information] Manufacturer's Address (18 321)	never	False	text		0/3		existing non-model policy
+BF	[Customer Service Information] Return To (18 322)	never	False	text		0/3		existing non-model policy
+BG	[Customer Service Information] Telephone Helpline (18 1025)	never	False	text		0/3		existing non-model policy
+BH	[Customer Service Information] Email (18 159)	never	False	text		0/3		existing non-model policy
+BI	[Customer Service Information] Web Address (18 157)	never	False	text		0/3		existing non-model policy
+BJ	Product Variants 1	never	False	text	GTIN	0/3		existing non-model policy
+BK	Product Variants 2	never	False	text	GTIN	0/3		existing non-model policy
+BL	Product Variants 3	never	False	text	GTIN	0/3		existing non-model policy
+BM	Tertiary Packaging 1	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/3		existing non-model policy
+BN	Tertiary Packaging 2	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/3		existing non-model policy
+BO	Tertiary Packaging 3	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/3		existing non-model policy
+BP	Primary Packaging 1	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/3		existing non-model policy
+BQ	Primary Packaging 2	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/3		existing non-model policy
+BR	Primary Packaging 3	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/3		existing non-model policy

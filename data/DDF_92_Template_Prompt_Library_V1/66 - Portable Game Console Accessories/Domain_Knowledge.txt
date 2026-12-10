@@ -1,0 +1,4 @@
+# Domain-specific extraction tips: send only tips relevant to requested fields.
+[Product Marketing, Model Number] VR headset storage configuration differs from compatible console, optional controller or accessory bundle.
+[Model Number] The accessory's own identifier differs from compatible host device model, seller SKU and barcode.
+[Width, Length, Height, Weight] Product body, packaging, attached host device and cable dimensions differ; preserve labeled measurement scope.

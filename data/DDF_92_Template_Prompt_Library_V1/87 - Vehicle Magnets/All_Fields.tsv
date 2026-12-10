@@ -1,0 +1,90 @@
+﻿Column	Exact workbook header	Fill policy	Required	Kind	Workbook row 3 guidance	Sample coverage	Sample values	Review status
+A	Product ID	never	False	text	Please provide the product ID only if you intend to update the existing product	0/1		existing non-model policy
+B	category	auto	True	fixed	ID of product category. Must be 14190 for every product.	1/1	14190	existing non-model policy
+C	GTIN	auto	True	text		1/1	194644177119	existing non-model policy
+D	status	auto	True	code	"Available choices:
+d for Draft
+l for Live"	1/1	Draft	existing non-model policy
+E	brand name	auto	True	text		1/1	Anker	existing non-model policy
+F	description	auto	True	text		1/1	Anker Car Magnetic Bracket A9101H41 Silver	existing non-model policy
+G	target markets	auto	True	code	"List of available choices can be found on ""Country Codes"" sheet."	1/1	World	existing non-model policy
+H	barcode type	auto	True	code	"One of the following:
+a for UPC-A
+b for EAN-13
+c for UPC-E
+d for EAN-8
+e for GS1 DataMatrix
+f for GS1-128
+g for ITF-14"	1/1	EAN-8	existing non-model policy
+I	country of origin	model	True	code	"List of available choices can be found on ""Country Codes"" sheet."	1/1	Switzerland	field guidance
+J	front face image	never	True	image	Name of the attached file.	0/1		existing non-model policy
+K	left of front image	never	False	image	Name of the attached file.	0/1		existing non-model policy
+L	top image	never	False	image	Name of the attached file.	0/1		existing non-model policy
+M	back image	never	False	image	Name of the attached file.	0/1		existing non-model policy
+N	right of front image	never	False	image	Name of the attached file.	0/1		existing non-model policy
+O	bottom image	never	False	image	Name of the attached file.	0/1		existing non-model policy
+P	[Basic product data] link (151 1058)	never	False	text		0/1		existing non-model policy
+Q	[Basic product data] mobile ​​link (151 1059)	never	False	text		0/1		existing non-model policy
+R	[Price & availability] availability (152 1060)	model	False	code	"ID of selected value.
+List of available choices can be found in ""availability"" sheet."	0/1		field guidance
+S	[Price & availability] availability date (152 1061)	model	False	text	Date format: YYYY-MM-DD	0/1		field guidance
+T	[Price & availability] expiration date (152 1062)	model	False	text	Date format: YYYY-MM-DD	0/1		field guidance
+U	[Price & availability] Price (152 675)	never	False	text	Comma-separated list of prices, e.g. 119.99USD,99.99EUR	0/1		existing non-model policy
+V	[Price & availability] sale price (152 1063)	model	False	text	Comma-separated list of prices, e.g. 119.99USD,99.99EUR	0/1		field guidance
+W	[Price & availability] sale ​​price ​​effective ​​date (152 1064)	model	False	text	Date format: YYYY-MM-DD	0/1		field guidance
+X	[Price & availability] unit ​​pricing measure unit (152 1065 u)	rules	False	unit	"Allowed values:
+514 - Ounce
+515 - Pound
+516 - Milligram
+517 - Gram
+518 - Kilogram
+519 - floz
+520 - pt
+521 - qt
+522 - Gallon
+523 - Milliliter
+524 - Centiliter
+525 - Liter
+526 - cbm
+527 - Inch
+528 - Feet
+529 - Yard
+530 - Centimeter
+531 - Meter
+532 - Square foot
+533 - Square meter
+534 - Carat"	0/1		existing non-model policy
+Y	[Price & availability] unit ​​pricing measure Value (152 1065 v)	model	False	number		0/1		field guidance
+Z	[Product identifiers] Manufacturer Part Number (153 1100)	model	False	text		0/1		field guidance
+AA	[Product identifiers] Identifier Exists (153 1101)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Identifier Exists"" sheet."	0/1		field guidance
+AB	[Detailed product description] Condition (154 1102)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Condition"" sheet."	0/1		field guidance
+AC	[Detailed product description] Adult (154 1103)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Adult"" sheet."	1/1	Yes	field guidance
+AD	[Detailed product description] Multipack (154 1104)	model	False	text		0/1		field guidance
+AE	[Detailed product description] Is Bundle (154 1105)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Is Bundle"" sheet."	0/1		field guidance
+AF	[Detailed product description] Energy Efficiency Class (154 1106)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Energy Efficiency Class"" sheet."	0/1		field guidance
+AG	[Detailed product description] Age Group (154 1107)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Age Group"" sheet."	1/1	Adult	field guidance
+AH	[Detailed product description] Color (154 1108)	model	False	text		1/1	Silver	field guidance
+AI	[Detailed product description] Gender (154 367)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Gender"" sheet."	1/1	Unisex	field guidance
+AJ	[Detailed product description] Material (154 1109)	model	False	text		1/1	Fiber	field guidance
+AK	[Detailed product description] Pattern (154 1110)	model	False	text		0/1		field guidance
+AL	[Detailed product description] Size Type (154 1111)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Size Type"" sheet."	0/1		field guidance
+AM	[Detailed product description] Size System (154 1112)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Size System"" sheet."	0/1		field guidance
+AN	[Detailed product description] Item Group ID (154 1113)	never	False	text		0/1		existing non-model policy
+AO	Product Variants 1	never	False	text	GTIN	0/1		existing non-model policy
+AP	Product Variants 2	never	False	text	GTIN	0/1		existing non-model policy
+AQ	Product Variants 3	never	False	text	GTIN	0/1		existing non-model policy
+AR	Tertiary Packaging 1	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/1		existing non-model policy
+AS	Tertiary Packaging 2	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/1		existing non-model policy
+AT	Tertiary Packaging 3	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/1		existing non-model policy
+AU	Primary Packaging 1	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/1		existing non-model policy
+AV	Primary Packaging 2	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/1		existing non-model policy
+AW	Primary Packaging 3	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/1		existing non-model policy

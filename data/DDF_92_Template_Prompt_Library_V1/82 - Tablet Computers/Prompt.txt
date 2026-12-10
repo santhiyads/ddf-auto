@@ -1,0 +1,107 @@
+DOMAIN KNOWLEDGE
+# Domain-specific extraction tips: send only tips relevant to requested fields.
+[Internal Memory Value, Internal Capacity Value, Voice Call, 3G, 4G] Wi-Fi and cellular variants differ; cellular data does not necessarily establish voice calls. Accessories in bundle differ by MPN.
+[Processor Model, Processor Family, Processor Frequency Value, Processor Boost Frequency Value, Processor Core(s)] Exact regional configuration matters. CPU family/model, physical cores, threads, base clock and turbo clock are separate. Hybrid cores may have different clocks.
+[Graphics Adapter, Graphics Adapter Family] Integrated and discrete GPU are distinct; shared system memory is not dedicated VRAM.
+[Internal Memory Value, Random Access Memory (RAM) Value, Maximum Internal Memory Value, Internal Memory Type] Installed RAM, maximum supported RAM, storage and virtual/extended memory differ. Soldered RAM does not imply empty slots.
+[Internal Capacity Value, Storage Media] Nominal storage, usable storage, installed SSD/HDD and maximum supported storage are distinct.
+[Display Resolution (In Pixels), Screen Size Value, Pixel Density Value] Native pixel matrix, diagonal, panel technology, refresh rate, brightness and pixel density are different.
+[USB 2.0 Port, USB 3.0 Port, Docking Connector Type] USB-C is a connector, not proof of data speed, charging or video output. Distinguish port count and supported protocol.
+[Rear Camera Resolution Value, Front Camera Resolution Value, Video Capturing Speed Value, Maximum Video Resolution (in Pixels)] Front/rear and multiple camera modules have separate sensors; still MP and video dimensions/fps differ.
+[Battery Capacity Value, Standby (Up To) Value] mAh, Wh and runtime differ; preserve typical/rated and mode/test conditions. Do not convert without voltage.
+[Operating System (OS)] Installed OS version/edition differs from upgrade eligibility and compatible software.
+
+CONTEXT-AWARE FIELDS
+country of origin: Explicit origin of the finished product, not brand headquarters, ingredient origin or design location.
+Product Marketing: Create 2–3 professional product marketing sentences for commercial and promotional use, using verified product information. Highlight key features and customer benefits in clear, engaging language. Write in your own words without copying source content or inventing claims. Use sentence case and correct grammar.
+Graphics Adapter: Extract explicitly labelled Graphics Adapter for the exact product in the Product Detail context; preserve original value, qualifiers and units; null if ambiguous.
+Graphics Adapter Family: Extract explicitly labelled Graphics Adapter Family for the exact product in the Product Detail context; preserve original value, qualifiers and units; null if ambiguous.
+Tablet Type: Extract explicitly labelled Tablet Type for the exact product in the Product Detail context; preserve original value, qualifiers and units; null if ambiguous.
+Operating System (OS): Extract explicitly labelled Operating System (OS) for the exact product in the Product Detail context; preserve original value, qualifiers and units; null if ambiguous.
+Color: Actual product colour or official shade for the selected variant; distinguish material and finish.
+Default Application(s): Extract explicitly labelled Default Application(s) for the exact product in the Product Detail context; preserve original value, qualifiers and units; null if ambiguous.
+Finger Print Reader: Extract explicit presence or absence of Finger Print Reader; Yes or No only with evidence; absence of mention is null. Do not substitute a related capability.
+Instant Messaging (IM): Extract explicit presence or absence of Instant Messaging (IM); Yes or No only with evidence; absence of mention is null. Do not substitute a related capability.
+E-mailAccess: Extract explicit presence or absence of E-mailAccess; Yes or No only with evidence; absence of mention is null. Do not substitute a related capability.
+Voice Call: Extract explicit presence or absence of Voice Call; Yes or No only with evidence; absence of mention is null. Do not substitute a related capability.
+Screen Size Value: Selected display diagonal and original unit, not device width or screen protector diagonal.
+Display Resolution (In Pixels): Exact display pixel matrix, not camera resolution or marketing-only HD label.
+Touchscreen: Extract explicit presence or absence of Touchscreen; Yes or No only with evidence; absence of mention is null. Do not substitute a related capability.
+LED Backlight: Extract explicit presence or absence of LED Backlight; Yes or No only with evidence; absence of mention is null. Do not substitute a related capability.
+Multi-Touch: Extract explicit presence or absence of Multi-Touch; Yes or No only with evidence; absence of mention is null. Do not substitute a related capability.
+Dual-Touch: Extract explicit presence or absence of Dual-Touch; Yes or No only with evidence; absence of mention is null. Do not substitute a related capability.
+Pixel Density Value: Stated display pixel density and original unit; not resolution.
+Processor Frequency Value: Extract the stated Processor Frequency measurement for the exact product, preserving unit, component and conditions; never use a related measurement.
+Processor Boost Frequency Value: Extract the stated Processor Boost Frequency measurement for the exact product, preserving unit, component and conditions; never use a related measurement.
+Processor Family: Extract explicitly labelled Processor Family for the exact product in the Processor context; preserve original value, qualifiers and units; null if ambiguous.
+Processor Model: Extract explicitly labelled Processor Model for the exact product in the Processor context; preserve original value, qualifiers and units; null if ambiguous.
+Processor Core(s): Extract explicitly labelled Processor Core(s) for the exact product in the Processor context; preserve original value, qualifiers and units; null if ambiguous.
+Processor Operating Mode: Extract explicitly labelled Processor Operating Mode for the exact product in the Processor context; preserve original value, qualifiers and units; null if ambiguous.
+Coprocessor: Extract explicit presence or absence of Coprocessor; Yes or No only with evidence; absence of mention is null. Do not substitute a related capability.
+Processor (Other Detail/s): Extract explicitly labelled Processor (Other Detail/s) for the exact product in the Processor context; preserve original value, qualifiers and units; null if ambiguous.
+Internal Memory Value: Extract the stated Internal Memory measurement for the exact product, preserving unit, component and conditions; never use a related measurement.
+Maximum Internal Memory Value: Extract the stated Maximum Internal Memory measurement for the exact product, preserving unit, component and conditions; never use a related measurement.
+Random Access Memory (RAM) Value: Extract the stated Random Access Memory (RAM) measurement for the exact product, preserving unit, component and conditions; never use a related measurement.
+Internal Memory Type: Extract explicitly labelled Internal Memory Type for the exact product in the Internal Memory context; preserve original value, qualifiers and units; null if ambiguous.
+Internal Capacity Value: Extract the stated Internal Capacity measurement for the exact product, preserving unit, component and conditions; never use a related measurement.
+External Capacity (Up To) Value: Extract the stated External Capacity (Up To) measurement for the exact product, preserving unit, component and conditions; never use a related measurement.
+Storage Media: Extract explicitly labelled Storage Media for the exact product in the Storage & Capacity context; preserve original value, qualifiers and units; null if ambiguous.
+Card Reader Integrated: Extract explicit presence or absence of Card Reader Integrated; Yes or No only with evidence; absence of mention is null. Do not substitute a related capability.
+Compatible Memory Cards: Extract explicitly labelled Compatible Memory Cards for the exact product in the Storage & Capacity context; preserve original value, qualifiers and units; null if ambiguous.
+Built-in Speaker(s): Extract explicit presence or absence of Built-in Speaker(s); Yes or No only with evidence; absence of mention is null. Do not substitute a related capability.
+Number(s) of Built-in Speaker: Extract explicitly labelled Number(s) of Built-in Speaker for the exact product in the Audio context; preserve original value, qualifiers and units; null if ambiguous.
+Built-in Microphone: Extract explicit presence or absence of Built-in Microphone; Yes or No only with evidence; absence of mention is null. Do not substitute a related capability.
+Audio Playback Format: Extract explicitly labelled Audio Playback Format for the exact product in the Audio context; preserve original value, qualifiers and units; null if ambiguous.
+Audio System: Extract explicitly labelled Audio System for the exact product in the Audio context; preserve original value, qualifiers and units; null if ambiguous.
+Rear Camera: Extract explicit presence or absence of Rear Camera; Yes or No only with evidence; absence of mention is null. Do not substitute a related capability.
+Rear Camera Resolution Value: Extract the stated Rear Camera Resolution measurement for the exact product, preserving unit, component and conditions; never use a related measurement.
+Front Camera: Extract explicit presence or absence of Front Camera; Yes or No only with evidence; absence of mention is null. Do not substitute a related capability.
+Front Camera Resolution Value: Extract the stated Front Camera Resolution measurement for the exact product, preserving unit, component and conditions; never use a related measurement.
+Digital Zoom: Extract explicitly labelled Digital Zoom for the exact product in the Camera context; preserve original value, qualifiers and units; null if ambiguous.
+Auto Focus: Extract explicit presence or absence of Auto Focus; Yes or No only with evidence; absence of mention is null. Do not substitute a related capability.
+Face Detection: Extract explicit presence or absence of Face Detection; Yes or No only with evidence; absence of mention is null. Do not substitute a related capability.
+Video Recording: Stated video capability; retain resolution, mode and limits where relevant.
+Maximum Video Resolution (in Pixels): Extract explicitly labelled Maximum Video Resolution (in Pixels) for the exact product in the Camera context; preserve original value, qualifiers and units; null if ambiguous.
+Video Recording Modes: Extract explicitly labelled Video Recording Modes for the exact product in the Camera context; preserve original value, qualifiers and units; null if ambiguous.
+Video Capturing Speed Value: Extract the stated Video Capturing Speed measurement for the exact product, preserving unit, component and conditions; never use a related measurement.
+Video Stabilizer: Extract explicit presence or absence of Video Stabilizer; Yes or No only with evidence; absence of mention is null. Do not substitute a related capability.
+Swivel Camera: Extract explicit presence or absence of Swivel Camera; Yes or No only with evidence; absence of mention is null. Do not substitute a related capability.
+Geo-tagging: Extract explicit presence or absence of Geo-tagging; Yes or No only with evidence; absence of mention is null. Do not substitute a related capability.
+MicrophoneIn: Extract explicit presence or absence of MicrophoneIn; Yes or No only with evidence; absence of mention is null. Do not substitute a related capability.
+HeadphoneOut: Extract explicit presence or absence of HeadphoneOut; Yes or No only with evidence; absence of mention is null. Do not substitute a related capability.
+Headphone Connectivity Value: Extract the stated Headphone Connectivity measurement for the exact product, preserving unit, component and conditions; never use a related measurement.
+MobileHigh-DefinitionLink(MHL): Extract explicit presence or absence of MobileHigh-DefinitionLink(MHL); Yes or No only with evidence; absence of mention is null. Do not substitute a related capability.
+DC-InJack: Extract explicit presence or absence of DC-InJack; Yes or No only with evidence; absence of mention is null. Do not substitute a related capability.
+Lightning Connector: Extract explicit presence or absence of Lightning Connector; Yes or No only with evidence; absence of mention is null. Do not substitute a related capability.
+USB 2.0 Port: Extract explicit presence or absence of USB 2.0 Port; Yes or No only with evidence; absence of mention is null. Do not substitute a related capability.
+Maximum USB 2.0 Port(s) Slot: Extract explicitly labelled Maximum USB 2.0 Port(s) Slot for the exact product in the Ports & Interface context; preserve original value, qualifiers and units; null if ambiguous.
+USB 3.0 Port: Extract explicit presence or absence of USB 3.0 Port; Yes or No only with evidence; absence of mention is null. Do not substitute a related capability.
+Maximum USB 3.0 Port Slot(s): Extract explicitly labelled Maximum USB 3.0 Port Slot(s) for the exact product in the Ports & Interface context; preserve original value, qualifiers and units; null if ambiguous.
+Maximum Serial Port(s): Extract explicitly labelled Maximum Serial Port(s) for the exact product in the Ports & Interface context; preserve original value, qualifiers and units; null if ambiguous.
+Docking Connector Type: Extract explicitly labelled Docking Connector Type for the exact product in the Ports & Interface context; preserve original value, qualifiers and units; null if ambiguous.
+3G: Extract explicit presence or absence of 3G; Yes or No only with evidence; absence of mention is null. Do not substitute a related capability.
+4G: Extract explicit presence or absence of 4G; Yes or No only with evidence; absence of mention is null. Do not substitute a related capability.
+Bluetooth: Explicit Bluetooth capability; preserve version when separately stated.
+Bluetooth Version: Stated Bluetooth version, not codec or profile.
+WiFi Direct: Extract explicit presence or absence of WiFi Direct; Yes or No only with evidence; absence of mention is null. Do not substitute a related capability.
+WiFi Standards: Extract explicitly labelled WiFi Standards for the exact product in the Network & Connectivity context; preserve original value, qualifiers and units; null if ambiguous.
+Airplay: Extract explicit presence or absence of Airplay; Yes or No only with evidence; absence of mention is null. Do not substitute a related capability.
+Charging: Stated charging technology and included charging hardware, distinguishing capability from bundle contents.
+Battery Capacity Value: Extract the stated Battery Capacity measurement for the exact product, preserving unit, component and conditions; never use a related measurement.
+Standby (Up To) Value: Extract the stated Standby (Up To) measurement for the exact product, preserving unit, component and conditions; never use a related measurement.
+Wireless Talk Time (Up To) Value: Extract the stated Wireless Talk Time (Up To) measurement for the exact product, preserving unit, component and conditions; never use a related measurement.
+Wire Audio Playback (Up To) Value: Extract the stated Wire Audio Playback (Up To) measurement for the exact product, preserving unit, component and conditions; never use a related measurement.
+Wireless Video Playback (Up To) Value: Extract the stated Wireless Video Playback (Up To) measurement for the exact product, preserving unit, component and conditions; never use a related measurement.
+Internet Use on 3G (Up To) Value: Extract the stated Internet Use on 3G (Up To) measurement for the exact product, preserving unit, component and conditions; never use a related measurement.
+Internet Use on 4G LTE (Up To) Value: Extract the stated Internet Use on 4G LTE (Up To) measurement for the exact product, preserving unit, component and conditions; never use a related measurement.
+Internet Use on WiFi (Up To) Value: Extract the stated Internet Use on WiFi (Up To) measurement for the exact product, preserving unit, component and conditions; never use a related measurement.
+Battery (Other Details): Extract explicitly labelled Battery (Other Details) for the exact product in the Power & Battery context; preserve original value, qualifiers and units; null if ambiguous.
+Width Value: Explicit product width with unit and measurement scope; not package width unless group specifies it.
+Lenght Value: Explicit product length with unit and measurement scope; retain label; do not swap depth, length and width.
+Height Value: Explicit product height with unit and measurement scope; not packaging height unless group specifies it.
+Weight Value: Product net weight with original unit and component scope; exclude shipping or gross weight.
+
+PRODUCT TITLE
+Generate a standardized product title from original ITEM_DESC and verified attributes.
+Title structure: Brand + Series + Screen Size + Connectivity + RAM + Storage + Bundle + Model + Colour.
+Preserve exact official names, model references, variants and meaningful pack quantities. Use Title Case while preserving official capitalization and technical abbreviations. Omit unavailable attributes, duplicates and unsupported claims; do not silently merge conflicting variants. Return the title as Description when requested.

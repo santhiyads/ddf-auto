@@ -1,0 +1,121 @@
+﻿Column	Exact workbook header	Fill policy	Required	Kind	Workbook row 3 guidance	Sample coverage	Sample values	Review status
+A	Product ID	never	False	text	Please provide the product ID only if you intend to update the existing product	0/1		existing non-model policy
+B	category	auto	True	fixed	ID of product category. Must be 5594 for every product.	1/1	5594	existing non-model policy
+C	GTIN	auto	True	text		1/1	8056283755740	existing non-model policy
+D	status	auto	True	code	"Available choices:
+d for Draft
+l for Live"	1/1	Draft	existing non-model policy
+E	brand name	auto	True	text		1/1	Ferragamo	existing non-model policy
+F	description	auto	True	text		1/1	Ferragamo Monogram Duffel Bag 241649 775972 Black	existing non-model policy
+G	target markets	auto	True	code	"List of available choices can be found on ""Country Codes"" sheet."	1/1	World	existing non-model policy
+H	barcode type	auto	True	code	"One of the following:
+a for UPC-A
+b for EAN-13
+c for UPC-E
+d for EAN-8
+e for GS1 DataMatrix
+f for GS1-128
+g for ITF-14"	1/1	EAN-13	existing non-model policy
+I	country of origin	model	True	code	"List of available choices can be found on ""Country Codes"" sheet."	1/1	Italy	field guidance
+J	front face image	never	True	image	Name of the attached file.	0/1		existing non-model policy
+K	left of front image	never	False	image	Name of the attached file.	0/1		existing non-model policy
+L	top image	never	False	image	Name of the attached file.	0/1		existing non-model policy
+M	back image	never	False	image	Name of the attached file.	0/1		existing non-model policy
+N	right of front image	never	False	image	Name of the attached file.	0/1		existing non-model policy
+O	bottom image	never	False	image	Name of the attached file.	0/1		existing non-model policy
+P	[Product Details] Manufacturer Name (237 1414)	model	False	text		0/1		field guidance
+Q	[Product Details] Model Number (237 2042)	model	False	text		1/1	241649 775972	field guidance
+R	[Marketing Information] Product Marketing (238 1417)	model	False	text		1/1	Perfect for weekend getaways or business trips, this duffel bag comes with a bra	field guidance
+S	[Marketing Information] Brand Marketing (238 1418)	rules	False	text		0/1		existing non-model policy
+T	[Marketing Information] Manufacturer Marketing (238 1419)	rules	False	text		0/1		existing non-model policy
+U	[Marketing Information] Enhanced Marketing (238 1420)	rules	False	text		0/1		existing non-model policy
+V	[Marketing Information] Enhanced Product Marketing (238 1421)	rules	False	text		0/1		existing non-model policy
+W	[Product Specification] Style Name (241 2039)	model	False	text		0/1		field guidance
+X	[Product Specification] Color Code (241 2033)	model	False	text		0/1		field guidance
+Y	[Product Specification] Season (241 2038)	model	False	code	"Please enter comma-separated list of values' IDs, e.g. 1,3,5
+List of available choices can be found in ""Season"" sheet."	0/1		field guidance
+Z	[Product Specification] Gender (241 2032)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Gender"" sheet."	1/1	Unisex	field guidance
+AA	[Product Specification] Material Composition (241 2034)	model	False	text		1/1	Calfskin and Fabric	field guidance
+AB	[Product Specification] Size unit (241 2040 u)	rules	False	unit	"Allowed values:
+594 - Centimeter
+849 - Millimeter
+850 - Meter
+851 - Inch"	0/1		existing non-model policy
+AC	[Product Specification] Size Value (241 2040 v)	model	False	number		0/1		field guidance
+AD	[Product Specification] Dimension (241 2124)	model	False	text		0/1		field guidance
+AE	[Product Specification] Linear Inches unit (241 1432 u)	rules	False	unit	"Allowed values:
+559 - Inch"	0/1		existing non-model policy
+AF	[Product Specification] Linear Inches Value (241 1432 v)	model	False	number		0/1		field guidance
+AG	[Product Specification] Weight unit (241 1433 u)	rules	False	unit	"Allowed values:
+21 - Gram(s)
+22 - Kilogram(s)
+59 - Pound(s)
+58 - Ounce(s)
+2295 - Milliliter(s)"	0/1		existing non-model policy
+AH	[Product Specification] Weight Value (241 1433 v)	model	False	number		0/1		field guidance
+AI	[Product Specification] Capacity (241 1434)	model	False	text		0/1		field guidance
+AJ	[Product Specification] Line or Style Name (241 2036)	model	False	text		0/1		field guidance
+AK	[Product Specification] Silhouette or Type (241 2037)	model	False	text		0/1		field guidance
+AL	[Exterior Dimensions] Width unit (239 1425 u)	rules	False	unit	"Allowed values:
+62 - centimeters
+61 - millimeters
+63 - meters
+64 - inches"	1/1	inches	existing non-model policy
+AM	[Exterior Dimensions] Width Value (239 1425 v)	model	False	number		1/1	10.6	field guidance
+AN	[Exterior Dimensions] Length unit (239 1426 u)	rules	False	unit	"Allowed values:
+62 - centimeters
+61 - millimeters
+63 - meters
+64 - inches"	1/1	inches	existing non-model policy
+AO	[Exterior Dimensions] Length Value (239 1426 v)	model	False	number		1/1	17.7	field guidance
+AP	[Exterior Dimensions] Height unit (239 1427 u)	rules	False	unit	"Allowed values:
+62 - centimeters
+61 - millimeters
+63 - meters
+64 - inches"	1/1	inches	existing non-model policy
+AQ	[Exterior Dimensions] Height Value (239 1427 v)	model	False	number		1/1	9.4	field guidance
+AR	[Interior Dimensions] Width unit (240 1428 u)	rules	False	unit	"Allowed values:
+62 - centimeters
+61 - millimeters
+63 - meters
+64 - inches"	0/1		existing non-model policy
+AS	[Interior Dimensions] Width Value (240 1428 v)	model	False	number		0/1		field guidance
+AT	[Interior Dimensions] Lenght unit (240 1429 u)	rules	False	unit	"Allowed values:
+62 - centimeters
+61 - millimeters
+63 - meters
+64 - inches"	0/1		existing non-model policy
+AU	[Interior Dimensions] Lenght Value (240 1429 v)	model	False	number		0/1		field guidance
+AV	[Interior Dimensions] Height unit (240 1430 u)	rules	False	unit	"Allowed values:
+62 - centimeters
+61 - millimeters
+63 - meters
+64 - inches"	0/1		existing non-model policy
+AW	[Interior Dimensions] Height Value (240 1430 v)	model	False	number		0/1		field guidance
+AX	[Media] Mobile Hero Image (45 325 0 f)	never	False	image	Name of the attached file.	0/1		existing non-model policy
+AY	[Media] Marketing Images (45 346 0 f)	never	False	image	Name of the attached file.	0/1		existing non-model policy
+AZ	[Media] Marketing Images (45 346 1 f)	never	False	image	Name of the attached file.	0/1		existing non-model policy
+BA	[Media] Marketing Images (45 346 2 f)	never	False	image	Name of the attached file.	0/1		existing non-model policy
+BB	[Media] Marketing Images (45 346 3 f)	never	False	image	Name of the attached file.	0/1		existing non-model policy
+BC	[Media] Marketing Images (45 346 4 f)	never	False	image	Name of the attached file.	0/1		existing non-model policy
+BD	[Media] Brand Logo (45 1212 0 f)	never	False	image	Name of the attached file.	0/1		existing non-model policy
+BE	[Media] Video (45 203 0 f)	never	False	image	Name of the attached file.	0/1		existing non-model policy
+BF	[Media] Video (45 203 1 f)	never	False	image	Name of the attached file.	0/1		existing non-model policy
+BG	[Media] Video (45 203 2 f)	never	False	image	Name of the attached file.	0/1		existing non-model policy
+BH	[Customer Service Information] Manufacturer's Address (18 321)	never	False	text		0/1		existing non-model policy
+BI	[Customer Service Information] Return To (18 322)	never	False	text		0/1		existing non-model policy
+BJ	[Customer Service Information] Telephone Helpline (18 1025)	never	False	text		0/1		existing non-model policy
+BK	[Customer Service Information] Email (18 159)	never	False	text		0/1		existing non-model policy
+BL	[Customer Service Information] Web Address (18 157)	never	False	text		0/1		existing non-model policy
+BM	[Distributors and Importers Information] Distributor Name (44 323)	never	False	text		0/1		existing non-model policy
+BN	[Distributors and Importers Information] Importer Name (44 324)	never	False	text		0/1		existing non-model policy
+BO	Product Variants 1	never	False	text	GTIN	0/1		existing non-model policy
+BP	Product Variants 2	never	False	text	GTIN	0/1		existing non-model policy
+BQ	Product Variants 3	never	False	text	GTIN	0/1		existing non-model policy
+BR	Tertiary Packaging 1	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/1		existing non-model policy
+BS	Tertiary Packaging 2	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/1		existing non-model policy
+BT	Tertiary Packaging 3	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/1		existing non-model policy
+BU	Primary Packaging 1	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/1		existing non-model policy
+BV	Primary Packaging 2	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/1		existing non-model policy
+BW	Primary Packaging 3	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/1		existing non-model policy

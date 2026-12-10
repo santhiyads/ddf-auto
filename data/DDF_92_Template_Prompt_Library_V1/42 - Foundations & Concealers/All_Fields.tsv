@@ -1,0 +1,108 @@
+﻿Column	Exact workbook header	Fill policy	Required	Kind	Workbook row 3 guidance	Sample coverage	Sample values	Review status
+A	Product ID	never	False	text	Please provide the product ID only if you intend to update the existing product	0/5		existing non-model policy
+B	category	auto	True	fixed	ID of product category. Must be 14563 for every product.	5/5	14563	existing non-model policy
+C	GTIN	auto	True	text		5/5	8057971189656; 8057971189663; 8057971189748	existing non-model policy
+D	status	auto	True	code	"Available choices:
+d for Draft
+l for Live"	5/5	Draft	existing non-model policy
+E	brand name	auto	True	text		5/5	Dolce&Gabbana	existing non-model policy
+F	description	auto	True	text		5/5	Dolce&Gabbana Blueberry Nutri-Tint 10N Light Medium; Dolce&Gabbana Blueberry Nutri-Tint 11W Light Medium; Dolce&Gabbana Blueberry Nutri-Tint 22N Medium	existing non-model policy
+G	target markets	auto	True	code	"List of available choices can be found on ""Country Codes"" sheet."	5/5	World	existing non-model policy
+H	barcode type	auto	True	code	"One of the following:
+a for UPC-A
+b for EAN-13
+c for UPC-E
+d for EAN-8
+e for GS1 DataMatrix
+f for GS1-128
+g for ITF-14"	5/5	EAN-13	existing non-model policy
+I	country of origin	model	True	code	"List of available choices can be found on ""Country Codes"" sheet."	5/5	Italy	field guidance
+J	front face image	never	True	image	Name of the attached file.	0/5		existing non-model policy
+K	left of front image	never	False	image	Name of the attached file.	0/5		existing non-model policy
+L	top image	never	False	image	Name of the attached file.	0/5		existing non-model policy
+M	back image	never	False	image	Name of the attached file.	0/5		existing non-model policy
+N	right of front image	never	False	image	Name of the attached file.	0/5		existing non-model policy
+O	bottom image	never	False	image	Name of the attached file.	0/5		existing non-model policy
+P	[Marketing Information] Product Marketing (344 2148)	model	True	text		5/5	The Blueberry Nutri-Tint is a skin tint designed for 24H of hydration* and a hea	field guidance
+Q	[Marketing Information] Brand Marketing (344 2149)	rules	False	text		0/5		existing non-model policy
+R	[Marketing Information] Manufacturer Marketing (344 2150)	rules	False	text		0/5		existing non-model policy
+S	[Marketing Information] Enhanced Marketing (344 2151)	rules	False	text		0/5		existing non-model policy
+T	[Marketing Information] Enhanced Product Marketing (344 2152)	rules	False	text		0/5		existing non-model policy
+U	[Features] Manufacturer SKU (345 2153)	never	False	text		0/5		existing non-model policy
+V	[Features] Solution for Concern (345 2154)	model	False	text		0/5		field guidance
+W	[Features] Skin Type (345 2155)	model	False	code	"Please enter comma-separated list of values' IDs, e.g. 1,3,5
+List of available choices can be found in ""Skin Type"" sheet."	5/5	Normal	field guidance
+X	[Features] Gender (345 2156)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Gender"" sheet."	5/5	Women	field guidance
+Y	[Features] Waterproof (345 2164)	model	False	code	Allowed values: yes/no	0/5		field guidance
+Z	[Features] Free From (345 2161)	model	False	code	"Please enter comma-separated list of values' IDs, e.g. 1,3,5
+List of available choices can be found in ""Free From"" sheet."	0/5		field guidance
+AA	[Features] Best with (345 2166)	model	False	text		0/5		field guidance
+AB	[Features] SPF (345 2163)	model	False	text		0/5		field guidance
+AC	[Features] Product Series (345 2165)	model	False	text		0/5		field guidance
+AD	[Features] Color (345 2162)	model	True	text		5/5	10N Light Medium; 11W Light Medium; 22N Medium	field guidance
+AE	[Features] How to Apply (345 2157)	model	False	text		5/5	Apply a few drops of skin tint on the fingertips, then blend the product into th	field guidance
+AF	[Features] Ingredients (345 2158)	model	False	text		5/5	AQUA (WATER), DIMETHICONE, TALC, PHENYL TRIMETHICONE, ISOSTEARYL NEOPENTANOATE, 	field guidance
+AG	[Features] Results (345 2160)	model	False	text		0/5		field guidance
+AH	[Features] Effect (345 2159)	model	False	text		0/5		field guidance
+AI	[Features] Features (345 2167)	model	False	text		0/5		field guidance
+AJ	[Media] Mobile Hero Image (45 325 0 f)	never	False	image	Name of the attached file.	0/5		existing non-model policy
+AK	[Media] Marketing Images (45 346 0 f)	never	False	image	Name of the attached file.	0/5		existing non-model policy
+AL	[Media] Marketing Images (45 346 1 f)	never	False	image	Name of the attached file.	0/5		existing non-model policy
+AM	[Media] Marketing Images (45 346 2 f)	never	False	image	Name of the attached file.	0/5		existing non-model policy
+AN	[Media] Marketing Images (45 346 3 f)	never	False	image	Name of the attached file.	0/5		existing non-model policy
+AO	[Media] Marketing Images (45 346 4 f)	never	False	image	Name of the attached file.	0/5		existing non-model policy
+AP	[Media] Brand Logo (45 1212 0 f)	never	False	image	Name of the attached file.	0/5		existing non-model policy
+AQ	[Media] Video (45 203 0 f)	never	False	image	Name of the attached file.	0/5		existing non-model policy
+AR	[Media] Video (45 203 1 f)	never	False	image	Name of the attached file.	0/5		existing non-model policy
+AS	[Media] Video (45 203 2 f)	never	False	image	Name of the attached file.	0/5		existing non-model policy
+AT	[Product Size Information] Size unit (347 2171 u)	rules	True	unit	"Allowed values:
+615 - Gram
+616 - Kilogram
+617 - Pounce
+618 - Milliliter
+619 - Liter
+620 - Centiliter
+621 - Ounce
+838 - Pieces"	5/5	Milliliter	existing non-model policy
+AU	[Product Size Information] Size Value (347 2171 v)	model	True	number		5/5	30	field guidance
+AV	[Product Size Information] Width unit (347 2168 u)	rules	False	unit	"Allowed values:
+599 - Centimeter
+600 - Millimeter
+601 - Meter
+602 - Inch"	0/5		existing non-model policy
+AW	[Product Size Information] Width Value (347 2168 v)	model	False	number		0/5		field guidance
+AX	[Product Size Information] Length unit (347 2169 u)	rules	False	unit	"Allowed values:
+607 - Centimeter
+608 - Millimeter
+609 - Meter
+610 - Inch"	0/5		existing non-model policy
+AY	[Product Size Information] Length Value (347 2169 v)	model	False	number		0/5		field guidance
+AZ	[Product Size Information] Height unit (347 2170 u)	rules	False	unit	"Allowed values:
+611 - Centimeter
+612 - Millimeter
+613 - Meter
+614 - Inch"	0/5		existing non-model policy
+BA	[Product Size Information] Height Value (347 2170 v)	model	False	number		0/5		field guidance
+BB	[Packaging] Pack Type (34 142)	rules	False	code	"Please enter comma-separated list of values' IDs, e.g. 1,3,5
+List of available choices can be found in ""Pack Type"" sheet."	0/5		existing non-model policy
+BC	[Packaging] Languages On Pack (34 148)	rules	False	code	"Please enter comma-separated list of values' IDs, e.g. 1,3,5
+List of available choices can be found in ""Languages On Pack"" sheet."	0/5		existing non-model policy
+BD	[Packaging] Packed In (34 348)	rules	False	code	"ID of selected value.
+List of available choices can be found in ""Packed In"" sheet."	0/5		existing non-model policy
+BE	[Customer Service Information] Manufacturer's Address (18 321)	never	False	text		0/5		existing non-model policy
+BF	[Customer Service Information] Return To (18 322)	never	False	text		0/5		existing non-model policy
+BG	[Customer Service Information] Telephone Helpline (18 1025)	never	False	text		0/5		existing non-model policy
+BH	[Customer Service Information] Email (18 159)	never	False	text		0/5		existing non-model policy
+BI	[Customer Service Information] Web Address (18 157)	never	False	text		0/5		existing non-model policy
+BJ	[Distributors and Importers Information] Distributor Name (44 323)	never	False	text		0/5		existing non-model policy
+BK	[Distributors and Importers Information] Importer Name (44 324)	never	False	text		0/5		existing non-model policy
+BL	Product Variants 1	never	False	text	GTIN	0/5		existing non-model policy
+BM	Product Variants 2	never	False	text	GTIN	0/5		existing non-model policy
+BN	Product Variants 3	never	False	text	GTIN	0/5		existing non-model policy
+BO	Tertiary Packaging 1	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/5		existing non-model policy
+BP	Tertiary Packaging 2	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/5		existing non-model policy
+BQ	Tertiary Packaging 3	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/5		existing non-model policy
+BR	Primary Packaging 1	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/5		existing non-model policy
+BS	Primary Packaging 2	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/5		existing non-model policy
+BT	Primary Packaging 3	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/5		existing non-model policy

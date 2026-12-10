@@ -1,0 +1,93 @@
+﻿Column	Exact workbook header	Fill policy	Required	Kind	Workbook row 3 guidance	Sample coverage	Sample values	Review status
+A	Product ID	never	False	text	Please provide the product ID only if you intend to update the existing product	0/2		existing non-model policy
+B	category	auto	True	fixed	ID of product category. Must be 11932 for every product.	2/2	11932	existing non-model policy
+C	GTIN	auto	True	text		2/2	8710103897163; 8710103897170	existing non-model policy
+D	status	auto	True	code	"Available choices:
+d for Draft
+l for Live"	2/2	Draft	existing non-model policy
+E	brand name	auto	True	text		2/2	Philips	existing non-model policy
+F	description	auto	True	text		2/2	Philips QP610/50 OneBlade Replacement Blades 1X Body Kit; Philips QP620/50 OneBlade Replacement Blades 2X Body Kit	existing non-model policy
+G	target markets	auto	True	code	"List of available choices can be found on ""Country Codes"" sheet."	2/2	World	existing non-model policy
+H	barcode type	auto	True	code	"One of the following:
+a for UPC-A
+b for EAN-13
+c for UPC-E
+d for EAN-8
+e for GS1 DataMatrix
+f for GS1-128
+g for ITF-14"	2/2	EAN-13	existing non-model policy
+I	country of origin	model	True	code	"List of available choices can be found on ""Country Codes"" sheet."	2/2	Netherlands	field guidance
+J	front face image	never	True	image	Name of the attached file.	0/2		existing non-model policy
+K	left of front image	never	False	image	Name of the attached file.	0/2		existing non-model policy
+L	top image	never	False	image	Name of the attached file.	0/2		existing non-model policy
+M	back image	never	False	image	Name of the attached file.	0/2		existing non-model policy
+N	right of front image	never	False	image	Name of the attached file.	0/2		existing non-model policy
+O	bottom image	never	False	image	Name of the attached file.	0/2		existing non-model policy
+P	[Product Details] Manufacturer Name (175 261)	model	False	text		0/2		field guidance
+Q	[Product Details] Manufacturer SKU (175 1)	never	False	text		0/2		existing non-model policy
+R	[Marketing Information] Product Marketing (176 318)	model	True	text		2/2	Designed to cut hair, not skin. Trim, edge and shave. 1 x Original Body Blade & ; Designed to cut hair, not skin. Trim, edge and shave. 2 x Original Body Blades &	field guidance
+S	[Marketing Information] Brand Marketing (176 328)	rules	False	text		0/2		existing non-model policy
+T	[Marketing Information] Manufacturer Marketing (176 319)	rules	False	text		0/2		existing non-model policy
+U	[Marketing Information] Enhanced Marketing (176 350)	rules	False	text		0/2		existing non-model policy
+V	[Marketing Information] Enhanced Product Marketing (176 349)	rules	False	text		0/2		existing non-model policy
+W	[Media] Mobile Hero Image (45 325 0 f)	never	False	image	Name of the attached file.	0/2		existing non-model policy
+X	[Media] Marketing Images (45 346 0 f)	never	False	image	Name of the attached file.	0/2		existing non-model policy
+Y	[Media] Marketing Images (45 346 1 f)	never	False	image	Name of the attached file.	0/2		existing non-model policy
+Z	[Media] Marketing Images (45 346 2 f)	never	False	image	Name of the attached file.	0/2		existing non-model policy
+AA	[Media] Marketing Images (45 346 3 f)	never	False	image	Name of the attached file.	0/2		existing non-model policy
+AB	[Media] Marketing Images (45 346 4 f)	never	False	image	Name of the attached file.	0/2		existing non-model policy
+AC	[Media] Brand Logo (45 1212 0 f)	never	False	image	Name of the attached file.	0/2		existing non-model policy
+AD	[Media] Video (45 203 0 f)	never	False	image	Name of the attached file.	0/2		existing non-model policy
+AE	[Media] Video (45 203 1 f)	never	False	image	Name of the attached file.	0/2		existing non-model policy
+AF	[Media] Video (45 203 2 f)	never	False	image	Name of the attached file.	0/2		existing non-model policy
+AG	[Product Awards] Product Awards Name (32 238)	model	False	text		0/2		field guidance
+AH	[Product Awards] Product Awards Description (32 239)	rules	False	text		0/2		existing non-model policy
+AI	[Product Awards] Product Awards Year (32 241)	rules	False	text	Date format: YYYY-MM-DD	0/2		existing non-model policy
+AJ	[Product Awards] Product Awards Jury (32 242)	rules	False	text		0/2		existing non-model policy
+AK	[Quantity, Dimension & Size] Width unit (262 1521 u)	rules	False	unit	"Allowed values:
+62 - centimeters
+61 - millimeters
+63 - meters
+64 - inches"	0/2		existing non-model policy
+AL	[Quantity, Dimension & Size] Width Value (262 1521 v)	model	False	number		0/2		field guidance
+AM	[Quantity, Dimension & Size] Length unit (262 1522 u)	rules	False	unit	"Allowed values:
+62 - centimeters
+61 - millimeters
+63 - meters
+64 - inches"	0/2		existing non-model policy
+AN	[Quantity, Dimension & Size] Length Value (262 1522 v)	model	False	number		0/2		field guidance
+AO	[Quantity, Dimension & Size] Height unit (262 1523 u)	rules	False	unit	"Allowed values:
+62 - centimeters
+61 - millimeters
+63 - meters
+64 - inches"	0/2		existing non-model policy
+AP	[Quantity, Dimension & Size] Height Value (262 1523 v)	model	False	number		0/2		field guidance
+AQ	[Quantity, Dimension & Size] Weight unit (262 1524 u)	rules	False	unit	"Allowed values:
+21 - Gram(s)
+22 - Kilogram(s)
+59 - Pound(s)
+58 - Ounce(s)
+2295 - Milliliter(s)"	0/2		existing non-model policy
+AR	[Quantity, Dimension & Size] Weight Value (262 1524 v)	model	False	number		0/2		field guidance
+AS	[Packaging] Pack Type (34 142)	rules	False	code	"Please enter comma-separated list of values' IDs, e.g. 1,3,5
+List of available choices can be found in ""Pack Type"" sheet."	0/2		existing non-model policy
+AT	[Packaging] Languages On Pack (34 148)	rules	False	code	"Please enter comma-separated list of values' IDs, e.g. 1,3,5
+List of available choices can be found in ""Languages On Pack"" sheet."	0/2		existing non-model policy
+AU	[Packaging] Packed In (34 348)	rules	False	code	"ID of selected value.
+List of available choices can be found in ""Packed In"" sheet."	0/2		existing non-model policy
+AV	[Customer Service Information] Manufacturer's Address (18 321)	never	False	text		0/2		existing non-model policy
+AW	[Customer Service Information] Return To (18 322)	never	False	text		0/2		existing non-model policy
+AX	[Customer Service Information] Telephone Helpline (18 1025)	never	False	text		0/2		existing non-model policy
+AY	[Customer Service Information] Email (18 159)	never	False	text		0/2		existing non-model policy
+AZ	[Customer Service Information] Web Address (18 157)	never	False	text		0/2		existing non-model policy
+BA	[Distributors and Importers Information] Distributor Name (44 323)	never	False	text		0/2		existing non-model policy
+BB	[Distributors and Importers Information] Importer Name (44 324)	never	False	text		0/2		existing non-model policy
+BC	Product Variants 1	never	False	text	GTIN	0/2		existing non-model policy
+BD	Product Variants 2	never	False	text	GTIN	0/2		existing non-model policy
+BE	Product Variants 3	never	False	text	GTIN	0/2		existing non-model policy
+BF	Tertiary Packaging 1	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/2		existing non-model policy
+BG	Tertiary Packaging 2	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/2		existing non-model policy
+BH	Tertiary Packaging 3	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/2		existing non-model policy
+BI	Primary Packaging 1	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/2		existing non-model policy
+BJ	Primary Packaging 2	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/2		existing non-model policy
+BK	Primary Packaging 3	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/2		existing non-model policy

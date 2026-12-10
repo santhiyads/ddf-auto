@@ -1,0 +1,73 @@
+country of origin: Explicit origin of the finished product, not brand headquarters, ingredient origin or design location.
+Product Marketing: Create 2–3 professional product marketing sentences for commercial and promotional use, using verified product information. Highlight key features and customer benefits in clear, engaging language. Write in your own words without copying source content or inventing claims. Use sentence case and correct grammar.
+Brand Description: Factual description of the named brand, not the retailer or unsupported promotional claims.
+Water Resistance Value: Original resistance rating and unit; not a guaranteed safe diving depth.
+Touch ID: Extract explicitly labelled Touch ID for the exact product in the Product Detail context; preserve original value, qualifiers and units; null if ambiguous.
+External Buttons & Connections: Extract explicitly labelled External Buttons & Connections for the exact product in the Product Detail context; preserve original value, qualifiers and units; null if ambiguous.
+System Requirements: Explicit required operating system, hardware and versions; distinguish minimum and recommended.
+Sensors: Extract explicitly labelled Sensors for the exact product in the Product Detail context; preserve original value, qualifiers and units; null if ambiguous.
+Operating System: Extract explicitly labelled Operating System for the exact product in the Product Detail context; preserve original value, qualifiers and units; null if ambiguous.
+Features: Distinct source-supported features of this exact product, retaining component and conditions.
+Intelligent Personal Assistant: Extract explicitly labelled Intelligent Personal Assistant for the exact product in the Product Detail context; preserve original value, qualifiers and units; null if ambiguous.
+Built-In Apps: Extract explicitly labelled Built-In Apps for the exact product in the Product Detail context; preserve original value, qualifiers and units; null if ambiguous.
+Free Apps: Extract explicitly labelled Free Apps for the exact product in the Product Detail context; preserve original value, qualifiers and units; null if ambiguous.
+Processor family: Extract explicitly labelled Processor family for the exact product in the Processor context; preserve original value, qualifiers and units; null if ambiguous.
+Processor model: Extract explicitly labelled Processor model for the exact product in the Processor context; preserve original value, qualifiers and units; null if ambiguous.
+Processor cores: Extract explicitly labelled Processor cores for the exact product in the Processor context; preserve original value, qualifiers and units; null if ambiguous.
+Other Processor Details: Extract explicitly labelled Other Processor Details for the exact product in the Processor context; preserve original value, qualifiers and units; null if ambiguous.
+Internal Capacity Value: Extract the stated Internal Capacity measurement for the exact product, preserving unit, component and conditions; never use a related measurement.
+External Capacity (Up to): Value: Extract the stated External Capacity (Up to): measurement for the exact product, preserving unit, component and conditions; never use a related measurement.
+Memory (RAM) Value: Extract the stated Memory (RAM) measurement for the exact product, preserving unit, component and conditions; never use a related measurement.
+Display Type: Stated display technology and construction, not size or resolution.
+Screen Size Value: Selected display diagonal and original unit, not device width or screen protector diagonal.
+Resolution: Stated resolution with original units and output context; distinguish native and supported input.
+Multi-Touch: Extract explicit presence or absence of Multi-Touch; Yes or No only with evidence; absence of mention is null. Do not substitute a related capability.
+Rear Camera Value: Extract the stated Rear Camera measurement for the exact product, preserving unit, component and conditions; never use a related measurement.
+Rear Camera (Other Feature): Extract explicitly labelled Rear Camera (Other Feature) for the exact product in the Camera context; preserve original value, qualifiers and units; null if ambiguous.
+Front Camera Value: Extract the stated Front Camera measurement for the exact product, preserving unit, component and conditions; never use a related measurement.
+Flash: Extract explicitly labelled Flash for the exact product in the Camera context; preserve original value, qualifiers and units; null if ambiguous.
+Front Camera (Other Feature): Extract explicitly labelled Front Camera (Other Feature) for the exact product in the Camera context; preserve original value, qualifiers and units; null if ambiguous.
+Retina Flash: Extract explicit presence or absence of Retina Flash; Yes or No only with evidence; absence of mention is null. Do not substitute a related capability.
+Panorama: Extract explicit presence or absence of Panorama; Yes or No only with evidence; absence of mention is null. Do not substitute a related capability.
+Speaker: Extract explicitly labelled Speaker for the exact product in the Audio context; preserve original value, qualifiers and units; null if ambiguous.
+Audio Playback Format: Extract explicitly labelled Audio Playback Format for the exact product in the Audio context; preserve original value, qualifiers and units; null if ambiguous.
+Headphones/Earphones: Extract explicitly labelled Headphones/Earphones for the exact product in the Audio context; preserve original value, qualifiers and units; null if ambiguous.
+Bluetooth [BJ]: Explicit Bluetooth capability; preserve version when separately stated.
+Audio Recording: Stated audio capture capability, format or microphone configuration.
+Audio Playback: Extract explicitly labelled Audio Playback for the exact product in the Audio context; preserve original value, qualifiers and units; null if ambiguous.
+Audio Calling: Extract explicitly labelled Audio Calling for the exact product in the Audio context; preserve original value, qualifiers and units; null if ambiguous.
+Audio (Other Detail/Feature): Extract explicitly labelled Audio (Other Detail/Feature) for the exact product in the Audio context; preserve original value, qualifiers and units; null if ambiguous.
+WiFi (Other Details): Extract explicitly labelled WiFi (Other Details) for the exact product in the Network & Connectivity context; preserve original value, qualifiers and units; null if ambiguous.
+4G LTE (Other Details): Extract explicitly labelled 4G LTE (Other Details) for the exact product in the Network & Connectivity context; preserve original value, qualifiers and units; null if ambiguous.
+Bluetooth (Other Details): Extract explicitly labelled Bluetooth (Other Details) for the exact product in the Network & Connectivity context; preserve original value, qualifiers and units; null if ambiguous.
+Network  & Connectivity (Other Details): Extract explicitly labelled Network  & Connectivity (Other Details) for the exact product in the Network & Connectivity context; preserve original value, qualifiers and units; null if ambiguous.
+GPRS: Extract explicit presence or absence of GPRS; Yes or No only with evidence; absence of mention is null. Do not substitute a related capability.
+Bluetooth [BT]: Explicit Bluetooth capability; preserve version when separately stated.
+4G LTE: Extract explicit presence or absence of 4G LTE; Yes or No only with evidence; absence of mention is null. Do not substitute a related capability.
+WiFi: Explicit Wi-Fi capability and supported band/mode if stated.
+Video Playback Format: Extract explicitly labelled Video Playback Format for the exact product in the Video & TV context; preserve original value, qualifiers and units; null if ambiguous.
+Video Recording: Stated video capability; retain resolution, mode and limits where relevant.
+TV Connection: Extract explicitly labelled TV Connection for the exact product in the Video & TV context; preserve original value, qualifiers and units; null if ambiguous.
+TV Connection (Other Details): Extract explicitly labelled TV Connection (Other Details) for the exact product in the Video & TV context; preserve original value, qualifiers and units; null if ambiguous.
+Charging: Stated charging technology and included charging hardware, distinguishing capability from bundle contents.
+Battery Capacity Value: Extract the stated Battery Capacity measurement for the exact product, preserving unit, component and conditions; never use a related measurement.
+Standby (Up To) Value: Extract the stated Standby (Up To) measurement for the exact product, preserving unit, component and conditions; never use a related measurement.
+Wireless Talk Time (Up To) Value: Extract the stated Wireless Talk Time (Up To) measurement for the exact product, preserving unit, component and conditions; never use a related measurement.
+Wire Audio Playback (Up To) Value: Extract the stated Wire Audio Playback (Up To) measurement for the exact product, preserving unit, component and conditions; never use a related measurement.
+Wireless Video Playback (Up To) Value: Extract the stated Wireless Video Playback (Up To) measurement for the exact product, preserving unit, component and conditions; never use a related measurement.
+Internet Use on 3G (Up To) Value: Extract the stated Internet Use on 3G (Up To) measurement for the exact product, preserving unit, component and conditions; never use a related measurement.
+Internet Use on 4G LTE (Up To) Value: Extract the stated Internet Use on 4G LTE (Up To) measurement for the exact product, preserving unit, component and conditions; never use a related measurement.
+Internet Use on WiFi (Up To) Value: Extract the stated Internet Use on WiFi (Up To) measurement for the exact product, preserving unit, component and conditions; never use a related measurement.
+Battery (Other Details): Extract explicitly labelled Battery (Other Details) for the exact product in the Power & Battery context; preserve original value, qualifiers and units; null if ambiguous.
+Operating temperature: Stated operating temperature range with original unit; not storage or charging temperature.
+Non Operating Temperature: Extract explicitly labelled Non Operating Temperature for the exact product in the Environment Requirements context; preserve original value, qualifiers and units; null if ambiguous.
+Relative humidity: Extract explicitly labelled Relative humidity for the exact product in the Environment Requirements context; preserve original value, qualifiers and units; null if ambiguous.
+Operating altitude: Extract explicitly labelled Operating altitude for the exact product in the Environment Requirements context; preserve original value, qualifiers and units; null if ambiguous.
+Weight Value: Product net weight with original unit and component scope; exclude shipping or gross weight.
+Height Value: Explicit product height with unit and measurement scope; not packaging height unless group specifies it.
+Length Value: Explicit product length with unit and measurement scope; not strap/cable length unless specified.
+Width Value: Explicit product width with unit and measurement scope; not package width unless group specifies it.
+Storage Type: Stated ambient/chilled/frozen storage classification; not inferred from product category alone.
+Minimum Temperature Value: Extract the stated Minimum Temperature measurement for the exact product, preserving unit, component and conditions; never use a related measurement.
+Maximum Temperature Value: Extract the stated Maximum Temperature measurement for the exact product, preserving unit, component and conditions; never use a related measurement.
+Safety Warnings: Source-stated safety warnings; preserve substantive restrictions without introducing new claims.

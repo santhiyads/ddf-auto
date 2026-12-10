@@ -1,0 +1,121 @@
+﻿Column	Exact workbook header	Fill policy	Required	Kind	Workbook row 3 guidance	Sample coverage	Sample values	Review status
+A	Product ID	never	False	text	Please provide the product ID only if you intend to update the existing product	0/4		existing non-model policy
+B	category	auto	True	fixed	ID of product category. Must be 11412 for every product.	4/4	11412	existing non-model policy
+C	GTIN	auto	True	text		4/4	400006851123; 400006851130; 3490890038844	existing non-model policy
+D	status	auto	True	code	"Available choices:
+d for Draft
+l for Live"	4/4	Draft	existing non-model policy
+E	brand name	auto	True	text		4/4	Domaine De La Romanee Conti; Chateau Petrus; Chateau Le Pin	existing non-model policy
+F	description	auto	True	text		4/4	Domaine De La Romanee Conti La Tache 2008 750ml; Domaine De La Romanee Conti Richebourg 2006 750ml; Chateau Petrus Pomerol 1993 750ml	existing non-model policy
+G	target markets	auto	True	code	"List of available choices can be found on ""Country Codes"" sheet."	4/4	World	existing non-model policy
+H	barcode type	auto	True	code	"One of the following:
+a for UPC-A
+b for EAN-13
+c for UPC-E
+d for EAN-8
+e for GS1 DataMatrix
+f for GS1-128
+g for ITF-14"	4/4	EAN-13	existing non-model policy
+I	country of origin	model	True	code	"List of available choices can be found on ""Country Codes"" sheet."	4/4	France	field guidance
+J	front face image	never	True	image	Name of the attached file.	0/4		existing non-model policy
+K	left of front image	never	False	image	Name of the attached file.	0/4		existing non-model policy
+L	top image	never	False	image	Name of the attached file.	0/4		existing non-model policy
+M	back image	never	False	image	Name of the attached file.	0/4		existing non-model policy
+N	right of front image	never	False	image	Name of the attached file.	0/4		existing non-model policy
+O	bottom image	never	False	image	Name of the attached file.	0/4		existing non-model policy
+P	[Marketing Information] Product Marketing (322 1996)	model	True	text		4/4	Features dark blackberry, black cherry and licorice aromas and flavors, allied t; This is initially quite fragrant and expressive but the longer that the wine sat; Slighty dry and rustic, this light wine is better on the nose with its developed	field guidance
+Q	[Marketing Information] Brand Marketing (322 1997)	rules	False	text		0/4		existing non-model policy
+R	[Marketing Information] Manufacturer Marketing (322 1998)	rules	False	text		0/4		existing non-model policy
+S	[Marketing Information] Enhanced Marketing (322 1999)	rules	False	text		0/4		existing non-model policy
+T	[Marketing Information] Enhanced Product Marketing (322 2000)	rules	False	text		0/4		existing non-model policy
+U	[Product Details] Manufacturer SKU (323 2002)	never	False	text		0/4		existing non-model policy
+V	[Product Details] Price (323 2003)	never	False	text	Comma-separated list of prices, e.g. 119.99USD,99.99EUR	0/4		existing non-model policy
+W	[Product Details] Alcohol by Volume unit (323 2004 u)	rules	True	unit	"Allowed values:
+221 - Percent"	4/4	Percent	existing non-model policy
+X	[Product Details] Alcohol by Volume Value (323 2004 v)	model	True	number		4/4	13; 13.8	field guidance
+Y	[Product Details] Bottler Name (323 2023)	never	False	text		0/4		existing non-model policy
+Z	[Product Details] Ingredients (323 2022)	model	False	text		0/4		field guidance
+AA	[Product Details] Allergens (323 2006)	model	False	code	"Please enter comma-separated list of values' IDs, e.g. 1,3,5
+List of available choices can be found in ""Allergens"" sheet."	0/4		field guidance
+AB	[Product Details] Vendor Item Number (323 4401)	never	False	text		0/4		existing non-model policy
+AC	[Product Details] Cost Price (FCY) (323 4402)	never	False	text	Comma-separated list of prices, e.g. 119.99USD,99.99EUR	0/4		existing non-model policy
+AD	[Product Details] Retail Price (BD) (323 4403)	never	False	text	Comma-separated list of prices, e.g. 119.99USD,99.99EUR	0/4		existing non-model policy
+AE	[Product Details] Customer Price Group (323 4404)	never	False	text		0/4		existing non-model policy
+AF	[Product Details] Item Division New (323 4405)	never	False	text		0/4		existing non-model policy
+AG	[Product Details] Item Category New (323 4406)	never	False	text		0/4		existing non-model policy
+AH	[Product Details] Product Group New (323 4407)	never	False	text		0/4		existing non-model policy
+AI	[Product Details] Brand Code (323 4409)	never	False	text		0/4		existing non-model policy
+AJ	[Product Details] Brand Owner Code (323 4408)	never	False	text		0/4		existing non-model policy
+AK	[Product Details] SubBrand Code (323 4410)	never	False	text		0/4		existing non-model policy
+AL	[Product Details] Quantity Per Case (323 4411)	never	False	text		0/4		existing non-model policy
+AM	[Product Details] Descriptive Category unit (323 4412 u)	rules	False	unit	"Allowed values:
+2283 - Liter"	0/4		existing non-model policy
+AN	[Product Details] Descriptive Category Value (323 4412 v)	never	False	number		0/4		existing non-model policy
+AO	[Product Details] Sub Product Type (323 4413)	never	False	text		0/4		existing non-model policy
+AP	[Product Details] Custom Category (323 4415)	never	False	text		0/4		existing non-model policy
+AQ	[Product Details] Item Tracking Code (323 4414)	never	False	text		0/4		existing non-model policy
+AR	[Product Details] HS Code/Tarrif Number (323 4416)	never	False	text		0/4		existing non-model policy
+AS	[Product Details] Package Code (323 4417)	never	False	text		0/4		existing non-model policy
+AT	[Product Details] Package Type (323 4418)	never	False	text		0/4		existing non-model policy
+AU	[Product Details] Supplementary Unit (323 4419)	never	False	text		0/4		existing non-model policy
+AV	[Size and Dimension] Width unit (325 2009 u)	rules	False	unit	"Allowed values:
+62 - centimeters
+61 - millimeters
+63 - meters
+64 - inches"	0/4		existing non-model policy
+AW	[Size and Dimension] Width Value (325 2009 v)	model	False	number		0/4		field guidance
+AX	[Size and Dimension] Height unit (325 2010 u)	rules	False	unit	"Allowed values:
+62 - centimeters
+61 - millimeters
+63 - meters
+64 - inches"	0/4		existing non-model policy
+AY	[Size and Dimension] Height Value (325 2010 v)	model	False	number		0/4		field guidance
+AZ	[Size and Dimension] Depth unit (325 2011 u)	rules	False	unit	"Allowed values:
+62 - centimeters
+61 - millimeters
+63 - meters
+64 - inches"	0/4		existing non-model policy
+BA	[Size and Dimension] Depth Value (325 2011 v)	model	False	number		0/4		field guidance
+BB	[Size and Dimension] Size unit (325 2005 u)	rules	True	unit	"Allowed values:
+589 - Millilitre
+590 - Centilitre
+591 - Liter
+592 - Ounce
+2026 - Set
+2028 - Pieces
+2032 - Cans"	4/4	Millilitre	existing non-model policy
+BC	[Size and Dimension] Size Value (325 2005 v)	model	True	number		4/4	750	field guidance
+BD	[Wines and Champagne] Product Color (324 2007)	model	False	text		0/4		field guidance
+BE	[Wines and Champagne] Wine Type (324 2008)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Wine Type"" sheet."	4/4	Red Wine	field guidance
+BF	[Wines and Champagne] Style (324 2031)	model	True	code	"ID of selected value.
+List of available choices can be found in ""Style"" sheet."	4/4	Dry	field guidance
+BG	[Wines and Champagne] Grape Variety (324 2001)	model	True	code	"Please enter comma-separated list of values' IDs, e.g. 1,3,5
+List of available choices can be found in ""Grape Variety"" sheet."	4/4	Pinot Noir; Merlot; Cabernet Franc - Merlot	field guidance
+BH	[Wines and Champagne] Vintage Year (324 2571)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Vintage Year"" sheet."	0/4		field guidance
+BI	[Wines and Champagne] Region (324 2012)	model	True	text		4/4	France	field guidance
+BJ	[Wines and Champagne] Sub region (324 2013)	model	True	text		4/4	Burgundy; Pomerol	field guidance
+BK	[Wines and Champagne] Awards (324 2014)	model	False	text		0/4		field guidance
+BL	[Wines and Champagne] Tasting Notes (324 2015)	model	True	text		4/4	Dark blackberry, black cherry and licorice aromas and flavors.; A discreet application of wood frames the even more complex and spicier nose of ; Blackcurrant, cherry, liquorice, violet, truffle, coffee, cedar, oriental spices	field guidance
+BM	[Media] Mobile Hero Image (45 325 0 f)	never	False	image	Name of the attached file.	0/4		existing non-model policy
+BN	[Media] Marketing Images (45 346 0 f)	never	False	image	Name of the attached file.	0/4		existing non-model policy
+BO	[Media] Marketing Images (45 346 1 f)	never	False	image	Name of the attached file.	0/4		existing non-model policy
+BP	[Media] Marketing Images (45 346 2 f)	never	False	image	Name of the attached file.	0/4		existing non-model policy
+BQ	[Media] Marketing Images (45 346 3 f)	never	False	image	Name of the attached file.	0/4		existing non-model policy
+BR	[Media] Marketing Images (45 346 4 f)	never	False	image	Name of the attached file.	0/4		existing non-model policy
+BS	[Media] Brand Logo (45 1212 0 f)	never	False	image	Name of the attached file.	0/4		existing non-model policy
+BT	[Media] Video (45 203 0 f)	never	False	image	Name of the attached file.	0/4		existing non-model policy
+BU	[Media] Video (45 203 1 f)	never	False	image	Name of the attached file.	0/4		existing non-model policy
+BV	[Media] Video (45 203 2 f)	never	False	image	Name of the attached file.	0/4		existing non-model policy
+BW	[Distributors and Importers Information] Distributor Name (44 323)	never	False	text		0/4		existing non-model policy
+BX	[Distributors and Importers Information] Importer Name (44 324)	never	False	text		0/4		existing non-model policy
+BY	Product Variants 1	never	False	text	GTIN	0/4		existing non-model policy
+BZ	Product Variants 2	never	False	text	GTIN	0/4		existing non-model policy
+CA	Product Variants 3	never	False	text	GTIN	0/4		existing non-model policy
+CB	Tertiary Packaging 1	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/4		existing non-model policy
+CC	Tertiary Packaging 2	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/4		existing non-model policy
+CD	Tertiary Packaging 3	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/4		existing non-model policy
+CE	Primary Packaging 1	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/4		existing non-model policy
+CF	Primary Packaging 2	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/4		existing non-model policy
+CG	Primary Packaging 3	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/4		existing non-model policy

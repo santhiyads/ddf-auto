@@ -1,0 +1,89 @@
+﻿Column	Exact workbook header	Fill policy	Required	Kind	Workbook row 3 guidance	Sample coverage	Sample values	Review status
+A	Product ID	never	False	text	Please provide the product ID only if you intend to update the existing product	0/1		existing non-model policy
+B	category	auto	True	fixed	ID of product category. Must be 13961 for every product.	1/1	13961	existing non-model policy
+C	GTIN	auto	True	text		1/1	628504194225	existing non-model policy
+D	status	auto	True	code	"Available choices:
+d for Draft
+l for Live"	1/1	Draft	existing non-model policy
+E	brand name	auto	True	text		1/1	FORM	existing non-model policy
+F	description	auto	True	text		1/1	FORM Smart Swim 2 Swimming Goggles FSG300-SG-BK Black	existing non-model policy
+G	target markets	auto	True	code	"List of available choices can be found on ""Country Codes"" sheet."	1/1	World	existing non-model policy
+H	barcode type	auto	True	code	"One of the following:
+a for UPC-A
+b for EAN-13
+c for UPC-E
+d for EAN-8
+e for GS1 DataMatrix
+f for GS1-128
+g for ITF-14"	1/1	EAN-13	existing non-model policy
+I	country of origin	model	True	code	"List of available choices can be found on ""Country Codes"" sheet."	1/1	Canada	field guidance
+J	front face image	never	True	image	Name of the attached file.	0/1		existing non-model policy
+K	left of front image	never	False	image	Name of the attached file.	0/1		existing non-model policy
+L	top image	never	False	image	Name of the attached file.	0/1		existing non-model policy
+M	back image	never	False	image	Name of the attached file.	0/1		existing non-model policy
+N	right of front image	never	False	image	Name of the attached file.	0/1		existing non-model policy
+O	bottom image	never	False	image	Name of the attached file.	0/1		existing non-model policy
+P	[[Test] Nutritional Information] Per100Carbohydrates (4 32)	model	False	text		0/1		schema anomaly
+Q	[[Test] Nutritional Information] Per100Protein (4 31)	model	False	text		0/1		schema anomaly
+R	[[Test] Nutritional Information] Per100EnergyinkJ (4 30)	model	False	text		0/1		schema anomaly
+S	[[Test] Nutritional Information] Per100Fibre (4 36)	model	False	text		0/1		schema anomaly
+T	[[Test] Nutritional Information] Per100Salt (4 38)	model	False	text		0/1		schema anomaly
+U	[dimension test 1] Height unit (224 1348 u)	rules	False	unit	"Allowed values:
+62 - centimeters
+61 - millimeters
+63 - meters
+64 - inches"	0/1		existing non-model policy
+V	[dimension test 1] Height Value (224 1348 v)	model	False	number		0/1		field guidance
+W	[dimension test 1] Length unit (224 1347 u)	rules	False	unit	"Allowed values:
+62 - centimeters
+61 - millimeters
+63 - meters
+64 - inches"	0/1		existing non-model policy
+X	[dimension test 1] Length Value (224 1347 v)	model	False	number		0/1		field guidance
+Y	[dimension test 1] Width unit (224 1346 u)	rules	False	unit	"Allowed values:
+62 - centimeters
+61 - millimeters
+63 - meters
+64 - inches"	0/1		existing non-model policy
+Z	[dimension test 1] Width Value (224 1346 v)	model	False	number		0/1		field guidance
+AA	[dimension test 1] Weight unit (224 1336 u)	rules	False	unit	"Allowed values:
+21 - Gram(s)
+22 - Kilogram(s)
+59 - Pound(s)
+58 - Ounce(s)
+2295 - Milliliter(s)"	0/1		existing non-model policy
+AB	[dimension test 1] Weight Value (224 1336 v)	model	False	number		0/1		field guidance
+AC	[dimension test 2] Height unit (225 1348 u)	rules	False	unit	"Allowed values:
+62 - centimeters
+61 - millimeters
+63 - meters
+64 - inches"	0/1		existing non-model policy
+AD	[dimension test 2] Height Value (225 1348 v)	model	False	number		0/1		field guidance
+AE	[dimension test 2] Length unit (225 1347 u)	rules	False	unit	"Allowed values:
+62 - centimeters
+61 - millimeters
+63 - meters
+64 - inches"	0/1		existing non-model policy
+AF	[dimension test 2] Length Value (225 1347 v)	model	False	number		0/1		field guidance
+AG	[dimension test 2] Width unit (225 1346 u)	rules	False	unit	"Allowed values:
+62 - centimeters
+61 - millimeters
+63 - meters
+64 - inches"	0/1		existing non-model policy
+AH	[dimension test 2] Width Value (225 1346 v)	model	False	number		0/1		field guidance
+AI	[dimension test 2] Weight unit (225 1336 u)	rules	False	unit	"Allowed values:
+21 - Gram(s)
+22 - Kilogram(s)
+59 - Pound(s)
+58 - Ounce(s)
+2295 - Milliliter(s)"	0/1		existing non-model policy
+AJ	[dimension test 2] Weight Value (225 1336 v)	model	False	number		0/1		field guidance
+AK	Product Variants 1	never	False	text	GTIN	0/1		existing non-model policy
+AL	Product Variants 2	never	False	text	GTIN	0/1		existing non-model policy
+AM	Product Variants 3	never	False	text	GTIN	0/1		existing non-model policy
+AN	Tertiary Packaging 1	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/1		existing non-model policy
+AO	Tertiary Packaging 2	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/1		existing non-model policy
+AP	Tertiary Packaging 3	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/1		existing non-model policy
+AQ	Primary Packaging 1	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/1		existing non-model policy
+AR	Primary Packaging 2	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/1		existing non-model policy
+AS	Primary Packaging 3	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/1		existing non-model policy

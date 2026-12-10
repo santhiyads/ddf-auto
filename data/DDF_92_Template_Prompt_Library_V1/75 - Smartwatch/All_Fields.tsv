@@ -1,0 +1,127 @@
+﻿Column	Exact workbook header	Fill policy	Required	Kind	Workbook row 3 guidance	Sample coverage	Sample values	Review status
+A	Product ID	never	False	text	Please provide the product ID only if you intend to update the existing product	0/4		existing non-model policy
+B	category	auto	True	fixed	ID of product category. Must be 14794 for every product.	4/4	14794	existing non-model policy
+C	GTIN	auto	True	text		4/4	753759324667; 753759324650; 753759324728	existing non-model policy
+D	status	auto	True	code	"Available choices:
+d for Draft
+l for Live"	4/4	Draft	existing non-model policy
+E	brand name	auto	True	text		4/4	Garmin	existing non-model policy
+F	description	auto	True	text		4/4	Garmin Lily 2 Classic Dark Bronze Case With Leather Band 010-02839-03 Mulberry; Garmin Lily 2 Classic Cream Gold Case With Leather Band 010-02839-02 Tan; Garmin Lily 2 Lilac Case With Silicone Band 010-02839-01 Lilac	existing non-model policy
+G	target markets	auto	True	code	"List of available choices can be found on ""Country Codes"" sheet."	4/4	World	existing non-model policy
+H	barcode type	auto	True	code	"One of the following:
+a for UPC-A
+b for EAN-13
+c for UPC-E
+d for EAN-8
+e for GS1 DataMatrix
+f for GS1-128
+g for ITF-14"	4/4	EAN-13	existing non-model policy
+I	country of origin	model	True	code	"List of available choices can be found on ""Country Codes"" sheet."	4/4	United States of America	field guidance
+J	front face image	never	True	image	Name of the attached file.	0/4		existing non-model policy
+K	left of front image	never	False	image	Name of the attached file.	0/4		existing non-model policy
+L	top image	never	False	image	Name of the attached file.	0/4		existing non-model policy
+M	back image	never	False	image	Name of the attached file.	0/4		existing non-model policy
+N	right of front image	never	False	image	Name of the attached file.	0/4		existing non-model policy
+O	bottom image	never	False	image	Name of the attached file.	0/4		existing non-model policy
+P	[Product Details] Manufacturer Name (654 3712)	model	False	text		0/4		field guidance
+Q	[Product Details] Model Number (654 3713)	model	False	text		0/4		field guidance
+R	[Marketing Information] Product Marketing (655 3714)	model	True	text		4/4	Featuring a hidden display and patterned lens plus essential health and fitness 	field guidance
+S	[Marketing Information] Brand Marketing (655 3715)	rules	False	text		0/4		existing non-model policy
+T	[Marketing Information] Manufacturer Marketing (655 3716)	rules	False	text		0/4		existing non-model policy
+U	[Marketing Information] Enhanced Product Marketing (655 3718)	rules	False	text		0/4		existing non-model policy
+V	[Marketing Information] Enhanced Marketing (655 3717)	rules	False	text		0/4		existing non-model policy
+W	[Watch Feature] Shock Resistance (62 1231)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Shock Resistance"" sheet."	0/4		field guidance
+X	[Watch Feature] Water Resistant (62 1234)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Water Resistant"" sheet."	4/4	Yes	field guidance
+Y	[Watch Feature] Water Resistance unit (62 425 u)	rules	False	unit	"Allowed values:
+84 - Meters
+86 - Feet
+558 - Atmospheres"	4/4	Atmospheres	existing non-model policy
+Z	[Watch Feature] Water Resistance Value (62 425 v)	model	False	number		4/4	5	field guidance
+AA	[Watch Feature] Water Proof (62 1232)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Water Proof"" sheet."	0/4		field guidance
+AB	[Watch Feature] Alarm (62 1233)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Alarm"" sheet."	0/4		field guidance
+AC	[Watch Feature] Date Display (62 419)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Date Display"" sheet."	0/4		field guidance
+AD	[Watch Feature] Other Complications (62 421)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Other Complications"" sheet."	0/4		field guidance
+AE	[Watch Feature] Dial Function (62 432)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Dial Function"" sheet."	4/4	Digital	field guidance
+AF	[Watch Feature] Time Zone (62 420)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Time Zone"" sheet."	0/4		field guidance
+AG	[Watch Feature] Other Feature (62 1001)	model	False	text		0/4		field guidance
+AH	[Details & Materials] Gender (61 367)	model	True	code	"ID of selected value.
+List of available choices can be found in ""Gender"" sheet."	4/4	Women's	field guidance
+AI	[Details & Materials] Model Number (61 1032)	model	True	text		4/4	010-02839-03; 010-02839-02; 010-02839-01	field guidance
+AJ	[Details & Materials] Movement (61 1375)	model	True	text		4/4	Digital	field guidance
+AK	[Details & Materials] Watch Case (61 411)	model	True	code	"ID of selected value.
+List of available choices can be found in ""Watch Case"" sheet."	4/4	Round	field guidance
+AL	[Details & Materials] Case Color (61 423)	model	False	text		4/4	Dark Bronze; Cream Gold; Metallic Lilac	field guidance
+AM	[Details & Materials] Case Material (61 412)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Case Material"" sheet."	4/4	Steel	field guidance
+AN	[Details & Materials] Case Thickness unit (61 431 u)	rules	False	unit	"Allowed values:
+87 - Millimeters"	0/4		existing non-model policy
+AO	[Details & Materials] Case Thickness Value (61 431 v)	model	False	number		0/4		field guidance
+AP	[Details & Materials] Case Size unit (61 2106 u)	rules	True	unit	"Allowed values:
+598 - Millimeters"	4/4	Millimeters	existing non-model policy
+AQ	[Details & Materials] Case Size Value (61 2106 v)	model	True	number		4/4	34	field guidance
+AR	[Details & Materials] Case Finish (61 1370)	model	False	text		0/4		field guidance
+AS	[Details & Materials] Top Ring Material (61 1371)	model	False	text		0/4		field guidance
+AT	[Details & Materials] Top Ring Color (61 1372)	model	False	text		0/4		field guidance
+AU	[Details & Materials] Dial Color (61 1048)	model	True	text		4/4	Brown; Beige; Lilac	field guidance
+AV	[Details & Materials] Dial Finish (61 1374)	model	True	text		4/4	Lily Dark Bronze Dial; Lily Cream Gold Dial; Metallic Lilac Dial	field guidance
+AW	[Details & Materials] Lifestyle (61 430)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Lifestyle"" sheet."	0/4		field guidance
+AX	[Details & Materials] Family / Platform (61 1376)	model	False	text		0/4		field guidance
+AY	[Details & Materials] Lug Width unit (61 1318 u)	rules	False	unit	"Allowed values:
+87 - Millimeters"	0/4		existing non-model policy
+AZ	[Details & Materials] Lug Width Value (61 1318 v)	model	False	number		0/4		field guidance
+BA	[Details & Materials] Buckle Type (61 415)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Buckle Type"" sheet."	0/4		field guidance
+BB	[Details & Materials] Strap Color (61 424)	model	True	text		4/4	Mulberry; Tan; Lilac	field guidance
+BC	[Details & Materials] Strap Size unit (61 428 u)	rules	False	unit	"Allowed values:
+85 - Millimeters"	0/4		existing non-model policy
+BD	[Details & Materials] Strap Size Value (61 428 v)	model	False	number		0/4		field guidance
+BE	[Details & Materials] Strap Material (61 1377)	model	True	text		4/4	Leather; Silicone	field guidance
+BF	[Details & Materials] Strap Finish (61 1373)	model	False	text		0/4		field guidance
+BG	[Details & Materials] Strap Type (61 429)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Strap Type"" sheet."	0/4		field guidance
+BH	[Details & Materials] Clasp Type (61 427)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Clasp Type"" sheet."	0/4		field guidance
+BI	[Details & Materials] Model Year (61 435)	model	False	text		0/4		field guidance
+BJ	[Details & Materials] Warranty unit (61 433 u)	rules	False	unit	"Allowed values:
+88 - Months
+89 - Years"	0/4		existing non-model policy
+BK	[Details & Materials] Warranty Value (61 433 v)	never	False	number		0/4		existing non-model policy
+BL	[Quantity Dimension & Size] Height (656 3719)	model	False	text		0/4		field guidance
+BM	[Quantity Dimension & Size] Weight (656 3720)	model	False	text		0/4		field guidance
+BN	[Quantity Dimension & Size] Length (656 3721)	model	False	text		0/4		field guidance
+BO	[Quantity Dimension & Size] Width (656 3722)	model	False	text		0/4		field guidance
+BP	[Customer Service Information] Manufacturer's Address (18 321)	never	False	text		0/4		existing non-model policy
+BQ	[Customer Service Information] Return To (18 322)	never	False	text		0/4		existing non-model policy
+BR	[Customer Service Information] Telephone Helpline (18 1025)	never	False	text		0/4		existing non-model policy
+BS	[Customer Service Information] Email (18 159)	never	False	text		0/4		existing non-model policy
+BT	[Customer Service Information] Web Address (18 157)	never	False	text		0/4		existing non-model policy
+BU	[Media] Mobile Hero Image (45 325 0 f)	never	False	image	Name of the attached file.	0/4		existing non-model policy
+BV	[Media] Marketing Images (45 346 0 f)	never	False	image	Name of the attached file.	0/4		existing non-model policy
+BW	[Media] Marketing Images (45 346 1 f)	never	False	image	Name of the attached file.	0/4		existing non-model policy
+BX	[Media] Marketing Images (45 346 2 f)	never	False	image	Name of the attached file.	0/4		existing non-model policy
+BY	[Media] Marketing Images (45 346 3 f)	never	False	image	Name of the attached file.	0/4		existing non-model policy
+BZ	[Media] Marketing Images (45 346 4 f)	never	False	image	Name of the attached file.	0/4		existing non-model policy
+CA	[Media] Brand Logo (45 1212 0 f)	never	False	image	Name of the attached file.	0/4		existing non-model policy
+CB	[Media] Video (45 203 0 f)	never	False	image	Name of the attached file.	0/4		existing non-model policy
+CC	[Media] Video (45 203 1 f)	never	False	image	Name of the attached file.	0/4		existing non-model policy
+CD	[Media] Video (45 203 2 f)	never	False	image	Name of the attached file.	0/4		existing non-model policy
+CE	[Distributors and Importers Information] Distributor Name (44 323)	never	False	text		0/4		existing non-model policy
+CF	[Distributors and Importers Information] Importer Name (44 324)	never	False	text		0/4		existing non-model policy
+CG	Product Variants 1	never	False	text	GTIN	0/4		existing non-model policy
+CH	Product Variants 2	never	False	text	GTIN	0/4		existing non-model policy
+CI	Product Variants 3	never	False	text	GTIN	0/4		existing non-model policy
+CJ	Tertiary Packaging 1	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/4		existing non-model policy
+CK	Tertiary Packaging 2	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/4		existing non-model policy
+CL	Tertiary Packaging 3	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/4		existing non-model policy
+CM	Primary Packaging 1	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/4		existing non-model policy
+CN	Primary Packaging 2	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/4		existing non-model policy
+CO	Primary Packaging 3	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/4		existing non-model policy

@@ -1,0 +1,36 @@
+country of origin: Explicit origin of the finished product, not brand headquarters, ingredient origin or design location.
+Product Marketing: Create 2–3 professional product marketing sentences for commercial and promotional use, using verified product information. Highlight key features and customer benefits in clear, engaging language. Write in your own words without copying source content or inventing claims. Use sentence case and correct grammar.
+Gender: Explicit intended wearer or target gender; never infer from colour, fragrance or appearance.
+Model Number: Exact manufacturer product reference as written, not serial number, retailer SKU, barcode or component model.
+Movement: Stated timekeeping mechanism and power technology; exclude calibre identifiers and complications.
+Watch Case: Stated shape of external watch case, not dial layout.
+Case Color: Stated watch case colour only; exclude dial, strap and bezel unless explicitly described as part of case colour.
+Case Material: Underlying case construction material; distinguish plating, finish and bezel composition.
+Case Thickness Value: Front-to-back case thickness with unit; not case diameter or lug width.
+Case Size Value: Manufacturer-stated case size or labeled dimensions; preserve multiple dimensions and units.
+Case Finish: Stated surface treatment of case; not colour or material alone.
+Top Ring Material: Stated bezel/top-ring construction material; do not copy case material by default.
+Top Ring Color: Stated bezel/top-ring colour; independent of dial and case.
+Dial Color: Actual dial colour, excluding markers, hands and subdials unless explicitly described as dial colour.
+Dial Finish: Stated dial surface treatment, texture or decorative pattern; not colour alone.
+Lifestyle: Explicit intended usage or style classification, not inferred from visual appearance.
+Family / Platform: Manufacturer-defined series or product collection, not model number or brand.
+Lug Width Value: Strap attachment width with unit; not lug-to-lug case length.
+Buckle Type: Stated buckle design and mechanism; distinguish buckle from strap type.
+Strap Color: Colour of strap or bracelet, independent of case and dial.
+Strap Size Value: Stated strap measurements with labeled dimensions and original units; do not substitute case size.
+Strap Material: Actual strap or bracelet construction material, not case material or coating alone.
+Strap Finish: Stated strap/bracelet surface treatment or texture, not colour or material alone.
+Strap Type: Stated band construction or styling, excluding material and closure mechanism alone.
+Clasp Type: Stated closure mechanism and fastening characteristics.
+Model Year: Explicit model release year; not page publication, copyright or review year.
+Shock Resistance: Explicit resistance to mechanical shocks; robust/durable alone is insufficient.
+Water Resistant: Yes when explicit water resistance or rating is given; No only when explicitly absent; otherwise null.
+Water Resistance Value: Original resistance rating and unit; not a guaranteed safe diving depth.
+Water Proof: Explicitly supported waterproof claim; resistance rating alone does not establish waterproofing.
+Alarm: Explicit alarm capability; timer or stopwatch alone is insufficient.
+Date Display: Stated calendar and date display functionality; do not infer No from silence.
+Other Complications: Additional stated functions beyond basic time; do not duplicate named functions where separate fields exist.
+Dial Function: Stated display method and dial functions; preserve coexisting functions for later mapping.
+Time Zone: Stated additional time-zone capability; ordinary 24-hour subdial does not establish it.
+Other Feature: Additional supported product characteristics not covered by the requested fields.

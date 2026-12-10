@@ -1,0 +1,42 @@
+country of origin: Explicit origin of the finished product, not brand headquarters, ingredient origin or design location.
+Model Number: Exact manufacturer product reference as written, not serial number, retailer SKU, barcode or component model.
+Gender: Explicit intended wearer or target gender; never infer from colour, fragrance or appearance.
+Manufacturer Name: Actual explicitly named manufacturer; exclude seller, importer and brand owner unless stated to be manufacturer.
+Product Marketing: Create 2–3 professional product marketing sentences for commercial and promotional use, using verified product information. Highlight key features and customer benefits in clear, engaging language. Write in your own words without copying source content or inventing claims. Use sentence case and correct grammar.
+Pendants: Stated pendant style and included chain if applicable; do not infer a chain is included.
+Used For: Explicit intended use of jewelry; not inferred from appearance.
+Occasions: Explicit occasion or intended wear, not generic marketing assumptions.
+Regional Style: Explicit design style/region; not country of manufacturing.
+Shapes: Stated jewelry shape or motif; distinguish stone shape from overall design.
+Color: Actual product colour or official shade for the selected variant; distinguish material and finish.
+Target Audience: Explicit target user group, not inferred from packaging appearance.
+Material: Stated construction material; retain component and percentages; distinguish coating and finish.
+Metal Type: Stated actual metal or alloy; plated finish alone does not identify base metal.
+Carat: Stated metal purity or gem carat only as row guidance establishes; keep units and distinguish purity from gem mass.
+Metal Stamp: Explicit hallmark/stamp, not a purity value guessed from colour.
+Setting Type: Stated stone setting mechanism, not stone cut or shape.
+Certificate Type: Actual certificate/report type for exact item; brand authenticity claim is not a gem grading report.
+Width Value: Explicit product width with unit and measurement scope; not package width unless group specifies it.
+Lenght Value: Explicit product length with unit and measurement scope; retain label; do not swap depth, length and width.
+Height Value: Explicit product height with unit and measurement scope; not packaging height unless group specifies it.
+Weight Value: Product net weight with original unit and component scope; exclude shipping or gross weight.
+Gem Type: Actual stated gemstone/crystal material; avoid interpreting crystal marketing as diamond.
+Stone Cut: Explicit stone cut or faceting style, not stone shape unless explicitly used as cut.
+Stone Color: Stated gemstone colour or grading designation, not metal colour.
+Stone Clarity: Explicit clarity grade or description for this stone; do not infer from appearance.
+Stone Shape: Explicit gemstone outline/shape, not whole jewelry motif.
+Stone Weight Value: Stated gemstone mass and unit; preserve total vs individual stone distinction.
+Stone Creation Method: Explicit origin/creation method of stone; do not infer from brand.
+Stone Treatment Method: Explicit gemstone treatment; unknown if unstated.
+Lab Created: Explicit lab-created status of relevant stone; no inference from crystal name.
+Inscription: Stated inscription or engraving on product, not available personalization options.
+Pearl Type: Explicit pearl type or origin; do not assume natural/cultured from appearance.
+Pearl Minimum Color: Explicit minimum pearl colour or colour-grade statement; do not infer from product image.
+Pearl Lustre: Stated pearl lustre grade/description, not metal shine.
+Pearl Shape: Explicit pearl shape, not overall jewelry shape.
+Pearl Uniformity: Explicit pearl matching/uniformity grade; not inferred from images.
+Pearl Surface Markings And Blemishes: Stated pearl surface condition/grade; absence of comment is unknown.
+Pearl Stringing Method: Explicit pearl stringing construction; not chain material.
+Number Of Pearls: Stated number of pearls; distinguish count per piece and per set.
+Pearl Weight Value: Stated pearl weight with unit and total/per-pearl scope.
+Pearl Size Value: Explicit pearl size or size range with unit, not chain length.

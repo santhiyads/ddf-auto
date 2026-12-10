@@ -1,0 +1,8 @@
+# Domain-specific extraction tips: send only tips relevant to requested fields.
+[Capacity, Number of Compartment] Laptop compartment inch rating is fit size, not litres or whole bag width.
+[Material Composition] Coated canvas, synthetic leather, genuine leather, exterior, lining and hardware describe different materials; do not assume leather from appearance.
+[Closure, Lock] Decorative buckle, zipper and magnetic fastening are not automatically locks. TSA lock must be stated.
+[Number of Compartment] Main sections, pockets, card slots and dividers are different; do not sum indiscriminately.
+[Capacity, Size Value, Width Value, Length Value, Lenght Value, Height Value, Weight Value] Named S/M/L size, litres, external dimensions, handle drop and packed weight are different. Preserve dimension order and whether wheels/handles are included.
+[Water Resistance] Water-repellent fabric is not full waterproof construction.
+[Line or Style name, Color Code] Official style, form factor, variant and colour code are distinct; preserve named colourways.

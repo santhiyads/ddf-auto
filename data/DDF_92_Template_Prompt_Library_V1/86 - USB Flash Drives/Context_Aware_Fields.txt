@@ -1,0 +1,24 @@
+country of origin: Explicit origin of the finished product, not brand headquarters, ingredient origin or design location.
+Product Type: Actual product type/technology for selected SKU; don't force DDF labels.
+Design: Stated product design/form factor, not guessed colour or marketing adjective alone.
+Interface: Stated connector/bus/interface and generation, distinguishing physical connector from protocol.
+Manufacturer Name: Actual explicitly named manufacturer; exclude seller, importer and brand owner unless stated to be manufacturer.
+Product Marketing: Create 2–3 professional product marketing sentences for commercial and promotional use, using verified product information. Highlight key features and customer benefits in clear, engaging language. Write in your own words without copying source content or inventing claims. Use sentence case and correct grammar.
+Storage Capacity: Selected SKU's nominal storage capacity and unit; not usable capacity or max supported capacity.
+Features: Distinct source-supported features of this exact product, retaining component and conditions.
+Maximum Read Speed: Stated maximum or up-to read performance, with original units and conditions.
+Maximum Write Speed: Stated maximum or up-to write performance, with original units and conditions; do not infer from read speed.
+Resistance: Stated protection capability and rating with test conditions; not broad rugged marketing alone.
+Compatibility: Explicit supported devices/platforms/models and restrictions; physical fit does not prove every function works.
+Supported Video Formats: Extract explicitly labelled Supported Video Formats for the exact product in the Feature context; preserve original value, qualifiers and units; null if ambiguous.
+Operating Temperature: Stated operating temperature range with original unit; not storage or charging temperature.
+Non-operating Temperature: Stated temperature range when not operating, retaining context and unit.
+Storage Temperature: Stated storage temperature range with original unit; not operating range.
+Width Value [AL]: Explicit product width with unit and measurement scope; not package width unless group specifies it.
+Length Value [AN]: Explicit product length with unit and measurement scope; not strap/cable length unless specified.
+Height Value [AP]: Explicit product height with unit and measurement scope; not packaging height unless group specifies it.
+Weight Value [AR]: Product net weight with original unit and component scope; exclude shipping or gross weight.
+Width Value [AT]: Explicit product width with unit and measurement scope; not package width unless group specifies it.
+Length Value [AV]: Explicit product length with unit and measurement scope; not strap/cable length unless specified.
+Height Value [AX]: Explicit product height with unit and measurement scope; not packaging height unless group specifies it.
+Weight Value [AZ]: Product net weight with original unit and component scope; exclude shipping or gross weight.

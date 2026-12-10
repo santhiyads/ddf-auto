@@ -1,0 +1,22 @@
+country of origin: Explicit origin of the finished product, not brand headquarters, ingredient origin or design location.
+Manufacturer Name: Actual explicitly named manufacturer; exclude seller, importer and brand owner unless stated to be manufacturer.
+Model Number: Exact manufacturer product reference as written, not serial number, retailer SKU, barcode or component model.
+Product Marketing: Create 2–3 professional product marketing sentences for commercial and promotional use, using verified product information. Highlight key features and customer benefits in clear, engaging language. Write in your own words without copying source content or inventing claims. Use sentence case and correct grammar.
+Style Name: Official product style or collection name, excluding generic type and shade.
+Color Code: Explicit manufacturer colour code, not a generic name or RGB guessed from image.
+Season: Explicit collection season; do not infer from date of page.
+Gender: Explicit intended wearer or target gender; never infer from colour, fragrance or appearance.
+Material Composition: Exact stated constituent materials and percentages, separating exterior, lining and trim.
+Size Value: Exact selected net content/size with original unit and scope; separate individual contents of a kit or multipack.
+Dimension: All labeled physical dimensions with units and product/package scope; retain order as labeled.
+Linear Inches Value: Stated total linear size with unit; preserve the basis, including wheels/handles where specified.
+Weight Value: Product net weight with original unit and component scope; exclude shipping or gross weight.
+Capacity: Stated product capacity with unit and basis; distinguish internal capacity, battery capacity and net contents according to category.
+Line or Style Name: Exact official product line/style name, not manufacturer reference or colour.
+Silhouette or Type: Stated physical bag shape/type; distinguish size and material.
+Width Value [AM]: Explicit product width with unit and measurement scope; not package width unless group specifies it.
+Length Value: Explicit product length with unit and measurement scope; not strap/cable length unless specified.
+Height Value [AQ]: Explicit product height with unit and measurement scope; not packaging height unless group specifies it.
+Width Value [AS]: Explicit product width with unit and measurement scope; not package width unless group specifies it.
+Lenght Value: Explicit product length with unit and measurement scope; retain label; do not swap depth, length and width.
+Height Value [AW]: Explicit product height with unit and measurement scope; not packaging height unless group specifies it.

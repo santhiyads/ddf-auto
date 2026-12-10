@@ -1,0 +1,6 @@
+# Domain-specific extraction tips: send only tips relevant to requested fields.
+[Suitable for, Feature, Width Value, Lenght Value, Height Value] Closed length, max working height, payload and net weight differ; remote grip is not necessarily a full-size tripod.
+[Model Number] The accessory's own identifier differs from compatible host device model, seller SKU and barcode.
+[Suitable for, What's Included] Compatibility does not establish inclusion; preserve exact host generation, connector, size and restrictions.
+[Width Value, Lenght Value, Height Value, Weight Value] Product body, packaging, attached host device and cable dimensions differ; preserve labeled measurement scope.
+[Weight Value, Width Value, Height Value, Lenght Value] Body-only, lens attached, battery/card included, folded, unfolded and packaging dimensions are separate.

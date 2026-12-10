@@ -1,0 +1,65 @@
+﻿Column	Exact workbook header	Fill policy	Required	Kind	Workbook row 3 guidance	Sample coverage	Sample values	Review status
+A	Product ID	never	False	text	Please provide the product ID only if you intend to update the existing product	0/2		existing non-model policy
+B	category	auto	True	fixed	ID of product category. Must be 13262 for every product.	2/2	13262	existing non-model policy
+C	GTIN	auto	True	text		2/2	810116380756; 810116381326	existing non-model policy
+D	status	auto	True	code	"Available choices:
+d for Draft
+l for Live"	2/2	Draft	existing non-model policy
+E	brand name	auto	True	text		2/2	GoPro	existing non-model policy
+F	description	auto	True	text		2/2	GoPro Enduro Rechargeable Battery For Hero 13 AEBAT-001 Black; GoPro Enduro 2-Pack Rechargeable Batteries For Hero 13 AEBAT-201 Black	existing non-model policy
+G	target markets	auto	True	code	"List of available choices can be found on ""Country Codes"" sheet."	2/2	World	existing non-model policy
+H	barcode type	auto	True	code	"One of the following:
+a for UPC-A
+b for EAN-13
+c for UPC-E
+d for EAN-8
+e for GS1 DataMatrix
+f for GS1-128
+g for ITF-14"	2/2	EAN-13	existing non-model policy
+I	country of origin	model	True	code	"List of available choices can be found on ""Country Codes"" sheet."	2/2	China	field guidance
+J	front face image	never	True	image	Name of the attached file.	0/2		existing non-model policy
+K	left of front image	never	False	image	Name of the attached file.	0/2		existing non-model policy
+L	top image	never	False	image	Name of the attached file.	0/2		existing non-model policy
+M	back image	never	False	image	Name of the attached file.	0/2		existing non-model policy
+N	right of front image	never	False	image	Name of the attached file.	0/2		existing non-model policy
+O	bottom image	never	False	image	Name of the attached file.	0/2		existing non-model policy
+P	[Product Details] Manufacturer (565 3372)	model	False	text		0/2		field guidance
+Q	[Product Details] Model Number (565 3373)	model	False	text		2/2	AEBAT-001; AEBAT-201	field guidance
+R	[Marketing Information] Product Marketing (566 3377)	model	False	text		2/2	Stay powered up longer than ever before with the ultra high-performance Enduro b; Capture the adventure even longer with the redesigned Enduro—a high-performance 	field guidance
+S	[Marketing Information] Brand Marketing (566 3378)	rules	False	text		0/2		existing non-model policy
+T	[Marketing Information] Manufacturer Marketing (566 3379)	rules	False	text		0/2		existing non-model policy
+U	[Marketing Information] Enhanced Marketing (566 3380)	rules	False	text		0/2		existing non-model policy
+V	[Marketing Information] Enhanced Product Marketing (566 3381)	rules	False	text		0/2		existing non-model policy
+W	[Feature Specifications] Battery Type (567 3374)	model	False	text		2/2	Rechargeable Battery	field guidance
+X	[Feature Specifications] Compatible (567 3375)	model	False	text		2/2	HERO13 Black	field guidance
+Y	[Feature Specifications] Capacity (567 3376)	model	False	text		2/2	1900 mAh	field guidance
+Z	[Quality Dimension and Size] Weight (568 3385)	model	False	text		0/2		field guidance
+AA	[Quality Dimension and Size] Height (568 3384)	model	False	text		0/2		field guidance
+AB	[Quality Dimension and Size] Length (568 3383)	model	False	text		0/2		field guidance
+AC	[Quality Dimension and Size] Width (568 3382)	model	False	text		0/2		field guidance
+AD	[Media] Mobile Hero Image (45 325 0 f)	never	False	image	Name of the attached file.	0/2		existing non-model policy
+AE	[Media] Marketing Images (45 346 0 f)	never	False	image	Name of the attached file.	0/2		existing non-model policy
+AF	[Media] Marketing Images (45 346 1 f)	never	False	image	Name of the attached file.	0/2		existing non-model policy
+AG	[Media] Marketing Images (45 346 2 f)	never	False	image	Name of the attached file.	0/2		existing non-model policy
+AH	[Media] Marketing Images (45 346 3 f)	never	False	image	Name of the attached file.	0/2		existing non-model policy
+AI	[Media] Marketing Images (45 346 4 f)	never	False	image	Name of the attached file.	0/2		existing non-model policy
+AJ	[Media] Brand Logo (45 1212 0 f)	never	False	image	Name of the attached file.	0/2		existing non-model policy
+AK	[Media] Video (45 203 0 f)	never	False	image	Name of the attached file.	0/2		existing non-model policy
+AL	[Media] Video (45 203 1 f)	never	False	image	Name of the attached file.	0/2		existing non-model policy
+AM	[Media] Video (45 203 2 f)	never	False	image	Name of the attached file.	0/2		existing non-model policy
+AN	[Distributors and Importers Information] Distributor Name (44 323)	never	False	text		0/2		existing non-model policy
+AO	[Distributors and Importers Information] Importer Name (44 324)	never	False	text		0/2		existing non-model policy
+AP	[Customer Service Information] Manufacturer's Address (18 321)	never	False	text		0/2		existing non-model policy
+AQ	[Customer Service Information] Return To (18 322)	never	False	text		0/2		existing non-model policy
+AR	[Customer Service Information] Telephone Helpline (18 1025)	never	False	text		0/2		existing non-model policy
+AS	[Customer Service Information] Email (18 159)	never	False	text		0/2		existing non-model policy
+AT	[Customer Service Information] Web Address (18 157)	never	False	text		0/2		existing non-model policy
+AU	Product Variants 1	never	False	text	GTIN	0/2		existing non-model policy
+AV	Product Variants 2	never	False	text	GTIN	0/2		existing non-model policy
+AW	Product Variants 3	never	False	text	GTIN	0/2		existing non-model policy
+AX	Tertiary Packaging 1	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/2		existing non-model policy
+AY	Tertiary Packaging 2	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/2		existing non-model policy
+AZ	Tertiary Packaging 3	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/2		existing non-model policy
+BA	Primary Packaging 1	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/2		existing non-model policy
+BB	Primary Packaging 2	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/2		existing non-model policy
+BC	Primary Packaging 3	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/2		existing non-model policy

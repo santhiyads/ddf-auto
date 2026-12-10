@@ -1,0 +1,35 @@
+DOMAIN KNOWLEDGE
+# Domain-specific extraction tips: send only tips relevant to requested fields.
+[Speed, Pressure Feedback, Pressure Sensor, Brush Lead Recognition] Oscillations, pulsations and brush strokes use different units. Sensor presence differs from feedback and head recognition.
+[Handle Compatibility] Replacement head compatibility differs from included parts or entire handle.
+
+CONTEXT-AWARE FIELDS
+country of origin: Explicit origin of the finished product, not brand headquarters, ingredient origin or design location.
+Manufacturer Name: Actual explicitly named manufacturer; exclude seller, importer and brand owner unless stated to be manufacturer.
+Model Number: Exact manufacturer product reference as written, not serial number, retailer SKU, barcode or component model.
+Product Marketing: Create 2–3 professional product marketing sentences for commercial and promotional use, using verified product information. Highlight key features and customer benefits in clear, engaging language. Write in your own words without copying source content or inventing claims. Use sentence case and correct grammar.
+Speed: Stated speed and unit, distinguishing rotations, strokes, vibrations and modes.
+Performance: Explicit supported performance results with conditions, not unsubstantiated superiority.
+Health Benefits: Supported manufacturer-reported benefit with conditions; not a diagnosis or treatment promise.
+Whitening Benefits: Explicit supported cosmetic whitening claim with test context; no medical or guaranteed claim.
+Pressure Feedback: Stated feedback mechanism for applied pressure; sensor presence alone does not establish feedback type.
+Touch Up: Explicit touch-up function/mode, not inferred from compact design.
+Timer: Explicit timer support and duration/behavior; don't infer from app or auto shut-off.
+Handle Compatibility: Named compatible handle models or series; not included handles.
+Brush Lead Recognition: Explicit recognition of brush heads; do not infer from brush head fit. Original template label appears to be misspelled; review.
+Replacement Reminder: Explicit replacement reminder/indicator and conditions.
+Handle: Stated handle type and construction; do not infer detachable or telescopic functionality.
+Display: Stated display technology or presence, as applicable; distinguish device display from indicator lights.
+Pressure Sensor: Explicit pressure detection feature; do not infer from pressure mode.
+Location Sensor: Explicit location/position-sensing capability.
+Scrubbing Sensor: Explicit scrubbing-motion detection or feedback.
+3D Mouth Map: Explicit 3D oral coverage tracking capability, not generic app support.
+Width Value: Explicit product width with unit and measurement scope; not package width unless group specifies it.
+Length Value: Explicit product length with unit and measurement scope; not strap/cable length unless specified.
+Height Value: Explicit product height with unit and measurement scope; not packaging height unless group specifies it.
+Weight Value: Product net weight with original unit and component scope; exclude shipping or gross weight.
+
+PRODUCT TITLE
+Generate a standardized product title from original ITEM_DESC and verified attributes.
+Title structure: Brand + Series + Toothbrush Type + Key Feature/Head + Model + Colour.
+Preserve exact official names, model references, variants and meaningful pack quantities. Use Title Case while preserving official capitalization and technical abbreviations. Omit unavailable attributes, duplicates and unsupported claims; do not silently merge conflicting variants. Return the title as Description when requested.

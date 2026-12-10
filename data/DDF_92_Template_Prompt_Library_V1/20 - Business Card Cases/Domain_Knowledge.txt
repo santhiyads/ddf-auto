@@ -1,0 +1,5 @@
+# Domain-specific extraction tips: send only tips relevant to requested fields.
+[Width Value, Length Value, Height Value, Weight Value] Card-slot count and case dimensions are independent; do not use credit-card size as case size.
+[Width Value, Length Value, Height Value, Weight Value] Named S/M/L size, litres, external dimensions, handle drop and packed weight are different. Preserve dimension order and whether wheels/handles are included.
+[Model Number] The accessory's own identifier differs from compatible host device model, seller SKU and barcode.
+[Width Value, Length Value, Height Value, Weight Value] Product body, packaging, attached host device and cable dimensions differ; preserve labeled measurement scope.

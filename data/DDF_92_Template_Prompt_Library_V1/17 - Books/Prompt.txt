@@ -1,0 +1,31 @@
+DOMAIN KNOWLEDGE
+# Domain-specific extraction tips: send only tips relevant to requested fields.
+[Author, Publisher, Book Format, Paperback Value, Book Language] ISBN identifies a particular edition; do not copy page count, binding, publisher or language from another ISBN. Do not invent brand.
+[Width Value, Height Value] Product body, packaging, attached host device and cable dimensions differ; preserve labeled measurement scope.
+
+CONTEXT-AWARE FIELDS
+country of origin: Explicit origin of the finished product, not brand headquarters, ingredient origin or design location.
+Product Marketing: Create 2–3 professional product marketing sentences for commercial and promotional use, using verified product information. Highlight key features and customer benefits in clear, engaging language. Write in your own words without copying source content or inventing claims. Use sentence case and correct grammar.
+Author: Named author(s) for this edition; distinguish editor, translator and illustrator roles.
+Type of Book: Stated book classification for this edition.
+Book Format: Selected publication format (binding/digital/audio), not available alternatives.
+Book Language: Language of the selected edition, not author nationality.
+Book Series: Official series and volume if stated; not publisher name.
+Condition: Explicit item condition; do not assume new from catalogue placement.
+Paperback Value: Only fill the stated paperback-related measure when row guidance confirms meaning; do not infer from another edition.
+Publisher: Named publisher/imprint of the selected ISBN, not bookseller.
+Award Winning: Named award of this book and status supported by source; distinguish nominated from won.
+Children's Books Age Range: Stated intended reader age range; not school grade inferred from title.
+Children's Book Type: Explicit children's book type/category, not assumed from cover.
+Net/Drained Weight Value: Stated net or drained weight with original unit and label; retain both when stated for review.
+Gross Weight Value: Stated gross packaged weight with unit; do not substitute net or drained weight.
+Width Value: Explicit product width with unit and measurement scope; not package width unless group specifies it.
+Height Value: Explicit product height with unit and measurement scope; not packaging height unless group specifies it.
+Depth Value: Explicit product depth with unit and measurement scope; not height or width.
+Size Value: Exact selected net content/size with original unit and scope; separate individual contents of a kit or multipack.
+Net Content Value: Declared net content and unit for the selected pack; do not confuse serving size with total pack quantity.
+
+PRODUCT TITLE
+Generate a standardized product title from original ITEM_DESC and verified attributes.
+Title structure: Book Title + By + Author + Edition/Format (when distinguishing).
+Preserve exact official names, model references, variants and meaningful pack quantities. Use Title Case while preserving official capitalization and technical abbreviations. Omit unavailable attributes, duplicates and unsupported claims; do not silently merge conflicting variants. Return the title as Description when requested.

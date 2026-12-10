@@ -1,0 +1,16 @@
+# Domain-specific extraction tips: send only tips relevant to requested fields.
+[Fragrance Type, Effect, Features] Deodorant targets odor, antiperspirant targets sweat. A protection-duration claim is not perfume longevity or guarantee.
+[Product Series] Select the exact shade code/name and formulation; a shade family, undertone, finish and coverage are distinct. Packaging colour is not product shade.
+[Ingredients] Featured/hero ingredients are not the complete INCI declaration. Shade and regional reformulation may change ingredients; preserve exact list and order.
+[Effect] Distinguish cosmetic finish/instant effect, intended concern and measured outcomes. Preserve test qualifiers and time; do not create treatment or medical claims.
+[How to Use, Best with] Instructions and explicit routine products are not generic upsells.
+[Size Value, Weight Value] Net contents per item differ from package weight and total set contents. Preserve mixed g/ml and quantities.
+[Fragrance Type] EDT, EDP, EDC, parfum and extrait identify formulations/designations; Elixir, Intense and Absolu are not universally standardized concentration labels.
+[Fragrance Type, Size Value] Refillable bottle and replacement refill are distinct. A shower gel, balm, lotion, deodorant, hair mist, fragrance oil or diffuser sharing a scent name is not the perfume spray.
+[Fragrance Family] A note alone does not establish family; preserve multiple explicitly stated olfactive families.
+[Fragrance Top Note, Fragrance Middle Note, Fragrance Base Note] Head/opening, heart/middle and base/dry-down are distinct stages. Generic key notes or accords do not establish a stage.
+[Ingredients] INCI declaration differs from fragrance notes and featured ingredients; do not merge concentration variants or regional reformulations.
+[Gender] Floral, woody, fresh and sweet do not establish intended gender.
+[Best with] Actual layering/routine recommendations differ from generic related items.
+[Size Value, Weight Value] Selected SKU net content, set components and sample sizes must remain separate; fl oz is volume, oz may be mass.
+[country of origin] Origin of an ingredient, inspiration or brand is not finished-product origin.

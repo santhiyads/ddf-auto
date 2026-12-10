@@ -1,0 +1,38 @@
+country of origin: Explicit origin of the finished product, not brand headquarters, ingredient origin or design location.
+Product Marketing: Create 2–3 professional product marketing sentences for commercial and promotional use, using verified product information. Highlight key features and customer benefits in clear, engaging language. Write in your own words without copying source content or inventing claims. Use sentence case and correct grammar.
+Display Size: Stated display diagonal with units; not device dimensions.
+Display Resolution: Native display pixel dimensions as stated, not supported video input resolution.
+Display Type: Stated display technology and construction, not size or resolution.
+Battery: Stated battery type/capacity and scope; distinguish device battery from accessory.
+Battery Life Value: Stated battery duration with unit and operating mode/test conditions.
+Water Rating: Stated rating and test standard/context; don't infer safe use depth.
+Memory Value: Extract the stated Memory measurement for the exact product, preserving unit, component and conditions; never use a related measurement.
+High-Sensitivity Receiver: Extract explicit presence or absence of High-Sensitivity Receiver; Yes or No only with evidence; absence of mention is null. Do not substitute a related capability.
+Interface: Stated connector/bus/interface and generation, distinguishing physical connector from protocol.
+Ability to Add Maps: Extract explicit presence or absence of Ability to Add Maps; Yes or No only with evidence; absence of mention is null. Do not substitute a related capability.
+Base Map: Extract explicit presence or absence of Base Map; Yes or No only with evidence; absence of mention is null. Do not substitute a related capability.
+Storage Memory Slot: Extract explicitly labelled Storage Memory Slot for the exact product in the Features context; preserve original value, qualifiers and units; null if ambiguous.
+Waypoints/Favorites/Locations: Extract explicitly labelled Waypoints/Favorites/Locations for the exact product in the Features context; preserve original value, qualifiers and units; null if ambiguous.
+Routes: Extract explicitly labelled Routes for the exact product in the Features context; preserve original value, qualifiers and units; null if ambiguous.
+Track Log: Extract explicitly labelled Track Log for the exact product in the Features context; preserve original value, qualifiers and units; null if ambiguous.
+Barometric Altimeter: Extract explicit presence or absence of Barometric Altimeter; Yes or No only with evidence; absence of mention is null. Do not substitute a related capability.
+Compass: Extract explicit presence or absence of Compass; Yes or No only with evidence; absence of mention is null. Do not substitute a related capability.
+Compass Detail: Extract explicitly labelled Compass Detail for the exact product in the Features context; preserve original value, qualifiers and units; null if ambiguous.
+Area Calculation: Extract explicit presence or absence of Area Calculation; Yes or No only with evidence; absence of mention is null. Do not substitute a related capability.
+Automatic Routing (Turn by Turn Routing on Roads): Extract explicit presence or absence of Automatic Routing (Turn by Turn Routing on Roads); Yes or No only with evidence; absence of mention is null. Do not substitute a related capability.
+Automatic Routing (Turn by Turn Routing on Roads) Detail: Extract explicitly labelled Automatic Routing (Turn by Turn Routing on Roads) Detail for the exact product in the Features context; preserve original value, qualifiers and units; null if ambiguous.
+Geocaching-Friendly: Extract explicit presence or absence of Geocaching-Friendly; Yes or No only with evidence; absence of mention is null. Do not substitute a related capability.
+Custom Maps Compatible: Extract explicit presence or absence of Custom Maps Compatible; Yes or No only with evidence; absence of mention is null. Do not substitute a related capability.
+Hunt/Fish Calendar: Extract explicit presence or absence of Hunt/Fish Calendar; Yes or No only with evidence; absence of mention is null. Do not substitute a related capability.
+Sun & Moon Information: Extract explicit presence or absence of Sun & Moon Information; Yes or No only with evidence; absence of mention is null. Do not substitute a related capability.
+Picture Viewer: Extract explicit presence or absence of Picture Viewer; Yes or No only with evidence; absence of mention is null. Do not substitute a related capability.
+Smart Notifications: Extract explicit presence or absence of Smart Notifications; Yes or No only with evidence; absence of mention is null. Do not substitute a related capability.
+Live Tracking: Extract explicit presence or absence of Live Tracking; Yes or No only with evidence; absence of mention is null. Do not substitute a related capability.
+Additional Feature: Additional supported features not already captured elsewhere.
+Net/Drained Weight Value: Stated net or drained weight with original unit and label; retain both when stated for review.
+Gross Weight Value: Stated gross packaged weight with unit; do not substitute net or drained weight.
+Width Value: Explicit product width with unit and measurement scope; not package width unless group specifies it.
+Height Value: Explicit product height with unit and measurement scope; not packaging height unless group specifies it.
+Depth Value: Explicit product depth with unit and measurement scope; not height or width.
+Size Value: Exact selected net content/size with original unit and scope; separate individual contents of a kit or multipack.
+Net Content Value: Declared net content and unit for the selected pack; do not confuse serving size with total pack quantity.

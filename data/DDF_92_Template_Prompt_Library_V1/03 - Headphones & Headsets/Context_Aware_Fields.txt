@@ -1,0 +1,19 @@
+country of origin: Explicit origin of the finished product, not brand headquarters, ingredient origin or design location.
+Manufacturer Name: Actual explicitly named manufacturer; exclude seller, importer and brand owner unless stated to be manufacturer.
+Model Number: Exact manufacturer product reference as written, not serial number, retailer SKU, barcode or component model.
+Feature: Distinct source-supported features of this exact product, retaining component and conditions.
+Product Marketing: Create 2–3 professional product marketing sentences for commercial and promotional use, using verified product information. Highlight key features and customer benefits in clear, engaging language. Write in your own words without copying source content or inventing claims. Use sentence case and correct grammar.
+Driver Type: Explicit audio driver technology; retain hybrid technologies, not diaphragm or magnet material alone.
+Driver Size: Audio driver size(s) with original unit and associated component; not earcup or microphone dimensions.
+Type: Explicit relevant product classification; preserve independent supported characteristics for mapping rather than forcing a dropdown.
+Impedance: Audio driver/speaker impedance with unit and operating mode; exclude microphone impedance.
+Sensitivity: Audio output sensitivity with unit and measurement reference; distinguish microphone sensitivity and maximum SPL.
+Frequency Response: Audio playback frequency range and units, with operating mode; not RF or microphone frequency range.
+THD: Distortion percentage, inequality and test conditions; not noise reduction in dB.
+Noise Cancellation: Stated listener noise cancellation; microphone ENC or transparency alone is insufficient.
+Noise Isolation: Explicit passive acoustic isolation; do not infer Yes or No from ANC alone.
+Product Awards Name: Name of an award granted to the exact product, not a brand award or nomination.
+Width Value: Explicit product width with unit and measurement scope; not package width unless group specifies it.
+Lenght Value: Explicit product length with unit and measurement scope; retain label; do not swap depth, length and width.
+Height Value: Explicit product height with unit and measurement scope; not packaging height unless group specifies it.
+Weight Value: Product net weight with original unit and component scope; exclude shipping or gross weight.

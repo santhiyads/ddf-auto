@@ -1,0 +1,36 @@
+DOMAIN KNOWLEDGE
+# Domain-specific extraction tips: send only tips relevant to requested fields.
+[Pressure Sensitivity, Palm Rejection, Bluetooth, Charging Dock] Passive capacitive and active stylus differ. Tilt, pressure and hover support require exact device/app compatibility.
+[Model Number] The accessory's own identifier differs from compatible host device model, seller SKU and barcode.
+[Compatibility] Compatibility does not establish inclusion; preserve exact host generation, connector, size and restrictions.
+[Width Value, Length Value, Height Value, Weight Value] Product body, packaging, attached host device and cable dimensions differ; preserve labeled measurement scope.
+
+CONTEXT-AWARE FIELDS
+country of origin: Explicit origin of the finished product, not brand headquarters, ingredient origin or design location.
+Manufacturer Name: Actual explicitly named manufacturer; exclude seller, importer and brand owner unless stated to be manufacturer.
+Model Number: Exact manufacturer product reference as written, not serial number, retailer SKU, barcode or component model.
+Product Marketing: Create 2–3 professional product marketing sentences for commercial and promotional use, using verified product information. Highlight key features and customer benefits in clear, engaging language. Write in your own words without copying source content or inventing claims. Use sentence case and correct grammar.
+Features: Distinct source-supported features of this exact product, retaining component and conditions.
+Palm Rejection: Explicit palm rejection support and compatible device/app limitations.
+Compatibility: Explicit supported devices/platforms/models and restrictions; physical fit does not prove every function works.
+Best For: Stated intended compatible usage, not invented recommendations.
+Pressure Sensitivity: Explicit pressure sensitivity support and levels; tilt sensitivity is separate.
+Shortcut Buttons: Stated shortcut/control buttons and supported actions; do not infer from product photo.
+PixelPoint Tip: Explicit PixelPoint tip technology; generic fine tip is insufficient.
+1mm Fine Point Tip: Explicit 1 mm fine tip specification, not line width assumed from design.
+Disc Tip: Explicit disc tip configuration; not included alternatives unless stated.
+Mesh Tip: Explicit mesh tip configuration; not inferred from capacitive compatibility.
+Clip: Explicit clip presence/type for product, not packaging clip.
+Charging Dock: Stated dock support/inclusion, distinguish compatible and included.
+Cortana Voice Activated: Explicit support for Cortana voice activation; generic voice assistant is insufficient.
+Laser Pointer: Explicit laser pointer functionality; do not infer from presenter style.
+Bluetooth: Explicit Bluetooth capability; preserve version when separately stated.
+Width Value: Explicit product width with unit and measurement scope; not package width unless group specifies it.
+Length Value: Explicit product length with unit and measurement scope; not strap/cable length unless specified.
+Height Value: Explicit product height with unit and measurement scope; not packaging height unless group specifies it.
+Weight Value: Product net weight with original unit and component scope; exclude shipping or gross weight.
+
+PRODUCT TITLE
+Generate a standardized product title from original ITEM_DESC and verified attributes.
+Title structure: Brand + Series + Stylus Type + Compatibility/Generation + Model + Colour.
+Preserve exact official names, model references, variants and meaningful pack quantities. Use Title Case while preserving official capitalization and technical abbreviations. Omit unavailable attributes, duplicates and unsupported claims; do not silently merge conflicting variants. Return the title as Description when requested.

@@ -1,0 +1,13 @@
+country of origin: Explicit origin of the finished product, not brand headquarters, ingredient origin or design location.
+Manufacturer Name: Actual explicitly named manufacturer; exclude seller, importer and brand owner unless stated to be manufacturer.
+Product Marketing: Create 2–3 professional product marketing sentences for commercial and promotional use, using verified product information. Highlight key features and customer benefits in clear, engaging language. Write in your own words without copying source content or inventing claims. Use sentence case and correct grammar.
+Processor [W]: Exact installed or required processor as applicable; preserve configuration or minimum/recommended basis.
+Graphics [X]: Stated GPU specification or requirement with context; not inferred from CPU.
+Memory [Y]: Stated memory requirement or installed RAM with unit and minimum/recommended distinction.
+Disk space [Z]: Stated required disk space with unit; not installed capacity.
+System [AA]: Stated supported/required system or platform for selected edition, with version and minimum/recommended context.
+Processor [AB]: Exact installed or required processor as applicable; preserve configuration or minimum/recommended basis.
+Graphics [AC]: Stated GPU specification or requirement with context; not inferred from CPU.
+Memory [AD]: Stated memory requirement or installed RAM with unit and minimum/recommended distinction.
+Disk space [AE]: Stated required disk space with unit; not installed capacity.
+System [AF]: Stated supported/required system or platform for selected edition, with version and minimum/recommended context.

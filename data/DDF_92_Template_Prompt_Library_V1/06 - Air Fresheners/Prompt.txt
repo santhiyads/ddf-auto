@@ -1,0 +1,21 @@
+DOMAIN KNOWLEDGE
+# Domain-specific extraction tips: send only tips relevant to requested fields.
+[Product Marketing, Weight, Length, Width, Height] Reed diffuser liquid, refill and room spray are distinct; room scent duration depends on conditions and is not wearable perfume longevity.
+[country of origin] Origin of an ingredient, inspiration or brand is not finished-product origin.
+[Model Number] The accessory's own identifier differs from compatible host device model, seller SKU and barcode.
+[Width, Length, Height, Weight] Product body, packaging, attached host device and cable dimensions differ; preserve labeled measurement scope.
+
+CONTEXT-AWARE FIELDS
+country of origin: Explicit origin of the finished product, not brand headquarters, ingredient origin or design location.
+Model Number: Exact manufacturer product reference as written, not serial number, retailer SKU, barcode or component model.
+Manufacturer Name: Actual explicitly named manufacturer; exclude seller, importer and brand owner unless stated to be manufacturer.
+Product Marketing: Create 2–3 professional product marketing sentences for commercial and promotional use, using verified product information. Highlight key features and customer benefits in clear, engaging language. Write in your own words without copying source content or inventing claims. Use sentence case and correct grammar.
+Length: Stated product length and original unit; identify component or package.
+Width: Stated product width and original unit; identify component or package.
+Height: Stated product height and original unit; identify component or package.
+Weight: Actual product weight and original unit; preserve component context.
+
+PRODUCT TITLE
+Generate a standardized product title from original ITEM_DESC and verified attributes.
+Title structure: Brand + Collection + Room Fragrance Format + Scent + Size.
+Preserve exact official names, model references, variants and meaningful pack quantities. Use Title Case while preserving official capitalization and technical abbreviations. Omit unavailable attributes, duplicates and unsupported claims; do not silently merge conflicting variants. Return the title as Description when requested.

@@ -1,0 +1,19 @@
+country of origin: Explicit origin of the finished product, not brand headquarters, ingredient origin or design location.
+Product Marketing: Create 2–3 professional product marketing sentences for commercial and promotional use, using verified product information. Highlight key features and customer benefits in clear, engaging language. Write in your own words without copying source content or inventing claims. Use sentence case and correct grammar.
+How to Use: Source-supported method of use; preserve meaningful restrictions.
+Ingredients: Exact declared ingredient list for selected product/market, preserving order and chemical terminology; not just featured ingredients.
+Effect: Stated immediate/cosmetic effect or functional benefit, not a guessed long-term outcome.
+Product Series: Official product series, not shade, brand or product type.
+Features: Distinct source-supported features of this exact product, retaining component and conditions.
+Fragrance Family: All explicitly stated families; do not infer family from individual notes or ingredients.
+Gender: Explicit intended wearer or target gender; never infer from colour, fragrance or appearance.
+Fragrance Type: Exact manufacturer-designated formulation/product type; preserve edition, refill and form distinctions.
+Best with: Explicit complementary products intended for joint use; exclude unrelated recommendations.
+Fragrance Top Note: Only notes/accords explicitly identified as top/head/opening; not generic key notes.
+Fragrance Middle Note: Only notes/accords explicitly identified as middle/heart; not full ingredients.
+Fragrance Base Note: Only notes/accords explicitly assigned to base/dry-down; do not invent stage.
+Width Value: Explicit product width with unit and measurement scope; not package width unless group specifies it.
+Length Value: Explicit product length with unit and measurement scope; not strap/cable length unless specified.
+Height Value: Explicit product height with unit and measurement scope; not packaging height unless group specifies it.
+Weight Value: Product net weight with original unit and component scope; exclude shipping or gross weight.
+Size Value: Exact selected net content/size with original unit and scope; separate individual contents of a kit or multipack.

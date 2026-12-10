@@ -1,0 +1,37 @@
+DOMAIN KNOWLEDGE
+# Domain-specific extraction tips: send only tips relevant to requested fields.
+[How to Apply, Features] Shower oil is rinse-off, dry oil may be leave-on; do not transfer use instructions across formats.
+[Color] Select the exact shade code/name and formulation; a shade family, undertone, finish and coverage are distinct. Packaging colour is not product shade.
+[Ingredients] Featured/hero ingredients are not the complete INCI declaration. Shade and regional reformulation may change ingredients; preserve exact list and order.
+[Free From] Do not infer free-from, vegan, cruelty-free, fragrance-free or allergen-free from absence of one ingredient.
+[SPF, Waterproof] SPF and PA/UVA claims are distinct; waterproof, water-resistant, smudge-proof, transfer-proof and long-wear are different.
+[Effect, Results, Solution for Concern] Distinguish cosmetic finish/instant effect, intended concern and measured outcomes. Preserve test qualifiers and time; do not create treatment or medical claims.
+[Skin Type] Explicit skin/scalp suitability is separate from colour, coverage and targeted concern.
+[How to Apply, Best with] Instructions and explicit routine products are not generic upsells.
+[Size Value] Net contents per item differ from package weight and total set contents. Preserve mixed g/ml and quantities.
+
+CONTEXT-AWARE FIELDS
+country of origin: Explicit origin of the finished product, not brand headquarters, ingredient origin or design location.
+Product Marketing: Create 2–3 professional product marketing sentences for commercial and promotional use, using verified product information. Highlight key features and customer benefits in clear, engaging language. Write in your own words without copying source content or inventing claims. Use sentence case and correct grammar.
+Solution for Concern: Explicit concern the product is designed to address, not a medical diagnosis or assumed result.
+Skin Type: Explicit skin suitability; for hair products distinguish stated scalp suitability from hair type.
+Gender: Explicit intended wearer or target gender; never infer from colour, fragrance or appearance.
+Color: Actual product colour or official shade for the selected variant; distinguish material and finish.
+SPF: Explicit SPF rating for exact variant/market; PA/UVA rating is separate.
+Best with: Explicit complementary products intended for joint use; exclude unrelated recommendations.
+Waterproof: Explicit waterproof claim; water-resistant or long-wear alone is insufficient.
+How to Apply: Concise source-supported application directions, retaining frequency, area and warnings where material.
+Free From: Only explicit absence claims; ingredient-list omission does not prove free-from or allergen-free.
+Ingredients: Exact declared ingredient list for selected product/market, preserving order and chemical terminology; not just featured ingredients.
+Effect: Stated immediate/cosmetic effect or functional benefit, not a guessed long-term outcome.
+Results: Explicit reported outcomes with test duration, conditions and qualifier; avoid guaranteed results.
+Features: Distinct source-supported features of this exact product, retaining component and conditions.
+Size Value: Exact selected net content/size with original unit and scope; separate individual contents of a kit or multipack.
+Width Value: Explicit product width with unit and measurement scope; not package width unless group specifies it.
+Length Value: Explicit product length with unit and measurement scope; not strap/cable length unless specified.
+Height Value: Explicit product height with unit and measurement scope; not packaging height unless group specifies it.
+
+PRODUCT TITLE
+Generate a standardized product title from original ITEM_DESC and verified attributes.
+Title structure: Brand + Range + Body Oil Type + Variant + Size.
+Preserve exact official names, model references, variants and meaningful pack quantities. Use Title Case while preserving official capitalization and technical abbreviations. Omit unavailable attributes, duplicates and unsupported claims; do not silently merge conflicting variants. Return the title as Description when requested.

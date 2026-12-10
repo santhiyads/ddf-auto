@@ -1,0 +1,6 @@
+# Domain-specific extraction tips: send only tips relevant to requested fields.
+[Card Type, Speed Class, UHS Speed Class] A microSDXC card with SD adapter remains microSDXC. V30 and U3 are minimum write classes, not peak read speed.
+[Storage Capacity, Card Type] Exact SKU capacity and physical format matter; SD/microSD and SDHC/SDXC differ. Adapter does not change card format.
+[Speed Class, UHS Speed Class, Bus Type, Bus Interface Speed, Data Transfer] UHS bus generation, minimum sustained class, maximum sequential read/write and theoretical interface speed differ. Preserve MB/s vs Mb/s and direction.
+[File System, Built-in Write-Protect Switch] Factory format and supported formats differ. A write-protect switch on an SD adapter is not built into microSD.
+[Durability, Operating Temperature, Storage Temperature] Keep exact protection/test standard and operating/non-operating limits.

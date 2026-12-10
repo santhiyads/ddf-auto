@@ -1,0 +1,117 @@
+﻿Column	Exact workbook header	Fill policy	Required	Kind	Workbook row 3 guidance	Sample coverage	Sample values	Review status
+A	Product ID	never	False	text	Please provide the product ID only if you intend to update the existing product	0/4		existing non-model policy
+B	category	auto	True	fixed	ID of product category. Must be 11864 for every product.	4/4	11864	existing non-model policy
+C	GTIN	auto	True	text		4/4	3253581766897; 3253581753644; 3253581767993	existing non-model policy
+D	status	auto	True	code	"Available choices:
+d for Draft
+l for Live"	4/4	Draft	existing non-model policy
+E	brand name	auto	True	text		4/4	L'Occitane	existing non-model policy
+F	description	auto	True	text		4/4	L'Occitane Verbena Shower Gel Refill 500ml; L'Occitane Cherry Blossom Eau de Toilette 75ml; L'Occitane Néroli & Orchidée Eau de Toilette 75ml	existing non-model policy
+G	target markets	auto	True	code	"List of available choices can be found on ""Country Codes"" sheet."	4/4	World	existing non-model policy
+H	barcode type	auto	True	code	"One of the following:
+a for UPC-A
+b for EAN-13
+c for UPC-E
+d for EAN-8
+e for GS1 DataMatrix
+f for GS1-128
+g for ITF-14"	4/4	EAN-13	existing non-model policy
+I	country of origin	model	True	code	"List of available choices can be found on ""Country Codes"" sheet."	4/4	France	field guidance
+J	front face image	never	True	image	Name of the attached file.	0/4		existing non-model policy
+K	left of front image	never	False	image	Name of the attached file.	0/4		existing non-model policy
+L	top image	never	False	image	Name of the attached file.	0/4		existing non-model policy
+M	back image	never	False	image	Name of the attached file.	0/4		existing non-model policy
+N	right of front image	never	False	image	Name of the attached file.	0/4		existing non-model policy
+O	bottom image	never	False	image	Name of the attached file.	0/4		existing non-model policy
+P	[Marketing Information] Product Marketing (49 318)	model	True	text		4/4	Enriched with organic verbena extract, this shower gel gently cleanses, leaving ; Created to celebrate the poetic beauty of the Provençal landscape and the cherry; A tantalising and lovely fragrance, Néroli & Orchidée Eau de Toilette blends the	field guidance
+Q	[Marketing Information] Brand Marketing (49 328)	rules	False	text		0/4		existing non-model policy
+R	[Marketing Information] Manufacturer Marketing (49 319)	rules	False	text		0/4		existing non-model policy
+S	[Marketing Information] Enhanced Marketing (49 350)	rules	False	text		0/4		existing non-model policy
+T	[Marketing Information] Enhanced Product Marketing (49 349)	rules	False	text		0/4		existing non-model policy
+U	[Features] Manufacturer SKU (50 1)	never	False	text		0/4		existing non-model policy
+V	[Features] Fragrance Range (50 360)	model	False	text		0/4		field guidance
+W	[Features] Best With (50 361)	model	False	text		0/4		field guidance
+X	[Features] Features (50 385)	model	False	text		0/4		field guidance
+Y	[Features] Ingredients (50 359)	model	False	text		4/4	AQUA/WATER - SODIUM LAURETH SULFATE - COCO-GLUCOSIDE - GLYCERIN - COCO-BETAINE -; ALCOHOL DENAT. - AQUA/WATER - PARFUM/FRAGRANCE - PRUNUS CERASUS (BITTER CHERRY) ; ALCOHOL DENAT. - AQUA/WATER - PARFUM/FRAGRANCE - CITRUS AURANTIUM AMARA (BITTER 	field guidance
+Z	[Features] Alcohol By Volume unit (50 372 u)	rules	False	unit	"Allowed values:
+81 - Percent"	0/4		existing non-model policy
+AA	[Features] Alcohol By Volume Value (50 372 v)	model	False	number		0/4		field guidance
+AB	[Features] Price (50 371)	never	False	text	Comma-separated list of prices, e.g. 119.99USD,99.99EUR	0/4		existing non-model policy
+AC	[Fragrance Information] Fragrance Family (59 1005)	model	True	code	"Please enter comma-separated list of values' IDs, e.g. 1,3,5
+List of available choices can be found in ""Fragrance Family"" sheet."	4/4	Fresh; Floral, Fruity; Fruity	field guidance
+AD	[Fragrance Information] Gender (59 367)	model	True	code	"ID of selected value.
+List of available choices can be found in ""Gender"" sheet."	4/4	Women's; Men's	field guidance
+AE	[Fragrance Information] Fragrance Type (59 368)	model	True	code	"ID of selected value.
+List of available choices can be found in ""Fragrance Type"" sheet."	4/4	Shower Gel; Eau de Toilette	field guidance
+AF	[Fragrance Information] Scent Intensity (59 1003)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Scent Intensity"" sheet."	0/4		field guidance
+AG	[Fragrance Information] Scent Longevity (59 1004)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Scent Longevity"" sheet."	0/4		field guidance
+AH	[Fragrance Information] Fragrance Top Note (59 1006)	model	False	text		3/4	Cherry, Freesia, Blackcurrant; Orange, Mandarin; Pink Pepper, Cardamom	field guidance
+AI	[Fragrance Information] Fragrance Middle Note (59 1007)	model	False	text		3/4	Cherry blossom, Lily of the Valley; Neroli, Peach, Fig Milk, Lily of the Valley; Cypress, Incense	field guidance
+AJ	[Fragrance Information] Fragrance Base Note (59 1008)	model	False	text		3/4	Rosewood, Amber, Musk; Orchid, Musk, Iris; Vanilla, Tonka Bean	field guidance
+AK	[Media] Mobile Hero Image (45 325 0 f)	never	False	image	Name of the attached file.	0/4		existing non-model policy
+AL	[Media] Marketing Images (45 346 0 f)	never	False	image	Name of the attached file.	0/4		existing non-model policy
+AM	[Media] Marketing Images (45 346 1 f)	never	False	image	Name of the attached file.	0/4		existing non-model policy
+AN	[Media] Marketing Images (45 346 2 f)	never	False	image	Name of the attached file.	0/4		existing non-model policy
+AO	[Media] Marketing Images (45 346 3 f)	never	False	image	Name of the attached file.	0/4		existing non-model policy
+AP	[Media] Marketing Images (45 346 4 f)	never	False	image	Name of the attached file.	0/4		existing non-model policy
+AQ	[Media] Brand Logo (45 1212 0 f)	never	False	image	Name of the attached file.	0/4		existing non-model policy
+AR	[Media] Video (45 203 0 f)	never	False	image	Name of the attached file.	0/4		existing non-model policy
+AS	[Media] Video (45 203 1 f)	never	False	image	Name of the attached file.	0/4		existing non-model policy
+AT	[Media] Video (45 203 2 f)	never	False	image	Name of the attached file.	0/4		existing non-model policy
+AU	[Product Size Information] Weight unit (52 353 u)	rules	False	unit	"Allowed values:
+424 - Gram
+425 - Kilogram
+432 - Ounce
+428 - Pound"	0/4		existing non-model policy
+AV	[Product Size Information] Weight Value (52 353 v)	model	False	number		0/4		field guidance
+AW	[Product Size Information] Height unit (52 354 u)	rules	False	unit	"Allowed values:
+62 - centimeters
+61 - millimeters
+63 - meters
+64 - inches"	0/4		existing non-model policy
+AX	[Product Size Information] Height Value (52 354 v)	model	False	number		0/4		field guidance
+AY	[Product Size Information] Length unit (52 355 u)	rules	False	unit	"Allowed values:
+62 - centimeters
+61 - millimeters
+63 - meters
+64 - inches"	0/4		existing non-model policy
+AZ	[Product Size Information] Length Value (52 355 v)	model	False	number		0/4		field guidance
+BA	[Product Size Information] Width unit (52 356 u)	rules	False	unit	"Allowed values:
+62 - centimeters
+61 - millimeters
+63 - meters
+64 - inches"	0/4		existing non-model policy
+BB	[Product Size Information] Width Value (52 356 v)	model	False	number		0/4		field guidance
+BC	[Product Size Information] Size unit (52 352 u)	rules	True	unit	"Allowed values:
+80 - Milliliter
+429 - Centiliter
+430 - Liter
+845 - Inches
+846 - Millimeter
+848 - Pieces
+2250 - Grams"	4/4	Milliliter	existing non-model policy
+BD	[Product Size Information] Size Value (52 352 v)	model	True	number		4/4	500; 75	field guidance
+BE	[Packaging] Pack Type (34 142)	rules	False	code	"Please enter comma-separated list of values' IDs, e.g. 1,3,5
+List of available choices can be found in ""Pack Type"" sheet."	0/4		existing non-model policy
+BF	[Packaging] Languages On Pack (34 148)	rules	False	code	"Please enter comma-separated list of values' IDs, e.g. 1,3,5
+List of available choices can be found in ""Languages On Pack"" sheet."	0/4		existing non-model policy
+BG	[Packaging] Packed In (34 348)	rules	False	code	"ID of selected value.
+List of available choices can be found in ""Packed In"" sheet."	0/4		existing non-model policy
+BH	[Customer Service Information] Manufacturer's Address (18 321)	never	False	text		0/4		existing non-model policy
+BI	[Customer Service Information] Return To (18 322)	never	False	text		0/4		existing non-model policy
+BJ	[Customer Service Information] Telephone Helpline (18 1025)	never	False	text		0/4		existing non-model policy
+BK	[Customer Service Information] Email (18 159)	never	False	text		0/4		existing non-model policy
+BL	[Customer Service Information] Web Address (18 157)	never	False	text		0/4		existing non-model policy
+BM	[Distributors and Importers Information] Distributor Name (44 323)	never	False	text		0/4		existing non-model policy
+BN	[Distributors and Importers Information] Importer Name (44 324)	never	False	text		0/4		existing non-model policy
+BO	Product Variants 1	never	False	text	GTIN	0/4		existing non-model policy
+BP	Product Variants 2	never	False	text	GTIN	0/4		existing non-model policy
+BQ	Product Variants 3	never	False	text	GTIN	0/4		existing non-model policy
+BR	Tertiary Packaging 1	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/4		existing non-model policy
+BS	Tertiary Packaging 2	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/4		existing non-model policy
+BT	Tertiary Packaging 3	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/4		existing non-model policy
+BU	Primary Packaging 1	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/4		existing non-model policy
+BV	Primary Packaging 2	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/4		existing non-model policy
+BW	Primary Packaging 3	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/4		existing non-model policy

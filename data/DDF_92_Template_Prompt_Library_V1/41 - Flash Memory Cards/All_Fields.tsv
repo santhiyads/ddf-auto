@@ -1,0 +1,126 @@
+﻿Column	Exact workbook header	Fill policy	Required	Kind	Workbook row 3 guidance	Sample coverage	Sample values	Review status
+A	Product ID	never	False	text	Please provide the product ID only if you intend to update the existing product	0/1		existing non-model policy
+B	category	auto	True	fixed	ID of product category. Must be 13261 for every product.	1/1	13261	existing non-model policy
+C	GTIN	auto	True	text		1/1	619659209049	existing non-model policy
+D	status	auto	True	code	"Available choices:
+d for Draft
+l for Live"	1/1	Draft	existing non-model policy
+E	brand name	auto	True	text		1/1	SanDisk	existing non-model policy
+F	description	auto	True	text		1/1	SanDisk Extreme Micro SD Card 2TB 240MB/S SDSQXAV-2T00-GN6MN Red/Yellow	existing non-model policy
+G	target markets	auto	True	code	"List of available choices can be found on ""Country Codes"" sheet."	1/1	World	existing non-model policy
+H	barcode type	auto	True	code	"One of the following:
+a for UPC-A
+b for EAN-13
+c for UPC-E
+d for EAN-8
+e for GS1 DataMatrix
+f for GS1-128
+g for ITF-14"	1/1	EAN-13	existing non-model policy
+I	country of origin	model	True	code	"List of available choices can be found on ""Country Codes"" sheet."	1/1	United States of America	field guidance
+J	front face image	never	True	image	Name of the attached file.	0/1		existing non-model policy
+K	left of front image	never	False	image	Name of the attached file.	0/1		existing non-model policy
+L	top image	never	False	image	Name of the attached file.	0/1		existing non-model policy
+M	back image	never	False	image	Name of the attached file.	0/1		existing non-model policy
+N	right of front image	never	False	image	Name of the attached file.	0/1		existing non-model policy
+O	bottom image	never	False	image	Name of the attached file.	0/1		existing non-model policy
+P	[Product Details] Manufacturer Name (230 261)	model	False	text		0/1		field guidance
+Q	[Product Details] Manufacturer SKU (230 1)	never	False	text		1/1	SDSQXAV-2T00-GN6MN	existing non-model policy
+R	[Product Details] Price (230 1855)	never	False	text	Comma-separated list of prices, e.g. 119.99USD,99.99EUR	0/1		existing non-model policy
+S	[Marketing Information] Product Marketing (231 318)	model	False	text		1/1	Capture epic 5K3 point-of-view and 4K UHD3 aerial video – plus expand Android™ d	field guidance
+T	[Marketing Information] Brand Marketing (231 328)	rules	False	text		0/1		existing non-model policy
+U	[Marketing Information] Manufacturer Marketing (231 319)	rules	False	text		0/1		existing non-model policy
+V	[Marketing Information] Enhanced Marketing (231 350)	rules	False	text		0/1		existing non-model policy
+W	[Marketing Information] Enhanced Product Marketing (231 349)	rules	False	text		0/1		existing non-model policy
+X	[Specification] Card Type (197 1274)	model	False	text		1/1	microSDXC	field guidance
+Y	[Specification] Storage Capacity (197 1275)	model	False	text		1/1	2TB	field guidance
+Z	[Specification] Bus Type (197 1276)	model	False	text		0/1		field guidance
+AA	[Specification] Speed Class (197 1277)	model	False	text		1/1	240 megabytes per second	field guidance
+AB	[Specification] UHS Speed Class (197 1278)	model	False	text		0/1		field guidance
+AC	[Specification] Speed (X-rating) (197 1279)	model	False	text		0/1		field guidance
+AD	[Specification] Ultra Direct Memory Access (197 1280)	model	False	text		0/1		field guidance
+AE	[Specification] Bus Interface Speed (197 1281)	model	False	text		0/1		field guidance
+AF	[Specification] Data Transfer (197 1282)	model	False	text		0/1		field guidance
+AG	[Specification] Durability (197 1283)	model	False	text		0/1		field guidance
+AH	[Specification] Operating Temperature (197 1284)	model	False	text		0/1		field guidance
+AI	[Specification] Storage Temperature (197 1285)	model	False	text		0/1		field guidance
+AJ	[Specification] Error Correction (197 1286)	model	False	text		0/1		field guidance
+AK	[Specification] Built-in Write-Protect Switch (197 1287)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Built-in Write-Protect Switch"" sheet."	0/1		field guidance
+AL	[Specification] Wireless Capability (197 1288)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Wireless Capability"" sheet."	0/1		field guidance
+AM	[Specification] File System (197 1289)	model	False	text		0/1		field guidance
+AN	[Specification] RoHS Compliant (197 1290)	model	False	text		0/1		field guidance
+AO	[Product Physical Size & Dimension] Width unit (229 1389 u)	rules	False	unit	"Allowed values:
+62 - centimeters
+61 - millimeters
+63 - meters
+64 - inches"	0/1		existing non-model policy
+AP	[Product Physical Size & Dimension] Width Value (229 1389 v)	model	False	number		0/1		field guidance
+AQ	[Product Physical Size & Dimension] Lenght unit (229 1390 u)	rules	False	unit	"Allowed values:
+62 - centimeters
+61 - millimeters
+63 - meters
+64 - inches"	0/1		existing non-model policy
+AR	[Product Physical Size & Dimension] Lenght Value (229 1390 v)	model	False	number		0/1		field guidance
+AS	[Product Physical Size & Dimension] Height unit (229 1391 u)	rules	False	unit	"Allowed values:
+62 - centimeters
+61 - millimeters
+63 - meters
+64 - inches"	0/1		existing non-model policy
+AT	[Product Physical Size & Dimension] Height Value (229 1391 v)	model	False	number		0/1		field guidance
+AU	[Product Physical Size & Dimension] Weight unit (229 1392 u)	rules	False	unit	"Allowed values:
+21 - Gram(s)
+22 - Kilogram(s)
+59 - Pound(s)
+58 - Ounce(s)
+2295 - Milliliter(s)"	0/1		existing non-model policy
+AV	[Product Physical Size & Dimension] Weight Value (229 1392 v)	model	False	number		0/1		field guidance
+AW	[Packaging Size & Dimension] Width unit (198 1291 u)	rules	False	unit	"Allowed values:
+62 - centimeters
+61 - millimeters
+63 - meters
+64 - inches"	0/1		existing non-model policy
+AX	[Packaging Size & Dimension] Width Value (198 1291 v)	model	False	number		0/1		field guidance
+AY	[Packaging Size & Dimension] Length unit (198 1292 u)	rules	False	unit	"Allowed values:
+62 - centimeters
+61 - millimeters
+63 - meters
+64 - inches"	0/1		existing non-model policy
+AZ	[Packaging Size & Dimension] Length Value (198 1292 v)	model	False	number		0/1		field guidance
+BA	[Packaging Size & Dimension] Height unit (198 1293 u)	rules	False	unit	"Allowed values:
+62 - centimeters
+61 - millimeters
+63 - meters
+64 - inches"	0/1		existing non-model policy
+BB	[Packaging Size & Dimension] Height Value (198 1293 v)	model	False	number		0/1		field guidance
+BC	[Packaging Size & Dimension] Weight unit (198 1294 u)	rules	False	unit	"Allowed values:
+555 - Gram(s)
+556 - Kilogram(s)
+557 - Pound(s)"	0/1		existing non-model policy
+BD	[Packaging Size & Dimension] Weight Value (198 1294 v)	model	False	number		0/1		field guidance
+BE	[Media] Mobile Hero Image (45 325 0 f)	never	False	image	Name of the attached file.	0/1		existing non-model policy
+BF	[Media] Marketing Images (45 346 0 f)	never	False	image	Name of the attached file.	0/1		existing non-model policy
+BG	[Media] Marketing Images (45 346 1 f)	never	False	image	Name of the attached file.	0/1		existing non-model policy
+BH	[Media] Marketing Images (45 346 2 f)	never	False	image	Name of the attached file.	0/1		existing non-model policy
+BI	[Media] Marketing Images (45 346 3 f)	never	False	image	Name of the attached file.	0/1		existing non-model policy
+BJ	[Media] Marketing Images (45 346 4 f)	never	False	image	Name of the attached file.	0/1		existing non-model policy
+BK	[Media] Brand Logo (45 1212 0 f)	never	False	image	Name of the attached file.	0/1		existing non-model policy
+BL	[Media] Video (45 203 0 f)	never	False	image	Name of the attached file.	0/1		existing non-model policy
+BM	[Media] Video (45 203 1 f)	never	False	image	Name of the attached file.	0/1		existing non-model policy
+BN	[Media] Video (45 203 2 f)	never	False	image	Name of the attached file.	0/1		existing non-model policy
+BO	[Customer Service Information] Manufacturer's Address (18 321)	never	False	text		0/1		existing non-model policy
+BP	[Customer Service Information] Return To (18 322)	never	False	text		0/1		existing non-model policy
+BQ	[Customer Service Information] Telephone Helpline (18 1025)	never	False	text		0/1		existing non-model policy
+BR	[Customer Service Information] Email (18 159)	never	False	text		0/1		existing non-model policy
+BS	[Customer Service Information] Web Address (18 157)	never	False	text		0/1		existing non-model policy
+BT	[Distributors and Importers Information] Distributor Name (44 323)	never	False	text		0/1		existing non-model policy
+BU	[Distributors and Importers Information] Importer Name (44 324)	never	False	text		0/1		existing non-model policy
+BV	Product Variants 1	never	False	text	GTIN	0/1		existing non-model policy
+BW	Product Variants 2	never	False	text	GTIN	0/1		existing non-model policy
+BX	Product Variants 3	never	False	text	GTIN	0/1		existing non-model policy
+BY	Tertiary Packaging 1	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/1		existing non-model policy
+BZ	Tertiary Packaging 2	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/1		existing non-model policy
+CA	Tertiary Packaging 3	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/1		existing non-model policy
+CB	Primary Packaging 1	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/1		existing non-model policy
+CC	Primary Packaging 2	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/1		existing non-model policy
+CD	Primary Packaging 3	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/1		existing non-model policy

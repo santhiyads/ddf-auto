@@ -1,0 +1,5 @@
+# Domain-specific extraction tips: send only tips relevant to requested fields.
+[Model Number, Product Marketing] An accessory kit may actually be one mount; do not add compatible camera or optional mount to included contents.
+[Model Number] The accessory's own identifier differs from compatible host device model, seller SKU and barcode.
+[Width Value, Length Value, Height Value, Weight Value] Product body, packaging, attached host device and cable dimensions differ; preserve labeled measurement scope.
+[Weight Value, Width Value, Height Value, Length Value] Body-only, lens attached, battery/card included, folded, unfolded and packaging dimensions are separate.

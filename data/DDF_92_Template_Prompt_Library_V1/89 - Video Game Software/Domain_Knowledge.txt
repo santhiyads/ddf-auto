@@ -1,0 +1,3 @@
+# Domain-specific extraction tips: send only tips relevant to requested fields.
+[Processor, Graphics, Memory, Disk space, System] Minimum and recommended PC requirements are separate groups; console edition does not have PC requirements unless specifically stated. Don't copy requirements from another platform.
+[Processor] Exact regional configuration matters. CPU family/model, physical cores, threads, base clock and turbo clock are separate. Hybrid cores may have different clocks.

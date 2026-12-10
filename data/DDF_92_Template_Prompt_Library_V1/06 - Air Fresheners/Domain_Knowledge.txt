@@ -1,0 +1,5 @@
+# Domain-specific extraction tips: send only tips relevant to requested fields.
+[Product Marketing, Weight, Length, Width, Height] Reed diffuser liquid, refill and room spray are distinct; room scent duration depends on conditions and is not wearable perfume longevity.
+[country of origin] Origin of an ingredient, inspiration or brand is not finished-product origin.
+[Model Number] The accessory's own identifier differs from compatible host device model, seller SKU and barcode.
+[Width, Length, Height, Weight] Product body, packaging, attached host device and cable dimensions differ; preserve labeled measurement scope.

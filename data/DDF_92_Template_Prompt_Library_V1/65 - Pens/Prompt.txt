@@ -1,0 +1,28 @@
+DOMAIN KNOWLEDGE
+# Domain-specific extraction tips: send only tips relevant to requested fields.
+[Type, Nib, Filling system, Trim] Fountain, rollerball and ballpoint use distinct refill/ink systems; nib grade differs from body material and ink colour.
+[Model Number, Manufacturer SKU] The accessory's own identifier differs from compatible host device model, seller SKU and barcode.
+[Width Value, Length Value, Height Value, Weight Value] Product body, packaging, attached host device and cable dimensions differ; preserve labeled measurement scope.
+
+CONTEXT-AWARE FIELDS
+country of origin: Explicit origin of the finished product, not brand headquarters, ingredient origin or design location.
+Manufacturer Name: Actual explicitly named manufacturer; exclude seller, importer and brand owner unless stated to be manufacturer.
+Manufacturer SKU: Exact maker-issued SKU for the selected configuration; exclude retailer identifiers.
+Model Number: Exact manufacturer product reference as written, not serial number, retailer SKU, barcode or component model.
+Product Marketing: Create 2–3 professional product marketing sentences for commercial and promotional use, using verified product information. Highlight key features and customer benefits in clear, engaging language. Write in your own words without copying source content or inventing claims. Use sentence case and correct grammar.
+Type: Explicit relevant product classification; preserve independent supported characteristics for mapping rather than forcing a dropdown.
+Available for Degrees of Writing: Stated writing widths/grades, distinguishing selected point from available alternatives.
+Material: Stated construction material; retain component and percentages; distinguish coating and finish.
+Nib: Stated nib type, size and material, retaining distinction; not pen barrel material.
+Packaging: Actual selected product packaging format, excluding delivery box.
+Filling system: Stated ink delivery/refill mechanism and compatibility; not ink colour.
+Trim: Stated trim material/finish, distinct from barrel or nib composition.
+Width Value: Explicit product width with unit and measurement scope; not package width unless group specifies it.
+Length Value: Explicit product length with unit and measurement scope; not strap/cable length unless specified.
+Height Value: Explicit product height with unit and measurement scope; not packaging height unless group specifies it.
+Weight Value: Product net weight with original unit and component scope; exclude shipping or gross weight.
+
+PRODUCT TITLE
+Generate a standardized product title from original ITEM_DESC and verified attributes.
+Title structure: Brand + Collection + Writing Instrument Type + Nib/Point + Model + Colour.
+Preserve exact official names, model references, variants and meaningful pack quantities. Use Title Case while preserving official capitalization and technical abbreviations. Omit unavailable attributes, duplicates and unsupported claims; do not silently merge conflicting variants. Return the title as Description when requested.

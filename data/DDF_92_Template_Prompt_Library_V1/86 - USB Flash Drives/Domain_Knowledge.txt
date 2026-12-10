@@ -1,0 +1,7 @@
+# Domain-specific extraction tips: send only tips relevant to requested fields.
+[Maximum Read Speed, Maximum Write Speed, Interface] Peak read speed does not prove write speed; USB Type-A/C is connector and USB 3.x is protocol.
+[Storage Capacity] Exact SKU capacity and physical format matter; SD/microSD and SDHC/SDXC differ. Adapter does not change card format.
+[Maximum Read Speed, Maximum Write Speed] UHS bus generation, minimum sustained class, maximum sequential read/write and theoretical interface speed differ. Preserve MB/s vs Mb/s and direction.
+[Interface] USB-C/A describes physical connector; USB generation describes protocol. SATA, NVMe and USB are distinct layers.
+[Compatibility] Factory format and supported formats differ. A write-protect switch on an SD adapter is not built into microSD.
+[Resistance, Operating Temperature, Storage Temperature] Keep exact protection/test standard and operating/non-operating limits.

@@ -1,0 +1,48 @@
+country of origin: Explicit origin of the finished product, not brand headquarters, ingredient origin or design location.
+Manufacturer Name: Actual explicitly named manufacturer; exclude seller, importer and brand owner unless stated to be manufacturer.
+Model Number: Exact manufacturer product reference as written, not serial number, retailer SKU, barcode or component model.
+Product Marketing: Create 2–3 professional product marketing sentences for commercial and promotional use, using verified product information. Highlight key features and customer benefits in clear, engaging language. Write in your own words without copying source content or inventing claims. Use sentence case and correct grammar.
+Type: Explicit relevant product classification; preserve independent supported characteristics for mapping rather than forcing a dropdown.
+Size and Number: Extract explicitly labelled Size and Number for the exact product in the Panel context; preserve original value, qualifiers and units; null if ambiguous.
+Aspect Ratio: Extract explicitly labelled Aspect Ratio for the exact product in the Panel context; preserve original value, qualifiers and units; null if ambiguous.
+Native Resolution: Actual native imaging/display resolution, not maximum accepted signal resolution.
+Lamp Type: Extract explicitly labelled Lamp Type for the exact product in the Optics context; preserve original value, qualifiers and units; null if ambiguous.
+Lens F Number and Focal Length: Extract explicitly labelled Lens F Number and Focal Length for the exact product in the Optics context; preserve original value, qualifiers and units; null if ambiguous.
+Zoom Magnification and Control: Extract explicitly labelled Zoom Magnification and Control for the exact product in the Optics context; preserve original value, qualifiers and units; null if ambiguous.
+Focus Control: Extract explicitly labelled Focus Control for the exact product in the Optics context; preserve original value, qualifiers and units; null if ambiguous.
+Lens Shift: Extract explicitly labelled Lens Shift for the exact product in the Optics context; preserve original value, qualifiers and units; null if ambiguous.
+Lamp Life: Extract explicitly labelled Lamp Life for the exact product in the Optics context; preserve original value, qualifiers and units; null if ambiguous.
+Brightness: Stated brightness with original unit and measurement method; ANSI lumens and light-source lumens are not equivalent.
+Brightness Uniformity: Extract explicitly labelled Brightness Uniformity for the exact product in the Image and Audio context; preserve original value, qualifiers and units; null if ambiguous.
+Contrast Ratio: Stated contrast ratio with measurement method; distinguish native/static and dynamic.
+Projection Distance Coverage: Extract explicitly labelled Projection Distance Coverage for the exact product in the Image and Audio context; preserve original value, qualifiers and units; null if ambiguous.
+Screen Size: Stated screen diagonal, not device width.
+Projection Ratio: Extract explicitly labelled Projection Ratio for the exact product in the Image and Audio context; preserve original value, qualifiers and units; null if ambiguous.
+Digital Zoom Magnification: Extract explicitly labelled Digital Zoom Magnification for the exact product in the Image and Audio context; preserve original value, qualifiers and units; null if ambiguous.
+Keystone Correction Range: Extract explicitly labelled Keystone Correction Range for the exact product in the Image and Audio context; preserve original value, qualifiers and units; null if ambiguous.
+Digital RGB Compatibility: Extract explicitly labelled Digital RGB Compatibility for the exact product in the Image and Audio context; preserve original value, qualifiers and units; null if ambiguous.
+Analogue RGB Compatibility: Extract explicitly labelled Analogue RGB Compatibility for the exact product in the Image and Audio context; preserve original value, qualifiers and units; null if ambiguous.
+Digital Video Scan Systems: Extract explicitly labelled Digital Video Scan Systems for the exact product in the Image and Audio context; preserve original value, qualifiers and units; null if ambiguous.
+MHL Input: Extract explicitly labelled MHL Input for the exact product in the Image and Audio context; preserve original value, qualifiers and units; null if ambiguous.
+Component Video Scan Systems: Extract explicitly labelled Component Video Scan Systems for the exact product in the Image and Audio context; preserve original value, qualifiers and units; null if ambiguous.
+Video / S-Video Colour Systems: Extract explicitly labelled Video / S-Video Colour Systems for the exact product in the Image and Audio context; preserve original value, qualifiers and units; null if ambiguous.
+Built-in Speaker: Extract explicitly labelled Built-in Speaker for the exact product in the Image and Audio context; preserve original value, qualifiers and units; null if ambiguous.
+Digital RGB / Digital Video / MHL: Extract explicitly labelled Digital RGB / Digital Video / MHL for the exact product in the Ports and Connectors context; preserve original value, qualifiers and units; null if ambiguous.
+Analogue RGB Input 1: Extract explicitly labelled Analogue RGB Input 1 for the exact product in the Ports and Connectors context; preserve original value, qualifiers and units; null if ambiguous.
+Analogue RGB Input 2: Extract explicitly labelled Analogue RGB Input 2 for the exact product in the Ports and Connectors context; preserve original value, qualifiers and units; null if ambiguous.
+S Video input: Extract explicitly labelled S Video input for the exact product in the Ports and Connectors context; preserve original value, qualifiers and units; null if ambiguous.
+Audio Input 1: Extract explicitly labelled Audio Input 1 for the exact product in the Ports and Connectors context; preserve original value, qualifiers and units; null if ambiguous.
+Audio Output: Extract explicitly labelled Audio Output for the exact product in the Ports and Connectors context; preserve original value, qualifiers and units; null if ambiguous.
+USB Port: Extract explicitly labelled USB Port for the exact product in the Ports and Connectors context; preserve original value, qualifiers and units; null if ambiguous.
+Projector Control: Extract explicitly labelled Projector Control for the exact product in the Ports and Connectors context; preserve original value, qualifiers and units; null if ambiguous.
+LAN Network Port: Extract explicitly labelled LAN Network Port for the exact product in the Ports and Connectors context; preserve original value, qualifiers and units; null if ambiguous.
+Elevation Mechanism: Extract explicitly labelled Elevation Mechanism for the exact product in the Mechanisms context; preserve original value, qualifiers and units; null if ambiguous.
+Power Source: Stated mains/battery/USB supply and conditions; distinguish battery included from supported.
+Power Consumption: Extract explicitly labelled Power Consumption for the exact product in the Ratings context; preserve original value, qualifiers and units; null if ambiguous.
+Noise Level: Stated noise level with dB reference and operating conditions; not audio sensitivity.
+Operating Environment: Extract explicitly labelled Operating Environment for the exact product in the Ratings context; preserve original value, qualifiers and units; null if ambiguous.
+Storage Environment: Extract explicitly labelled Storage Environment for the exact product in the Ratings context; preserve original value, qualifiers and units; null if ambiguous.
+Width Value: Explicit product width with unit and measurement scope; not package width unless group specifies it.
+Length Value: Explicit product length with unit and measurement scope; not strap/cable length unless specified.
+Height Value: Explicit product height with unit and measurement scope; not packaging height unless group specifies it.
+Weight Value: Product net weight with original unit and component scope; exclude shipping or gross weight.

@@ -1,0 +1,5 @@
+# Domain-specific extraction tips: send only tips relevant to requested fields.
+[High-Sensitivity Receiver, Ability to Add Maps, Live Tracking, Battery Life Value] Bluetooth item tracker is not a standalone GPS navigation receiver; phone network location does not establish onboard GPS, maps or turn-by-turn navigation.
+[Display Resolution, Display Type] Native pixel matrix, diagonal, panel technology, refresh rate, brightness and pixel density are different.
+[Battery Life Value] mAh, Wh and runtime differ; preserve typical/rated and mode/test conditions. Do not convert without voltage.
+[Width Value, Height Value] Product body, packaging, attached host device and cable dimensions differ; preserve labeled measurement scope.

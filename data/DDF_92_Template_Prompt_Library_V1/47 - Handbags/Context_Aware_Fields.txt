@@ -1,0 +1,10 @@
+country of origin: Explicit origin of the finished product, not brand headquarters, ingredient origin or design location.
+Manufacturer Name: Actual explicitly named manufacturer; exclude seller, importer and brand owner unless stated to be manufacturer.
+Color: Actual product colour or official shade for the selected variant; distinguish material and finish.
+Material: Stated construction material; retain component and percentages; distinguish coating and finish.
+Model Number: Exact manufacturer product reference as written, not serial number, retailer SKU, barcode or component model.
+Product Marketing: Create 2–3 professional product marketing sentences for commercial and promotional use, using verified product information. Highlight key features and customer benefits in clear, engaging language. Write in your own words without copying source content or inventing claims. Use sentence case and correct grammar.
+Width: Stated product width and original unit; identify component or package.
+Length: Stated product length and original unit; identify component or package.
+Height: Stated product height and original unit; identify component or package.
+Weight: Actual product weight and original unit; preserve component context.

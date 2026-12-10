@@ -1,0 +1,165 @@
+﻿Column	Exact workbook header	Fill policy	Required	Kind	Workbook row 3 guidance	Sample coverage	Sample values	Review status
+A	Product ID	never	False	text	Please provide the product ID only if you intend to update the existing product	0/6		existing non-model policy
+B	category	auto	True	fixed	ID of product category. Must be 5751 for every product.	6/6	5751	existing non-model policy
+C	GTIN	auto	True	text		6/6	9009656362662; 9009656833537; 9009656833599	existing non-model policy
+D	status	auto	True	code	"Available choices:
+d for Draft
+l for Live"	6/6	Draft	existing non-model policy
+E	brand name	auto	True	text		6/6	Swarovski	existing non-model policy
+F	description	auto	True	text		6/6	Swarovski Constella Bracelet 5636266 Silver; Swarovski Constella Bracelet 5683353 Silver; Swarovski Constella Bracelet 5683359 Gold	existing non-model policy
+G	target markets	auto	True	code	"List of available choices can be found on ""Country Codes"" sheet."	6/6	World	existing non-model policy
+H	barcode type	auto	True	code	"One of the following:
+a for UPC-A
+b for EAN-13
+c for UPC-E
+d for EAN-8
+e for GS1 DataMatrix
+f for GS1-128
+g for ITF-14"	6/6	EAN-13	existing non-model policy
+I	country of origin	model	True	code	"List of available choices can be found on ""Country Codes"" sheet."	6/6	Austria	field guidance
+J	front face image	never	True	image	Name of the attached file.	0/6		existing non-model policy
+K	left of front image	never	False	image	Name of the attached file.	0/6		existing non-model policy
+L	top image	never	False	image	Name of the attached file.	0/6		existing non-model policy
+M	back image	never	False	image	Name of the attached file.	0/6		existing non-model policy
+N	right of front image	never	False	image	Name of the attached file.	0/6		existing non-model policy
+O	bottom image	never	False	image	Name of the attached file.	0/6		existing non-model policy
+P	[Product Details] Model Number (235 1707)	model	False	text		6/6	5636266; 5683353; 5683359	field guidance
+Q	[Product Details] Gender (235 1781)	model	True	code	"ID of selected value.
+List of available choices can be found in ""Gender"" sheet."	6/6	Women	field guidance
+R	[Product Details] Manufacturer Name (235 1402)	model	False	text		0/6		field guidance
+S	[Product Details] Manufacturer SKU (235 1403)	never	False	text		0/6		existing non-model policy
+T	[Product Details] Price (235 1499)	never	False	text	Comma-separated list of prices, e.g. 119.99USD,99.99EUR	0/6		existing non-model policy
+U	[Marketing Information] Product Marketing (236 1409)	model	True	text		6/6	The beauty is in the simplicity of this soft bangle. Meticulously crafted, an ey; This rhodium-plated bracelet is luxuriously engineered to emphasize the star-fil; This gold-tone plated bracelet is luxuriously engineered to emphasize the star-f	field guidance
+V	[Marketing Information] Brand Marketing (236 1410)	rules	False	text		0/6		existing non-model policy
+W	[Marketing Information] Manufacturer Marketing (236 1411)	rules	False	text		0/6		existing non-model policy
+X	[Marketing Information] Enhanced Marketing (236 1412)	rules	False	text		0/6		existing non-model policy
+Y	[Marketing Information] Enhanced Product Marketing (236 1413)	rules	False	text		0/6		existing non-model policy
+Z	[Bracelets Information] Bracelet (255 1437)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Bracelet"" sheet."	6/6	Chain Bracelets; Charm Bracelets	field guidance
+AA	[Bracelets Information] Bracelet Size (255 1500)	model	False	text		0/6		field guidance
+AB	[Details & Materials] Prop65 (243 1436)	rules	False	code	"ID of selected value.
+List of available choices can be found in ""Prop65"" sheet."	0/6		existing non-model policy
+AC	[Details & Materials] Used For (243 1462)	model	False	code	"Please enter comma-separated list of values' IDs, e.g. 1,3,5
+List of available choices can be found in ""Used For"" sheet."	6/6	Valentines Day	field guidance
+AD	[Details & Materials] Occasions (243 1460)	model	True	code	"Please enter comma-separated list of values' IDs, e.g. 1,3,5
+List of available choices can be found in ""Occasions"" sheet."	6/6	Valentines Day	field guidance
+AE	[Details & Materials] Regional Style (243 1450)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Regional Style"" sheet."	0/6		field guidance
+AF	[Details & Materials] Shapes (243 1451)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Shapes"" sheet."	6/6	Round	field guidance
+AG	[Details & Materials] Color (243 2118)	model	True	text		6/6	Silver; Gold	field guidance
+AH	[Details & Materials] Target Audience (243 1459)	model	False	code	"Please enter comma-separated list of values' IDs, e.g. 1,3,5
+List of available choices can be found in ""Target Audience"" sheet."	6/6	Girls	field guidance
+AI	[Details & Materials] Parentage (243 1454)	rules	False	code	"ID of selected value.
+List of available choices can be found in ""Parentage"" sheet."	0/6		existing non-model policy
+AJ	[Details & Materials] Relationship Type (243 1447)	rules	False	text		0/6		existing non-model policy
+AK	[Details & Materials] Other Item Attribute (243 1461)	rules	False	code	"Please enter comma-separated list of values' IDs, e.g. 1,3,5
+List of available choices can be found in ""Other Item Attribute"" sheet."	0/6		existing non-model policy
+AL	[Details & Materials] Material (243 1463)	model	False	text		6/6	Crystals, Rhodium plated, Zirconia; Rhodium plated, Zirconia; Gold-tone plated, Zirconia	field guidance
+AM	[Details & Materials] Metal Type (243 1464)	model	False	text		0/6		field guidance
+AN	[Details & Materials] Carat (243 1497)	model	False	text		0/6		field guidance
+AO	[Details & Materials] Metal Stamp (243 1466)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Metal Stamp"" sheet."	0/6		field guidance
+AP	[Details & Materials] Setting Type (243 1467)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Setting Type"" sheet."	0/6		field guidance
+AQ	[Certificate Information] Certificate Type (245 1469)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Certificate Type"" sheet."	0/6		field guidance
+AR	[Certificate Information] Certificate Number (245 1465)	never	False	text		0/6		existing non-model policy
+AS	[Estate] Estate Period (246 1468)	rules	False	code	"ID of selected value.
+List of available choices can be found in ""Estate Period"" sheet."	0/6		existing non-model policy
+AT	[Quantity, Dimension & Size] Width unit (244 1455 u)	rules	False	unit	"Allowed values:
+563 - Millimeter
+564 - Centimeter
+565 - Meter
+566 - Inch
+567 - Feet"	0/6		existing non-model policy
+AU	[Quantity, Dimension & Size] Width Value (244 1455 v)	model	False	number		0/6		field guidance
+AV	[Quantity, Dimension & Size] Lenght unit (244 1456 u)	rules	False	unit	"Allowed values:
+563 - Millimeter
+564 - Centimeter
+565 - Meter
+566 - Inch
+567 - Feet"	6/6	Centimeter	existing non-model policy
+AW	[Quantity, Dimension & Size] Lenght Value (244 1456 v)	model	False	number		6/6	24; 20; 20.4	field guidance
+AX	[Quantity, Dimension & Size] Height unit (244 1457 u)	rules	False	unit	"Allowed values:
+563 - Millimeter
+564 - Centimeter
+565 - Meter
+566 - Inch
+567 - Feet"	0/6		existing non-model policy
+AY	[Quantity, Dimension & Size] Height Value (244 1457 v)	model	False	number		0/6		field guidance
+AZ	[Quantity, Dimension & Size] Weight unit (244 1458 u)	rules	False	unit	"Allowed values:
+560 - Gram
+561 - Ounce
+562 - Deadweight"	0/6		existing non-model policy
+BA	[Quantity, Dimension & Size] Weight Value (244 1458 v)	model	False	number		0/6		field guidance
+BB	[Stone Information] Gem Type (247 1478)	model	False	code	"Please enter comma-separated list of values' IDs, e.g. 1,3,5
+List of available choices can be found in ""Gem Type"" sheet."	0/6		field guidance
+BC	[Stone Information] Stone Cut (247 1473)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Stone Cut"" sheet."	0/6		field guidance
+BD	[Stone Information] Stone Color (247 1470)	model	False	text		0/6		field guidance
+BE	[Stone Information] Stone Clarity (247 1476)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Stone Clarity"" sheet."	0/6		field guidance
+BF	[Stone Information] Stone Shape (247 1471)	model	False	text		0/6		field guidance
+BG	[Stone Information] Stone Weight unit (247 1479 u)	rules	False	unit	"Allowed values:
+560 - Gram
+561 - Ounce
+562 - Deadweight"	0/6		existing non-model policy
+BH	[Stone Information] Stone Weight Value (247 1479 v)	model	False	number		0/6		field guidance
+BI	[Stone Information] Stone Creation Method (247 1472)	model	False	text		0/6		field guidance
+BJ	[Stone Information] Stone Treatment Method (247 1477)	model	False	code	"Please enter comma-separated list of values' IDs, e.g. 1,3,5
+List of available choices can be found in ""Stone Treatment Method"" sheet."	0/6		field guidance
+BK	[Stone Information] Lab Created (247 1474)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Lab Created"" sheet."	0/6		field guidance
+BL	[Stone Information] Inscription (247 1475)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Inscription"" sheet."	0/6		field guidance
+BM	[Pearl Information] Pearl Type (248 1484)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Pearl Type"" sheet."	0/6		field guidance
+BN	[Pearl Information] Pearl Minimum Color (248 1480)	model	False	text		0/6		field guidance
+BO	[Pearl Information] Pearl Lustre (248 1485)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Pearl Lustre"" sheet."	0/6		field guidance
+BP	[Pearl Information] Pearl Shape (248 1481)	model	False	text		0/6		field guidance
+BQ	[Pearl Information] Pearl Uniformity (248 1486)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Pearl Uniformity"" sheet."	0/6		field guidance
+BR	[Pearl Information] Pearl Surface Markings And Blemishes (248 1487)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Pearl Surface Markings And Ble"" sheet."	0/6		field guidance
+BS	[Pearl Information] Pearl Stringing Method (248 1483)	model	False	text		0/6		field guidance
+BT	[Pearl Information] Number Of Pearls (248 1482)	model	False	text		0/6		field guidance
+BU	[Pearl Information] Pearl Weight unit (248 1488 u)	rules	False	unit	"Allowed values:
+560 - Gram
+561 - Ounce
+562 - Deadweight"	0/6		existing non-model policy
+BV	[Pearl Information] Pearl Weight Value (248 1488 v)	model	False	number		0/6		field guidance
+BW	[Pearl Information] Pearl Size unit (248 1489 u)	rules	False	unit	"Allowed values:
+563 - Millimeter
+564 - Centimeter
+565 - Meter
+566 - Inch
+567 - Feet"	0/6		existing non-model policy
+BX	[Pearl Information] Pearl Size Value (248 1489 v)	model	False	number		0/6		field guidance
+BY	[Media] Mobile Hero Image (45 325 0 f)	never	False	image	Name of the attached file.	0/6		existing non-model policy
+BZ	[Media] Marketing Images (45 346 0 f)	never	False	image	Name of the attached file.	0/6		existing non-model policy
+CA	[Media] Marketing Images (45 346 1 f)	never	False	image	Name of the attached file.	0/6		existing non-model policy
+CB	[Media] Marketing Images (45 346 2 f)	never	False	image	Name of the attached file.	0/6		existing non-model policy
+CC	[Media] Marketing Images (45 346 3 f)	never	False	image	Name of the attached file.	0/6		existing non-model policy
+CD	[Media] Marketing Images (45 346 4 f)	never	False	image	Name of the attached file.	0/6		existing non-model policy
+CE	[Media] Brand Logo (45 1212 0 f)	never	False	image	Name of the attached file.	0/6		existing non-model policy
+CF	[Media] Video (45 203 0 f)	never	False	image	Name of the attached file.	0/6		existing non-model policy
+CG	[Media] Video (45 203 1 f)	never	False	image	Name of the attached file.	0/6		existing non-model policy
+CH	[Media] Video (45 203 2 f)	never	False	image	Name of the attached file.	0/6		existing non-model policy
+CI	[Customer Service Information] Manufacturer's Address (18 321)	never	False	text		0/6		existing non-model policy
+CJ	[Customer Service Information] Return To (18 322)	never	False	text		0/6		existing non-model policy
+CK	[Customer Service Information] Telephone Helpline (18 1025)	never	False	text		0/6		existing non-model policy
+CL	[Customer Service Information] Email (18 159)	never	False	text		0/6		existing non-model policy
+CM	[Customer Service Information] Web Address (18 157)	never	False	text		0/6		existing non-model policy
+CN	[Distributors and Importers Information] Distributor Name (44 323)	never	False	text		0/6		existing non-model policy
+CO	[Distributors and Importers Information] Importer Name (44 324)	never	False	text		0/6		existing non-model policy
+CP	Product Variants 1	never	False	text	GTIN	0/6		existing non-model policy
+CQ	Product Variants 2	never	False	text	GTIN	0/6		existing non-model policy
+CR	Product Variants 3	never	False	text	GTIN	0/6		existing non-model policy
+CS	Tertiary Packaging 1	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/6		existing non-model policy
+CT	Tertiary Packaging 2	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/6		existing non-model policy
+CU	Tertiary Packaging 3	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/6		existing non-model policy
+CV	Primary Packaging 1	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/6		existing non-model policy
+CW	Primary Packaging 2	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/6		existing non-model policy
+CX	Primary Packaging 3	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/6		existing non-model policy

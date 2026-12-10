@@ -1,0 +1,159 @@
+﻿Column	Exact workbook header	Fill policy	Required	Kind	Workbook row 3 guidance	Sample coverage	Sample values	Review status
+A	Product ID	never	False	text	Please provide the product ID only if you intend to update the existing product	0/1		existing non-model policy
+B	category	auto	True	fixed	ID of product category. Must be 5512 for every product.	1/1	5512	existing non-model policy
+C	GTIN	auto	True	text		1/1	4894222075054	existing non-model policy
+D	status	auto	True	code	"Available choices:
+d for Draft
+l for Live"	1/1	Draft	existing non-model policy
+E	brand name	auto	True	text		1/1	Momax	existing non-model policy
+F	description	auto	True	text		1/1	Momax Pinpop Lite Find My Tracker BR10B Blue	existing non-model policy
+G	target markets	auto	True	code	"List of available choices can be found on ""Country Codes"" sheet."	1/1	World	existing non-model policy
+H	barcode type	auto	True	code	"One of the following:
+a for UPC-A
+b for EAN-13
+c for UPC-E
+d for EAN-8
+e for GS1 DataMatrix
+f for GS1-128
+g for ITF-14"	1/1	EAN-13	existing non-model policy
+I	country of origin	model	True	code	"List of available choices can be found on ""Country Codes"" sheet."	1/1	Hong Kong	field guidance
+J	front face image	never	True	image	Name of the attached file.	0/1		existing non-model policy
+K	left of front image	never	False	image	Name of the attached file.	0/1		existing non-model policy
+L	top image	never	False	image	Name of the attached file.	0/1		existing non-model policy
+M	back image	never	False	image	Name of the attached file.	0/1		existing non-model policy
+N	right of front image	never	False	image	Name of the attached file.	0/1		existing non-model policy
+O	bottom image	never	False	image	Name of the attached file.	0/1		existing non-model policy
+P	[Marketing Information] Product Marketing (355 2215)	model	False	text		1/1	The Pinpop Lite Findmy locator features a keyhole design that allows it to hang 	field guidance
+Q	[Marketing Information] Brand Marketing (355 2216)	rules	False	text		0/1		existing non-model policy
+R	[Marketing Information] Manufacturer Marketing (355 2217)	rules	False	text		0/1		existing non-model policy
+S	[Marketing Information] Enhanced Marketing (355 2218)	rules	False	text		0/1		existing non-model policy
+T	[Marketing Information] Enhanced Product Marketing (355 2219)	rules	False	text		0/1		existing non-model policy
+U	[Product Detail] Display Size (353 2220)	model	False	text		0/1		field guidance
+V	[Product Detail] Display Resolution (353 2221)	model	False	text		0/1		field guidance
+W	[Product Detail] Display Type (353 2222)	model	False	text		0/1		field guidance
+X	[Product Detail] Battery (353 2223)	model	False	text		0/1		field guidance
+Y	[Product Detail] Battery Life unit (353 2224 u)	rules	False	unit	"Allowed values:
+789 - Minutes
+790 - Hours"	0/1		existing non-model policy
+Z	[Product Detail] Battery Life Value (353 2224 v)	model	False	number		0/1		field guidance
+AA	[Product Detail] Water Rating (353 2225)	model	False	text		0/1		field guidance
+AB	[Product Detail] Memory unit (353 2226 u)	rules	False	unit	"Allowed values:
+791 - Megabyte
+792 - Gigabyte"	0/1		existing non-model policy
+AC	[Product Detail] Memory Value (353 2226 v)	model	False	number		0/1		measurement rule
+AD	[Product Detail] High-Sensitivity Receiver (353 2227)	model	False	code	"ID of selected value.
+List of available choices can be found in ""High-Sensitivity Receiver"" sheet."	0/1		boolean rule
+AE	[Product Detail] Interface (353 2228)	model	False	text		0/1		field guidance
+AF	[Features] Ability to Add Maps (354 2229)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Ability to Add Maps"" sheet."	0/1		boolean rule
+AG	[Features] Base Map (354 2230)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Base Map"" sheet."	0/1		boolean rule
+AH	[Features] Storage Memory Slot (354 2231)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Storage Memory Slot"" sheet."	0/1		generic fallback; review
+AI	[Features] Waypoints/Favorites/Locations (354 2232)	model	False	text		0/1		generic fallback; review
+AJ	[Features] Routes (354 2233)	model	False	text		0/1		generic fallback; review
+AK	[Features] Track Log (354 2234)	model	False	text		0/1		generic fallback; review
+AL	[Features] Barometric Altimeter (354 2235)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Barometric Altimeter"" sheet."	0/1		boolean rule
+AM	[Features] Compass (354 2249)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Compass"" sheet."	0/1		boolean rule
+AN	[Features] Compass Detail (354 2237)	model	False	text		0/1		generic fallback; review
+AO	[Features] Area Calculation (354 2238)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Area Calculation"" sheet."	0/1		boolean rule
+AP	[Features] Automatic Routing (Turn by Turn Routing on Roads) (354 2239)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Automatic Routing (Turn by Tur"" sheet."	0/1		boolean rule
+AQ	[Features] Automatic Routing (Turn by Turn Routing on Roads) Detail (354 2240)	model	False	text		0/1		generic fallback; review
+AR	[Features] Geocaching-Friendly (354 2241)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Geocaching-Friendly"" sheet."	0/1		boolean rule
+AS	[Features] Custom Maps Compatible (354 2242)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Custom Maps Compatible"" sheet."	0/1		boolean rule
+AT	[Features] Hunt/Fish Calendar (354 2243)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Hunt Fish Calendar"" sheet."	0/1		boolean rule
+AU	[Features] Sun & Moon Information (354 2244)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Sun & Moon Information"" sheet."	0/1		boolean rule
+AV	[Features] Picture Viewer (354 2245)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Picture Viewer"" sheet."	0/1		boolean rule
+AW	[Features] Smart Notifications (354 2246)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Smart Notifications"" sheet."	0/1		boolean rule
+AX	[Features] Live Tracking (354 2247)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Live Tracking"" sheet."	0/1		boolean rule
+AY	[Features] Additional Feature (354 2248)	model	False	text		0/1		field guidance
+AZ	[Media] Mobile Hero Image (45 325 0 f)	never	False	image	Name of the attached file.	0/1		existing non-model policy
+BA	[Media] Marketing Images (45 346 0 f)	never	False	image	Name of the attached file.	0/1		existing non-model policy
+BB	[Media] Marketing Images (45 346 1 f)	never	False	image	Name of the attached file.	0/1		existing non-model policy
+BC	[Media] Marketing Images (45 346 2 f)	never	False	image	Name of the attached file.	0/1		existing non-model policy
+BD	[Media] Marketing Images (45 346 3 f)	never	False	image	Name of the attached file.	0/1		existing non-model policy
+BE	[Media] Marketing Images (45 346 4 f)	never	False	image	Name of the attached file.	0/1		existing non-model policy
+BF	[Media] Brand Logo (45 1212 0 f)	never	False	image	Name of the attached file.	0/1		existing non-model policy
+BG	[Media] Video (45 203 0 f)	never	False	image	Name of the attached file.	0/1		existing non-model policy
+BH	[Media] Video (45 203 1 f)	never	False	image	Name of the attached file.	0/1		existing non-model policy
+BI	[Media] Video (45 203 2 f)	never	False	image	Name of the attached file.	0/1		existing non-model policy
+BJ	[Quantity, Dimension & Size] Net/Drained Weight unit (33 234 u)	rules	False	unit	"Allowed values:
+21 - Gram(s)
+22 - Kilogram(s)
+59 - Pound(s)
+2295 - Milliliter(s)
+58 - Ounce(s)"	0/1		existing non-model policy
+BK	[Quantity, Dimension & Size] Net/Drained Weight Value (33 234 v)	model	False	number		0/1		field guidance
+BL	[Quantity, Dimension & Size] Gross Weight unit (33 143 u)	rules	False	unit	"Allowed values:
+21 - Gram(s)
+22 - Kilogram(s)
+59 - Pound(s)
+2295 - Milliliter(s)
+58 - Ounce(s)"	0/1		existing non-model policy
+BM	[Quantity, Dimension & Size] Gross Weight Value (33 143 v)	model	False	number		0/1		field guidance
+BN	[Quantity, Dimension & Size] Width unit (33 144 u)	rules	False	unit	"Allowed values:
+62 - centimeters
+61 - millimeters
+63 - meters
+64 - inches"	0/1		existing non-model policy
+BO	[Quantity, Dimension & Size] Width Value (33 144 v)	model	False	number		0/1		field guidance
+BP	[Quantity, Dimension & Size] Height unit (33 145 u)	rules	False	unit	"Allowed values:
+62 - centimeters
+61 - millimeters
+63 - meters
+64 - inches"	0/1		existing non-model policy
+BQ	[Quantity, Dimension & Size] Height Value (33 145 v)	model	False	number		0/1		field guidance
+BR	[Quantity, Dimension & Size] Depth unit (33 146 u)	rules	False	unit	"Allowed values:
+62 - centimeters
+61 - millimeters
+63 - meters
+64 - inches"	0/1		existing non-model policy
+BS	[Quantity, Dimension & Size] Depth Value (33 146 v)	model	False	number		0/1		field guidance
+BT	[Quantity, Dimension & Size] Size unit (33 147 u)	rules	False	unit	"Allowed values:
+463 - Gram(s)
+464 - Kilogram(s)
+465 - Mililiter(s)
+466 - Liter(s)
+467 - Ounce(s)
+468 - Pound(s)
+469 - Piece(s)"	0/1		existing non-model policy
+BU	[Quantity, Dimension & Size] Size Value (33 147 v)	model	False	number		0/1		field guidance
+BV	[Quantity, Dimension & Size] Net Content unit (33 991 u)	rules	False	unit	"Allowed values:
+433 - Each
+434 - Milliliter
+435 - Liter
+436 - Gram
+569 - Milligram
+570 - International Units
+800 - Doses
+801 - Metered Inhalation
+837 - Metered Dose"	0/1		existing non-model policy
+BW	[Quantity, Dimension & Size] Net Content Value (33 991 v)	model	False	number		0/1		field guidance
+BX	[Packaging] Pack Type (34 142)	rules	False	code	"Please enter comma-separated list of values' IDs, e.g. 1,3,5
+List of available choices can be found in ""Pack Type"" sheet."	0/1		existing non-model policy
+BY	[Packaging] Languages On Pack (34 148)	rules	False	code	"Please enter comma-separated list of values' IDs, e.g. 1,3,5
+List of available choices can be found in ""Languages On Pack"" sheet."	0/1		existing non-model policy
+BZ	[Packaging] Packed In (34 348)	rules	False	code	"ID of selected value.
+List of available choices can be found in ""Packed In"" sheet."	0/1		existing non-model policy
+CA	[Distributors and Importers Information] Distributor Name (44 323)	never	False	text		0/1		existing non-model policy
+CB	[Distributors and Importers Information] Importer Name (44 324)	never	False	text		0/1		existing non-model policy
+CC	Product Variants 1	never	False	text	GTIN	0/1		existing non-model policy
+CD	Product Variants 2	never	False	text	GTIN	0/1		existing non-model policy
+CE	Product Variants 3	never	False	text	GTIN	0/1		existing non-model policy
+CF	Tertiary Packaging 1	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/1		existing non-model policy
+CG	Tertiary Packaging 2	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/1		existing non-model policy
+CH	Tertiary Packaging 3	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/1		existing non-model policy
+CI	Primary Packaging 1	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/1		existing non-model policy
+CJ	Primary Packaging 2	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/1		existing non-model policy
+CK	Primary Packaging 3	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/1		existing non-model policy

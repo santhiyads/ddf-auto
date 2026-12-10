@@ -1,0 +1,6 @@
+# Domain-specific extraction tips: send only tips relevant to requested fields.
+[Capacity Value, Power Input, Power Output, Additional Output, Charging Time] Battery mAh/Wh, USB PD profiles and per-port versus total output are distinct. Max combined output is not every port's max simultaneously.
+[Model Number] The accessory's own identifier differs from compatible host device model, seller SKU and barcode.
+[Compatibility] Compatibility does not establish inclusion; preserve exact host generation, connector, size and restrictions.
+[Width Value, Lenght Value, Height Value, Weight Value] Product body, packaging, attached host device and cable dimensions differ; preserve labeled measurement scope.
+[Ports and Connectors] USB-C is a connector, not proof of data speed, charging or video output. Distinguish port count and supported protocol.

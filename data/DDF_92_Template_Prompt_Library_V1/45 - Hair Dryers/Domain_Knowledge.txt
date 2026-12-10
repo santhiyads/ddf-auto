@@ -1,0 +1,4 @@
+# Domain-specific extraction tips: send only tips relevant to requested fields.
+[Power, Number of Speeds, Number of Heating Levels, Ionic Function, Cool Shot Function] Motor wattage, heat settings and airflow/speed settings differ. Ceramic technology does not establish ionic feature.
+[Power] Input voltage/frequency, motor rating and standby power differ; do not infer from charger compatibility.
+[Replacement] Replacement head compatibility differs from included parts or entire handle.

@@ -1,0 +1,45 @@
+DOMAIN KNOWLEDGE
+# Domain-specific extraction tips: send only tips relevant to requested fields.
+[Storage Capacity, Rotational Speed] An SSD sold in a hard-drive category is not an HDD; do not fabricate RPM or rotational technology.
+[Storage Capacity, Form Factor] Exact SKU capacity and physical format matter; SD/microSD and SDHC/SDXC differ. Adapter does not change card format.
+[Maximum Read Speed, Maximum Write Speed] UHS bus generation, minimum sustained class, maximum sequential read/write and theoretical interface speed differ. Preserve MB/s vs Mb/s and direction.
+[Internal Interface] USB-C/A describes physical connector; USB generation describes protocol. SATA, NVMe and USB are distinct layers.
+[Rotational Speed, Cache Memory] SSD has no spindle RPM; cache and capacity are separate.
+[Pre-Format] Factory format and supported formats differ. A write-protect switch on an SD adapter is not built into microSD.
+[Operating Temperature, Storage Temperature] Keep exact protection/test standard and operating/non-operating limits.
+
+CONTEXT-AWARE FIELDS
+country of origin: Explicit origin of the finished product, not brand headquarters, ingredient origin or design location.
+Manufacturer Name: Actual explicitly named manufacturer; exclude seller, importer and brand owner unless stated to be manufacturer.
+Product Marketing: Create 2–3 professional product marketing sentences for commercial and promotional use, using verified product information. Highlight key features and customer benefits in clear, engaging language. Write in your own words without copying source content or inventing claims. Use sentence case and correct grammar.
+Storage Capacity: Selected SKU's nominal storage capacity and unit; not usable capacity or max supported capacity.
+Features: Distinct source-supported features of this exact product, retaining component and conditions.
+Maximum Read Speed: Stated maximum or up-to read performance, with original units and conditions.
+Maximum Write Speed: Stated maximum or up-to write performance, with original units and conditions; do not infer from read speed.
+Pre-Format: Stated factory formatting, not every supported file system.
+Encryption: Explicit encryption method or support; password protection alone does not establish hardware encryption.
+Internal Interface: Stated internal storage interface and generation, not external enclosure port.
+Type: Explicit relevant product classification; preserve independent supported characteristics for mapping rather than forcing a dropdown.
+Rotational Speed: Explicit HDD spindle speed with units; SSD does not have a spindle.
+Form Factor: Exact physical format, not storage technology or capacity.
+Cache Memory: Stated cache/buffer capacity with unit; not total storage or system RAM.
+Security Features: Extract explicitly labelled Security Features for the exact product in the External Enclosure context; preserve original value, qualifiers and units; null if ambiguous.
+Bus Power: Extract explicitly labelled Bus Power for the exact product in the External Enclosure context; preserve original value, qualifiers and units; null if ambiguous.
+Material: Stated construction material; retain component and percentages; distinguish coating and finish.
+Environmental Resistance: Extract explicitly labelled Environmental Resistance for the exact product in the External Enclosure context; preserve original value, qualifiers and units; null if ambiguous.
+Green Certifications: Extract explicitly labelled Green Certifications for the exact product in the External Enclosure context; preserve original value, qualifiers and units; null if ambiguous.
+Operating Temperature: Stated operating temperature range with original unit; not storage or charging temperature.
+Storage Temperature: Stated storage temperature range with original unit; not operating range.
+Width Value [AR]: Explicit product width with unit and measurement scope; not package width unless group specifies it.
+Length Value [AT]: Explicit product length with unit and measurement scope; not strap/cable length unless specified.
+Height Value [AV]: Explicit product height with unit and measurement scope; not packaging height unless group specifies it.
+Weight Value [AX]: Product net weight with original unit and component scope; exclude shipping or gross weight.
+Width Value [AZ]: Explicit product width with unit and measurement scope; not package width unless group specifies it.
+Length Value [BB]: Explicit product length with unit and measurement scope; not strap/cable length unless specified.
+Height Value [BD]: Explicit product height with unit and measurement scope; not packaging height unless group specifies it.
+Weight Value [BF]: Product net weight with original unit and component scope; exclude shipping or gross weight.
+
+PRODUCT TITLE
+Generate a standardized product title from original ITEM_DESC and verified attributes.
+Title structure: Brand + Series + Storage Technology + Capacity + Interface + Model + Colour.
+Preserve exact official names, model references, variants and meaningful pack quantities. Use Title Case while preserving official capitalization and technical abbreviations. Omit unavailable attributes, duplicates and unsupported claims; do not silently merge conflicting variants. Return the title as Description when requested.

@@ -1,0 +1,3 @@
+# Domain-specific extraction tips: send only tips relevant to requested fields.
+[Author, Publisher, Book Format, Paperback Value, Book Language] ISBN identifies a particular edition; do not copy page count, binding, publisher or language from another ISBN. Do not invent brand.
+[Width Value, Height Value] Product body, packaging, attached host device and cable dimensions differ; preserve labeled measurement scope.

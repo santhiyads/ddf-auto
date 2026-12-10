@@ -1,0 +1,520 @@
+﻿Column	Exact workbook header	Fill policy	Required	Kind	Workbook row 3 guidance	Sample coverage	Sample values	Review status
+A	Product ID	never	False	text	Please provide the product ID only if you intend to update the existing product	0/1		existing non-model policy
+B	category	auto	True	fixed	ID of product category. Must be 11490 for every product.	1/1	11490	existing non-model policy
+C	GTIN	auto	True	text		1/1	3073780904124	existing non-model policy
+D	status	auto	True	code	"Available choices:
+d for Draft
+l for Live"	1/1	Draft	existing non-model policy
+E	brand name	auto	True	text		1/1	Kiri	existing non-model policy
+F	description	auto	True	text		1/1	Kiri Al Jarra Spreadable Cream Cheese Jar 440g	existing non-model policy
+G	target markets	auto	True	code	"List of available choices can be found on ""Country Codes"" sheet."	1/1	World	existing non-model policy
+H	barcode type	auto	True	code	"One of the following:
+a for UPC-A
+b for EAN-13
+c for UPC-E
+d for EAN-8
+e for GS1 DataMatrix
+f for GS1-128
+g for ITF-14"	1/1	UPC-A	existing non-model policy
+I	country of origin	model	True	code	"List of available choices can be found on ""Country Codes"" sheet."	1/1	France	field guidance
+J	front face image	never	True	image	Name of the attached file.	0/1		existing non-model policy
+K	left of front image	never	False	image	Name of the attached file.	0/1		existing non-model policy
+L	top image	never	False	image	Name of the attached file.	0/1		existing non-model policy
+M	back image	never	False	image	Name of the attached file.	0/1		existing non-model policy
+N	right of front image	never	False	image	Name of the attached file.	0/1		existing non-model policy
+O	bottom image	never	False	image	Name of the attached file.	0/1		existing non-model policy
+P	[Product Details] Product Description (22 272)	model	False	text		0/1		field guidance
+Q	[Product Details] Manufacturer Name (22 261)	model	False	text		0/1		field guidance
+R	[Product Details] Manufacturer SKU (22 1)	never	False	text		0/1		existing non-model policy
+S	[Marketing Information] Product Marketing (15 318)	model	True	text		1/1	Made with milk and natural fresh cream, this cream cheese has a unique creamy ta	field guidance
+T	[Marketing Information] Brand Marketing (15 328)	rules	False	text		0/1		existing non-model policy
+U	[Marketing Information] Search and Typos (15 1852)	model	False	text		0/1		policy review
+V	[Marketing Information] Manufacturer Marketing (15 319)	rules	False	text		0/1		existing non-model policy
+W	[Marketing Information] Enhanced Marketing (15 350)	rules	False	text		0/1		existing non-model policy
+X	[Marketing Information] Enhanced Product Marketing (15 349)	rules	False	text		0/1		existing non-model policy
+Y	[Product Features] Features (46 385)	model	True	text		0/1		field guidance
+Z	[Product Features] Flavour (46 329)	model	False	text		1/1	Fresh cream	field guidance
+AA	[Product Features] Servings (46 330)	model	False	text		0/1		field guidance
+AB	[Product Features] Quantity Per Pack (46 331)	model	False	text		0/1		field guidance
+AC	[Product Features] 1 portion = (46 332)	model	False	text		0/1		field guidance
+AD	[Product Features] Portion per Pack (46 333)	model	False	text		0/1		field guidance
+AE	[Media] Mobile Hero Image (45 325 0 f)	never	False	image	Name of the attached file.	0/1		existing non-model policy
+AF	[Media] Marketing Images (45 346 0 f)	never	False	image	Name of the attached file.	0/1		existing non-model policy
+AG	[Media] Marketing Images (45 346 1 f)	never	False	image	Name of the attached file.	0/1		existing non-model policy
+AH	[Media] Marketing Images (45 346 2 f)	never	False	image	Name of the attached file.	0/1		existing non-model policy
+AI	[Media] Marketing Images (45 346 3 f)	never	False	image	Name of the attached file.	0/1		existing non-model policy
+AJ	[Media] Marketing Images (45 346 4 f)	never	False	image	Name of the attached file.	0/1		existing non-model policy
+AK	[Media] Brand Logo (45 1212 0 f)	never	False	image	Name of the attached file.	0/1		existing non-model policy
+AL	[Media] Video (45 203 0 f)	never	False	image	Name of the attached file.	0/1		existing non-model policy
+AM	[Media] Video (45 203 1 f)	never	False	image	Name of the attached file.	0/1		existing non-model policy
+AN	[Media] Video (45 203 2 f)	never	False	image	Name of the attached file.	0/1		existing non-model policy
+AO	[Nutritional Information] Ingredients (38 140)	model	False	text		1/1	Cheese cow's milk, lactic acid bacteria, potassium sorbate 0.06%, microbial renn	field guidance
+AP	[Nutritional Information] Decaffeinated (38 1030)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Decaffeinated"" sheet."	0/1		field guidance
+AQ	[Nutritional Information] From Concentrate (38 1031)	model	False	code	"ID of selected value.
+List of available choices can be found in ""From Concentrate"" sheet."	0/1		field guidance
+AR	[Nutritional Information] Colours (38 264)	model	False	code	"Please enter comma-separated list of values' IDs, e.g. 1,3,5
+List of available choices can be found in ""Colours"" sheet."	0/1		field guidance
+AS	[Nutritional Information] Preservatives (38 265)	model	False	code	"Please enter comma-separated list of values' IDs, e.g. 1,3,5
+List of available choices can be found in ""Preservatives"" sheet."	0/1		field guidance
+AT	[Nutritional Information] Antioxidants (38 266)	model	False	code	"Please enter comma-separated list of values' IDs, e.g. 1,3,5
+List of available choices can be found in ""Antioxidants"" sheet."	0/1		field guidance
+AU	[Nutritional Information] Sweeteners (38 267)	model	False	code	"Please enter comma-separated list of values' IDs, e.g. 1,3,5
+List of available choices can be found in ""Sweeteners"" sheet."	0/1		field guidance
+AV	[Nutritional Information] Emulsifiers, Stabilisers, Thickeners and Gelling Agents (38 286)	model	False	code	"Please enter comma-separated list of values' IDs, e.g. 1,3,5
+List of available choices can be found in ""Emulsifiers, Stabilisers, Thic"" sheet."	0/1		field guidance
+AW	[Nutritional Information] Others (38 287)	model	True	code	"Please enter comma-separated list of values' IDs, e.g. 1,3,5
+List of available choices can be found in ""Others"" sheet."	1/1	"E1422	Acetylated distarch adipate, E341	Calcium phosphates, E452	Polyphosphates,"	field guidance
+AX	[Nutritional Information] Nutrient Portion size (38 284 p)	model	False	text	Size of one portion, expressed in mililiters for beverages and in grams for solid food.	0/1		technical rule
+AY	[Nutritional Information] Nutrient Type (38 284 f)	model	False	text	"Allowed values:
+b - Beverage
+s - Solid food"	0/1		technical rule
+AZ	[Nutritional Information] Nutrient Energy (kcal) (38 284 45)	model	False	text	"Content per 100 ml/g, expressed in grams
+Optionally, inequality can be indicated using < or > before the value, e.g. <100"	0/1		technical rule
+BA	[Nutritional Information] Nutrient Fat (g) (38 284 46)	model	False	text	"Content per 100 ml/g, expressed in grams
+Optionally, inequality can be indicated using < or > before the value, e.g. <100"	0/1		technical rule
+BB	[Nutritional Information] Nutrient of which cholesterol (mg) (38 284 2)	model	False	text	"Content per 100 ml/g, expressed in grams
+Optionally, inequality can be indicated using < or > before the value, e.g. <100"	0/1		technical rule
+BC	[Nutritional Information] Nutrient Energy (kJ) (38 284 44)	model	False	text	"Content per 100 ml/g, expressed in grams
+Optionally, inequality can be indicated using < or > before the value, e.g. <100"	0/1		technical rule
+BD	[Nutritional Information] Nutrient of which polyols (g) (38 284 8)	model	False	text	"Content per 100 ml/g, expressed in grams
+Optionally, inequality can be indicated using < or > before the value, e.g. <100"	0/1		technical rule
+BE	[Nutritional Information] Nutrient of which sugars (g) (38 284 9)	model	False	text	"Content per 100 ml/g, expressed in grams
+Optionally, inequality can be indicated using < or > before the value, e.g. <100"	0/1		technical rule
+BF	[Nutritional Information] Nutrient of which starch (g) (38 284 7)	model	False	text	"Content per 100 ml/g, expressed in grams
+Optionally, inequality can be indicated using < or > before the value, e.g. <100"	0/1		technical rule
+BG	[Nutritional Information] Nutrient of which saturates (g) (38 284 6)	model	False	text	"Content per 100 ml/g, expressed in grams
+Optionally, inequality can be indicated using < or > before the value, e.g. <100"	0/1		technical rule
+BH	[Nutritional Information] Nutrient of which polyunsaturates (g) (38 284 4)	model	False	text	"Content per 100 ml/g, expressed in grams
+Optionally, inequality can be indicated using < or > before the value, e.g. <100"	0/1		technical rule
+BI	[Nutritional Information] Nutrient of which mono-unsaturates (g) (38 284 5)	model	False	text	"Content per 100 ml/g, expressed in grams
+Optionally, inequality can be indicated using < or > before the value, e.g. <100"	0/1		technical rule
+BJ	[Nutritional Information] Nutrient of which trans (g) (38 284 3)	model	False	text	"Content per 100 ml/g, expressed in grams
+Optionally, inequality can be indicated using < or > before the value, e.g. <100"	0/1		technical rule
+BK	[Nutritional Information] Nutrient Iron (mg) (38 284 20)	model	False	text	"Content per 100 ml/g, expressed in grams
+Optionally, inequality can be indicated using < or > before the value, e.g. <100"	0/1		technical rule
+BL	[Nutritional Information] Nutrient Magnesium (mg) (38 284 19)	model	False	text	"Content per 100 ml/g, expressed in grams
+Optionally, inequality can be indicated using < or > before the value, e.g. <100"	0/1		technical rule
+BM	[Nutritional Information] Nutrient Zinc (mg) (38 284 18)	model	False	text	"Content per 100 ml/g, expressed in grams
+Optionally, inequality can be indicated using < or > before the value, e.g. <100"	0/1		technical rule
+BN	[Nutritional Information] Nutrient Copper (mg) (38 284 17)	model	False	text	"Content per 100 ml/g, expressed in grams
+Optionally, inequality can be indicated using < or > before the value, e.g. <100"	0/1		technical rule
+BO	[Nutritional Information] Nutrient Manganese (mg) (38 284 16)	model	False	text	"Content per 100 ml/g, expressed in grams
+Optionally, inequality can be indicated using < or > before the value, e.g. <100"	0/1		technical rule
+BP	[Nutritional Information] Nutrient Fluoride (mg) (38 284 15)	model	False	text	"Content per 100 ml/g, expressed in grams
+Optionally, inequality can be indicated using < or > before the value, e.g. <100"	0/1		technical rule
+BQ	[Nutritional Information] Nutrient Selenium (µg) (38 284 14)	model	False	text	"Content per 100 ml/g, expressed in grams
+Optionally, inequality can be indicated using < or > before the value, e.g. <100"	0/1		technical rule
+BR	[Nutritional Information] Nutrient Chromium (µg) (38 284 13)	model	False	text	"Content per 100 ml/g, expressed in grams
+Optionally, inequality can be indicated using < or > before the value, e.g. <100"	0/1		technical rule
+BS	[Nutritional Information] Nutrient Molybdenum (µg) (38 284 12)	model	False	text	"Content per 100 ml/g, expressed in grams
+Optionally, inequality can be indicated using < or > before the value, e.g. <100"	0/1		technical rule
+BT	[Nutritional Information] Nutrient Iodine (µg) (38 284 11)	model	False	text	"Content per 100 ml/g, expressed in grams
+Optionally, inequality can be indicated using < or > before the value, e.g. <100"	0/1		technical rule
+BU	[Nutritional Information] Nutrient Salt Equivalent (g) (38 284 10)	model	False	text	"Content per 100 ml/g, expressed in grams
+Optionally, inequality can be indicated using < or > before the value, e.g. <100"	0/1		technical rule
+BV	[Nutritional Information] Nutrient Protein (38 284 42)	model	False	text	"Content per 100 ml/g, expressed in grams
+Optionally, inequality can be indicated using < or > before the value, e.g. <100"	0/1		technical rule
+BW	[Nutritional Information] Nutrient Carbohydrates (38 284 41)	model	False	text	"Content per 100 ml/g, expressed in grams
+Optionally, inequality can be indicated using < or > before the value, e.g. <100"	0/1		technical rule
+BX	[Nutritional Information] Nutrient Fibre (38 284 40)	model	False	text	"Content per 100 ml/g, expressed in grams
+Optionally, inequality can be indicated using < or > before the value, e.g. <100"	0/1		technical rule
+BY	[Nutritional Information] Nutrient Vitamin A (µg) (38 284 38)	model	False	text	"Content per 100 ml/g, expressed in grams
+Optionally, inequality can be indicated using < or > before the value, e.g. <100"	0/1		technical rule
+BZ	[Nutritional Information] Nutrient Vitamin D (µg) (38 284 37)	model	False	text	"Content per 100 ml/g, expressed in grams
+Optionally, inequality can be indicated using < or > before the value, e.g. <100"	0/1		technical rule
+CA	[Nutritional Information] Nutrient Vitamin K (µg) (38 284 35)	model	False	text	"Content per 100 ml/g, expressed in grams
+Optionally, inequality can be indicated using < or > before the value, e.g. <100"	0/1		technical rule
+CB	[Nutritional Information] Nutrient Riboflavin (B2) (mg) (38 284 32)	model	False	text	"Content per 100 ml/g, expressed in grams
+Optionally, inequality can be indicated using < or > before the value, e.g. <100"	0/1		technical rule
+CC	[Nutritional Information] Nutrient Vitamin C (mg) (38 284 34)	model	False	text	"Content per 100 ml/g, expressed in grams
+Optionally, inequality can be indicated using < or > before the value, e.g. <100"	0/1		technical rule
+CD	[Nutritional Information] Nutrient Thiamin (B1) (mg) (38 284 33)	model	False	text	"Content per 100 ml/g, expressed in grams
+Optionally, inequality can be indicated using < or > before the value, e.g. <100"	0/1		technical rule
+CE	[Nutritional Information] Nutrient Niacin (mg) (38 284 31)	model	False	text	"Content per 100 ml/g, expressed in grams
+Optionally, inequality can be indicated using < or > before the value, e.g. <100"	0/1		technical rule
+CF	[Nutritional Information] Nutrient Vitamin B6 (mg) (38 284 30)	model	False	text	"Content per 100 ml/g, expressed in grams
+Optionally, inequality can be indicated using < or > before the value, e.g. <100"	0/1		technical rule
+CG	[Nutritional Information] Nutrient Potassium (mg) (38 284 24)	model	False	text	"Content per 100 ml/g, expressed in grams
+Optionally, inequality can be indicated using < or > before the value, e.g. <100"	0/1		technical rule
+CH	[Nutritional Information] Nutrient Calcium (mg) (38 284 22)	model	False	text	"Content per 100 ml/g, expressed in grams
+Optionally, inequality can be indicated using < or > before the value, e.g. <100"	0/1		technical rule
+CI	[Nutritional Information] Nutrient Phosphorus (mg) (38 284 21)	model	False	text	"Content per 100 ml/g, expressed in grams
+Optionally, inequality can be indicated using < or > before the value, e.g. <100"	0/1		technical rule
+CJ	[Nutritional Information] Nutrient Pantothenic acid (mg) (38 284 25)	model	False	text	"Content per 100 ml/g, expressed in grams
+Optionally, inequality can be indicated using < or > before the value, e.g. <100"	0/1		technical rule
+CK	[Nutritional Information] Nutrient Biotin (mg) (38 284 26)	model	False	text	"Content per 100 ml/g, expressed in grams
+Optionally, inequality can be indicated using < or > before the value, e.g. <100"	0/1		technical rule
+CL	[Nutritional Information] Nutrient Sodium (38 284 39)	model	False	text	"Content per 100 ml/g, expressed in grams
+Optionally, inequality can be indicated using < or > before the value, e.g. <100"	0/1		technical rule
+CM	[Nutritional Information] Nutrient Vitamin E (mg) (38 284 36)	model	False	text	"Content per 100 ml/g, expressed in grams
+Optionally, inequality can be indicated using < or > before the value, e.g. <100"	0/1		technical rule
+CN	[Nutritional Information] Nutrient Biotin (µg) (38 284 27)	model	False	text	"Content per 100 ml/g, expressed in grams
+Optionally, inequality can be indicated using < or > before the value, e.g. <100"	0/1		technical rule
+CO	[Nutritional Information] Nutrient Chloride (mg) (38 284 23)	model	False	text	"Content per 100 ml/g, expressed in grams
+Optionally, inequality can be indicated using < or > before the value, e.g. <100"	0/1		technical rule
+CP	[Nutritional Information] Nutrient Folic Acid (µg) (38 284 29)	model	False	text	"Content per 100 ml/g, expressed in grams
+Optionally, inequality can be indicated using < or > before the value, e.g. <100"	0/1		technical rule
+CQ	[Nutritional Information] Nutrient Vitamin B12 (µg) (38 284 28)	model	False	text	"Content per 100 ml/g, expressed in grams
+Optionally, inequality can be indicated using < or > before the value, e.g. <100"	0/1		technical rule
+CR	[Nutritional Information] Nutrient Salt (38 284 43)	model	False	text	"Content per 100 ml/g, expressed in grams
+Optionally, inequality can be indicated using < or > before the value, e.g. <100"	0/1		technical rule
+CS	[Nutritional Information] Nutritional Claims (38 317)	model	False	text		0/1		field guidance
+CT	[Allergens and Lifestyle] Allergy Advise (Almonds) (39 141 15)	model	False	text	"One of the following:
+m: may contain
+c: contains
+d: does not contain"	0/1		technical rule
+CU	[Allergens and Lifestyle] Allergy Advise (Barley) (39 141 16)	model	False	text	"One of the following:
+m: may contain
+c: contains
+d: does not contain"	0/1		technical rule
+CV	[Allergens and Lifestyle] Allergy Advise (Brazil Nuts) (39 141 17)	model	False	text	"One of the following:
+m: may contain
+c: contains
+d: does not contain"	0/1		technical rule
+CW	[Allergens and Lifestyle] Allergy Advise (Carrot) (39 141 18)	model	False	text	"One of the following:
+m: may contain
+c: contains
+d: does not contain"	0/1		technical rule
+CX	[Allergens and Lifestyle] Allergy Advise (Cashew Nuts) (39 141 19)	model	False	text	"One of the following:
+m: may contain
+c: contains
+d: does not contain"	0/1		technical rule
+CY	[Allergens and Lifestyle] Allergy Advise (Celeriac) (39 141 20)	model	False	text	"One of the following:
+m: may contain
+c: contains
+d: does not contain"	0/1		technical rule
+CZ	[Allergens and Lifestyle] Allergy Advise (Celery) (39 141 9)	model	False	text	"One of the following:
+m: may contain
+c: contains
+d: does not contain"	0/1		technical rule
+DA	[Allergens and Lifestyle] Allergy Advise (Cereals Containing Gluten) (39 141 21)	model	False	text	"One of the following:
+m: may contain
+c: contains
+d: does not contain"	0/1		technical rule
+DB	[Allergens and Lifestyle] Allergy Advise (Cocoa) (39 141 22)	model	False	text	"One of the following:
+m: may contain
+c: contains
+d: does not contain"	0/1		technical rule
+DC	[Allergens and Lifestyle] Allergy Advise (Coconut) (39 141 23)	model	False	text	"One of the following:
+m: may contain
+c: contains
+d: does not contain"	0/1		technical rule
+DD	[Allergens and Lifestyle] Allergy Advise (Coriander) (39 141 24)	model	False	text	"One of the following:
+m: may contain
+c: contains
+d: does not contain"	0/1		technical rule
+DE	[Allergens and Lifestyle] Allergy Advise (Corn (Maize)) (39 141 25)	model	False	text	"One of the following:
+m: may contain
+c: contains
+d: does not contain"	0/1		technical rule
+DF	[Allergens and Lifestyle] Allergy Advise (Crustaceans) (39 141 2)	model	False	text	"One of the following:
+m: may contain
+c: contains
+d: does not contain"	0/1		technical rule
+DG	[Allergens and Lifestyle] Allergy Advise (Dairy) (39 141 26)	model	False	text	"One of the following:
+m: may contain
+c: contains
+d: does not contain"	0/1		technical rule
+DH	[Allergens and Lifestyle] Allergy Advise (Eggs) (39 141 3)	model	False	text	"One of the following:
+m: may contain
+c: contains
+d: does not contain"	0/1		technical rule
+DI	[Allergens and Lifestyle] Allergy Advise (Fish) (39 141 4)	model	False	text	"One of the following:
+m: may contain
+c: contains
+d: does not contain"	0/1		technical rule
+DJ	[Allergens and Lifestyle] Allergy Advise (Gluten) (39 141 27)	model	False	text	"One of the following:
+m: may contain
+c: contains
+d: does not contain"	0/1		technical rule
+DK	[Allergens and Lifestyle] Allergy Advise (Hazelnuts) (39 141 28)	model	False	text	"One of the following:
+m: may contain
+c: contains
+d: does not contain"	0/1		technical rule
+DL	[Allergens and Lifestyle] Allergy Advise (Kamut) (39 141 29)	model	False	text	"One of the following:
+m: may contain
+c: contains
+d: does not contain"	0/1		technical rule
+DM	[Allergens and Lifestyle] Allergy Advise (Lactose) (39 141 30)	model	False	text	"One of the following:
+m: may contain
+c: contains
+d: does not contain"	0/1		technical rule
+DN	[Allergens and Lifestyle] Allergy Advise (Lupin) (39 141 13)	model	False	text	"One of the following:
+m: may contain
+c: contains
+d: does not contain"	0/1		technical rule
+DO	[Allergens and Lifestyle] Allergy Advise (Macadamia Nut) (39 141 31)	model	False	text	"One of the following:
+m: may contain
+c: contains
+d: does not contain"	0/1		technical rule
+DP	[Allergens and Lifestyle] Allergy Advise (Milk) (39 141 7)	model	False	text	"One of the following:
+m: may contain
+c: contains
+d: does not contain"	0/1		technical rule
+DQ	[Allergens and Lifestyle] Allergy Advise (Molluscs) (39 141 14)	model	False	text	"One of the following:
+m: may contain
+c: contains
+d: does not contain"	0/1		technical rule
+DR	[Allergens and Lifestyle] Allergy Advise (Mustard) (39 141 10)	model	False	text	"One of the following:
+m: may contain
+c: contains
+d: does not contain"	0/1		technical rule
+DS	[Allergens and Lifestyle] Allergy Advise (Nuts) (39 141 8)	model	False	text	"One of the following:
+m: may contain
+c: contains
+d: does not contain"	0/1		technical rule
+DT	[Allergens and Lifestyle] Allergy Advise (Oats) (39 141 32)	model	False	text	"One of the following:
+m: may contain
+c: contains
+d: does not contain"	0/1		technical rule
+DU	[Allergens and Lifestyle] Allergy Advise (Peanuts) (39 141 5)	model	False	text	"One of the following:
+m: may contain
+c: contains
+d: does not contain"	0/1		technical rule
+DV	[Allergens and Lifestyle] Allergy Advise (Pecan Nuts) (39 141 33)	model	False	text	"One of the following:
+m: may contain
+c: contains
+d: does not contain"	0/1		technical rule
+DW	[Allergens and Lifestyle] Allergy Advise (Pine Nuts & Pine Kernels) (39 141 34)	model	False	text	"One of the following:
+m: may contain
+c: contains
+d: does not contain"	0/1		technical rule
+DX	[Allergens and Lifestyle] Allergy Advise (Pistachio Nuts) (39 141 35)	model	False	text	"One of the following:
+m: may contain
+c: contains
+d: does not contain"	0/1		technical rule
+DY	[Allergens and Lifestyle] Allergy Advise (Pod Fruits) (39 141 36)	model	False	text	"One of the following:
+m: may contain
+c: contains
+d: does not contain"	0/1		technical rule
+DZ	[Allergens and Lifestyle] Allergy Advise (Queensland Nut) (39 141 37)	model	False	text	"One of the following:
+m: may contain
+c: contains
+d: does not contain"	0/1		technical rule
+EA	[Allergens and Lifestyle] Allergy Advise (Rye) (39 141 38)	model	False	text	"One of the following:
+m: may contain
+c: contains
+d: does not contain"	0/1		technical rule
+EB	[Allergens and Lifestyle] Allergy Advise (Seafood) (39 141 39)	model	False	text	"One of the following:
+m: may contain
+c: contains
+d: does not contain"	0/1		technical rule
+EC	[Allergens and Lifestyle] Allergy Advise (Sesame) (39 141 40)	model	False	text	"One of the following:
+m: may contain
+c: contains
+d: does not contain"	0/1		technical rule
+ED	[Allergens and Lifestyle] Allergy Advise (Shellfish) (39 141 41)	model	False	text	"One of the following:
+m: may contain
+c: contains
+d: does not contain"	0/1		technical rule
+EE	[Allergens and Lifestyle] Allergy Advise (Soya) (39 141 42)	model	False	text	"One of the following:
+m: may contain
+c: contains
+d: does not contain"	0/1		technical rule
+EF	[Allergens and Lifestyle] Allergy Advise (Spelt) (39 141 43)	model	False	text	"One of the following:
+m: may contain
+c: contains
+d: does not contain"	0/1		technical rule
+EG	[Allergens and Lifestyle] Allergy Advise (Sulphur Dioxide/Sulphites) (39 141 44)	model	False	text	"One of the following:
+m: may contain
+c: contains
+d: does not contain"	0/1		technical rule
+EH	[Allergens and Lifestyle] Allergy Advise (Tree Nuts) (39 141 45)	model	False	text	"One of the following:
+m: may contain
+c: contains
+d: does not contain"	0/1		technical rule
+EI	[Allergens and Lifestyle] Allergy Advise (Walnuts) (39 141 46)	model	False	text	"One of the following:
+m: may contain
+c: contains
+d: does not contain"	0/1		technical rule
+EJ	[Allergens and Lifestyle] Allergy Advise (Wheat) (39 141 47)	model	False	text	"One of the following:
+m: may contain
+c: contains
+d: does not contain"	0/1		technical rule
+EK	[Allergens and Lifestyle] Dietary & Lifestyle Claims (39 1002)	model	False	code	"Please enter comma-separated list of values' IDs, e.g. 1,3,5
+List of available choices can be found in ""Dietary & Lifestyle Claims"" sheet."	0/1		field guidance
+EL	[Product Awards] Product Awards Name (32 238)	model	False	text		0/1		field guidance
+EM	[Product Awards] Product Awards Description (32 239)	rules	False	text		0/1		existing non-model policy
+EN	[Product Awards] Product Awards Year (32 241)	rules	False	text	Date format: YYYY-MM-DD	0/1		existing non-model policy
+EO	[Product Awards] Product Awards Jury (32 242)	rules	False	text		0/1		existing non-model policy
+EP	[Storage and Usage] Preparation (17 282)	model	False	text		0/1		field guidance
+EQ	[Storage and Usage] Storage (17 281)	model	False	text		0/1		field guidance
+ER	[Storage and Usage] Storage Type (17 1117)	model	False	code	"ID of selected value.
+List of available choices can be found in ""Storage Type"" sheet."	0/1		field guidance
+ES	[Storage and Usage] Shelf Life unit (17 708 u)	rules	True	unit	"Allowed values:
+159 - days
+160 - weeks
+161 - months
+162 - years"	1/1	months	existing non-model policy
+ET	[Storage and Usage] Shelf Life Value (17 708 v)	model	True	number		1/1	10	field guidance
+EU	[Storage and Usage] Max Temp °C unit (17 276 u)	rules	False	unit	"Allowed values:
+53 - Celsius
+54 - Fahrenheit"	0/1		existing non-model policy
+EV	[Storage and Usage] Max Temp °C Value (17 276 v)	model	False	number		0/1		field guidance
+EW	[Storage and Usage] Min Temp °C unit (17 275 u)	rules	False	unit	"Allowed values:
+53 - Celsius
+54 - Fahrenheit"	0/1		existing non-model policy
+EX	[Storage and Usage] Min Temp °C Value (17 275 v)	model	False	number		0/1		field guidance
+EY	[Storage and Usage] Storage and Usage Statements (17 274)	model	False	code	"Please enter comma-separated list of values' IDs, e.g. 1,3,5
+List of available choices can be found in ""Storage and Usage Statements"" sheet."	0/1		field guidance
+EZ	[Storage and Usage] For Best Before (17 347)	model	False	text		0/1		field guidance
+FA	[Storage and Usage] Safety Warnings (17 181)	model	False	text		0/1		field guidance
+FB	[Storage and Usage] Cooking Guidelines (17 277)	model	False	text		0/1		field guidance
+FC	[Storage and Usage] Recipe 1 (17 279)	model	False	text		0/1		technical rule
+FD	[Storage and Usage] Recipe 2 (17 280)	model	False	text		0/1		technical rule
+FE	[Storage and Usage] Recipe 3 (17 283)	model	False	text		0/1		technical rule
+FF	[Quantity, Dimension & Size] Net/Drained Weight unit (33 234 u)	rules	False	unit	"Allowed values:
+21 - Gram(s)
+22 - Kilogram(s)
+59 - Pound(s)
+2295 - Milliliter(s)
+58 - Ounce(s)"	0/1		existing non-model policy
+FG	[Quantity, Dimension & Size] Net/Drained Weight Value (33 234 v)	model	False	number		0/1		field guidance
+FH	[Quantity, Dimension & Size] Gross Weight unit (33 143 u)	rules	False	unit	"Allowed values:
+21 - Gram(s)
+22 - Kilogram(s)
+59 - Pound(s)
+2295 - Milliliter(s)
+58 - Ounce(s)"	0/1		existing non-model policy
+FI	[Quantity, Dimension & Size] Gross Weight Value (33 143 v)	model	False	number		0/1		field guidance
+FJ	[Quantity, Dimension & Size] Width unit (33 144 u)	rules	False	unit	"Allowed values:
+62 - centimeters
+61 - millimeters
+63 - meters
+64 - inches"	0/1		existing non-model policy
+FK	[Quantity, Dimension & Size] Width Value (33 144 v)	model	False	number		0/1		field guidance
+FL	[Quantity, Dimension & Size] Height unit (33 145 u)	rules	False	unit	"Allowed values:
+62 - centimeters
+61 - millimeters
+63 - meters
+64 - inches"	0/1		existing non-model policy
+FM	[Quantity, Dimension & Size] Height Value (33 145 v)	model	False	number		0/1		field guidance
+FN	[Quantity, Dimension & Size] Depth unit (33 146 u)	rules	False	unit	"Allowed values:
+62 - centimeters
+61 - millimeters
+63 - meters
+64 - inches"	0/1		existing non-model policy
+FO	[Quantity, Dimension & Size] Depth Value (33 146 v)	model	False	number		0/1		field guidance
+FP	[Quantity, Dimension & Size] Size unit (33 147 u)	rules	False	unit	"Allowed values:
+463 - Gram(s)
+464 - Kilogram(s)
+465 - Mililiter(s)
+466 - Liter(s)
+467 - Ounce(s)
+468 - Pound(s)
+469 - Piece(s)"	0/1		existing non-model policy
+FQ	[Quantity, Dimension & Size] Size Value (33 147 v)	model	False	number		0/1		field guidance
+FR	[Quantity, Dimension & Size] Net Content unit (33 991 u)	rules	False	unit	"Allowed values:
+433 - Each
+434 - Milliliter
+435 - Liter
+436 - Gram
+569 - Milligram
+570 - International Units
+800 - Doses
+801 - Metered Inhalation
+837 - Metered Dose"	0/1		existing non-model policy
+FS	[Quantity, Dimension & Size] Net Content Value (33 991 v)	model	False	number		0/1		field guidance
+FT	[Packaging] Pack Type (34 142)	rules	False	code	"Please enter comma-separated list of values' IDs, e.g. 1,3,5
+List of available choices can be found in ""Pack Type"" sheet."	0/1		existing non-model policy
+FU	[Packaging] Languages On Pack (34 148)	rules	False	code	"Please enter comma-separated list of values' IDs, e.g. 1,3,5
+List of available choices can be found in ""Languages On Pack"" sheet."	0/1		existing non-model policy
+FV	[Packaging] Packed In (34 348)	rules	False	code	"ID of selected value.
+List of available choices can be found in ""Packed In"" sheet."	0/1		existing non-model policy
+FW	[Recycling Info] Aerosol (42 875)	model	False	code	"Please enter comma-separated list of values' IDs, e.g. 1,3,5
+List of available choices can be found in ""Aerosol"" sheet."	0/1		technical rule
+FX	[Recycling Info] Bag (42 876)	model	False	code	"Please enter comma-separated list of values' IDs, e.g. 1,3,5
+List of available choices can be found in ""Bag"" sheet."	0/1		technical rule
+FY	[Recycling Info] Band (42 877)	model	False	code	"Please enter comma-separated list of values' IDs, e.g. 1,3,5
+List of available choices can be found in ""Band"" sheet."	0/1		technical rule
+FZ	[Recycling Info] Base (42 878)	model	False	code	"Please enter comma-separated list of values' IDs, e.g. 1,3,5
+List of available choices can be found in ""Base"" sheet."	0/1		technical rule
+GA	[Recycling Info] Blister (42 879)	model	False	code	"Please enter comma-separated list of values' IDs, e.g. 1,3,5
+List of available choices can be found in ""Blister"" sheet."	0/1		technical rule
+GB	[Recycling Info] Booklet (42 880)	model	False	code	"Please enter comma-separated list of values' IDs, e.g. 1,3,5
+List of available choices can be found in ""Booklet"" sheet."	0/1		technical rule
+GC	[Recycling Info] Bottle (42 881)	model	False	code	"Please enter comma-separated list of values' IDs, e.g. 1,3,5
+List of available choices can be found in ""Bottle"" sheet."	0/1		technical rule
+GD	[Recycling Info] Box (42 882)	model	False	code	"Please enter comma-separated list of values' IDs, e.g. 1,3,5
+List of available choices can be found in ""Box"" sheet."	0/1		technical rule
+GE	[Recycling Info] Can (42 883)	model	False	code	"Please enter comma-separated list of values' IDs, e.g. 1,3,5
+List of available choices can be found in ""Can"" sheet."	0/1		technical rule
+GF	[Recycling Info] Cap (42 884)	model	False	code	"Please enter comma-separated list of values' IDs, e.g. 1,3,5
+List of available choices can be found in ""Cap"" sheet."	0/1		technical rule
+GG	[Recycling Info] Card (42 885)	model	False	code	"Please enter comma-separated list of values' IDs, e.g. 1,3,5
+List of available choices can be found in ""Card"" sheet."	0/1		technical rule
+GH	[Recycling Info] Carton (42 886)	model	False	code	"Please enter comma-separated list of values' IDs, e.g. 1,3,5
+List of available choices can be found in ""Carton"" sheet."	0/1		technical rule
+GI	[Recycling Info] Clip (42 887)	model	False	code	"Please enter comma-separated list of values' IDs, e.g. 1,3,5
+List of available choices can be found in ""Clip"" sheet."	0/1		technical rule
+GJ	[Recycling Info] Closure (42 888)	model	False	code	"Please enter comma-separated list of values' IDs, e.g. 1,3,5
+List of available choices can be found in ""Closure"" sheet."	0/1		technical rule
+GK	[Recycling Info] Collar (42 889)	model	False	code	"Please enter comma-separated list of values' IDs, e.g. 1,3,5
+List of available choices can be found in ""Collar"" sheet."	0/1		technical rule
+GL	[Recycling Info] Cover (42 890)	model	False	code	"Please enter comma-separated list of values' IDs, e.g. 1,3,5
+List of available choices can be found in ""Cover"" sheet."	0/1		technical rule
+GM	[Recycling Info] Cup (42 891)	model	False	code	"Please enter comma-separated list of values' IDs, e.g. 1,3,5
+List of available choices can be found in ""Cup"" sheet."	0/1		technical rule
+GN	[Recycling Info] Film (42 892)	model	False	code	"Please enter comma-separated list of values' IDs, e.g. 1,3,5
+List of available choices can be found in ""Film"" sheet."	0/1		technical rule
+GO	[Recycling Info] Foil (42 893)	model	False	code	"Please enter comma-separated list of values' IDs, e.g. 1,3,5
+List of available choices can be found in ""Foil"" sheet."	0/1		technical rule
+GP	[Recycling Info] Handle/Hook (42 894)	model	False	code	"Please enter comma-separated list of values' IDs, e.g. 1,3,5
+List of available choices can be found in ""Handle Hook"" sheet."	0/1		technical rule
+GQ	[Recycling Info] Insert (42 895)	model	False	code	"Please enter comma-separated list of values' IDs, e.g. 1,3,5
+List of available choices can be found in ""Insert"" sheet."	0/1		technical rule
+GR	[Recycling Info] Jar (42 896)	model	False	code	"Please enter comma-separated list of values' IDs, e.g. 1,3,5
+List of available choices can be found in ""Jar"" sheet."	0/1		technical rule
+GS	[Recycling Info] Label - loose (42 897)	model	False	code	"Please enter comma-separated list of values' IDs, e.g. 1,3,5
+List of available choices can be found in ""Label - loose"" sheet."	0/1		technical rule
+GT	[Recycling Info] Label - glued (42 898)	model	False	code	"Please enter comma-separated list of values' IDs, e.g. 1,3,5
+List of available choices can be found in ""Label - glued"" sheet."	0/1		technical rule
+GU	[Recycling Info] Leaflet (42 899)	model	False	code	"Please enter comma-separated list of values' IDs, e.g. 1,3,5
+List of available choices can be found in ""Leaflet"" sheet."	0/1		technical rule
+GV	[Recycling Info] Lid (42 900)	model	False	code	"Please enter comma-separated list of values' IDs, e.g. 1,3,5
+List of available choices can be found in ""Lid"" sheet."	0/1		technical rule
+GW	[Recycling Info] Net (42 901)	model	False	code	"Please enter comma-separated list of values' IDs, e.g. 1,3,5
+List of available choices can be found in ""Net"" sheet."	0/1		technical rule
+GX	[Recycling Info] Packing (42 902)	model	False	code	"Please enter comma-separated list of values' IDs, e.g. 1,3,5
+List of available choices can be found in ""Packing"" sheet."	0/1		technical rule
+GY	[Recycling Info] Pad (42 903)	model	False	code	"Please enter comma-separated list of values' IDs, e.g. 1,3,5
+List of available choices can be found in ""Pad"" sheet."	0/1		technical rule
+GZ	[Recycling Info] Paint cans (42 904)	model	False	code	"Please enter comma-separated list of values' IDs, e.g. 1,3,5
+List of available choices can be found in ""Paint cans"" sheet."	0/1		technical rule
+HA	[Recycling Info] Pot (42 905)	model	False	code	"Please enter comma-separated list of values' IDs, e.g. 1,3,5
+List of available choices can be found in ""Pot"" sheet."	0/1		technical rule
+HB	[Recycling Info] Pouch (42 906)	model	False	code	"Please enter comma-separated list of values' IDs, e.g. 1,3,5
+List of available choices can be found in ""Pouch"" sheet."	0/1		technical rule
+HC	[Recycling Info] Pump (42 907)	model	False	code	"Please enter comma-separated list of values' IDs, e.g. 1,3,5
+List of available choices can be found in ""Pump"" sheet."	0/1		technical rule
+HD	[Recycling Info] Sachet (42 908)	model	False	code	"Please enter comma-separated list of values' IDs, e.g. 1,3,5
+List of available choices can be found in ""Sachet"" sheet."	0/1		technical rule
+HE	[Recycling Info] Sleeve (42 909)	model	False	code	"Please enter comma-separated list of values' IDs, e.g. 1,3,5
+List of available choices can be found in ""Sleeve"" sheet."	0/1		technical rule
+HF	[Recycling Info] Tag (42 910)	model	False	code	"Please enter comma-separated list of values' IDs, e.g. 1,3,5
+List of available choices can be found in ""Tag"" sheet."	0/1		technical rule
+HG	[Recycling Info] Tape (42 911)	model	False	code	"Please enter comma-separated list of values' IDs, e.g. 1,3,5
+List of available choices can be found in ""Tape"" sheet."	0/1		technical rule
+HH	[Recycling Info] Tin (42 912)	model	False	code	"Please enter comma-separated list of values' IDs, e.g. 1,3,5
+List of available choices can be found in ""Tin"" sheet."	0/1		technical rule
+HI	[Recycling Info] Tissue (42 913)	model	False	code	"Please enter comma-separated list of values' IDs, e.g. 1,3,5
+List of available choices can be found in ""Tissue"" sheet."	0/1		technical rule
+HJ	[Recycling Info] Tray (42 914)	model	False	code	"Please enter comma-separated list of values' IDs, e.g. 1,3,5
+List of available choices can be found in ""Tray"" sheet."	0/1		technical rule
+HK	[Customer Service Information] Manufacturer's Address (18 321)	never	False	text		0/1		existing non-model policy
+HL	[Customer Service Information] Return To (18 322)	never	False	text		0/1		existing non-model policy
+HM	[Customer Service Information] Telephone Helpline (18 1025)	never	False	text		0/1		existing non-model policy
+HN	[Customer Service Information] Email (18 159)	never	False	text		0/1		existing non-model policy
+HO	[Customer Service Information] Web Address (18 157)	never	False	text		0/1		existing non-model policy
+HP	[Distributors and Importers Information] Distributor Name (44 323)	never	False	text		0/1		existing non-model policy
+HQ	[Distributors and Importers Information] Importer Name (44 324)	never	False	text		0/1		existing non-model policy
+HR	Product Variants 1	never	False	text	GTIN	0/1		existing non-model policy
+HS	Product Variants 2	never	False	text	GTIN	0/1		existing non-model policy
+HT	Product Variants 3	never	False	text	GTIN	0/1		existing non-model policy
+HU	Tertiary Packaging 1	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/1		existing non-model policy
+HV	Tertiary Packaging 2	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/1		existing non-model policy
+HW	Tertiary Packaging 3	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/1		existing non-model policy
+HX	Primary Packaging 1	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/1		existing non-model policy
+HY	Primary Packaging 2	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/1		existing non-model policy
+HZ	Primary Packaging 3	never	False	text	GTIN, QUANTITY, PRODUCT_DESC	0/1		existing non-model policy
