@@ -96,7 +96,7 @@ def accept_answer(column, template, answer, sources, method, values) -> str:
         return "quote not found in the sources"
     name = normalize_text(column["attribute"])
     # a line the client-values file names as proof ('Hands: hour and minute hands' -> Dial Function Analog)
-    proven_by_rule = client_values.rule_says((template or {}).get("name", ""), column, value, quote)
+    proven_by_rule = rule_proves((template or {}).get("name", ""), column, value, quote)
     why = "" if proven_by_rule else _why_line_is_about_something_else(column, name, quote)
     if why:
         return why
@@ -111,6 +111,12 @@ def accept_answer(column, template, answer, sources, method, values) -> str:
     if column["kind"] == "number":
         return _accept_number(column, template, value, quote, method, values)
     return _accept_text(column, name, value, quote, method, values, template)
+
+
+def rule_proves(template_name, column, value, quote) -> bool:
+    """A page-word rule of client_values.txt says this value in the quote, and the quote does not negate it
+    ('Water Resistant: No', 'Chronograph: No', 'not water resistant' prove nothing)."""
+    return client_values.rule_says(template_name, column, value, quote) and not NEGATION.search(quote)
 
 
 def _quote_of(answer, sources, column, value):
@@ -197,7 +203,7 @@ def _accept_code(column, template, name, value, quote, method, values) -> str:
     tname = (template or {}).get("name", "")
     if set(allowed_labels(column)) == {"Yes", "No"}:
         # a page-word rule of the client-values file ('[Water Resistant] waterproof up to, atm -> Yes') proves it
-        rule = client_values.rule_says(tname, column, labels[0], quote)
+        rule = rule_proves(tname, column, labels[0], quote)
         why = "" if rule else why_yes_no_not_stated(column, labels[0], heard)
         if why:
             return why
@@ -205,7 +211,7 @@ def _accept_code(column, template, name, value, quote, method, values) -> str:
                                              note=evidence_of(quote, value))
         return ""
     for label in labels:
-        if client_values.rule_says(tname, column, label, quote):
+        if rule_proves(tname, column, label, quote):
             continue                       # page words that mean this option ('three hands' -> Analog), see the file
         if name == "gender":
             said = rules.gender_from_text(heard)

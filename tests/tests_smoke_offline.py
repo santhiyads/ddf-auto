@@ -3002,6 +3002,15 @@ _vals = {}
 assert _ACC(_wr, {"name": "Testing Kits"}, {"value": "Yes", "line": 1}, "[1] Waterproof up to: 10 ATM", "t", _vals) == ""
 assert _vals[7]["code"] == "1"
 assert _ACC(_wr, {"name": "Testing Kits"}, {"value": "Yes", "line": 1}, "[1] Case Material: Steel", "t", {}) != ""
+for _neg in ("[1] Water Resistant: No", "[1] Not water resistant", "[1] Waterproof up to: none"):   # a negation proves nothing
+    assert _ACC(_wr, {"name": "Testing Kits"}, {"value": "Yes", "line": 1}, _neg, "t", {}) != "", _neg
+(tmp / "own_prompts" / "Testing Kits" / "client_values.txt").write_text(
+    "[Water Resistant] waterproof up to, atm -> Yes\n[Dial Function] chronograph -> Chronograph\n", encoding="utf-8")
+_PFL.reload()
+_df = {"attribute": "Dial Function", "kind": "code", "codes": {"Analog": "1", "Chronograph": "2"}, "index": 8,
+       "required": False, "template": "Testing Kits"}
+assert _ACC(_df, {"name": "Testing Kits"}, {"value": "Chronograph", "line": 1}, "[1] Display Type: Chronograph", "t", {}) == ""
+assert _ACC(_df, {"name": "Testing Kits"}, {"value": "Chronograph", "line": 1}, "[1] Chronograph: No", "t", {}) != ""
 config.PROMPT_LIBRARY, config.PROMPT_FOLDER = _lib_saved
 _PFL.reload()
 print("prompt library ok")
