@@ -244,18 +244,28 @@ def _safe(key: str) -> str:
 
 
 def product_name(p: dict) -> str:
-    """Folder / file name of a product's images: '<PRODUCT ID>_<BARCODE>' ('122628210_7612586366222');
-    only the one that is present when the other is missing. The input's ITEM is the product id."""
+    """Folder / file name of a product's images: the PRODUCT ID only ('122628210'; the input's ITEM).
+    No product id (or ITEM repeats the barcode) -> the BARCODE / GTIN ('7612586366222') (user 2026-12-11)."""
     item = str(p.get("ITEM") or "").strip()
     bc = str(p.get("BARCODE") or "").strip()
     if item == bc:                               # many input rows repeat the barcode as ITEM
         item = ""
-    return _safe("_".join(x for x in (item, bc) if x)) or _safe(str(p.get("_KEY") or ""))
+    return _safe(item or bc) or _safe(str(p.get("_KEY") or ""))
+
+
+def photo_number(path) -> int:
+    """The photo's number in its name ('122628210_2.png' -> 2, older '_02' too); 0 when it has none.
+    Sort photos with this, not by name: '_10' sorts before '_2' as text."""
+    m = re.search(r"_(\d+)$", Path(str(path)).stem)
+    return int(m.group(1)) if m else 0
 
 
 def _names(key, name=None):
-    """Folder names this product may have: the current '<ITEM>_<BARCODE>' and the older '<KEY>'."""
-    return [n for n in dict.fromkeys((_safe(name or key), _safe(key))) if n]
+    """Folder names this product may have: the current NAME, the older '<ITEM>_<BARCODE>' (KEY is the
+    barcode) and the oldest '<KEY>'."""
+    name, key = _safe(name or key), _safe(key)
+    older = f"{name}_{key}" if name and key and name != key else ""
+    return [n for n in dict.fromkeys((name, older, key)) if n]
 
 
 def remove_product_images(key: str, name: str = None) -> list:
@@ -273,8 +283,8 @@ def remove_product_images(key: str, name: str = None) -> list:
 
 def save_final(key: str, img: dict, review: bool = False, gallery=None, name: str = None) -> Path:
     """Save all images of one product into images/<NAME>/ (images/review/<NAME>/ when the match
-    needs review) as <NAME>_01, _02 ... in gallery order (front view first when the shop numbers
-    its photos). NAME = product_name(p): '<PRODUCT ID>_<BARCODE>' (default: the key).
+    needs review) as <NAME>_1, _2 ... in gallery order (front view first when the shop numbers
+    its photos). NAME = product_name(p): the product id, else the barcode (default: the key).
     `gallery` may include the main image; if it does not, the main image is saved first.
     Written as saved_form(): PNG by default (IMAGE_SAVE_FORMAT). Returns the main image's path."""
     safe = _safe(name or key)
@@ -297,7 +307,7 @@ def save_final(key: str, img: dict, review: bool = False, gallery=None, name: st
             seen.add(g["sha256"])
             n += 1
             data, ext = saved_form(g)
-            fname = f"{safe}_{n:02d}{ext}"
+            fname = f"{safe}_{n}{ext}"
             (stage / fname).write_bytes(data)
             written.append((fname, g))
             if g["sha256"] == img["sha256"]:

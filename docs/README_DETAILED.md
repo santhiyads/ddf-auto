@@ -3,7 +3,7 @@
 A resumable batch pipeline for Windows (Python 3.11). It reads a product list from Excel and finds **one verified, high-quality product image per barcode**, plus the other photos of the same product (front, back, side and so on). It writes an Excel report that explains every decision.
 
 - **Input:** `input\ddf_input.xlsx` (about 6,200 rows), with columns `INPUT DATE`, `ITEM`, `BARCODE`, `ITEM_DESC` and the optional `Template` (the DDF template label). The older `input\products.xlsx` (no `Template`) still works with `--input`.
-- **Output:** `output\product_image_results.xlsx` (sheets **Results** and **Links**) and the images in `output\images\<PRODUCT ID>_<BARCODE>\…_01.png`, `_02`, and so on.
+- **Output:** `output\product_image_results.xlsx` (sheets **Results** and **Links**) and the images in `output\images\<PRODUCT ID>\…_1.png`, `_2`, and so on (no product id: the barcode / GTIN).
 - **How it works, briefly:** brand website first (sitemap lookup), then Ecosia and Google in a *visible* Chrome. Product pages are downloaded over plain HTTP, and images are checked by rules plus a *local* vision model (Ollama). No paid API is used and nothing leaves the machine except normal web requests.
 
 ---
@@ -451,7 +451,7 @@ Before any page is opened, the top `URL_CHECK_TOP_N` results (URL, title, snippe
 - `download_candidate()`: streamed download with a Referer header, a size cap (`MAX_IMAGE_BYTES`) and retries, then `validate_image()`.
 - `validate_image()`: Pillow `verify()`, allowed formats JPEG/PNG/WEBP/AVIF, minimum side `MIN_IMAGE_SIDE`, aspect ratio ≤ 4, SHA-256 hash.
 - `upsize_variants(url)` / `download_best()`: if the image is below `HQ_MIN_SIDE`, it tries **CDN full-size tricks**: removing size query parameters (`w`, `h`, `wid`...), removing Shopify/WordPress suffixes (`_800x800`, `-300x300`, `_large`), and asking Scene7 servers for `wid=2000&hei=2000`. The largest image wins.
-- `save_final(key, img, review, gallery)`: writes every photo through `saved_form()` to `output\images\<NAME>\<NAME>_01.png`... (or `output\images\review\<NAME>\` for REVIEW_REQUIRED), then replaces the old folder. It returns the main image path.
+- `save_final(key, img, review, gallery)`: writes every photo through `saved_form()` to `output\images\<NAME>\<NAME>_1.png`... (NAME = product id, else barcode) (or `output\images\review\<NAME>\` for REVIEW_REQUIRED), then replaces the old folder. It returns the main image path.
 - `saved_form(img)`: `IMAGE_SAVE_FORMAT = png` (default) = lossless PNG of the decoded picture (EXIF rotation applied, ICC profile and transparency kept, CMYK to RGB; a PNG download is kept byte for byte; on a conversion error the original is kept). `original` = downloaded bytes untouched. `sha256` / `dhash` are always of the downloaded bytes, so dedupe and `ALSO_USED_BY` do not depend on the format. `main.gallery_files` uses it too, so the report names the files as written.
 
 ### `src/image_search/verify_image.py`
@@ -695,7 +695,7 @@ Use `--redo` to force a finished product again.
 
 ### Images on disk
 ```
-output\images\7612586366222\7612586366222_01.png   <- front view / main
+output\images\7612586366222\7612586366222_1.png   <- front view / main
 output\images\7612586366222\7612586366222_02.jpg   <- other angles
 output\images\review\<BARCODE>\...                  <- REVIEW_REQUIRED (check by hand)
 ```

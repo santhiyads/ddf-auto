@@ -5,7 +5,7 @@ that exact product, and saves them in a folder per barcode, with an Excel report
 
 - **Input:** `input\ddf_input.xlsx` (columns `INPUT DATE`, `ITEM`, `BARCODE`, `ITEM_DESC`, `Template`;
   `Template` is optional, so the older `products.xlsx` layout still works with `--input`)
-- **Output (all in `output\`):** `images\<PRODUCT ID>_<BARCODE>\<PRODUCT ID>_<BARCODE>_01.png, _02 …` (PNG, lossless) (only the one that exists when the other is missing), `templates\<Template>.xlsx` + `template_review.xlsx` (filled at the end of every run), `logs\`, and `product_image_results.xlsx` with the sheets **Results** (whole input), **Product details** (each searched product: ids, status, why, source, top 5 links, links found, pages opened, images found on the page, images saved, main image size), **Images** (one row per saved photo: file, main, width x height, KB, image URL, source page) and **Links**
+- **Output (all in `output\`):** `images\<PRODUCT ID>\<PRODUCT ID>_1.png, _2 …` (PNG, lossless) (no product id: the barcode / GTIN), `templates\<Template>.xlsx` + `template_review.xlsx` (filled at the end of every run), `logs\`, and `product_image_results.xlsx` with the sheets **Results** (whole input), **Product details** (each searched product: ids, status, why, source, top 5 links, links found, pages opened, images found on the page, images saved, main image size), **Images** (one row per saved photo: file, main, width x height, KB, image URL, source page) and **Links**
 - **Templates:** `output\templates\<Template>.xlsx` (the DDF template of each product, compulsory columns filled) and `output\template_review.xlsx` (every value with its source, or EMPTY)
 - **Cost:** the image search is free (Ollama is a local AI). Template filling may use Groq (key in `.env` as `GROQ_API_KEY`), kept small for its free limits.
 
@@ -115,7 +115,7 @@ Excel list
 ## 4. The results
 
 **Folders**
-- `output\images\<PRODUCT ID>_<BARCODE>\…_01.png, _02 …`: the photos (front, back, side …) as lossless PNG
+- `output\images\<PRODUCT ID>\…_1.png, _2 …` (no product id: the barcode): the photos (front, back, side …) as lossless PNG
   (`IMAGE_SAVE_FORMAT = "original"` in `config.py` keeps the shop's own JPG/WebP bytes). When the winning page is a
   listing page, the product's own page on that site is opened for its full gallery (only if it shows our code and no
   other variant / size).

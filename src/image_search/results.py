@@ -27,7 +27,7 @@ def log_timing(item, engine, seconds, state):
 
 
 def gallery_files(main_path, img, gallery):
-    """[{'file': '<KEY>_02.jpg', 'url': source}] in the order save_final numbered them, so a
+    """[{'file': '<NAME>_2.jpg', 'url': source}] in the order save_final numbered them, so a
     later audit (tools/audit_galleries.py) knows where every saved file came from."""
     ordered = list(gallery or [])
     if not any(g["sha256"] == img["sha256"] for g in ordered):
@@ -39,7 +39,7 @@ def gallery_files(main_path, img, gallery):
             continue
         seen.add(g["sha256"])
         data, ext = saved_form(g) if g.get("bytes") else (b"", g.get("ext", ""))   # as save_final wrote it
-        out.append({"file": f"{stem}_{len(out) + 1:02d}{ext}", "url": g["url"],
+        out.append({"file": f"{stem}_{len(out) + 1}{ext}", "url": g["url"],
                     "main": g["sha256"] == img["sha256"], "width": g.get("width", ""),
                     "height": g.get("height", ""), "kb": len(data) // 1024,
                     "format": original_format(g) + ("" if ext == g.get("ext") else " -> " + ext[1:].upper())})

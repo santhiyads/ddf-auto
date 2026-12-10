@@ -21,6 +21,7 @@ sys.path[:0] = [str(ROOT), str(ROOT / "src")]
 
 import config  # noqa: E402
 from storage.cache import Cache  # noqa: E402
+from image_search.download_image import photo_number  # noqa: E402
 from search_queries.item_shorthand import category_of  # noqa: E402
 from storage.read_input import read_products  # noqa: E402
 from PIL import Image  # noqa: E402
@@ -103,7 +104,8 @@ def main():
         rec = cache.get_product(k) or {}
         d = desc.get(k, "")
         folder = Path(rec.get("IMAGE_FOLDER") or "")
-        files = sorted(folder.glob(f"{k}_*")) if rec.get("IMAGE_FOLDER") and folder.is_dir() else []
+        files = (sorted((f for f in folder.iterdir() if f.is_file()), key=photo_number)
+                 if rec.get("IMAGE_FOLDER") and folder.is_dir() else [])
         rows.append({"key": k, "desc": d, "cat": category_of(d), "rec": rec, "files": files,
                      "secs": secs.get(k), "steps": steps.get(k, Counter()),
                      "by": decided_by(rec.get("MATCH_REASON", ""))})
@@ -168,7 +170,7 @@ th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-alig
         for r in by_cat[s["cat"]]:
             rec = r["rec"]
             stt = rec.get("VERIFICATION_STATUS") or "NOT_FOUND"
-            main_img = next((f for f in r["files"] if f.name.endswith(tuple(f"_01{x}" for x in (".jpg", ".png", ".webp", ".jpeg", ".avif")))), None)
+            main_img = next((f for f in r["files"] if photo_number(f) == 1), None)
             src = thumb(main_img) if main_img else ""
             gal = "".join(f"<img src='{thumb(f, 60)}' title='{e(f.name)}'>" for f in r["files"][1:12])
             stp = r["steps"]

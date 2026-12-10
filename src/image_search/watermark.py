@@ -65,4 +65,4 @@ def save_watermarked(name, marked):
     folder.mkdir(parents=True, exist_ok=True)
     for n, g in enumerate(marked, 1):
         data, ext = saved_form(g)
-        (folder / f"{_safe(name)}_wm{n:02d}{ext}").write_bytes(data)
+        (folder / f"{_safe(name)}_wm{n}{ext}").write_bytes(data)

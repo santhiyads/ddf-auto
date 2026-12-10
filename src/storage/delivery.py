@@ -3,7 +3,7 @@
 delivery/<Template>_<date time>/
     DELIVERY_REPORT.xlsx        Summary (count per group), All products, one sheet per group
     <Template>_ALL.xlsx         the filled DDF template: every product of the delivery
-    1_IMAGE_AND_FULL_TEMPLATE/      images/<ITEM>_<BARCODE>/ photos + <Template>.xlsx (these products' rows)
+    1_IMAGE_AND_FULL_TEMPLATE/      images/<ITEM or BARCODE>/ photos + <Template>.xlsx (these products' rows)
     2_IMAGE_AND_PARTIAL_TEMPLATE/   the same; empty compulsory cells are highlighted in the template
     3_IMAGE_ONLY/                   images only (no template row)
     4_FULL_TEMPLATE_ONLY/           <Template>.xlsx only (no photo)

@@ -10,5 +10,5 @@
     page_reader       the text model reads a page that proves nothing by itself
     verify_image      the decision on one image, cheapest first: rules -> image text -> text judge -> vision
     ollama            the local Ollama model (vision + text)
-    download_image    download, compare and save the photos (output/images/<ITEM>_<BARCODE>/)
+    download_image    download, compare and save the photos (output/images/<ITEM or BARCODE>/<NAME>_1 ...)
     results           finished statuses, which products a run skips, the timing log"""

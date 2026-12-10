@@ -5,7 +5,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## What this is
 
 A Windows-only Python 3.11 pipeline (Dubai Duty Free catalogue data) with two stages:
-1. **Image search** (`src/main.py`). For each barcode in an Excel list it searches Ecosia and then Google in a visible Chrome, opens the shop pages with plain `requests`, proves each photo shows this exact product, and saves the photos to `output/images/<ITEM>_<BARCODE>/`.
+1. **Image search** (`src/main.py`). For each barcode in an Excel list it searches Ecosia and then Google in a visible Chrome, opens the shop pages with plain `requests`, proves each photo shows this exact product, and saves the photos to `output/images/<ITEM>/<ITEM>_1.png, _2 …` (no ITEM: the barcode).
 2. **DDF template filling** (`src/fill_templates.py`, also run by `main.py` per product). It fills the template of each product's category (`data/DDF_Templates/<Template>.xlsx`) from checked sources only, and writes `output/templates/<Template>.xlsx`, `output/template_review.xlsx` (every value with its source and quote) and `output/status_summary.xlsx`.
 
 Docs to read before changing a module:

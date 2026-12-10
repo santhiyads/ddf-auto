@@ -22,7 +22,7 @@ sys.path[:0] = [str(ROOT), str(ROOT / "src")]
 import config  # noqa: E402
 from storage.cache import Cache  # noqa: E402
 from storage.read_input import read_products  # noqa: E402
-from image_search.download_image import dhash, same_picture  # noqa: E402
+from image_search.download_image import dhash, photo_number, same_picture  # noqa: E402
 from image_search.page_images import bad_image_name, image_base, looks_like_image_url  # noqa: E402
 from PIL import Image  # noqa: E402
 from search_queries.item_description import foreign_codes, image_ids, url_has_id  # noqa: E402
@@ -89,7 +89,7 @@ def main():
         folder = Path(rec["IMAGE_FOLDER"])
         if not folder.is_dir():
             continue
-        files = sorted(folder.glob(f"{key}_*"))
+        files = sorted((f for f in folder.iterdir() if f.is_file()), key=photo_number)
         src = {g["file"]: g["url"] for g in rec.get("GALLERY_FILES", [])} or logged.get(key, {})
         main_name = Path(rec.get("IMAGE_PATH", "")).name
         bad = []
@@ -136,12 +136,12 @@ def main():
                 shutil.move(str(f), str(rej / f.name))
                 cache.reject_image(key, image_base(url), "audit_galleries")
             # renumber what is left: main first, then the rest in their old order
-            left = sorted(folder.glob(f"{key}_*"), key=lambda p: (p.name != main_name, p.name))
+            left = sorted((f for f in folder.iterdir() if f.is_file()), key=lambda p: (p.name != main_name, photo_number(p)))
             tmp = [p.rename(p.with_name("tmp_" + p.name)) for p in left]
             new_files = []
             for i, p in enumerate(tmp, 1):
                 ext = p.suffix
-                dst = p.with_name(f"{key}_{i:02d}{ext}")
+                dst = p.with_name(f"{folder.name}_{i}{ext}")
                 p.rename(dst)
                 new_files.append((p.name[4:], dst.name))
             rename = dict(new_files)

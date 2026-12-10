@@ -192,13 +192,13 @@ app.url_validator = UrlValidator(FakeLLM(), app.cache)
 p = df.iloc[0].to_dict()
 rec = app.process_product(p); print(rec)
 assert rec["VERIFICATION_STATUS"] == "VERIFIED" and Path(rec["IMAGE_PATH"]).exists()
-assert Path(rec["IMAGE_PATH"]).name == "122628210_7612586366222_01.jpg"   # saved by product id + barcode, JPEG kept as downloaded
+assert Path(rec["IMAGE_PATH"]).name == "122628210_1.jpg"   # saved by product id only, JPEG kept as downloaded
 assert Image.open(rec["IMAGE_PATH"]).format == "JPEG" and Image.open(rec["IMAGE_PATH"]).size == (1000, 1000)
 folder = Path(rec["IMAGE_FOLDER"]); files = sorted(x.name for x in folder.iterdir())
 print("gallery folder:", folder.name, files)
 # the image named with our barcode ranks first and is the main image; the gallery holds our
 # barcode-named photos (_2, _3); related products, size duplicates and the generic a.jpg are left out
-assert folder.name == "122628210_7612586366222" and files == ["122628210_7612586366222_01.jpg", "122628210_7612586366222_02.jpg"], files
+assert folder.name == "122628210" and files == ["122628210_1.jpg", "122628210_2.jpg"], files
 assert rec["IMAGE_URL"].rsplit("/", 1)[-1].startswith("7612586366222_2"), rec["IMAGE_URL"]
 assert rec["TRUSTED_SOURCE"] == "YES" and rec["URL_LLM_VERDICT"].startswith("OK")
 assert goo.calls == [], goo.calls                     # Ecosia answer VERIFIED -> Google not used
@@ -238,7 +238,7 @@ assert _d0["PRODUCT_ID"] == "122628210" and _d0["MAIN_IMAGE_SIZE"] == "1000x1000
 assert "TOP_LINK_5" in _det.columns and int(_d0["PAGES_OPENED"]) >= 1 and _d0["IMAGES_SAVED"] == "2"
 assert int(_d0["IMAGES_FOUND_ON_PAGE"]) >= 2 and len(_det) < len(out)          # not the whole input
 _i0 = _img[_img["BARCODE"] == "7612586366222"]
-assert list(_i0["FILE"]) == ["122628210_7612586366222_01.jpg", "122628210_7612586366222_02.jpg"]
+assert list(_i0["FILE"]) == ["122628210_1.jpg", "122628210_2.jpg"]
 assert _i0.iloc[0]["MAIN"] == "YES" and _i0.iloc[0]["WIDTH"] == "1000" and _i0.iloc[0]["SIZE_KB"] != ""
 assert out.loc[0, "ALSO_USED_BY"] == "7612586366239"
 assert out.loc[2, "PROCESSING_STATUS"].startswith("DUPLICATE_BARCODE")
@@ -289,7 +289,7 @@ assert FakeLLM.inspect_calls == 0                                     # no visio
 assert rec_l["VERIFICATION_STATUS"] == "VERIFIED" and rec_l["MATCH_REASON"].startswith("no vision")
 assert rec_l["SEARCH_ENGINE"] == "brandsite" and rec_l["IMAGE_COUNT"] == 2   # other product skipped
 assert sorted(x.name for x in Path(rec_l["IMAGE_FOLDER"]).iterdir()) == \
-    ["1_3570677003231_01.jpg", "1_3570677003231_02.jpg"]    # <product id>_<barcode>
+    ["1_1.jpg", "1_2.jpg"]    # <product id>_<n>
 # brand page without the code in image names -> vision model IS used
 lac_html2 = lac_html.replace("L1212_F9F_20", "img_main").replace("L1212_F9F_21", "img_2")
 _PS.fetch_page = lambda url, cache: lac_html2 if url.endswith("L1212-00-F9F.html") else None
@@ -1323,7 +1323,19 @@ assert (_old_dir / "77_8712345678920_01.jpg").read_bytes() == b"old"         # o
 assert not list(config.IMAGES_DIR.glob(".77_8712345678920.saving"))           # staging removed
 _main = download_image.save_final("8712345678920", _good_img, name="77_8712345678920")
 assert _main.parent == _old_dir and _main.read_bytes() == download_image.saved_form(_good_img)[0]
-assert sorted(x.name for x in _old_dir.iterdir()) == ["77_8712345678920_01.jpg"]   # replaced whole
+assert sorted(x.name for x in _old_dir.iterdir()) == ["77_8712345678920_1.jpg"]   # replaced whole
+# image names (user 2026-12-11): product id only; no product id (or ITEM = barcode) -> the barcode / GTIN
+assert download_image.product_name({"ITEM": "122628210", "BARCODE": "7612586366222"}) == "122628210"
+assert download_image.product_name({"ITEM": "", "BARCODE": "7612586366222"}) == "7612586366222"
+assert download_image.product_name({"ITEM": "7612586366222", "BARCODE": "7612586366222"}) == "7612586366222"
+assert download_image.product_name({"ITEM": "", "BARCODE": "", "_KEY": "ITEM_9"}) == "ITEM_9"
+assert [download_image.photo_number(x) for x in ("a_1.png", "a_10.png", "a_02.jpg", "a.png")] == [1, 10, 2, 0]
+_older = config.IMAGES_DIR / "88_8712345678937"                 # the older '<ITEM>_<BARCODE>' folder
+_older.mkdir(parents=True, exist_ok=True); (_older / "88_8712345678937_01.jpg").write_bytes(b"old")
+_main88 = download_image.save_final("8712345678937", _good_img, gallery=[_good_img, {**_good_img, "sha256": "y"}],
+                                    name="88")
+assert not _older.exists() and _main88.name == "88_1.jpg"         # old folder replaced, not left beside it
+assert sorted(x.name for x in _main88.parent.iterdir()) == ["88_1.jpg", "88_2.jpg"]
 # kept byte for byte: the saved pixels are the downloaded picture's pixels
 assert list(Image.open(_main).convert("RGB").getdata()) == list(Image.open(io.BytesIO(_good_img["bytes"])).convert("RGB").getdata())
 config.IMAGE_SAVE_FORMAT = "png"
