@@ -2821,6 +2821,18 @@ assert _PS17.stamps_photos("https://www.thewatchcompany.com/chopard-168571-3002.
 assert not _PS17.stamps_photos("https://www.chopard.com/168571-3002.html")
 print("watermark shops ok")
 
+# ---- the delivery tool (user 2026-12-10): each product in one of 6 groups by image / template
+from storage import delivery as _DL18  # noqa: E402
+def _dl18(image, tstatus, filled):
+    return _DL18.group_of({"IMAGE_STATUS": image, "TEMPLATE_STATUS": tstatus, "COMPULSORY_FILLED": filled})
+assert _dl18("FOUND", "FILLED", 19) == "1_IMAGE_AND_FULL_TEMPLATE"
+assert _dl18("FOUND - CHECK (review)", "NOT FILLED (compulsory empty)", 16) == "2_IMAGE_AND_PARTIAL_TEMPLATE"
+assert _dl18("FOUND", "NO TEMPLATE", "") == "3_IMAGE_ONLY"
+assert _dl18("NOT FOUND", "FILLED", 19) == "4_FULL_TEMPLATE_ONLY"
+assert _dl18("LINK ONLY (no HD photo)", "NOT FILLED (compulsory empty)", 12) == "5_PARTIAL_TEMPLATE_ONLY"
+assert _dl18("NOT FOUND (search blocked - retried next run)", "NOT FILLED", "") == "6_NO_IMAGE_NO_TEMPLATE"
+print("delivery groups ok")
+
 # ---- the web app's API (src/web_api.py, 2026-12-09): no run is started here
 import warnings as _wa
 with _wa.catch_warnings():

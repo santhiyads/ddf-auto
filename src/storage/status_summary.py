@@ -71,9 +71,14 @@ def _image_row(rec) -> dict:
             "PAGES_TO_CHECK": " | ".join(tops) if status != "DONE" else ""}
 
 
-def write_status_summary(df, cache, review_path=None, path=None):
-    """Write the status file for the products of `df` (read_products frame) that were searched."""
-    path = Path(path or config.STATUS_SUMMARY_FILE)
+COLUMNS = ["PRODUCT_ID", "BARCODE", "ITEM_DESC", "TEMPLATE", "OVERALL", "IMAGE_STATUS", "VERIFICATION",
+           "PHOTOS_SAVED", "IMAGE_FOLDER", "IMAGE_LINK", "SOURCE_PAGE", "LOW_RES_LINKS", "PAGES_TO_CHECK",
+           "TEMPLATE_STATUS", "COMPULSORY_FILLED", "COMPULSORY_TOTAL", "COMPULSORY_EMPTY", "INFO_PAGES",
+           "INFO_PAGE_LINKS"]
+
+
+def product_rows(df, cache, review_path=None) -> pd.DataFrame:
+    """One row per searched product of `df`: image status, template status (also used by storage/delivery)."""
     templates = _template_status(review_path or config.TEMPLATE_REVIEW_FILE)
     recs = cache.all_products()
     infos = cache.all_info() if hasattr(cache, "all_info") else {}
@@ -105,11 +110,13 @@ def write_status_summary(df, cache, review_path=None, path=None):
                      "TEMPLATE_STATUS": tstate, "COMPULSORY_FILLED": filled, "COMPULSORY_TOTAL": total,
                      "COMPULSORY_EMPTY": empty, "INFO_PAGES": len(info.get("pages") or []),
                      "INFO_PAGE_LINKS": " | ".join(pg.get("url", "") for pg in (info.get("pages") or [])[:6])})
-    cols = ["PRODUCT_ID", "BARCODE", "ITEM_DESC", "TEMPLATE", "OVERALL", "IMAGE_STATUS", "VERIFICATION",
-            "PHOTOS_SAVED", "IMAGE_FOLDER", "IMAGE_LINK", "SOURCE_PAGE", "LOW_RES_LINKS", "PAGES_TO_CHECK",
-            "TEMPLATE_STATUS", "COMPULSORY_FILLED", "COMPULSORY_TOTAL", "COMPULSORY_EMPTY", "INFO_PAGES",
-            "INFO_PAGE_LINKS"]
-    all_ = pd.DataFrame(rows, columns=cols)
+    return pd.DataFrame(rows, columns=COLUMNS)
+
+
+def write_status_summary(df, cache, review_path=None, path=None):
+    """Write the status file for the products of `df` (read_products frame) that were searched."""
+    path = Path(path or config.STATUS_SUMMARY_FILE)
+    all_ = product_rows(df, cache, review_path)
     found = all_["IMAGE_STATUS"].str.startswith("FOUND")
     tfill = all_["TEMPLATE_STATUS"] == "FILLED"
     n = len(all_) or 1

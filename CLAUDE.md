@@ -30,6 +30,7 @@ python src\collect_info.py --search --template Watches --items-file <list.txt>  
 python src\ddf_product_category_mapper.py [--use-llm]  :: stand-alone: categories of every input row -> output\ddf_input_categorized.xlsx
 python tools\make_template_prompts.py        :: regenerate data/template_prompts/*.py
 python tools\show_sources.py <BARCODE>       :: the numbered source lines a model last saw for a product
+python tools\make_delivery.py --input <file.xlsx> --template Watches   :: DELIVERY.bat: delivery\ folder, products in 6 groups by image / template (+ zip)
 ```
 
 - **Logs:** `output/logs/run_<date>.log` (the run), `output/logs/timing.csv` (seconds per step), `output/logs/prompts/<run>/` + `prompts_index.csv` (every model question and answer; the `CHECKED` part says why a value was not used).
