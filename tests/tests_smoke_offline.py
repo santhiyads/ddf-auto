@@ -2557,7 +2557,8 @@ assert "listing" in _PG3.why_page_is_not_this_product(_gs_p, _gs_html, "https://
 assert "listing" in _PG3.why_page_is_not_this_product(_gs_p, _gs_html, "https://shop.rs/brend/kenneth-cole/page/4")
 assert _PG3.why_page_is_not_this_product(_gs_p, _gs_html, "https://getepik.in/live/product/sbga211g") == ""
 assert "not a product page" in _PG3.why_record_is_not_this_product(_gs_p, {"url": "https://x.com/support/manual/sbga211g", "title": ""})
-assert config.INFO_PAGES_BY_TEMPLATE["Watches"] == 5 and config.INFO_PAGES_MIN == 3
+assert _IP.pages_wanted({"DDF_TEMPLATE": "Watches"}) == 5 == _IP.pages_wanted({"DDF_TEMPLATE": "Perfume"})
+assert config.INFO_PAGES_MIN == 3                                   # at least 3, at most 5 (user 2026-12-11)
 assert _GS3.should_search(1, [], True) and not _GS3.should_search(1, [], False)   # too few pages: one round
 assert not _GS3.should_search(2, [], True)                                         # never a second round for pages
 print("page check ok")

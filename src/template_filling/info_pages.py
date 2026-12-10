@@ -1,4 +1,4 @@
-"""Collect the best information pages of a product (up to INFO_PAGES, default 3) and save ONE clean
+"""Collect the best information pages of a product (at least INFO_PAGES_MIN 3, at most INFO_PAGES 5) and save ONE clean
 record per product - the input of template filling.
 
   1 candidate_urls  the product's search links (record['LINKS']) without junk / 'not this product' /

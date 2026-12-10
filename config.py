@@ -358,12 +358,12 @@ PAGE_CACHE_GZIP = True           # save product pages compressed (*.html.gz, ~5-
 # ---- Information pages per product (src/template_filling/info_pages.py): the best pages of THIS product, from
 # the links the image search already found (no new search), saved as one clean record per product
 INFO_COLLECT = True              # main.py collects right after each product's image search
-INFO_PAGES = 3                   # pages kept per product
-INFO_MAX_FETCH = 6               # pages tried per product (saved ones first, then plain HTTP)
+INFO_PAGES = 5                   # pages kept per product, at most (user 2026-12-11: 3 to 5 for every template)
+INFO_MAX_FETCH = 10              # pages tried per product (saved ones first, then plain HTTP)
 INFO_MIN_SCORE = 2               # a page counts as 'good' with this many template facts (+ bonuses)
-INFO_PAGES_BY_TEMPLATE = {"Watches": 5}          # more pages for these templates (user 2026-12-09: 3 to 5)
-INFO_PAGES_MIN = 3               # fewer pages kept -> the template search's first round looks for more (one round)
-INFO_MAX_FETCH_BY_TEMPLATE = {"Watches": 10}
+INFO_PAGES_BY_TEMPLATE = {}      # a template that needs another number: {"<Template>": n} (else INFO_PAGES)
+INFO_PAGES_MIN = 3               # at least: fewer pages kept -> the template search's first round looks for more (one round)
+INFO_MAX_FETCH_BY_TEMPLATE = {}  # {"<Template>": n} (else INFO_MAX_FETCH)
 INFO_BRAND_SITE_BONUS = 2        # score bonus of the brand's own page (brand site = first trusted source)
 # ---- Template search (template_filling/gap_search.py): compulsory cells still empty after rules +
 # models -> search again in rounds with NEW queries: round 1 the brand site, then questions a person

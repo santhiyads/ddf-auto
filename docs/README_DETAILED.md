@@ -479,7 +479,7 @@ SQLite at `cache\cache.sqlite` (thread lock, `check_same_thread=False`) plus fil
   - tries up to `INFO_MAX_FETCH` pages, saved ones first, else `fetch_page` (plain HTTP, refusing sites rested);
   - keeps only pages where `page_facts.why_page_is_not_this_product` finds nothing: our barcode, model code or name; no other barcode, vintage, size, variant or sibling title; not a listing page;
   - scores each page (`information_score`: compulsory columns of the template its facts can fill, + JSON-LD, + clean description, + barcode on page, + official brand site);
-  - keeps the best `INFO_PAGES` (3), different sites first;
+  - keeps the best `INFO_PAGES` (5, at least `INFO_PAGES_MIN` 3 else the gap search), different sites first;
   - saves one record per product with `cache.put_info(_KEY, …)`, in the `product_info` table plus `cache/product_info/<KEY>.json`. `_KEY` is the barcode, or `ITEM_<id>` without one.
 
   `main.py` calls it after each product when `INFO_COLLECT`; `collect_info.py` does it for products searched before.
