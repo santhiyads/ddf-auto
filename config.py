@@ -500,25 +500,25 @@ GEMINI_VERBOSE = True                # one console line per Google call: tokens,
 #   prompt_max_tokens most prompt tokens (optional fields dropped above it); None = TEMPLATE_PROMPT_MAX_TOKENS
 #   examples          learned examples of correct answers (never from the same product)
 #   model             None = TEMPLATE_LLM_LOCAL_MODEL (else OLLAMA_MODEL) / GROQ_MODEL / GEMINI_MODEL
-#   system_prompt     file in data/llm_prompts/
+#   system_prompt     file in data/prompt/common/
 LLM_PROFILES = {
     "local": {"model": None, "num_ctx": TEMPLATE_LLM_LOCAL_CTX,
               "fields_per_call": 6, "source_chars": 2500, "facts_per_page": 10, "only_field_lines": True,
               "chunk_chars": 3000, "max_calls": 8,   # user 2026-12-08: read ALL cached sources, chunk by chunk
               "examples": 2, "max_answer_tokens": 400, "temperature": 0, "reasoning": None,
-              "timeout": TEMPLATE_LLM_LOCAL_TIMEOUT, "system_prompt": "ollama_system.txt"},
+              "timeout": TEMPLATE_LLM_LOCAL_TIMEOUT, "system_prompt": "system_ollama.txt"},
     # Groq reads ALL the cached sources in one call (user 2026-12-08): every fact, no field filter. 16,000
     # characters = ~4,000 tokens, inside the free per-minute token limit of gpt-oss-120b with the prompt.
     "groq": {"model": None, "num_ctx": None, "prompt_max_tokens": 7000, "all_lines": True, "description_chars": 2000,
              "fields_per_call": 0, "source_chars": 16000, "facts_per_page": 200,
              "only_field_lines": False, "examples": 4, "max_answer_tokens": GROQ_MAX_COMPLETION_TOKENS,
-             "temperature": 0, "reasoning": GROQ_REASONING, "timeout": GROQ_TIMEOUT, "system_prompt": "groq_system.txt"},
+             "temperature": 0, "reasoning": GROQ_REASONING, "timeout": GROQ_TIMEOUT, "system_prompt": "common_system_prompt.txt"},
     # per product (--llm gemini): flash-lite, no thinking - 10 delivered watches 2026-12-10: 162 cells equal to the
     # client in 150 s; gemini-3.8-flash 160 in 1515 s (its thinking cut one answer off); Groq 149
     "gemini": {"model": "gemini-3.5-flash-lite", "num_ctx": None,
                "fields_per_call": 0, "source_chars": TEMPLATE_LLM_GROQ_CHARS, "facts_per_page": TEMPLATE_LLM_GROQ_MAX_FACTS,
                "only_field_lines": False, "examples": 4, "max_answer_tokens": GEMINI_MAX_OUTPUT_TOKENS,
-               "temperature": 0, "reasoning": None, "timeout": GEMINI_TIMEOUT, "system_prompt": "gemini_system.txt"},
+               "temperature": 0, "reasoning": None, "timeout": GEMINI_TIMEOUT, "system_prompt": "common_system_prompt.txt"},
     # online answers with evidence (template_filling/online_answer.py): a web-search model, JSON in its text
     "online_groq": {"model": "openai/gpt-oss-120b", "max_answer_tokens": 4000, "reasoning": "low",
                     "timeout": 180, "system_prompt": "online_groq_system.txt"},
@@ -532,7 +532,7 @@ LLM_PROFILES = {
                      "fields_per_call": 0, "source_chars": TEMPLATE_LLM_GROQ_CHARS,
                      "facts_per_page": TEMPLATE_LLM_GROQ_MAX_FACTS, "only_field_lines": False, "examples": 0,
                      "max_answer_tokens": 16000, "temperature": 0, "reasoning": None, "timeout": 180,
-                     "system_prompt": "gemini_batch_system.txt"},
+                     "system_prompt": "system_gemini_batch.txt"},
 }
 # ---- Online answers with evidence (template_filling/online_answer.py), TEMPLATE_LLM "...,online":
 # what the cache and the template search could not fill is asked on the web; every answer must give the
@@ -554,7 +554,7 @@ TEMPLATE_BATCH_SIZE = 10             # products per Gemini call (15 cut the answ
 TEMPLATE_BATCH_MAX_CHARS = 60000     # source characters per call at most (~15k tokens): a bigger group is split
 TEMPLATE_BATCH_FALLBACK = "groq"     # Gemini failed (quota / busy / broken answer): these products ask Groq,
                                      # one call each ("" = leave them for the next run)
-LLM_PROMPTS_DIR = BASE_DIR / "data" / "llm_prompts"
+LLM_PROMPTS_DIR = BASE_DIR / "data" / "prompt" / "common"   # every system prompt (user 2026-12-11: one place)
 # The user's prompt folder (user 2026-12-09): common/common_system_prompt.txt + per template
 # <Template>/field_aware.txt and domain_knowledge.txt ('[Field] fact', only the asked fields' lines are sent).
 # Used by the model profiles listed here; () = the old prompts only. A template with no folder keeps its old texts.

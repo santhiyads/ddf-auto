@@ -3,7 +3,7 @@
     profile("local")        {'model', 'num_ctx', 'fields_per_call', 'source_chars', 'facts_per_page',
                              'only_field_lines', 'examples', 'max_answer_tokens', 'temperature',
                              'reasoning', 'timeout', 'system_prompt'}
-    system_prompt("groq")   the text of data/llm_prompts/<file> (a short built-in text if the file is missing)
+    system_prompt("groq")   the text of data/prompt/common/<file> (a short built-in text if the file is missing)
     batches(columns, "local")   the fields split into the calls this model gets ([all] for Groq / Gemini)
 
 A small local model (Ollama) reads a short, focused list - few fields per call and only the lines about
@@ -31,7 +31,7 @@ def _read_prompt_file(name) -> str:
 
 def system_prompt(provider) -> str:
     """The system prompt of a provider: for the models in config.PROMPT_FOLDER_PROFILES its file in
-    data/prompt/common/ (prompt_folder.system_prompt), else its own file in data/llm_prompts/."""
+    data/prompt/common/ (prompt_folder.system_prompt), else its own file there (online_groq_system.txt ...)."""
     from template_filling import prompt_folder
     if prompt_folder.is_used_by(provider) and prompt_folder.system_prompt(provider):
         return prompt_folder.system_prompt(provider)

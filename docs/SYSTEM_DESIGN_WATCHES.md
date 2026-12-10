@@ -117,11 +117,11 @@ input xlsx
 | temperature | 0 | 0 | 0 |
 | timeout | 240 s | 180 s | `GROQ_TIMEOUT` |
 | answer shape | JSON (format=json) | `responseSchema` enforced | JSON |
-| system prompt | `data/llm_prompts/ollama_system.txt` | `gemini_batch_system.txt` | `groq_system.txt` |
+| system prompt | `data/prompt/common/system_ollama.txt` | `system_gemini_batch.txt` | `common_system_prompt.txt` |
 
 **Translation.** Translating foreign lines is Groq only, never Ollama (user decision). It is rarely needed now, because foreign pages are read through their English version or skipped.
 
-### 4.2 System prompts (`data/llm_prompts/`)
+### 4.2 System prompts (`data/prompt/common/`)
 
 **Ollama** (`ollama_system.txt`):
 ```

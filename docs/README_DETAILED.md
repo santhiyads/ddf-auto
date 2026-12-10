@@ -540,7 +540,7 @@ Module map (Stage 1 rewrite, same behaviour; old names in brackets):
   | `only_field_lines` | yes: description sentences only when they name an asked field | no | no |
   | `examples` | 2 | 4 | 4 |
   | `max_answer_tokens` / `num_ctx` | 400 / 4,096 | 4,000 / - | 4,000 / - |
-  | `system_prompt` | `data/llm_prompts/ollama_system.txt` | `groq_system.txt` | `gemini_system.txt` |
+  | `system_prompt` | `data/prompt/common/system_ollama.txt` | `common_system_prompt.txt` | `common_system_prompt.txt` |
 
   `source_text` also drops shop sentences (`temporary_rules.SHOP_SENTENCE`: 'Processing time ...', 'Buy ... EMI option'), a sentence already sent, and a cut-off last piece ('Easy Ret...'); text is cut at a sentence end or word (`text_checks.cut_text`), never mid-word. Only the lines actually sent are translated. `examples_for` never shows an example from the product's own sources or with its code/barcode.
   Answer checks: '12.5 Percent' = 12.5 %, a unit in the label's brackets counts ('Water Resistance (M): 100' = 100 m), British = US spelling ('sulphites' states Sulfites, `temporary_rules.SPELLING_VARIANTS`), a year range ('2010-Now') is not a model year, and an answer without the `{"fields": ...}` wrapper is still read (`answer_fields`).

@@ -1,7 +1,7 @@
 """The user's prompt folder data/prompt/ (config.PROMPT_FOLDER), used by the models in
 config.PROMPT_FOLDER_PROFILES.
 
-    data/prompt/common/common_system_prompt.txt      the system prompt (replaces data/llm_prompts/<file>)
+    data/prompt/common/common_system_prompt.txt      the system prompt of Groq + Gemini (online: online_*_system.txt)
     data/prompt/<Template>/field_aware.txt           'Field: what it is; what it is not' (one line per field)
     data/prompt/<Template>/domain_knowledge.txt      '[Field, Field] fact' (sent only for the fields asked)
     data/prompt/<Template>/rule_filled_fields.txt    never sent; its columns are never asked (rule_filled_columns)

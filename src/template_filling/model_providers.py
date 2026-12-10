@@ -23,7 +23,7 @@ from template_filling.template_file import normalize_text
 
 log = logging.getLogger(__name__)
 
-# system prompts: data/llm_prompts/<provider>_system.txt (template_filling/llm_profiles.py)
+# system prompts: data/prompt/common/ (template_filling/llm_profiles.py)
 GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
 GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 
