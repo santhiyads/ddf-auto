@@ -2676,15 +2676,16 @@ for _seq10, _ok in (([429, 200], True), ([429, 429], False)):
     except _PI10.PageBlocked:
         _h10 = None
     assert bool(_h10) == _ok and _codes10 == _seq10, (_seq10, _codes10)
-config.RETRY_429_WAIT = 0                                            # default: no wait, the site rests this run
+config.RETRY_429_WAIT = 0                                            # default: no wait, the site rests
 _codes10.clear()
-_seq10 = [429]
-for _u10 in ("https://rest.example/a", "https://rest.example/b"):
-    try:
-        _PI10.fetch_page(_u10, _CacheT(tmp / "r429rest.sqlite"))
-    except _PI10.PageBlocked:
-        pass
+_seq10 = [429, 200]
+# NO try/except here: a resting site must give None, never an error (v0.31 stopped 60 products this way)
+assert _PI10.fetch_page("https://rest.example/a", _CacheT(tmp / "r429rest.sqlite")) is None
+assert _PI10.fetch_page("https://rest.example/b", _CacheT(tmp / "r429rest.sqlite")) is None
 assert _codes10 == [429], _codes10                                   # one request: the 2nd page is not asked
+_PI10.HOSTS_429["rest.example"] -= config.RETRY_429_REST_MINUTES * 60 + 1          # the rest is over
+assert _PI10.fetch_page("https://rest.example/c", _CacheT(tmp / "r429rest.sqlite"))   # asked again
+assert _codes10 == [429, 200], _codes10
 config.RETRY_429_WAIT = _wait10
 _PI10.HOSTS_429.clear()
 _PI10.requests.get = _real_get10

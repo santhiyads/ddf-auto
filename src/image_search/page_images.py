@@ -107,7 +107,7 @@ def retry_after_seconds(header) -> int:
     return max(1, min(wait, config.RETRY_429_MAX_WAIT))
 
 
-HOSTS_429 = set()      # sites that answered 429 (too many requests) this run: not asked again in this run
+HOSTS_429 = {}         # site -> time it answered 429 (too many requests): rested RETRY_429_REST_MINUTES, no wait
 
 
 def fetch_page(url, cache):
@@ -117,10 +117,11 @@ def fetch_page(url, cache):
     if cached is not None:
         return cached
     host = urlparse(url).netloc.lower().removeprefix("www.")
-    if host in HOSTS_429:
-        fetch_page.last_reason = "skipped: site answered 429 (too many requests) earlier in this run"
+    if time.time() - HOSTS_429.get(host, 0) < config.RETRY_429_REST_MINUTES * 60:
+        # like every refusal: no page, the caller goes on (v0.31 raised here and stopped 60 products)
+        fetch_page.last_reason = f"skipped: site answered 429 (too many requests) in the last {config.RETRY_429_REST_MINUTES} min"
         log.info("    %s - %s", host, fetch_page.last_reason)
-        raise PageBlocked("429")
+        return None
     remember = hasattr(cache, "note_host")
     if remember and cache.host_skipped(host):
         fetch_page.last_reason = "skipped: site keeps refusing / timing out (remembered from earlier)"
@@ -142,7 +143,7 @@ def fetch_page(url, cache):
                     time.sleep(wait)
                     continue
                 if r.status_code == 429:
-                    HOSTS_429.add(host)
+                    HOSTS_429[host] = time.time()
                 if r.status_code in (401, 403, 429):
                     log.warning("Product page blocked (%s): %s", r.status_code, url)
                     if remember:
