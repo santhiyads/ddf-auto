@@ -28,6 +28,7 @@ from datetime import datetime
 import config
 import fuzzy
 from template_filling import llm_profiles, model_providers, prompt_files, prompt_folder, prompt_log, usage_ledger
+from template_filling.answer_models import BatchAnswer, batch_product, gemini_schema
 from template_filling.fill_by_model import (_check_answers, build_prompt, columns_the_pages_mention, columns_to_ask,
                                             field_lines, fill_empty_columns_with_models, fit_token_budget,
                                             learn_examples, saved_answer_key, source_text)
@@ -41,15 +42,9 @@ log = logging.getLogger(__name__)
 # without their line (40-watch re-fill, 2026-12-06) - and a value without its line can't be checked
 # Short keys (p / n / a / f / v / l) and only the fields a line states: the answer is mostly output
 # tokens, and empty answers were half of it (delivered-watch run, 2026-12-06).
-ANSWER_SCHEMA = {
-    "type": "OBJECT", "required": ["p"],
-    "properties": {"p": {"type": "ARRAY", "items": {
-        "type": "OBJECT", "required": ["n", "a"],
-        "properties": {"n": {"type": "INTEGER"},
-                       "a": {"type": "ARRAY", "items": {
-                           "type": "OBJECT", "required": ["f", "v", "l"],
-                           "properties": {"f": {"type": "STRING"}, "v": {"type": "STRING"},
-                                          "l": {"type": "INTEGER"}}}}}}}}}
+# The shape is the Pydantic model answer_models.BatchAnswer: the schema Gemini follows and the check of its
+# answer come from the same class, so they cannot drift apart.
+ANSWER_SCHEMA = gemini_schema(BatchAnswer)
 BATCH_FORMAT = "2"                # part of each saved answer's key: a new answer shape asks again
 PROFILE = "gemini_batch"          # config.LLM_PROFILES entry (sizes, answer tokens, timeout, system prompt)
 PROVIDER = "gemini"               # written as method 'llm-gemini' in the review
@@ -131,11 +126,11 @@ def answer_of_product(answer, number):
     if not isinstance(answer, dict):
         return None
     if isinstance(answer.get("p"), list):  # the short shape: {"p": [{"n": 1, "a": [{f, v, l}]}]}
-        found = next((x for x in answer["p"] if isinstance(x, dict) and str(x.get("n")) == str(number)), None)
+        # each product checked by answer_models.BatchProduct: a broken item is dropped, the rest kept
+        found = next((x for x in map(batch_product, answer["p"]) if x is not None and x.n == number), None)
         if found is None:
             return {}                      # left out = no line of it states a missing field
-        return {a.get("f", ""): {"value": a.get("v", ""), "line": a.get("l", 0)}
-                for a in found.get("a") or [] if isinstance(a, dict) and a.get("f")}
+        return {a.f: {"value": a.v, "line": a.l} for a in found.a}
     products = answer.get("products", answer)
     if isinstance(products, list) and any(isinstance(x, dict) and "answers" in x for x in products):
         found = next((x for x in products if isinstance(x, dict) and str(x.get("product")) == str(number)), None)

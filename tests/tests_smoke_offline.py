@@ -2930,4 +2930,22 @@ assert "A" in _UL.product_file().read_text(encoding="utf-8-sig")
 _MP.dead_gemini_keys.clear(); _MP.gemini_calls = 0
 print("token cost log + paid limit ok")
 
+# ---- Pydantic answer shapes (answer_models, user 2026-12-11): the shape only; the quote checks judge values
+from template_filling import answer_models as _AM, batch_fill as _BFm  # noqa: E402
+assert _BFm.ANSWER_SCHEMA["properties"]["p"]["items"]["properties"]["a"]["items"]["required"] == ["f", "v", "l"]
+assert _AM.field_answer({"value": 42, "line": "[7]", "quote": "q"}) == {"value": "42", "line": 7, "quote": "q"}
+assert _AM.field_answer({"value": "x", "line": [8, "12"]})["line"] == [8, 12]       # several lines stay a list
+assert _AM.field_answer({"line": 3}) is None and _AM.field_answer(["x"]) is None     # no value: unusable
+# batch: a broken item is dropped, the rest of the product kept; a product with a broken number is skipped
+_bans = {"p": [{"n": "1", "a": [{"f": "Dial Color", "v": "Blue", "l": "L3"}, "junk", {"v": "no field"}]},
+               {"n": "two", "a": []}]}
+assert _BFm.answer_of_product(_bans, 1) == {"Dial Color": {"value": "Blue", "line": 3}}
+assert _BFm.answer_of_product(_bans, 2) == {}
+# online: an item that is not an object, or has no field, is dropped
+assert _AM.valid(_AM.OnlineItem, "text") is None and _AM.valid(_AM.OnlineItem, {"v": "x"}) is None
+assert _AM.valid(_AM.OnlineHQ, {"c": "Switzerland", "u": "https://x"}).c == "Switzerland"
+assert _AM.valid(_AM.MarketingPart, {"n": "3", "value": " A text. ", "line": None}).model_dump() == \
+    {"n": 3, "value": "A text.", "line": 0}
+print("pydantic answer shapes ok")
+
 print("SMOKE PASSED")

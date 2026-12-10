@@ -27,6 +27,7 @@ from template_filling import client_values, usage_ledger
 from template_filling import (llm_profiles, model_providers, prompt_files, prompt_folder, prompt_log,
                               translate_sources)
 from template_filling.answer_checks import accept_answer, is_not_a_finish, numbered_source_lines
+from template_filling.answer_models import field_answer
 from template_filling.page_facts import (clean_record, read_page_facts_cached, why_page_is_not_this_product,
                                          why_record_is_not_this_product)
 from template_filling.template_file import allowed_labels, normalize_text, required_columns
@@ -799,9 +800,9 @@ def answer_fields(answer, columns) -> dict:
     for column in columns:
         name = column["attribute"]
         if name in given:
-            found[name] = given[name]
+            found[name] = field_answer(given[name])            # the shape: answer_models.FieldAnswer
         elif _folded_key(name) in by_key:
-            found[name] = by_key[_folded_key(name)]
+            found[name] = field_answer(by_key[_folded_key(name)])
     return found
 
 

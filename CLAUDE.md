@@ -83,8 +83,9 @@ python tools\make_delivery.py --input <file.xlsx> --template Watches   :: DELIVE
    - **`online_answer`** (`online`): the web, with evidence. The provider is asked at the start of every run (`--online groq|gemini|off`, `choose_provider`; never asked without a terminal, the UI passes it). Groq `browser_search`: one request per product, asked to open at most `ONLINE_MAX_PAGES` (2) pages, brand site first (a prompt instruction, not enforced; ~36k tokens a product before it). Gemini + Google Search: groups, needs a paid key (the 5 keys in `.env` are free: refused), falls back to Groq.
    - An online value is used only with a page URL + exact sentence that we find on that page (or in the page text the search tool fetched when the site blocks us), on this product's page; then `accept_answer`. Proven brand headquarters are saved to `data/brand_headquarters.json`.
    - Answers are saved per product, so a re-run costs nothing.
-6. **`answer_checks.accept_answer`** drops any model answer whose quoted line isn't this product's or doesn't state the value. `template_file.encode_value()` is the only authority for codes: an invalid value becomes `''`.
-7. **`write_files`** copies the template (the original is never modified) and highlights compulsory cells left empty. `storage/status_summary` writes the per-product image/template status.
+6. **Answer shapes** (`answer_models.py`, Pydantic): every model answer (field answers, the Gemini batch `p/n/a/f/v/l`, online items, marketing parts) and every token-log row is read through a Pydantic model; a broken item is dropped, the rest kept. The batch `ANSWER_SCHEMA` is generated from `BatchAnswer`. Shape only: the values are judged by the next step.
+7. **`answer_checks.accept_answer`** drops any model answer whose quoted line isn't this product's or doesn't state the value. `template_file.encode_value()` is the only authority for codes: an invalid value becomes `''`.
+8. **`write_files`** copies the template (the original is never modified) and highlights compulsory cells left empty. `storage/status_summary` writes the per-product image/template status.
 
 - **One approach per model:** `config.LLM_PROFILES` (via `llm_profiles.py`) sets, per provider:
   - model, fields per call, source characters, facts per page, examples, answer tokens, timeout;

@@ -20,6 +20,7 @@ from datetime import datetime
 from pathlib import Path
 
 import config
+from template_filling.answer_models import UsageRow
 
 log = logging.getLogger(__name__)
 
@@ -164,10 +165,12 @@ def record(provider, model, key_label, paid, tokens_in=0, cached=0, out=0, think
     last_cost.clear()
     last_cost.update({"inr": round(cost, 4), "cached": cached, "thinking": thinking})
     left = data["limit_inr"] - data["spent_inr"]
-    _write_row([datetime.now().strftime("%Y-%m-%d %H:%M:%S"), run_id(), ";".join(k for k, _ in products), provider,
-                model, key_label, "yes" if paid else "no", tokens_in, cached, out, thinking, searches,
-                round(seconds, 1), finish, round(usd, 6), round(cost, 4), round(data["spent_inr"], 4),
-                round(left, 4)])
+    _write_row(UsageRow(time=datetime.now().strftime("%Y-%m-%d %H:%M:%S"), run=run_id(),
+                        products=";".join(k for k, _ in products), provider=provider, model=str(model),
+                        key=key_label, paid=paid, tokens_in=tokens_in, tokens_cached=cached, tokens_out=out,
+                        tokens_thinking=thinking, searches=searches, seconds=seconds or 0, finish=finish or "",
+                        cost_usd=usd, cost_inr=cost, paid_spent_inr=data["spent_inr"],
+                        paid_left_inr=left).csv_row())
     if config.GEMINI_VERBOSE and provider.startswith("gemini"):
         log.info("    [google] %s | %s | in %s (cached %s) out %s thinking %s%s | Rs %.4f this call | run Rs %.2f | "
                  "paid Rs %.2f of %.0f (left %.2f) | %s | %.1f s", model, key_label, tokens_in, cached, out, thinking,

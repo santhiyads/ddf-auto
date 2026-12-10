@@ -41,6 +41,7 @@ from search_queries import item_description, item_shorthand
 from template_filling import llm_profiles, model_providers, prompt_log, usage_ledger
 from template_filling import client_values
 from template_filling.answer_checks import accept_answer
+from template_filling.answer_models import OnlineHQ, OnlineItem, valid
 from template_filling.template_file import allowed_labels, normalize_text, read_template, required_columns
 from template_filling.value_matching import SKIPPED_COLUMN_KINDS, is_written_column
 
@@ -395,16 +396,22 @@ def check(q, answer, cache, provider):
     by_name = {normalize_text(c["attribute"]): c for c in q["fields"]}
     pages_seen, used = {}, 0
     tool = (answer or {}).get("_pages") or {}             # pages the search tool opened (Groq)
-    for item in (answer or {}).get("a") or []:
-        column = by_name.get(normalize_text(str(item.get("f") or "")))
+    items = (answer or {}).get("a") if isinstance(answer, dict) else None
+    for raw in items if isinstance(items, list) else []:
+        model_item = valid(OnlineItem, raw)                     # the shape (answer_models): broken -> dropped
+        if model_item is None:
+            continue
+        item = model_item.model_dump()
+        column = by_name.get(normalize_text(item["f"]))
         if column is None or column["index"] in result["values"]:
             continue
         why = why_not_used(q, column, item, cache, pages_seen, tool)
         used += not why
         notes.append(f"online ({provider}) {column['attribute']} = '{item.get('v')}': "
                      + ("USED " + str(item.get("u")) if not why else "NOT USED: " + why)[:250])
-    hq = (answer or {}).get("hq")
-    if q["hq"] and isinstance(hq, dict) and hq.get("c"):
+    hq = valid(OnlineHQ, (answer or {}).get("hq") if isinstance(answer, dict) else None)
+    hq = hq.model_dump() if hq is not None else None
+    if q["hq"] and hq and hq.get("c"):
         why = use_headquarters(q, hq, cache, pages_seen, tool)
         used += not why
         notes.append(f"online ({provider}) headquarters = '{hq.get('c')}': " + ("USED" if not why else "NOT USED: " + why))

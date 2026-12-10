@@ -17,6 +17,7 @@ import re
 import config
 from search_queries.brand_websites import is_brand_host
 from template_filling import model_providers, prompt_log, usage_ledger
+from template_filling.answer_models import MarketingPart, field_answer, valid
 from template_filling.fill_by_model import saved_answer_key
 from template_filling.page_facts import clean_description
 from template_filling.template_file import normalize_text, read_template
@@ -133,13 +134,12 @@ def write_group(results, cache, writer="gemini"):
             answer = model_providers.ask_gemini(prompt, [g[1] for g in group], system=rules_text() + GROUP_RULES)
         parts = answer.get("p") if isinstance(answer, dict) else answer
         saved = 0
-        for part in parts if isinstance(parts, list) else []:
-            try:
-                number = int((part or {}).get("n"))
-            except (TypeError, ValueError, AttributeError):
+        for raw in parts if isinstance(parts, list) else []:
+            part = valid(MarketingPart, raw)                   # the shape (answer_models): broken -> dropped
+            if part is None:
                 continue
-            if 1 <= number <= len(group) and str(part.get("value") or "").strip():   # empty: asked alone
-                cache.put_llm(group[number - 1][5], {"value": part.get("value") or "", "line": part.get("line") or 0})
+            if 1 <= part.n <= len(group) and part.value:      # empty: asked alone
+                cache.put_llm(group[part.n - 1][5], {"value": part.value, "line": part.line})
                 saved += 1
         log.info("  marketing: one %s call wrote %d of %d product(s)", writer, saved, len(group))
 
@@ -160,7 +160,9 @@ def write_one(result, cache, writer="groq") -> bool:
             cache.put_llm(key, answer)
     if isinstance(answer, list):                  # Gemini may answer [{"value": ...}] instead of {"value": ...}
         answer = next((x for x in answer if isinstance(x, dict)), {})
-    text = " ".join(str((answer or {}).get("value") or "").split())
+    answer = field_answer(answer) if isinstance(answer, dict) else None   # the shape (answer_models.FieldAnswer)
+    answer = answer if isinstance(answer, dict) else {}
+    text = " ".join(str(answer.get("value") or "").split())
     text = re.sub("[‐‑‒]", "-", text).replace(" ", " ")   # Groq's non-breaking hyphens
     why = check_written_text(text, product, facts, texts) if text else "left empty by the model"
     prompt_log.log_prompt(product, template, f"marketing-{writer}", answered_by, prompt, answer,
