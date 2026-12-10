@@ -563,6 +563,13 @@ PROMPT_FOLDER = BASE_DIR / "data" / "prompt"
 # every template without its own file in PROMPT_FOLDER (template_filling/prompt_folder.py). None = off.
 PROMPT_LIBRARY = BASE_DIR / "data" / "DDF_92_Template_Prompt_Library_V1"
 PROMPT_LIBRARY_SKIP = ("country of origin", "Product Marketing")   # country = the brand HQ rule; marketing is written
+# page labels from the library's research that are too general to name one field (section headers): never used
+PROMPT_LIBRARY_LABEL_STOP = ("description", "specifications", "specs", "specification", "technical specification",
+                             "relevant technical specification", "specification or label", "details", "product details",
+                             "title", "product type", "type", "features", "highlights", "packaging label", "pack label",
+                             "label", "size", "model", "reference", "contains", "per serving", "nutrition facts",
+                             "per 100 g ml", "daily value", "dimensions", "product benefits", "colour", "color",
+                             "material", "range", "collection", "duration", "strength", "routine")
 PROMPT_MAX_FIELDS_PER_CALL = 40   # a template asking more fields (food: 127) is split into calls of this many
 PROMPT_FOLDER_PROFILES = ("groq", "gemini", "local", "gemini_batch")   # each model its own system prompt (user 2026-12-09):
 # common/system_<profile>.txt (system_ollama.txt for "local"), else common_system_prompt.txt for Groq and the

@@ -134,13 +134,20 @@ def read_template(name: str) -> dict:
         try:
             data = json.loads(cached.read_text(encoding="utf-8"))
             if data.get("_stamp") == stamp:
-                return data
+                return _with_template_name(data, name)
         except (ValueError, OSError):
             pass
     data = _read_workbook(path)
     data["_stamp"] = stamp
     cache_folder.mkdir(parents=True, exist_ok=True)
     cached.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
+    return _with_template_name(data, name)
+
+
+def _with_template_name(data, name) -> dict:
+    """Each column knows its template (value_matching.library_labels reads the template's page labels)."""
+    for column in data.get("columns") or []:
+        column["template"] = name
     return data
 
 

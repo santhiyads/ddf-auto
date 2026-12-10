@@ -43,7 +43,21 @@ def column_synonyms(column) -> list:
     name = normalize_text(column["attribute"]).replace(" value", "").replace(" unit", "")
     extra = rules.TEMPLATE_FIELD_SYNONYMS.get(name, [])
     words = [name, name.replace("color", "colour")] + [normalize_text(x) for x in extra]
+    words += library_labels(column)                     # the user's web research: labels pages use for it
     return list(dict.fromkeys(w for w in words if w))
+
+
+def library_labels(column) -> list:
+    """The page labels the user's prompt library found for this column of its template (prompt_folder)."""
+    from openpyxl.utils import get_column_letter
+    from template_filling import prompt_folder
+    template, index = column.get("template"), column.get("index")
+    if not template or not isinstance(index, int) or index < 1:
+        return []
+    labels = prompt_folder.website_labels(template).get(f"@{get_column_letter(index)}", ())
+    # a 'label' that is one of the column's own options ('Unisex', 'Full rim', 'for men') is a value, not a label
+    options = {re.sub(r"s\b", "", normalize_text(x)) for x in column.get("codes") or {}}
+    return [x for x in labels if re.sub(r"s\b", "", x) not in options and not x.startswith("for ")]
 
 
 def labels_named_in(text, column, many=False) -> list:

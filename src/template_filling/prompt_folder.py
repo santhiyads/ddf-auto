@@ -27,7 +27,7 @@ from template_filling.template_file import normalize_text
 def reload():
     """Read the prompt files again (the web app runs for days: an edited file is used by the next run)."""
     for cached in (_lines, field_meanings, _knowledge, rule_filled_columns, client_value_rules, library_folder,
-                   _library_lines):
+                   _library_lines, website_labels):
         cached.cache_clear()
 
 
@@ -80,6 +80,34 @@ def source_of(template_name, file_name) -> str:
 
 def _skipped(name) -> bool:
     return normalize_text(name) in {normalize_text(x) for x in config.PROMPT_LIBRARY_SKIP}
+
+
+@lru_cache(maxsize=None)
+def website_labels(template_name) -> dict:
+    """{'@AK': ('top notes', 'head notes')}: the page labels the user's research found for each column
+    ('Where fields appear on websites' in Reference_1-10.md, keyed by the row's Excel column letter).
+    Kept only when SPECIFIC: the label names one column of this template and is not a general section word
+    (PROMPT_LIBRARY_LABEL_STOP). None for a template with its own field_aware.txt (its rules stay as they are)."""
+    if _lines(f"{template_name}/field_aware.txt"):
+        return {}
+    folder = library_folder(template_name)
+    try:
+        text = (folder / "Reference_1-10.md").read_text(encoding="utf-8-sig") if folder else ""
+    except OSError:
+        return {}
+    section = text.partition("## 3. Where fields appear on websites")[2].split("\n## ", 1)[0]
+    rows = []
+    for row in section.splitlines():
+        cells = [c.strip() for c in row.strip().strip("|").split("|")]
+        if len(cells) >= 3 and re.fullmatch(r"[A-Z]{1,3}", cells[0]) and not _skipped(cells[1]):
+            rows.append((cells[0], [normalize_text(x) for x in cells[2].split(";") if x.strip()]))
+    used_by = {}
+    for letter, labels in rows:
+        for label in labels:
+            used_by.setdefault(label, set()).add(letter)
+    stop = {normalize_text(x) for x in config.PROMPT_LIBRARY_LABEL_STOP}
+    return {f"@{letter}": tuple(x for x in labels if len(x) >= 4 and x not in stop and len(used_by[x]) == 1)
+            for letter, labels in rows}
 
 
 def is_used_by(profile_name) -> bool:

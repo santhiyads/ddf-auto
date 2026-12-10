@@ -2977,6 +2977,20 @@ assert _PFL.meaning_of("Testing Kits", {"attribute": "Gender", "index": 5}) == "
 assert _PFL.meaning_of("Testing Kits", {"attribute": "Width Value", "index": 37}) == ""      # per FILE: no library mix
 assert _PFL.knowledge_lines("Testing Kits", ["Gender"]) == ["floral is not women's"]         # no own knowledge file
 assert [len(b) for b in _LPL.batches(list(range(90)), "gemini")] == [40, 40, 10]            # PROMPT_MAX_FIELDS_PER_CALL
+# website labels from the research (Reference_1-10.md): specific labels only, never a value or a section word
+(tmp / "own_prompts" / "Testing Kits" / "field_aware.txt").unlink()     # own definitions switch the labels off
+(_lib / "07 - Testing Kits" / "Reference_1-10.md").write_text(
+    "# x\n## 3. Where fields appear on websites\n| Col | Field | Likely source labels | Notes |\n|---|---|---|---|\n"
+    "| E | Gender | For men; Unisex; Target gender | x |\n| F | Top Note | Top notes; head notes; Specifications | x |\n"
+    "| G | Base Note | Base notes; Specifications | x |\n| H | country of origin | Made in | x |\n## 4. Next\n", encoding="utf-8")
+_PFL.reload()
+_wl = _PFL.website_labels("Testing Kits")
+assert _wl["@F"] == ("top notes", "head notes") and _wl["@G"] == ("base notes",) and "@H" not in _wl, _wl
+from template_filling.value_matching import library_labels as _LLB, facts_for_column as _FFC  # noqa: E402
+_gcol = {"attribute": "Gender", "index": 5, "template": "Testing Kits", "codes": {"Unisex": "1", "Men's": "2"}}
+assert _LLB(_gcol) == ["target gender"]                                  # 'Unisex' / 'for men' are values
+_tcol = {"attribute": "Top Note", "index": 6, "template": "Testing Kits", "codes": {}}
+assert _FFC(_tcol, [("Head notes", "Bergamot, Lemon"), ("Base notes", "Musk")])[0][1] == "Bergamot, Lemon"
 config.PROMPT_LIBRARY, config.PROMPT_FOLDER = _lib_saved
 _PFL.reload()
 print("prompt library ok")
