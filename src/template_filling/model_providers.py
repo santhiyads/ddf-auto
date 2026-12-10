@@ -18,6 +18,7 @@ from pathlib import Path
 import requests
 
 import config
+from template_filling import usage_ledger
 from template_filling.template_file import normalize_text
 
 log = logging.getLogger(__name__)
@@ -48,6 +49,7 @@ def reset_run():
         state.update(prompt=0, completion=0, calls=0)
     for state in (dead_groq_keys, calls_per_groq_key, dead_gemini_keys, last_usage):
         state.clear()
+    usage_ledger.reset_run()
 
 
 def model_name(provider) -> str:
@@ -89,6 +91,8 @@ def ask_local(prompt, columns):
     r.raise_for_status()
     data = r.json()
     last_usage = {"in": data.get("prompt_eval_count", ""), "out": data.get("eval_count", "")}
+    usage_ledger.record("local", model_name("local"), "ollama", False, data.get("prompt_eval_count") or 0, 0,
+                        data.get("eval_count") or 0, seconds=(data.get("total_duration") or 0) / 1e9)
     return json.loads(data["message"]["content"])
 
 
@@ -113,13 +117,35 @@ def groq_keys() -> list:
 
 
 def gemini_keys() -> list:
-    """Every Google (Gemini) API key in .env, in the order written - recognised by its value
-    (AIza... or the newer AQ....), whatever its name (GEMINI_API_KEY, gkey1 ...)."""
+    """Every Google (Gemini) API key in .env - recognised by its value (AIza... or the newer AQ....),
+    whatever its name (GEMINI_API_KEY, gkey1 ...) - in GEMINI_KEY_ORDER: the free keys first and the paid
+    key (GEMINI_PAID_KEY_NAMES) when they are used up, or the paid key first / only."""
     keys = []
     for value in _env_values():
         if value.startswith(("AIza", "AQ.")) and len(value) > 30 and value not in keys:
             keys.append(value)
-    return keys
+    paid = paid_gemini_keys()
+    free = [k for k in keys if k not in paid]
+    order = config.GEMINI_KEY_ORDER
+    return paid if order == "paid_only" else (paid + free if order == "paid_first" else free + paid)
+
+
+def paid_gemini_keys() -> list:
+    """The paid Google key(s): the .env values named in GEMINI_PAID_KEY_NAMES (their cost is counted
+    against PAID_SPEND_LIMIT_INR)."""
+    from dotenv import dotenv_values
+    named = dict(dotenv_values(Path(config.BASE_DIR) / ".env"))
+    named.update(os.environ)
+    values = [str(named.get(n) or "").strip().strip('"').strip("'") for n in config.GEMINI_PAID_KEY_NAMES]
+    return [v for v in dict.fromkeys(values) if v]
+
+
+def gemini_key_label(key, keys=None) -> str:
+    """'gemini paid' / 'gemini free 2' - what the logs show instead of the key."""
+    if key in paid_gemini_keys():
+        return "gemini paid"
+    free = [k for k in (keys or gemini_keys()) if k not in paid_gemini_keys()]
+    return f"gemini free {free.index(key) + 1}" if key in free else "gemini key ?"
 
 
 def _working_groq_key() -> str:
@@ -195,9 +221,27 @@ def ask_groq(prompt, columns, system=None):
         groq_tokens["calls"] += 1
         log.info("    groq tokens: %s in + %s out (%d field(s) asked, key %d)", usage.get("prompt_tokens", "?"),
                  usage.get("completion_tokens", "?"), len(columns), _groq_key_number(key))
+        usage_ledger.record("groq", model_name("groq"), f"groq {_groq_key_number(key)}", False,
+                            usage.get("prompt_tokens") or 0, groq_cached_tokens(usage),
+                            usage.get("completion_tokens") or 0,
+                            (usage.get("completion_tokens_details") or {}).get("reasoning_tokens") or 0,
+                            seconds=_elapsed(r))
         last_answered_by = f"groq key {_groq_key_number(key)}"
         last_usage = {"in": usage.get("prompt_tokens", ""), "out": usage.get("completion_tokens", "")}
         return json.loads(data["choices"][0]["message"]["content"])
+
+
+def _elapsed(response) -> float:
+    """Seconds the request took (0 for a test's fake response)."""
+    try:
+        return response.elapsed.total_seconds()
+    except AttributeError:
+        return 0.0
+
+
+def groq_cached_tokens(usage) -> int:
+    """Prompt tokens Groq served from its cache (usage.prompt_tokens_details.cached_tokens), 0 when absent."""
+    return int((usage.get("prompt_tokens_details") or {}).get("cached_tokens") or 0)
 
 
 # ---------------------------------------------------------------- Gemini (Groq's backup)
@@ -234,7 +278,16 @@ def ask_gemini(prompt, columns, profile_name="gemini", schema=None, system=None)
     while True:
         key = next((k for k in keys if k not in dead_gemini_keys), "")
         if not key:
-            raise RuntimeError(f"all {len(keys)} Gemini key(s) used up for today")
+            why = "; ".join(sorted(set(dead_gemini_keys.values())))
+            raise RuntimeError(f"all {len(keys)} Gemini key(s) used up for today ({why})")
+        paid = key in paid_gemini_keys()
+        if paid:                    # the hard limit: checked BEFORE the request, nothing is sent past it
+            try:
+                usage_ledger.check_budget(model, len(json.dumps(body)), settings["max_answer_tokens"])
+            except usage_ledger.BudgetReached as e:
+                dead_gemini_keys[key] = "paid limit reached"
+                usage_ledger.warn_once(str(e))
+                continue
         gemini_calls += 1
         try:
             r = requests.post(GEMINI_URL.format(model=model), json=body, headers={"x-goog-api-key": key},
@@ -280,6 +333,7 @@ def ask_gemini(prompt, columns, profile_name="gemini", schema=None, system=None)
                  usage.get("thoughtsTokenCount", 0), len(columns), keys.index(key) + 1, model, finish or "-")
         last_answered_by = f"gemini key {keys.index(key) + 1}"
         last_usage = {"in": usage.get("promptTokenCount", ""), "out": usage.get("candidatesTokenCount", "")}
+        record_gemini(model, key, keys, usage, _elapsed(r), finish)
         parts = (candidate.get("content") or {}).get("parts") or []
         text = re.sub(r"^```(?:json)?\s*|\s*```$", "", "".join(p.get("text", "") for p in parts).strip())
         try:
@@ -288,6 +342,15 @@ def ask_gemini(prompt, columns, profile_name="gemini", schema=None, system=None)
             # cut off (MAX_TOKENS: thinking counts against the answer's limit) or broken: the caller decides
             raise ValueError(f"Gemini answer is not complete JSON (finish {finish or '?'}, "
                              f"{len(text)} characters, {usage.get('thoughtsTokenCount', 0)} thinking tokens)")
+
+
+def record_gemini(model, key, keys, usage, seconds, finish="", searches=0, provider="gemini"):
+    """The token / cost log of one Gemini answer (usageMetadata): tool-use prompt tokens count as input,
+    thinking tokens as output (usage_ledger prices them)."""
+    tokens_in = int(usage.get("promptTokenCount") or 0) + int(usage.get("toolUsePromptTokenCount") or 0)
+    usage_ledger.record(provider, model, gemini_key_label(key, keys), key in paid_gemini_keys(), tokens_in,
+                        int(usage.get("cachedContentTokenCount") or 0), int(usage.get("candidatesTokenCount") or 0),
+                        int(usage.get("thoughtsTokenCount") or 0), searches, seconds, finish)
 
 
 def may_answer(provider, column) -> bool:
@@ -310,3 +373,4 @@ def log_run_totals():
     if gemini_tokens["calls"]:
         log.info("Gemini this run: %d call(s), %d tokens in + %d out", gemini_tokens["calls"],
                  gemini_tokens["prompt"], gemini_tokens["completion"])
+    usage_ledger.write_run_totals()

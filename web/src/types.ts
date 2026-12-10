@@ -79,4 +79,5 @@ export interface RunState {
   finished: number | null;
   elapsed: number;
   error: string;
+  spend?: { spent_inr: number; limit_inr: number }; // the paid Google key, since the last reset
 }

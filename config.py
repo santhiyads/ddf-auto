@@ -469,6 +469,22 @@ GEMINI_MODELS_BACKUP = ["gemini-3.5-flash", "gemini-3.5-flash-lite"]   # tried i
 GEMINI_MAX_CALLS_PER_RUN = 300       # per key
 GEMINI_MAX_OUTPUT_TOKENS = 4000
 GEMINI_TIMEOUT = 90
+# ---- Tokens, cost and the PAID key's hard limit (template_filling/usage_ledger.py; user 2026-12-11)
+# Every fresh call -> output\logs\token_usage.csv (tokens in / cached / out / thinking, searches, USD, INR);
+# per product -> output\logs\token_cost_per_product.csv; tools\api_spend.py --show / --reset.
+GEMINI_PAID_KEY_NAMES = ["GEMINI_PAID_API_KEY"]   # the .env name(s) of the paid Google key; other Google keys are free
+GEMINI_KEY_ORDER = "free_first"      # free_first: free keys, the paid key when they are used up | paid_first | paid_only
+PAID_SPEND_LIMIT_INR = 150           # HARD limit of the paid key: no paid call when spent + the call's worst case passes it
+USD_TO_INR = 90.0                    # check the rate; the cost log converts with it
+# USD per 1M tokens, from ai.google.dev/gemini-api/docs/pricing (checked 2026-12-11, standard paid tier).
+# Thinking tokens are billed as output. A model missing here is never called with the paid key.
+MODEL_PRICES_USD_PER_M = {
+    "gemini-3.5-flash-lite": {"in": 0.30, "cached": 0.03, "out": 2.50},
+    "gemini-3.5-flash": {"in": 1.50, "cached": 0.15, "out": 9.00},
+}
+SEARCH_PRICE_USD_PER_1000 = 14.0     # Grounding with Google Search, counted for every request (5,000 a month are free)
+API_SPEND_FILE = None                # None = CACHE_DIR \ api_spend.json (the paid spend since the last reset)
+GEMINI_VERBOSE = True                # one console line per Google call: tokens, Rs this call, run, left of the limit
 # ---- One approach per model (template_filling/llm_profiles.py): each model gets what it can handle.
 # A small local model reads a SHORT, focused list (few fields per call, only the lines about them);
 # Groq / Gemini read everything in one call. Change a model's behaviour here, nowhere else.
@@ -529,6 +545,7 @@ ONLINE_ANSWER_PROVIDER = "groq"   # "groq" = Groq browser_search (free keys), on
 ONLINE_MAX_PAGES = 2              # pages the online search is asked to open per product (each page it reads is
                                   # ~8-10k input tokens: 3-4 pages cost ~36k a product on 2026-12-10); 0 = no limit
 ONLINE_BATCH_SIZE = 5             # products per Gemini request
+ONLINE_MAX_SEARCHES_COUNTED = 5   # paid-limit check: Google Search requests one online request may make, at most
 ONLINE_MAX_OPTIONS = 40           # a code field shows its options only when there are at most this many
 # ---- Gemini batch (template_filling/batch_fill.py): TEMPLATE_LLM "...,gemini-batch" = no model call per
 # product for what is left; the products are collected and ONE Gemini call answers all their missing fields

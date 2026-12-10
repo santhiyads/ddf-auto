@@ -23,7 +23,7 @@ from urllib.parse import urlparse
 import config
 import fuzzy
 import temporary_rules as rules
-from template_filling import client_values
+from template_filling import client_values, usage_ledger
 from template_filling import (llm_profiles, model_providers, prompt_files, prompt_folder, prompt_log,
                               translate_sources)
 from template_filling.answer_checks import accept_answer, is_not_a_finish, numbered_source_lines
@@ -510,14 +510,15 @@ def fill_empty_columns_with_models(product, template, pages, result, cache=None,
     values = result["values"]
     notes = result.setdefault("notes", [])
     learn_examples(cache, template, values)                      # page facts found by the rules
-    for provider in providers:
-        columns = [c for c in columns_to_ask(template, provider)
-                   if c["index"] not in values and model_providers.may_answer(provider, c)
-                   and (only is None or c["index"] in only)]
-        if not columns:
-            break
-        if not _ask_one_provider(product, template, pages, values, notes, cache, provider, columns, ask):
-            break
+    with usage_ledger.for_products([product]):                  # the token / cost log: this product's calls
+        for provider in providers:
+            columns = [c for c in columns_to_ask(template, provider)
+                       if c["index"] not in values and model_providers.may_answer(provider, c)
+                       and (only is None or c["index"] in only)]
+            if not columns:
+                break
+            if not _ask_one_provider(product, template, pages, values, notes, cache, provider, columns, ask):
+                break
     learn_examples(cache, template, values)                      # checked model answers
     result["missing"] = [c for c in required_columns(template) if c["index"] not in values]
     return result

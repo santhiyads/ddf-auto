@@ -26,6 +26,7 @@ from pydantic import BaseModel, Field  # noqa: E402
 
 import config  # noqa: E402
 import run_service  # noqa: E402
+from template_filling import usage_ledger  # noqa: E402
 
 WEB_DIST = ROOT / "web" / "dist"
 DEFAULT_FILE = "default"
@@ -112,6 +113,8 @@ def run_state():
     state = job.snapshot()
     state["elapsed"] = round((state["finished"] or time.time()) - state["started"]) if state["started"] else 0
     state["outputs"] = [Path(f).name for f in state["outputs"]]
+    spend = usage_ledger.spend()                  # the paid Google key (the run's child process writes it)
+    state["spend"] = {"spent_inr": round(spend["spent_inr"], 2), "limit_inr": spend["limit_inr"]}
     return state
 
 

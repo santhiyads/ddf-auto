@@ -9,7 +9,7 @@ from datetime import datetime
 from pathlib import Path
 
 import config
-from template_filling import llm_profiles, model_providers, prompt_files
+from template_filling import llm_profiles, model_providers, prompt_files, usage_ledger
 
 log = logging.getLogger(__name__)
 _run_folder = {"path": None}       # this run's folder (made on first use)
@@ -55,7 +55,9 @@ def log_prompt(product, template, provider, answered_by, prompt, answer, checks,
             n += 1
             path = folder / f"{stem}__{n}.txt"
         usage = usage or {}
-        tokens = (f"{usage.get('in', '?')} in + {usage.get('out', '?')} out tokens" if usage
+        cost = dict(usage_ledger.last_cost) if usage else {}      # the fresh call's cost (token_usage.csv)
+        tokens = (f"{usage.get('in', '?')} in (cached {cost.get('cached', 0)}) + {usage.get('out', '?')} out "
+                  f"+ {cost.get('thinking', 0)} thinking tokens, Rs {cost.get('inr', 0)}" if usage
                   else ("saved answer - no tokens" if "saved" in str(answered_by) else "tokens not reported"))
         used = [c for c in checks if c[2] == "USED"]
         lines = [f"===== PRODUCT  {item} | {barcode} | {product.get('ITEM_DESC', '')} | template {template.get('name', '')}",
@@ -77,8 +79,9 @@ def log_prompt(product, template, provider, answered_by, prompt, answer, checks,
             writer = csv.writer(f)
             if new:
                 writer.writerow(["TIME", "ITEM", "BARCODE", "TEMPLATE", "MODEL / KEY", "TOKENS IN", "TOKENS OUT",
-                                 "FIELDS ASKED", "FIELDS USED", "FILE"])
+                                 "TOKENS CACHED", "TOKENS THINKING", "COST INR", "FIELDS ASKED", "FIELDS USED", "FILE"])
             writer.writerow([f"{datetime.now():%Y-%m-%d %H:%M:%S}", item, barcode, template.get("name", ""),
-                             answered_by, usage.get("in", ""), usage.get("out", ""), len(checks), len(used), path.name])
+                             answered_by, usage.get("in", ""), usage.get("out", ""), cost.get("cached", ""),
+                             cost.get("thinking", ""), cost.get("inr", ""), len(checks), len(used), path.name])
     except Exception as e:                         # the log must never stop template filling
         log.warning("    prompt log not written: %s", e)

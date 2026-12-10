@@ -54,6 +54,12 @@ export function LiveRunPage({ state, onOpenResult, onNewRun }: {
         <div>
           <h1>Live run <Badge tone={STATUS_TONE[state.status]}>{state.status}</Badge></h1>
           <p className="muted">{state.label}</p>
+          {state.spend && (
+            <p className="muted">
+              Paid Google key: ₹{state.spend.spent_inr.toFixed(2)} of ₹{state.spend.limit_inr.toFixed(0)} spent
+              {" "}(₹{(state.spend.limit_inr - state.spend.spent_inr).toFixed(2)} left)
+            </p>
+          )}
         </div>
         {running && <button className="danger" onClick={stop} disabled={stopping}>
           {stopping ? "Stopping ..." : "■ Stop run"}</button>}

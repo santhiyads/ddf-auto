@@ -204,6 +204,20 @@ of this exact product states them, so a person fills them.
 
 **Gemini (optional backup):** `GEMINI_API_KEY=...` in `.env`. It is used only when Groq is used up or fails.
 
+**Paid Google key and its hard limit (Rs 150):** put it in `.env` as `GEMINI_PAID_API_KEY=...`. The other Google keys
+count as free. Free keys are used first, the paid key when they are used up (`GEMINI_KEY_ORDER`). Before every paid
+call the program checks the call's worst case against `PAID_SPEND_LIMIT_INR` (150): past it, NO paid request is sent
+(Groq answers instead, free) until you reset. Google bills tokens (input, cheaper cached input, output + thinking)
+plus each Google Search request; prices are `MODEL_PRICES_USD_PER_M` and `USD_TO_INR` in `config.py`.
+```bat
+python tools\api_spend.py --show                 spent / limit / left, the last calls, cost per product
+python tools\api_spend.py --reset --limit 150    after raising or renewing the limit in Google: count from 0 again
+```
+Logs: `output\logs\token_usage.csv` (one row per model call: tokens in / cached / out / thinking, searches, Rs, spent,
+left) and `output\logs\token_cost_per_product.csv` (per product per run). The console shows one `[google]` line per
+call (`GEMINI_VERBOSE`); the web page's Live run shows the spend. Google has no "balance left" for an API key, so this
+count is the balance: compare it now and then with the usage page in the Google console, and set a budget alert there.
+
 **Groq keys:** `GROQ_API_KEY=gsk_...` in `.env`, more as `GROQ_API_KEY_2=`, `GROQ_API_KEY_3=` ... When one key reaches its
 daily limit the next one is used. Groq's limits are per ACCOUNT, so extra keys help only when they come from other
 Groq accounts. One Groq request per product asks every empty column (about 1,000-1,700 tokens per product).

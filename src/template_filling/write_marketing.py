@@ -16,7 +16,7 @@ import re
 
 import config
 from search_queries.brand_websites import is_brand_host
-from template_filling import model_providers, prompt_log
+from template_filling import model_providers, prompt_log, usage_ledger
 from template_filling.fill_by_model import saved_answer_key
 from template_filling.page_facts import clean_description
 from template_filling.template_file import normalize_text, read_template
@@ -113,11 +113,12 @@ GROUP_RULES = ("\n\nSEVERAL PRODUCTS: write one text per product, each ONLY from
 def write_group(results, cache, writer="gemini"):
     """ONE call per MARKETING_GROUP_SIZE products whose text is not saved yet; each product's answer is saved
     under its own key (so write_one finds it, and a product missing from the answer is asked alone)."""
-    todo = []
+    todo, owner = [], {}
     for result in results:
         ready = prepare(result, cache, writer)
         if ready and cache and cache.get_llm(ready[5]) is None:
             todo.append(ready)
+            owner[ready[5]] = result["product"]           # the token log: whose call this is
     size = config.MARKETING_GROUP_SIZE
     for start in range(0, len(todo), size):
         group = todo[start:start + size]
@@ -127,7 +128,9 @@ def write_group(results, cache, writer="gemini"):
                               for n, ready in enumerate(group, 1))
         prompt += (f"\n\nWrite the description of EACH of the {len(group)} products above.\nJSON: "
                    '{"p":[{"n":<product number>,"value":"<the written description>","line":<source number or 0>}]}')
-        answer = model_providers.ask_gemini(prompt, [g[1] for g in group], system=rules_text() + GROUP_RULES)
+        with usage_ledger.for_products([owner[g[5]] for g in group],
+                                       [len(ready[4]) for ready in group]):
+            answer = model_providers.ask_gemini(prompt, [g[1] for g in group], system=rules_text() + GROUP_RULES)
         parts = answer.get("p") if isinstance(answer, dict) else answer
         saved = 0
         for part in parts if isinstance(parts, list) else []:
@@ -151,7 +154,8 @@ def write_one(result, cache, writer="groq") -> bool:
     answer = cache.get_llm(key) if cache else None
     answered_by = "saved answer"
     if answer is None:
-        answer, answered_by = ask_writer(writer, prompt, column)
+        with usage_ledger.for_products([product]):
+            answer, answered_by = ask_writer(writer, prompt, column)
         if cache:
             cache.put_llm(key, answer)
     if isinstance(answer, list):                  # Gemini may answer [{"value": ...}] instead of {"value": ...}

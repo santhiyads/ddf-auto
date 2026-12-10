@@ -38,7 +38,7 @@ import config
 import fuzzy
 import temporary_rules as rules
 from search_queries import item_description, item_shorthand
-from template_filling import llm_profiles, model_providers, prompt_log
+from template_filling import llm_profiles, model_providers, prompt_log, usage_ledger
 from template_filling import client_values
 from template_filling.answer_checks import accept_answer
 from template_filling.template_file import allowed_labels, normalize_text, read_template, required_columns
@@ -202,6 +202,11 @@ def ask_groq_online(prompt) -> dict:
         data = r.json()
         usage = data.get("usage") or {}
         model_providers.last_usage = {"in": usage.get("prompt_tokens", "?"), "out": usage.get("completion_tokens", "?")}
+        usage_ledger.record("groq-online", settings["model"], f"groq {model_providers._groq_key_number(key)}", False,
+                            usage.get("prompt_tokens") or 0, model_providers.groq_cached_tokens(usage),
+                            usage.get("completion_tokens") or 0,
+                            (usage.get("completion_tokens_details") or {}).get("reasoning_tokens") or 0,
+                            seconds=model_providers._elapsed(r))
         message = data["choices"][0]["message"]
         try:
             answer = parse_json(message.get("content"))
@@ -224,8 +229,15 @@ def ask_gemini_online(prompt) -> dict:
             "tools": [{"google_search": {}}],
             "generationConfig": {"temperature": 0, "maxOutputTokens": settings["max_answer_tokens"]}}
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{settings['model']}:generateContent"
-    refused = 0
-    for key in model_providers.gemini_keys():
+    refused, keys = 0, model_providers.gemini_keys()
+    for key in keys:
+        if key in model_providers.paid_gemini_keys():     # the hard limit, before the request
+            try:
+                usage_ledger.check_budget(settings["model"], len(json.dumps(body)), settings["max_answer_tokens"],
+                                          searches=config.ONLINE_MAX_SEARCHES_COUNTED)
+            except usage_ledger.BudgetReached as e:
+                usage_ledger.warn_once(str(e))
+                continue
         r = requests.post(url, json=body, headers={"x-goog-api-key": key}, timeout=settings["timeout"])
         if r.status_code == 429:
             refused += 1
@@ -235,12 +247,16 @@ def ask_gemini_online(prompt) -> dict:
         usage = data.get("usageMetadata") or {}
         model_providers.last_usage = {"in": usage.get("promptTokenCount", "?"),
                                       "out": usage.get("candidatesTokenCount", "?")}
-        parts = ((data.get("candidates") or [{}])[0].get("content") or {}).get("parts") or []
+        candidate = (data.get("candidates") or [{}])[0]
+        searches = len((candidate.get("groundingMetadata") or {}).get("webSearchQueries") or [])
+        model_providers.record_gemini(settings["model"], key, keys, usage, model_providers._elapsed(r),
+                                      candidate.get("finishReason", ""), searches, provider="gemini-online")
+        parts = (candidate.get("content") or {}).get("parts") or []
         return parse_json("".join(x.get("text", "") for x in parts))
     if refused:
         raise SearchNotAllowed(f"all {refused} Gemini key(s) refused Google Search (free keys: quota 0 - "
                                "turn on billing for a key)")
-    raise RuntimeError("no Gemini key in .env")
+    raise RuntimeError("no Gemini key to use (none in .env, or the paid key at its limit)")
 
 
 # ---------------------------------------------------------------- 4. the evidence check
@@ -471,7 +487,8 @@ def _ask_and_check(group, cache, ask, provider, stats) -> str:
         started, error = time.time(), ""
         model_providers.last_usage = {}
         try:
-            answer = ask[provider](prompt)
+            with usage_ledger.for_products([q["product"] for q in group]):
+                answer = ask[provider](prompt)
             stats["requests"] += 1
         except SearchNotAllowed as e:
             _gemini_refused["why"] = str(e)

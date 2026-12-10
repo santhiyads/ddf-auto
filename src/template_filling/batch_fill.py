@@ -27,7 +27,7 @@ from datetime import datetime
 
 import config
 import fuzzy
-from template_filling import llm_profiles, model_providers, prompt_files, prompt_folder, prompt_log
+from template_filling import llm_profiles, model_providers, prompt_files, prompt_folder, prompt_log, usage_ledger
 from template_filling.fill_by_model import (_check_answers, build_prompt, columns_the_pages_mention, columns_to_ask,
                                             field_lines, fill_empty_columns_with_models, fit_token_budget,
                                             learn_examples, saved_answer_key, source_text)
@@ -232,7 +232,9 @@ def _ask_group(group, cache, ask, stats) -> list:
     model_providers.last_usage = {}
     stats["_last_error"] = ""
     try:
-        answer = ask["gemini"](prompt, columns, PROFILE, schema=ANSWER_SCHEMA)
+        # the token log splits this call's cost by each product's share of the prompt
+        with usage_ledger.for_products([q["product"] for q in group], [len(q["sources"]) + 1 for q in group]):
+            answer = ask["gemini"](prompt, columns, PROFILE, schema=ANSWER_SCHEMA)
         stats["calls"] += 1
     except Exception as e:                                 # quota / busy / broken JSON
         error = f"{type(e).__name__}: {e}"[:300]

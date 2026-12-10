@@ -2855,6 +2855,7 @@ import web_api as _WA
 _wc = _TC(_WA.app)
 assert _wc.get("/api/options").status_code == 200 and "groq" in _wc.get("/api/options").json()["models"]
 assert _wc.get("/api/run").json()["status"] == "idle"
+assert set(_wc.get("/api/run").json()["spend"]) == {"spent_inr", "limit_inr"}   # the paid key on the page
 assert _wc.post("/api/run/stop").status_code == 409                                   # nothing to stop
 assert _wc.post("/api/run", json={"file": "../../.env", "templates": ["Watches"]}).status_code in (400, 404)
 assert _wc.post("/api/run", json={"file": "default", "templates": []}).status_code == 422   # no template
@@ -2862,5 +2863,71 @@ assert _wc.get("/api/download/file", params={"name": "../.env"}).status_code == 
 assert _wc.get("/api/image/NO_SUCH_KEY").status_code == 404
 assert _wc.post("/api/upload", files={"file": ("x.txt", b"hi", "text/plain")}).status_code == 400
 print("web api ok")
+
+# ---- tokens + cost log and the paid key's hard limit (usage_ledger, user 2026-12-11)
+import csv as _csvU  # noqa: E402
+from template_filling import usage_ledger as _UL  # noqa: E402
+_UL.reset_run()
+_ul_saved = (_MP.gemini_keys, _MP.paid_gemini_keys, _MP.requests.post, config.GEMINI_KEY_ORDER, config.USD_TO_INR)
+_MP.gemini_keys = lambda: ["AIzaFREE", "AIzaPAID"]
+_MP.paid_gemini_keys = lambda: ["AIzaPAID"]
+config.USD_TO_INR = 100.0
+_ul_sent = []
+
+
+class _UResp:
+    status_code, text, headers = 200, "", {}
+
+    def raise_for_status(self):
+        pass
+
+    def json(self):
+        return {"candidates": [{"content": {"parts": [{"text": '{"fields": {}}'}]}, "finishReason": "STOP"}],
+                "usageMetadata": {"promptTokenCount": 1_000_000, "cachedContentTokenCount": 200_000,
+                                  "candidatesTokenCount": 100_000, "thoughtsTokenCount": 0}}
+
+
+def _u_post(url, json=None, headers=None, timeout=None):
+    _ul_sent.append(headers["x-goog-api-key"])
+    return _UResp()
+
+
+_MP.requests.post = _u_post
+_MP.dead_gemini_keys.clear(); _MP.gemini_calls = 0
+_MP.dead_gemini_keys["AIzaFREE"] = "quota"                        # free key used up -> the paid key answers
+with _UL.for_products([{"_KEY": "A"}, {"_KEY": "B"}], [3, 1]):
+    _MP.ask_gemini("x" * 400, [], "gemini_batch")
+# flash-lite: 800k fresh * 0.30 + 200k cached * 0.03 + 100k out * 2.50 = 0.24 + 0.006 + 0.25 = 0.496 USD = Rs 49.6
+assert _ul_sent == ["AIzaPAID"] and abs(_UL.spend()["spent_inr"] - 49.6) < 0.01, _UL.spend()
+_rows = list(_csvU.DictReader(open(_UL.usage_file(), encoding="utf-8-sig")))
+assert _rows[-1]["KEY"] == "gemini paid" and _rows[-1]["PAID"] == "yes" and _rows[-1]["PRODUCTS"] == "A;B"
+assert "AIza" not in _UL.usage_file().read_text(encoding="utf-8-sig")       # never a key value
+assert abs(_UL._run["by_product"]["A"]["COST INR"] - 37.2) < 0.01           # split 3 : 1 by prompt share
+# the hard limit: Rs 149.9 spent -> the paid key is set aside BEFORE any request; free key used up -> error
+_d = _UL.spend(); _d["spent_inr"] = 149.9; _UL.save_spend(_d)
+_ul_sent.clear(); _MP.dead_gemini_keys.clear(); _MP.dead_gemini_keys["AIzaFREE"] = "quota"
+try:
+    _MP.ask_gemini("x" * 400, [], "gemini_batch")
+    raise AssertionError("the paid limit should stop the call")
+except RuntimeError as _e:
+    assert "paid limit reached" in str(_e), _e
+assert _ul_sent == []                                                     # nothing was sent
+# a free key costs nothing and is still used past the limit
+_ul_sent.clear(); _MP.dead_gemini_keys.clear()
+_MP.ask_gemini("x" * 400, [], "gemini_batch")
+assert _ul_sent == ["AIzaFREE"] and abs(_UL.spend()["spent_inr"] - 149.9) < 1e-6
+# a paid model with no price is never called with the paid key
+try:
+    _UL.check_budget("gemini-unknown", 100, 100)
+    raise AssertionError("no price -> refused")
+except _UL.BudgetReached:
+    pass
+_UL.reset_spend(note="test")
+assert _UL.spend()["spent_inr"] == 0 and _UL.spend()["history"][-1]["spent_inr"] > 149
+_UL.write_run_totals()
+assert "A" in _UL.product_file().read_text(encoding="utf-8-sig")
+(_MP.gemini_keys, _MP.paid_gemini_keys, _MP.requests.post, config.GEMINI_KEY_ORDER, config.USD_TO_INR) = _ul_saved
+_MP.dead_gemini_keys.clear(); _MP.gemini_calls = 0
+print("token cost log + paid limit ok")
 
 print("SMOKE PASSED")
