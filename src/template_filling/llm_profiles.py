@@ -41,7 +41,7 @@ def system_prompt(provider) -> str:
 def batches(columns, provider) -> list:
     """The fields of one product split into this model's calls: [[4 fields], [4 fields], ...] for the
     local model, [all fields] for Groq / Gemini (fields_per_call = 0)."""
-    size = int(profile(provider).get("fields_per_call") or 0)
+    size = int(profile(provider).get("fields_per_call") or 0) or int(config.PROMPT_MAX_FIELDS_PER_CALL or 0)
     columns = list(columns)
     if not size or len(columns) <= size:
         return [columns] if columns else []

@@ -25,10 +25,13 @@ def prompt_log_folder() -> Path:
 
 def prompt_file_note(template) -> str:
     """Which instructions the prompt used: the template's prompt file, or the built-in ones."""
+    from template_filling import prompt_folder
     name = template.get("name", "")
+    texts = (f" | definitions: {prompt_folder.source_of(name, 'field_aware.txt')}"
+             f" | knowledge: {prompt_folder.source_of(name, 'domain_knowledge.txt')}")
     if prompt_files.load_prompt_file(name):
-        return f"data/template_prompts/{name}.py (PROMPT_VERSION {prompt_files.prompt_version(template)})"
-    return "built-in (src/template_filling/fill_by_model.py build_prompt)"
+        return f"data/template_prompts/{name}.py (PROMPT_VERSION {prompt_files.prompt_version(template)}){texts}"
+    return "built-in (src/template_filling/fill_by_model.py build_prompt)" + texts
 
 
 def settings_line(provider) -> str:

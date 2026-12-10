@@ -7,9 +7,18 @@ config.PROMPT_FOLDER_PROFILES.
     data/prompt/<Template>/rule_filled_fields.txt    never sent; its columns are never asked (rule_filled_columns)
     data/prompt/<Template>/client_values.txt         the client's values of free-text columns (client_values.py)
 
-Lines starting with # are notes. A missing file or field changes nothing: the old prompt text is used."""
+Lines starting with # are notes. A missing file or field changes nothing: the old prompt text is used.
+
+THE USER'S PROMPT LIBRARY (config.PROMPT_LIBRARY, user 2026-12-11): web research per template, one folder
+'NN - <Template>/' for all 92 templates. When data/prompt/<Template>/ has no file of its own, the library's
+is used (per FILE, so a corrected template - Watches - stays exactly as it is):
+    field_aware.txt       <- Context_Aware_Fields.txt
+    domain_knowledge.txt  <- Domain_Knowledge.txt
+Lines of PROMPT_LIBRARY_SKIP fields are left out (country = the brand HQ rule; marketing is written).
+A repeated column is named by its Excel letter there ('Processor [W]', 'Width Value (AK)')."""
 import re
 from functools import lru_cache
+from pathlib import Path
 
 import config
 from template_filling.template_file import normalize_text
@@ -17,8 +26,60 @@ from template_filling.template_file import normalize_text
 
 def reload():
     """Read the prompt files again (the web app runs for days: an edited file is used by the next run)."""
-    for cached in (_lines, field_meanings, _knowledge, rule_filled_columns, client_value_rules):
+    for cached in (_lines, field_meanings, _knowledge, rule_filled_columns, client_value_rules, library_folder,
+                   _library_lines):
         cached.cache_clear()
+
+
+# ---------------------------------------------------------------- the user's prompt library
+LIBRARY_FILE_OF = {"field_aware.txt": "Context_Aware_Fields.txt", "domain_knowledge.txt": "Domain_Knowledge.txt"}
+LETTER = re.compile(r"^(.*?)\s*[\[(]([A-Z]{1,3})[\])]\s*$")     # 'Width Value [AK]' / 'Width Value (AK)'
+
+
+@lru_cache(maxsize=None)
+def library_folder(template_name):
+    """The library folder of a template ('02 - Perfume & Cologne'), None when there is none."""
+    root = config.PROMPT_LIBRARY
+    if not root or not Path(root).is_dir():
+        return None
+    for folder in Path(root).iterdir():
+        if folder.is_dir() and folder.name.partition(" - ")[2].strip() == template_name:
+            return folder
+    return None
+
+
+@lru_cache(maxsize=None)
+def _library_lines(template_name, file_name) -> tuple:
+    folder = library_folder(template_name)
+    if folder is None:
+        return ()
+    try:
+        text = (folder / file_name).read_text(encoding="utf-8-sig")
+    except OSError:
+        return ()
+    return tuple(line.rstrip() for line in text.splitlines() if line.strip() and not line.lstrip().startswith("#"))
+
+
+def template_lines(template_name, file_name) -> tuple:
+    """The lines of data/prompt/<Template>/<file_name>; when that file is missing or empty, the library's."""
+    own = _lines(f"{template_name}/{file_name}")
+    if own or file_name not in LIBRARY_FILE_OF:
+        return own
+    return _library_lines(template_name, LIBRARY_FILE_OF[file_name])
+
+
+def source_of(template_name, file_name) -> str:
+    """Where a template's file comes from (the prompt log, tools): the own folder, the library or nothing."""
+    if _lines(f"{template_name}/{file_name}"):
+        return f"data/prompt/{template_name}/{file_name}"
+    folder = library_folder(template_name)
+    if folder is not None and _library_lines(template_name, LIBRARY_FILE_OF.get(file_name, "")):
+        return f"{folder.name}/{LIBRARY_FILE_OF[file_name]}"
+    return "-"
+
+
+def _skipped(name) -> bool:
+    return normalize_text(name) in {normalize_text(x) for x in config.PROMPT_LIBRARY_SKIP}
 
 
 def is_used_by(profile_name) -> bool:
@@ -96,24 +157,44 @@ def system_prompt(profile_name) -> str:
 
 @lru_cache(maxsize=None)
 def field_meanings(template_name) -> dict:
-    """{'dial color': 'colour of the dial; not the hands or hour markers.'} from field_aware.txt."""
+    """{'dial color': 'colour of the dial; not the hands or hour markers.'} from field_aware.txt (else the
+    library). A repeated column named by its letter ('Width Value [AK]') is keyed '@AK' as well."""
     meanings = {}
-    for line in _lines(f"{template_name}/field_aware.txt"):
-        name, sep, meaning = line.partition(":")
-        if sep and meaning.strip() and not name.startswith("["):
+    for line in template_lines(template_name, "field_aware.txt"):
+        # 'Field: meaning'; a name may hold its own ': Value' / ': unit' ('External Capacity (Up to): Value: ...')
+        m = re.match(r"^(.*?(?::\s*(?:Value|unit))?):\s*(.*)$", line)
+        name, sep, meaning = (m.group(1), ":", m.group(2)) if m else (line, "", "")
+        if not sep or not meaning.strip() or name.startswith("[") or _skipped(LETTER.sub(r"\1", name)):
+            continue
+        m = LETTER.match(name.strip())
+        if m:                     # 'Width Value [AK]': by letter; 'Local Area Network (LAN)': by its full name
+            meanings[f"@{m.group(2)}"] = meaning.strip()
+            meanings.setdefault(normalize_text(name), meaning.strip())
+            meanings.setdefault(normalize_text(m.group(1)), meaning.strip())
+        else:
             meanings[normalize_text(name)] = meaning.strip()
     return meanings
+
+
+def meaning_of(template_name, column) -> str:
+    """The definition of one column: by its Excel letter first (repeated columns), then by its name."""
+    from openpyxl.utils import get_column_letter
+    meanings = field_meanings(template_name)
+    index = column.get("index")
+    letter = f"@{get_column_letter(index)}" if isinstance(index, int) and index > 0 else ""
+    return meanings.get(letter) or meanings.get(normalize_text(column["attribute"])) or ""
 
 
 @lru_cache(maxsize=None)
 def _knowledge(template_name) -> tuple:
     """((fields, fact), ...) from domain_knowledge.txt: '[Case Material, Case Finish] PVD: a coating'."""
     facts = []
-    for line in _lines(f"{template_name}/domain_knowledge.txt"):
+    for line in template_lines(template_name, "domain_knowledge.txt"):
         m = re.match(r"\s*\[([^\]]+)\]\s*(.+)", line)
         if m:
-            fields = frozenset(normalize_text(f) for f in m.group(1).split(","))
-            facts.append((fields, m.group(2).strip()))
+            fields = frozenset(normalize_text(f) for f in m.group(1).split(",") if not _skipped(f))
+            if fields:
+                facts.append((fields, m.group(2).strip()))
     return tuple(facts)
 
 

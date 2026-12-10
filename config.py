@@ -559,6 +559,11 @@ LLM_PROMPTS_DIR = BASE_DIR / "data" / "prompt" / "common"   # every system promp
 # <Template>/field_aware.txt and domain_knowledge.txt ('[Field] fact', only the asked fields' lines are sent).
 # Used by the model profiles listed here; () = the old prompts only. A template with no folder keeps its old texts.
 PROMPT_FOLDER = BASE_DIR / "data" / "prompt"
+# The user's prompt library (web research per template, all 92): its field definitions + knowledge are used for
+# every template without its own file in PROMPT_FOLDER (template_filling/prompt_folder.py). None = off.
+PROMPT_LIBRARY = BASE_DIR / "data" / "DDF_92_Template_Prompt_Library_V1"
+PROMPT_LIBRARY_SKIP = ("country of origin", "Product Marketing")   # country = the brand HQ rule; marketing is written
+PROMPT_MAX_FIELDS_PER_CALL = 40   # a template asking more fields (food: 127) is split into calls of this many
 PROMPT_FOLDER_PROFILES = ("groq", "gemini", "local", "gemini_batch")   # each model its own system prompt (user 2026-12-09):
 # common/system_<profile>.txt (system_ollama.txt for "local"), else common_system_prompt.txt for Groq and the
 # model's own data/llm_prompts file for the others. The local model gets SHORT field definitions and at most

@@ -2948,4 +2948,37 @@ assert _AM.valid(_AM.MarketingPart, {"n": "3", "value": " A text. ", "line": Non
     {"n": 3, "value": "A text.", "line": 0}
 print("pydantic answer shapes ok")
 
+# ---- the user's prompt library (all 92 templates, user 2026-12-11): own file first, else the library
+import shutil as _shL  # noqa: E402
+from template_filling import prompt_folder as _PFL, llm_profiles as _LPL  # noqa: E402
+_lib = tmp / "library"; (_lib / "07 - Testing Kits").mkdir(parents=True, exist_ok=True)
+(_lib / "07 - Testing Kits" / "Context_Aware_Fields.txt").write_text(
+    "country of origin: not brand headquarters\nProduct Marketing: write sentences\n"
+    "Width Value [AK]: product width; not the box\nWidth Value [AQ]: box width; not the product\n"
+    "Local Area Network (LAN): the stated network port\nExternal Capacity (Up to): Value: the stated maximum card size\n"
+    "Gender: the stated wearer; not from colour\n", encoding="utf-8")
+(_lib / "07 - Testing Kits" / "Domain_Knowledge.txt").write_text(
+    "[Gender] floral is not women's\n[country of origin] made in is not HQ\n", encoding="utf-8")
+_lib_saved = (config.PROMPT_LIBRARY, config.PROMPT_FOLDER)
+config.PROMPT_LIBRARY, config.PROMPT_FOLDER = _lib, tmp / "own_prompts"
+_PFL.reload()
+_m = _PFL.field_meanings("Testing Kits")
+assert "country of origin" not in _m and "product marketing" not in _m             # skipped: HQ rule / written
+assert _PFL.meaning_of("Testing Kits", {"attribute": "Width Value", "index": 37}) == "product width; not the box"   # AK
+assert _PFL.meaning_of("Testing Kits", {"attribute": "Width Value", "index": 43}) == "box width; not the product"   # AQ
+assert _PFL.meaning_of("Testing Kits", {"attribute": "Local Area Network (LAN)", "index": 9}).startswith("the stated network")
+assert _PFL.meaning_of("Testing Kits", {"attribute": "External Capacity (Up to): Value", "index": 9}).startswith("the stated maximum")
+assert _PFL.knowledge_lines("Testing Kits", ["Gender", "country of origin"]) == ["floral is not women's"]
+assert _PFL.source_of("Testing Kits", "field_aware.txt") == "07 - Testing Kits/Context_Aware_Fields.txt"
+(tmp / "own_prompts" / "Testing Kits").mkdir(parents=True, exist_ok=True)                 # an own file wins
+(tmp / "own_prompts" / "Testing Kits" / "field_aware.txt").write_text("Gender: corrected by the user\n", encoding="utf-8")
+_PFL.reload()
+assert _PFL.meaning_of("Testing Kits", {"attribute": "Gender", "index": 5}) == "corrected by the user"
+assert _PFL.meaning_of("Testing Kits", {"attribute": "Width Value", "index": 37}) == ""      # per FILE: no library mix
+assert _PFL.knowledge_lines("Testing Kits", ["Gender"]) == ["floral is not women's"]         # no own knowledge file
+assert [len(b) for b in _LPL.batches(list(range(90)), "gemini")] == [40, 40, 10]            # PROMPT_MAX_FIELDS_PER_CALL
+config.PROMPT_LIBRARY, config.PROMPT_FOLDER = _lib_saved
+_PFL.reload()
+print("prompt library ok")
+
 print("SMOKE PASSED")

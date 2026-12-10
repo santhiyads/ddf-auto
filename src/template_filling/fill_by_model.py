@@ -311,8 +311,7 @@ def field_spec(column, template=None, folder=False) -> dict:
     if guidance is None:                                # no prompt file: the built-in guidance
         guidance = rules.TEMPLATE_FIELD_GUIDANCE.get(normalize_text(column["attribute"]))
     if folder and template is not None:
-        guidance = prompt_folder.field_meanings(template.get("name", "")).get(
-            normalize_text(column["attribute"])) or guidance
+        guidance = prompt_folder.meaning_of(template.get("name", ""), column) or guidance   # own file, else the library
     if guidance:
         spec["guidance"] = guidance
     return spec
