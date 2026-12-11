@@ -137,6 +137,9 @@ def paid_gemini_keys() -> list:
     named = {k.lower(): v for k, v in dotenv_values(Path(config.BASE_DIR) / ".env").items()}
     named.update({k.lower(): v for k, v in os.environ.items()})      # Windows writes environment names in capitals
     values = [str(named.get(n.lower()) or "").strip().strip('"').strip("'") for n in config.GEMINI_PAID_KEY_NAMES]
+    # a key never holds a space: 'API Key: AQ.Ab8...' copied with its label from Google's page -> the key
+    # (2026-12-11: the label made Google refuse the paid key)
+    values = [v.split()[-1] if v.split() else "" for v in values]
     return [v for v in dict.fromkeys(values) if v]
 
 
