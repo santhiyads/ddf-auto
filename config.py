@@ -652,7 +652,7 @@ WATERMARK_CHECK = False         # vision check of the final main photo for a wat
 WATERMARK_MAX_CHECKS = 3        # photos checked at most per product (main first)
 WATERMARKED_FOLDER = "watermarked"   # images/<this>/<NAME>/: copies of the watermarked photos, for the user
 MIN_HD_PHOTOS = 2               # fewer HD photos than this after the result pages: ...
-MORE_PHOTO_SEARCHES = 1         # ... up to N more planned queries (Ecosia) for photos (each search risks a robot check)
+MORE_PHOTO_SEARCHES = 2         # ... up to N more searches for photos: name + barcode first, no site: / DDF number queries (page_scan.photo_search_queries; 2 since 2026-12-11; each search risks a robot check)
 PHOTO_TARGET = 4                # different HD photos wanted per product ...
 EXTRA_PHOTO_PAGES = 3           # ... from up to N more result pages that prove the product (code / barcode
                                 # on the page, no other variant / size / barcode); no extra AI calls

@@ -34,6 +34,27 @@ def stamps_photos(url) -> bool:
 log = logging.getLogger("main")
 
 
+def photo_search_queries(barcode, desc, planned, used) -> list:
+    """The queries of the extra photo search, best first (user 2026-12-11; before, '99350243998
+    site:adidas.com' found nothing and the product kept one photo):
+      1. the product name + barcode ('ADIDAS VIBES GET COMFY BODY MIST 3616307080712'): real shops;
+      2. the planned queries not run yet, minus brand-site ones ('site:', 'official site': a brand that
+         does not sell the item online gives nothing) and with DDF's own article number taken out (no shop shows it);
+         a query left with one word (only the brand) is dropped."""
+    def clean(q):
+        q = re.sub(r'"\s*"', " ", rules.DDF_ARTICLE_NUMBER.sub(" ", str(q or "")))   # '"99350243998"' -> ''
+        return " ".join(q.split())
+    name, bc = clean(desc), str(barcode or "").strip()
+    first = [f"{name} {bc}"] if name and bc and bc not in name else []
+    done = {clean(q).lower() for q in used}
+    out = []
+    for q in first + [q for q in planned if "site:" not in q and "official site" not in q.lower()]:
+        q = clean(q)
+        if len(q.split()) > 1 and q.lower() not in done and q.lower() not in {o.lower() for o in out}:
+            out.append(q)
+    return out
+
+
 def is_hd(img) -> bool:
     """HD photo: the LONGER side >= HD_MIN_LONG_SIDE (a watch photo is tall and narrow: 439x1000 is
     a sharp photo; the shorter side alone rejected it)."""
@@ -310,7 +331,8 @@ class PageScan:
         # HD only: smaller photos are not saved, their links go into the report (LOW_RES_LINKS)
         opened = {r["url"] for r in pages} | {gal_url}
         gallery = self._photos_from_more_pages(p, ranked, links, img, gallery, opened)
-        gallery = self._photos_from_more_searches(p, queries, links, img, gallery, opened)
+        gallery = self._photos_from_more_searches(p, queries, links, img, gallery, opened,
+                                                  verified=v.status == "VERIFIED")
         img, gallery, low = self._hd_photos(img, gallery)
         if img is None:
             return finish(self._link_only_record(p, queries, best[2], res, low), winner_url=res["url"])
@@ -380,14 +402,18 @@ class PageScan:
             log.info("  extra photos: %d new from %s (%d HD photo(s) now)", added, r["url"][:100], hd_count())
         return photos
 
-    def _photos_from_more_searches(self, p, used, links, img, photos, opened) -> list:
-        """Fewer than MIN_HD_PHOTOS HD photos after the result pages: up to MORE_PHOTO_SEARCHES planned
-        queries not run yet (Ecosia), their pages proven exactly like _photos_from_more_pages (no AI).
-        (user 2026-12-09: one photo found -> search again)"""
+    def _photos_from_more_searches(self, p, used, links, img, photos, opened, verified=True) -> list:
+        """Fewer than MIN_HD_PHOTOS HD photos after the result pages: up to MORE_PHOTO_SEARCHES queries
+        (Ecosia, Google while Ecosia rests), their pages proven exactly like _photos_from_more_pages (no AI).
+        (user 2026-12-09: one photo found -> search again)
+        VERIFIED (the search ends here): photo_search_queries (name + barcode first). Not VERIFIED: the
+        next planned queries, which the main search runs next anyway (from the cache then, no extra search)."""
         planned = getattr(self, "planned_queries", None) or []
-        if not (config.GALLERY_ENABLED and config.MORE_PHOTO_SEARCHES > 0 and hasattr(self, "get_ranked")):
+        if not (config.GALLERY_ENABLED and config.MORE_PHOTO_SEARCHES > 0 and hasattr(self, "get_ranked")
+                and planned):                       # none planned: a brand-sites-only run, no search engine
             return photos
-        left = [q for q in planned if q not in used]
+        left = (photo_search_queries(p.get("BARCODE"), p.get("ITEM_DESC"), planned, used) if verified
+                else [q for q in planned if q not in used])
         for q in left[:config.MORE_PHOTO_SEARCHES]:
             have = sum(is_hd(g) for g in photos) + (0 if any(g["sha256"] == img["sha256"] for g in photos)
                                                      else int(is_hd(img)))

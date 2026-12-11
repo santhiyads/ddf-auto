@@ -604,7 +604,11 @@ _best = {"PROCESSING_STATUS": "DONE", "VERIFICATION_STATUS": "REVIEW_REQUIRED", 
 config.RESCUE_MAX_SEARCHES = 3
 _r3 = app.rescue(_rp, time.time(), _allq, [_allq[0]], set(), _best, {})
 assert _r3 and _r3["PROCESSING_STATUS"] == "DONE" and _r3["VERIFICATION_STATUS"] == "VERIFIED", _r3
-assert _allq[0] not in app.ecosia.calls and len(app.ecosia.calls) + len(app.google.calls) <= 3   # budget
+# budget: 3 rescue searches + the photo searches (name + barcode; 2026-12-11), no planned query twice
+_calls = app.ecosia.calls + app.google.calls
+assert _allq[0] not in app.ecosia.calls and len(_calls) <= 3 + config.MORE_PHOTO_SEARCHES, _calls
+assert _calls[-1] == 'OMEGA UA SPEEDMASTER CHR BLUDL 32415385003999 7612586366999', _calls   # the photo search
+assert len(set(_calls)) == len(_calls), _calls
 # nothing better than a VERIFIED-quality image already saved -> not replaced
 _vbest = {"PROCESSING_STATUS": "DONE", "VERIFICATION_STATUS": "VERIFIED", "MATCH_SCORE": 99,
           "WIDTH": 3000, "HEIGHT": 3000, "LOW_RES": ""}
@@ -712,7 +716,8 @@ for _n_more, _want in ((0, 1), (1, 2)):
     _rm = app.scan_pages({**_mp, "_KEY": f"4894138722299{_n_more}"}, time.time(), ["q"],
                          [{"url": "https://a.example/aj6299x1", "title": "AJ6299X1", "relevance": 0.6,
                            "engine": "ecosia"}], {"ecosia:q": "ok"})
-    assert _rm["IMAGE_COUNT"] == _want and _more_q == (["q more"] if _n_more else []), (_n_more, _rm["IMAGE_COUNT"], _more_q)
+    _first_q = "ALBA MQ PRESTIGE SILDL 41MM LTHRSTRP 3HDD AJ6299X1 4894138722299"    # name + barcode first (2026-12-11)
+    assert _rm["IMAGE_COUNT"] == _want and _more_q == ([_first_q] if _n_more else []), (_n_more, _rm["IMAGE_COUNT"], _more_q)
 _bs_saved = getattr(app, "brand_sites", None)
 app.brand_sites = type("B", (), {"lookup": lambda self, p: [{"url": "https://a.example/aj6299x1", "title": "AJ6299X1",
                                                            "relevance": 0.9, "engine": "brandsite", "match": "exact"}]})()
@@ -982,7 +987,8 @@ FakeLLM.inspect_calls = 0
 _ps = {"_KEY": _bc, "BARCODE": _bc, "ITEM": "", "ITEM_DESC": "STABILO POINT 88 BLACK"}
 _rs = app.process_product(_ps)
 print("step by step:", eco3.calls, goo3.calls, _rs["VERIFICATION_STATUS"], "url checks:", CountLLM.asks)
-assert eco3.calls == query_list.build_queries(_bc, _ps["ITEM_DESC"])[:2], eco3.calls  # barcode, then the NEXT planned query
+assert eco3.calls[:2] == query_list.build_queries(_bc, _ps["ITEM_DESC"])[:2], eco3.calls  # barcode, then the NEXT planned query
+assert eco3.calls[2:] == [f"STABILO POINT 88 BLACK {_bc}"], eco3.calls   # 1 HD photo after VERIFIED: one photo search (2026-12-11)
 assert "good.example.com" in _rs["SOURCE_PAGE"]                       # proven by the 2nd query's page
 assert goo3.calls == [], goo3.calls                                    # VERIFIED on Ecosia -> no Google
 assert _rs["VERIFICATION_STATUS"] == "VERIFIED", _rs["MATCH_REASON"]
@@ -3023,6 +3029,14 @@ _eng.ecosia.blocked = False
 assert _PScan._photo_search_engine(_eng) == 'ecosia'
 _eng.ecosia.blocked = _eng.google.blocked = True
 assert _PScan._photo_search_engine(_eng) == 'ecosia'          # both resting: the cache may still answer
+from image_search.page_scan import photo_search_queries as _psq
+_planned = ['3616307080712', '99350243998 site:adidas.com', 'ADIDAS VIBES GET COMFY BODY "99350243998" MIST',
+            'ADIDAS VIBES GET COMFY BODY 99350243998 perfume bottle', 'ADIDAS 99350243998',
+            'ADIDASVIBES 99350244182 official site']
+_q = _psq('3616307080712', 'ADIDAS VIBES GET COMFY BODY MIST 99350243998', _planned, ['3616307080712'])
+assert _q == ['ADIDAS VIBES GET COMFY BODY MIST 3616307080712', 'ADIDAS VIBES GET COMFY BODY MIST',
+              'ADIDAS VIBES GET COMFY BODY perfume bottle'], _q
+assert _psq('', 'FOSSIL FS5380', ['FOSSIL FS5380 watch'], []) == ['FOSSIL FS5380 watch']   # no barcode, real code kept
 print('photo search engine ok')
 
 # ---- perfume rules (src/perfume_rules.py, user 2026-12-11): type + gender from our description

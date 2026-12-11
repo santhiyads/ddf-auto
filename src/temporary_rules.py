@@ -363,6 +363,11 @@ def origin_from_page(page, wine=False) -> tuple:
 # the next page for a clean photo. Add a shop here when its photos show a watermark.
 WATERMARK_PHOTO_HOSTS = ["thewatchcompany.com"]      # 'TWC' on every photo (output 110750308_629095350052)
 
+# TEMPORARY (hard-coded, user 2026-12-11): Dubai Duty Free's own 11-digit article number at the end of many
+# descriptions ('ADIDAS VIBES GET COMFY BODY MIST 99350243998'; 130 of 888 perfume rows). No shop shows it,
+# so the extra photo search leaves it out of its queries (page_scan.photo_search_queries).
+DDF_ARTICLE_NUMBER = re.compile(r"(?<!\d)9935\d{7}(?!\d)")
+
 
 # =====================================================================================================
 # TEMPORARY (hard-coded): watch shorthand in our descriptions, watch facts in shop titles and the Watches
