@@ -120,11 +120,16 @@ def main(argv=None):
     reasons = collections.defaultdict(collections.Counter)
     agree = collections.defaultdict(collections.Counter)
     templates = {}
-    logs = 0
+    logs, seen = 0, set()
     for path in sorted(run.glob("*__*__*.txt")):
         log = read_log(path)
         if not log or not (log["checked"] or log["answers"]):
             continue
+        # the same saved answer is logged again on every re-use ('saved answer__2.txt'): count it once
+        same = (log["barcode"], log["sources"], json.dumps({k: v for k, v in log["answers"].items()}, sort_keys=True, default=str))
+        if same in seen:
+            continue
+        seen.add(same)
         logs += 1
         rows = replay(log, templates) if args.replay else [(*row, "") for row in log["checked"]]
         client = delivered.get(log["barcode"].lstrip("0"), {})
