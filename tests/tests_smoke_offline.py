@@ -3015,4 +3015,14 @@ config.PROMPT_LIBRARY, config.PROMPT_FOLDER = _lib_saved
 _PFL.reload()
 print("prompt library ok")
 
+# ---- the photo search goes to Google while Ecosia rests after a robot check (2026-12-11: one photo only)
+from types import SimpleNamespace as _NS  # noqa: E402
+_eng = _NS(ecosia=_NS(blocked=True), google=_NS(blocked=False))
+assert _PScan._photo_search_engine(_eng) == 'google'
+_eng.ecosia.blocked = False
+assert _PScan._photo_search_engine(_eng) == 'ecosia'
+_eng.ecosia.blocked = _eng.google.blocked = True
+assert _PScan._photo_search_engine(_eng) == 'ecosia'          # both resting: the cache may still answer
+print('photo search engine ok')
+
 print("SMOKE PASSED")

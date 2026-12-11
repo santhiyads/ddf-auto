@@ -393,10 +393,19 @@ class PageScan:
                                                      else int(is_hd(img)))
             if have >= config.MIN_HD_PHOTOS:
                 break
-            log.info("  only %d HD photo(s): one more search for photos: %s", have, q)
-            _, ranked, _ = self.get_ranked(p, "ecosia", [q])
+            engine = self._photo_search_engine()
+            log.info("  only %d HD photo(s): one more search for photos (%s): %s", have, engine, q)
+            _, ranked, _ = self.get_ranked(p, engine, [q])
             photos = self._photos_from_more_pages(p, ranked, links, img, photos, opened)
         return photos
+
+    def _photo_search_engine(self) -> str:
+        """Ecosia; Google while Ecosia rests after a robot check (as the main search does). Before this
+        (2026-12-11 run) a resting Ecosia skipped the photo search and the product kept one photo."""
+        ecosia, google = getattr(self, "ecosia", None), getattr(self, "google", None)
+        if ecosia is not None and ecosia.blocked and google is not None and not google.blocked:
+            return "google"
+        return "ecosia"
 
     @staticmethod
     def _hd_photos(img, photos):
