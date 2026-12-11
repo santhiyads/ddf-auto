@@ -26,7 +26,8 @@ from template_filling.value_matching import (SKIPPED_COLUMN_KINDS, columns_to_fi
 
 MANUFACTURER_CODE_COLUMNS = ("manufacturer sku", "manufacturer part number", "mpn")
 SIZE_COLUMNS = ("case size value", "size value", "display size value", "screen size value")
-NOT_FROM_DESCRIPTION = ("target markets", "country of origin", "status", "barcode type")
+# never from our description: a scent word in a name ('MJ FRESH', 'PARADOXE FLORAL') is not a family
+NOT_FROM_DESCRIPTION = ("target markets", "country of origin", "status", "barcode type", "fragrance family")
 
 
 def fill_by_rules(product, template, saved_record=None, pages=()) -> dict:
@@ -193,12 +194,15 @@ def fill_from_description(product, template, values):
     text = description_in_words(product)
     description = product.get("ITEM_DESC", "")
     wine = rules.is_wine(product, template)
+    perfume = rules.is_perfume_product(product, template)
     for column in columns_to_fill(template):
         if column["index"] in values or column["kind"] in SKIPPED_COLUMN_KINDS:
             continue
         name = normalize_text(column["attribute"])
         codes = column.get("codes") or {}
-        if name == "country of origin" and wine:
+        if perfume and name in rules.PERFUME_DESCRIPTION_COLUMNS:
+            _fill_perfume_column(column, name, description, values)
+        elif name == "country of origin" and wine:
             # a wine's appellation is a legal place name of one country: 'PAUILLAC' -> France
             country, code = rules.country_label_and_code(column, rules.wine_region_country(text))
             if code:
@@ -223,7 +227,8 @@ def fill_from_description(product, template, values):
                 fill_column_from_text(column, text, "description", "desc", template, values)
         elif name in SIZE_COLUMNS:
             if name.startswith("size"):
-                size = item_description.size_info(description)
+                # a perfume's glued size: 'EDP150ML' -> 'EDP 150ML' (src/perfume_rules.py)
+                size = item_description.size_info(rules.perfume_words(description) if perfume else description)
                 if size:
                     fill_column_from_text(column, f"{size['size']}{size['unit']}", "description", "desc",
                                           template, values)
@@ -239,6 +244,20 @@ def fill_from_description(product, template, values):
             if value:
                 values[column["index"]] = make_value(value, source="description", method="desc")
     return values
+
+
+def _fill_perfume_column(column, name, description, values):
+    """Fragrance Type / Gender of a perfume from its description (src/perfume_rules.py, GENDER_WORDS);
+    nothing written when the description does not name it (the pages and the model may still)."""
+    if name == "fragrance type":
+        label = rules.fragrance_type_from_description(description)
+    else:
+        said = rules.gender_from_text(description)
+        label = {"men": "Men's", "women": "Women's", "unisex": "Unisex"}.get(said, "")
+    code = encode_value(column, label) if label else ""
+    if code:
+        values[column["index"]] = make_value(label, code, "description", "desc",
+                                             note="written rule (src/perfume_rules.py)")
 
 
 # ---------------------------------------------------------------- 3. the pages of this product

@@ -369,6 +369,7 @@ WATERMARK_PHOTO_HOSTS = ["thewatchcompany.com"]      # 'TWC' on every photo (out
 # template rules live in src/watch_rules.py (imported here, so rules.X works). Colour / finish checks below.
 # =====================================================================================================
 from watch_rules import *  # noqa: E402,F401,F403  (the watch rules: src/watch_rules.py)
+from perfume_rules import *  # noqa: E402,F401,F403  (the perfume rules: src/perfume_rules.py)
 
 # Colour columns take a value only when it names a colour ('Dial: Crystal Glass' is the glass, not the
 # dial colour - watch test 2026-12-06). Used by template_filling/value_matching.py for every source.

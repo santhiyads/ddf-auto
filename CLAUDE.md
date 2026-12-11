@@ -52,7 +52,7 @@ python tools\make_delivery.py --input <file.xlsx> --template Watches   :: DELIVE
 ## Architecture
 
 **Config.** All settings live in `config.py`, each declared once with its comment; modules read `config.X`, with no hidden defaults. Tune behaviour there, not in the modules.
-- Hard-coded product rules and word lists are in `src/temporary_rules.py`, on purpose: temporary, kept together, edited by the user. The watch rules are in `src/watch_rules.py` (re-exported by `temporary_rules`; it must not import it).
+- Hard-coded product rules and word lists are in `src/temporary_rules.py`, on purpose: temporary, kept together, edited by the user. The watch rules are in `src/watch_rules.py`, the perfume rules (Fragrance Type, Gender, glued sizes from the description) in `src/perfume_rules.py` (both re-exported by `temporary_rules`; they must not import it).
 - Category-specific search behaviour is data: `data/CATEGORY_SEARCH_QUERY_PROMPTS.py` and `data/CATEGORY_SEARCH_RULES.py` share block names.
 - Brand official sites come from `data/Official_Brand_Worldwide_Websites.xlsx`, read on every run. `search_queries/brand_site_learning` adds the sites it finds to it.
 

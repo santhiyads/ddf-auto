@@ -3025,4 +3025,30 @@ _eng.ecosia.blocked = _eng.google.blocked = True
 assert _PScan._photo_search_engine(_eng) == 'ecosia'          # both resting: the cache may still answer
 print('photo search engine ok')
 
+# ---- perfume rules (src/perfume_rules.py, user 2026-12-11): type + gender from our description
+import perfume_rules as _PRF  # noqa: E402
+for _d, _want in [('ADIDAS UEFA 11 EDP 100 ML 99350210511', 'Eau de Parfum'), ('ADIDAS VIBES GET COMFY BODY MIST', 'Perfume Mist'),
+                  ('HB BOT XM25 SET EDT100 PS10 SG100', 'Perfume Set'), ('D&G TR26 DEVOTIONEDPI 100ML', 'Eau de Parfum Intense'),
+                  ('AJMAL PRIVE JEWEL OF BOGOTA EXTRAIT DE PARFUM\xa0 100ML', 'Extrait de Parfum'),
+                  ('CK ETW EDP 100ML EXT FRESH AROMATIC', 'Eau de Parfum'),          # EXT is not extrait
+                  ('CK HAIR&BODY MIST 236 ML COTTON MUSK', ''),                        # two uses; 'MUSK' is a scent
+                  ('CARTIER OUD & SANTAL LTD EDITION 2.5FL.OZ', ''),                   # 'OUD' is the scent name
+                  ('BURBERRY HER INTENSE 50 ML', ''),                                  # INTENSE alone is no type
+                  ('DIPTYQUE SOLID PERFUME DO SON 3G', '')]:
+    assert _PRF.fragrance_type_from_description(_d) == _want, (_d, _PRF.fragrance_type_from_description(_d))
+from template_filling import fill_by_rules as _FRP  # noqa: E402
+from template_filling.template_file import read_template as _RTP  # noqa: E402
+_tp = _RTP('Perfume & Cologne')
+_byp = {c['attribute']: c['index'] for c in _tp['columns']}
+for _d, _g in [('BVLGARI POUR HOMME 100ML EDP 42129', "Men's"), ('AJMAL LUMINISENCE VOYAGE POUR FEMME EDP 75ML', "Women's"),
+               ('PRADA PARADOXE FLORAL EDP 50ML LE469300', None)]:
+    _v = _FRP.fill_from_description({'ITEM_DESC': _d, 'BARCODE': '1', '_KEY': '1', 'DDF_TEMPLATE': 'Perfume & Cologne',
+                                     'DDF_CATEGORY': 'Fragrance products'}, _tp, {})
+    assert (_v.get(_byp['Gender']) or {}).get('value') == _g, (_d, _v.get(_byp['Gender']))
+    assert _byp['Fragrance Family'] not in _v                       # 'FLORAL' in a name is not a family
+_v = _FRP.fill_from_description({'ITEM_DESC': 'CHLOE ADF EDP150ML SANDALWOOD', 'BARCODE': '1', '_KEY': '1',
+                                 'DDF_TEMPLATE': 'Perfume & Cologne', 'DDF_CATEGORY': 'Fragrance products'}, _tp, {})
+assert _v[_byp['Size Value']]['value'] == '150'                    # glued size
+print('perfume rules ok')
+
 print("SMOKE PASSED")
