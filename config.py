@@ -472,7 +472,7 @@ GEMINI_TIMEOUT = 90
 # ---- Tokens, cost and the PAID key's hard limit (template_filling/usage_ledger.py; user 2026-12-11)
 # Every fresh call -> output\logs\token_usage.csv (tokens in / cached / out / thinking, searches, USD, INR);
 # per product -> output\logs\token_cost_per_product.csv; tools\api_spend.py --show / --reset.
-GEMINI_PAID_KEY_NAMES = ["GEMINI_PAID_API_KEY"]   # the .env name(s) of the paid Google key; other Google keys are free
+GEMINI_PAID_KEY_NAMES = ["GEMINI_PAID_API_KEY", "paid_gkey"]   # the .env name(s) of the paid Google key (any case); other Google keys are free
 GEMINI_KEY_ORDER = "free_first"      # free_first: free keys, the paid key when they are used up | paid_first | paid_only
 PAID_SPEND_LIMIT_INR = 150           # HARD limit of the paid key: no paid call when spent + the call's worst case passes it
 USD_TO_INR = 90.0                    # check the rate; the cost log converts with it

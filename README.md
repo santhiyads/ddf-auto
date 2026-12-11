@@ -204,7 +204,7 @@ of this exact product states them, so a person fills them.
 
 **Gemini (optional backup):** `GEMINI_API_KEY=...` in `.env`. It is used only when Groq is used up or fails.
 
-**Paid Google key and its hard limit (Rs 150):** put it in `.env` as `GEMINI_PAID_API_KEY=...`. The other Google keys
+**Paid Google key and its hard limit (Rs 150):** put it in `.env` as `paid_gkey=...` (or `GEMINI_PAID_API_KEY=...`). The other Google keys
 count as free. Free keys are used first, the paid key when they are used up (`GEMINI_KEY_ORDER`). Before every paid
 call the program checks the call's worst case against `PAID_SPEND_LIMIT_INR` (150): past it, NO paid request is sent
 (Groq answers instead, free) until you reset. Google bills tokens (input, cheaper cached input, output + thinking)

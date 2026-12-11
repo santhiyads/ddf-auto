@@ -134,9 +134,9 @@ def paid_gemini_keys() -> list:
     """The paid Google key(s): the .env values named in GEMINI_PAID_KEY_NAMES (their cost is counted
     against PAID_SPEND_LIMIT_INR)."""
     from dotenv import dotenv_values
-    named = dict(dotenv_values(Path(config.BASE_DIR) / ".env"))
-    named.update(os.environ)
-    values = [str(named.get(n) or "").strip().strip('"').strip("'") for n in config.GEMINI_PAID_KEY_NAMES]
+    named = {k.lower(): v for k, v in dotenv_values(Path(config.BASE_DIR) / ".env").items()}
+    named.update({k.lower(): v for k, v in os.environ.items()})      # Windows writes environment names in capitals
+    values = [str(named.get(n.lower()) or "").strip().strip('"').strip("'") for n in config.GEMINI_PAID_KEY_NAMES]
     return [v for v in dict.fromkeys(values) if v]
 
 
