@@ -30,7 +30,10 @@ CHECKED_LINE = re.compile(r"^  (.+?) = '(.*?)' \(line .*?\) -> (.*)$", re.M)
 
 
 def latest_run() -> Path:
-    runs = sorted(p for p in Path(config.LOGS_DIR, "prompts").iterdir() if p.is_dir())
+    base = Path(config.TEMPLATE_PROMPT_LOG_DIR or Path(config.LOG_DIR) / "prompts")   # as prompt_log.py
+    runs = sorted(p for p in base.iterdir() if p.is_dir()) if base.is_dir() else []
+    if not runs:
+        sys.exit(f"No prompt logs in {base}. Run some products first, or give a run folder.")
     return runs[-1]
 
 
