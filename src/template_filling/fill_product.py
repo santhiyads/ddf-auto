@@ -141,6 +141,7 @@ def fill_product_template(product, cache, providers=("local", "groq"), saved_rec
         fill_empty_columns_with_models(product, template, pages, result, cache, list(providers), only=only)
         result["models_read"] = True                    # the group call (gemini-batch) skips it unless new pages
     fill_colour_from_material(template, result)         # the models may have filled the material
+    drop_unproven_perfume_size(product, template, info, result)
     apply_clean_title(product, template, result)        # clean product title in the template's order
     log.info("%s %-45s %-22s %d page(s) | rules %d/%d -> %d/%d in %.0f s", product["_KEY"],
              product["ITEM_DESC"][:45], product["DDF_TEMPLATE"][:22], len(pages), rules_filled, compulsory,
@@ -150,6 +151,26 @@ def fill_product_template(product, cache, providers=("local", "groq"), saved_rec
               "photo": saved_record.get("PROCESSING_STATUS") in PHOTO_STATUSES,
               "info_pages": len((info or {}).get("pages") or [])}
     return result
+
+
+def drop_unproven_perfume_size(product, template, info, result):
+    """A perfume whose description names no size (most body mists): a Size read from a page that matched by
+    its NAME only is not proven - the same mist comes in 150 ml and 236 ml (user 2026-12-13, luxplus). Kept
+    only when a kept page shows our barcode; the description's own size is never touched."""
+    import temporary_rules as rules
+    from search_queries.item_description import size_info
+    if not rules.is_perfume_product(product, template) or size_info(product.get("ITEM_DESC", "")):
+        return
+    if any(page.get("identity") == "barcode" for page in (info or {}).get("pages") or []):
+        return
+    for column in template["columns"]:
+        value = result["values"].get(column["index"])
+        if column["attribute"].lower().startswith("size") and value and value.get("method") not in ("desc", "auto"):
+            del result["values"][column["index"]]
+            result.setdefault("notes", []).append(
+                f"{column['attribute']} '{value.get('value')}' not used: our description names no size and no page "
+                "shows our barcode (a page matched by name may be another size)")
+    result["missing"] = [c for c in required_columns(template) if c["index"] not in result["values"]]
 
 
 PHOTO_STATUSES = ("DONE", "LINK_ONLY")                  # a photo of the product was found (HD or link only)

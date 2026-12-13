@@ -3067,6 +3067,7 @@ for _d, _g in [('BVLGARI POUR HOMME 100ML EDP 42129', "Men's"), ('AJMAL LUMINISE
 _v = _FRP.fill_from_description({'ITEM_DESC': 'CHLOE ADF EDP150ML SANDALWOOD', 'BARCODE': '1', '_KEY': '1',
                                  'DDF_TEMPLATE': 'Perfume & Cologne', 'DDF_CATEGORY': 'Fragrance products'}, _tp, {})
 assert _v[_byp['Size Value']]['value'] == '150'                    # glued size
+from template_filling import fill_product as _FPN  # noqa: E402
 # the perfume identity check (user 2026-12-13): no model code - brand + every name word, nothing else named
 for _d, _h, _ok in [('ADIDAS VIBES GET COMFY BODY MIST 99350243998', 'Adidas Vibes Get Comfy Body Mist 150ml | luxplus', True),
                     ('AJMAL ARISTOCRAT HER EDP 75ML 1124', 'Ajmal Aristocrat Femme EDP Floral Perfume for Women', True),
@@ -3090,11 +3091,26 @@ _gen = next(c for c in _tp['columns'] if c['attribute'] == 'Gender')            
 assert _AAP(_gen, _tp, {'value': "Women's", 'line': 1}, "[1] Men's eau de parfum", 'online', {})
 assert _AAP(_gen, _tp, {'value': "Men's", 'line': 1}, "[1] Men's eau de parfum", 'online', {}) == ''
 from search_queries.item_description import model_codes as _mcp  # noqa: E402
+from template_filling.page_facts import why_page_is_not_this_product as _WPP  # noqa: E402
+_pu = {'_KEY': '3616306127586', 'BARCODE': '3616306127586', 'ITEM_DESC': 'ADIDAS UEFA 12 EDP 100ML 99350225024',
+       'DDF_TEMPLATE': 'Perfume & Cologne'}
+for _t, _ok in [('adidas UEFA 12 Eau de Parfum 100ml', True), ('adidas UEFA 11 Eau de Parfum 100ml', False),
+                ('adidas UEFA 12 Eau de Toilette 100ml', False), ('adidas UEFA 12 Eau de Parfum Gift Set', False)]:
+    _hp = f'<html lang=en><head><title>{_t}</title></head><body><h1>{_t}</h1></body></html>'
+    assert (_WPP(_pu, _hp, 'https://shop.example.com/p/x') == '') == _ok, (_t, _WPP(_pu, _hp, 'https://shop.example.com/p/x'))
+_pm = {'_KEY': 'm1', 'BARCODE': '3616307080712', 'ITEM_DESC': 'ADIDAS VIBES GET COMFY BODY MIST 99350243998',
+       'DDF_TEMPLATE': 'Perfume & Cologne'}
+_szv = next(c for c in _tp['columns'] if c['attribute'] == 'Size Value')
+_rs = {'values': {_szv['index']: {'value': '150', 'method': 'page'}}, 'missing': []}
+_FPN.drop_unproven_perfume_size(_pm, _tp, {'pages': [{'identity': 'name'}]}, _rs)
+assert _szv['index'] not in _rs['values'] and _rs['notes']                       # name-only page: no size
+_rs = {'values': {_szv['index']: {'value': '150', 'method': 'page'}}, 'missing': []}
+_FPN.drop_unproven_perfume_size(_pm, _tp, {'pages': [{'identity': 'barcode'}]}, _rs)
+assert _szv['index'] in _rs['values']                                             # our barcode on a page: kept
 assert _mcp('ADIDAS VIBES GET COMFY BODY MIST 99350243998') == [] and _mcp('CHLOE ADF EDP 100ML 99350247228KL008A04') == ['KL008A04']
 print('perfume rules ok')
 
 # nothing of the product found (no photo, no page, no page value): no template row (user 2026-12-13)
-from template_filling import fill_product as _FPN  # noqa: E402
 from template_filling import write_files as _WFN  # noqa: E402
 _wtp = _RTP('Watches')
 _desc_only = {_wtp['columns'][0]['index']: {'value': 'Westar', 'method': 'auto'}, 99: {'value': 'Quartz', 'method': 'desc'},

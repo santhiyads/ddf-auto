@@ -102,7 +102,7 @@ FLANKER_WORDS = {"INTENSE", "ELIXIR", "ABSOLU", "ABSOLUE", "EXTREME", "SPORT", "
 # words of our description that are no part of the perfume's name (type, size, packaging shorthand)
 NOT_NAME_WORDS = {"EDP", "EDT", "EDC", "EDPI", "PRFM", "EAU", "DE", "PARFUM", "TOILETTE", "COLOGNE", "SPRAY", "VAPO",
                   "VAPORISATEUR", "BM", "ML", "FL", "OZ", "G", "GM", "NATURAL", "PERFUME", "FOR", "POUR", "THE",
-                  "AND", "&", "LTD", "EDITION", "NEW", "INT", "INTENSE"}
+                  "AND", "&", "LTD", "EDITION", "NEW", "INT", "INTENSE", "BODY", "MIST", "HAIR"}   # type words
 WORD = re.compile(r"[A-Z0-9]+")
 SIZE_WORDS = re.compile(r"\b\d+(?:[.,]\d+)?\s*(?:ML|G|GM|GR|OZ|FL\.?\s?OZ|FLOZ|L)\b")
 
