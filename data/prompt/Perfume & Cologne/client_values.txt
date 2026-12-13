@@ -7,7 +7,7 @@
 
 ## Fragrance Family: the option's own word in another form (active)
 [Fragrance Family] florals, flowery, flowers -> Floral
-[Fragrance Family] woods -> Woody
+[Fragrance Family] woods, wood, woodsy -> Woody
 [Fragrance Family] fruits -> Fruity
 [Fragrance Family] spices, spiced -> Spicy
 

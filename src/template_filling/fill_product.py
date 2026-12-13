@@ -73,6 +73,8 @@ def finish_group(results, cache, providers, ask=None):
         fill_colour_from_material(read_template(result["template"]), result)
         settle_perfume_gender(result["product"], read_template(result["template"]),
                               cache.get_info(result["product"]["_KEY"]), result)
+        family_from_pages(result["product"], read_template(result["template"]),
+                          cache.get_info(result["product"]["_KEY"]), result)
     for result in results:                              # nothing of the product found: no template row
         clear_if_nothing_found(result)
     found = [r for r in results if not r.get("not_found")]
@@ -148,6 +150,7 @@ def fill_product_template(product, cache, providers=("local", "groq"), saved_rec
     fill_colour_from_material(template, result)         # the models may have filled the material
     drop_unproven_perfume_size(product, template, info, result)
     settle_perfume_gender(product, template, info, result)
+    family_from_pages(product, template, info, result)
     apply_clean_title(product, template, result)        # clean product title in the template's order
     log.info("%s %-45s %-22s %d page(s) | rules %d/%d -> %d/%d in %.0f s", product["_KEY"],
              product["ITEM_DESC"][:45], product["DDF_TEMPLATE"][:22], len(pages), rules_filled, compulsory,
@@ -231,7 +234,52 @@ def settle_perfume_gender(product, template, info, result):
     result["missing"] = [c for c in required_columns(template) if c["index"] not in result["values"]]
 
 
-PHOTO_STATUSES = ("DONE", "LINK_ONLY")                # a photo of the product was found (HD or link only)
+def family_from_pages(product, template, info, result):
+    """Fragrance Family read by a rule from the kept pages (user 2026-12-14: the model often does not copy
+    'Fragrance Family: Citrus'). Only a stated family made of family words ('Scent: Aquatic' yes, 'Scent:
+    Spark Up' no, notes never), translated by the client-values file (Citrus -> Fresh). The brand's site
+    first, then pages with our barcode / model code, then pages matched by name: the first of these that
+    states a family gives every family it states. Replaces a model value; nothing found changes nothing."""
+    import temporary_rules as rules
+    from search_queries import brand_websites
+    from template_filling.answer_checks import family_labels, is_family_words
+    if not rules.is_perfume_product(product, template):
+        return
+    column = next((c for c in template["columns"] if c["attribute"].lower() in rules.FAMILY_COLUMNS), None)
+    if not column:
+        return
+    name, desc = template.get("name", ""), product.get("ITEM_DESC", "")
+    tiers = {}                                          # proof tier -> [(labels, url, quote)]
+    for page in (info or {}).get("pages") or []:
+        url = page.get("url", "")
+        tier = (0 if brand_websites.is_brand_host(url, desc) else
+                1 if page.get("identity") in ("barcode", "model") else 2)
+        text = f"{page.get('title', '')}\n{page.get('description', '')}"
+        for value, quote in rules.family_statements(page.get("facts"), text):
+            if not is_family_words(name, column, value):
+                continue
+            labels = family_labels(name, column, value, [])
+            if labels:
+                tiers.setdefault(tier, []).append((labels, url, quote))
+    if not tiers:
+        return
+    found = tiers[min(tiers)]
+    labels = list(dict.fromkeys(label for labels, _, _ in found for label in labels))
+    if not column.get("multi"):
+        labels = labels[:1]
+    code = encode_value(column, ", ".join(labels))
+    if not code:
+        return
+    _, url, quote = found[0]
+    old = (result["values"].get(column["index"]) or {}).get("value")
+    result["values"][column["index"]] = make_value(", ".join(labels), code, url, "page", note=quote[:200])
+    if old != ", ".join(labels):
+        result.setdefault("notes", []).append(f"Fragrance Family from the page line '{quote[:80]}' ({url[:80]})"
+                                              + (f", instead of '{old}'" if old else ""))
+    result["missing"] = [c for c in required_columns(template) if c["index"] not in result["values"]]
+
+
+PHOTO_STATUSES = ("DONE", "LINK_ONLY")              # a photo of the product was found (HD or link only)
 
 
 def start_run():

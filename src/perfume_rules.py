@@ -190,9 +190,45 @@ FAMILY_STATEMENT = re.compile(
     r"|\bis\s+an?\s+(?!(?:note|heart|base|top)\b)[a-z ,&-]{0,60}?\b(?:fragrance|scent|perfume)s?\b", re.I)
 
 
-def states_a_family(quote) -> bool:
-    """The quote states a fragrance family (not only notes or a scent description)."""
-    return bool(FAMILY_STATEMENT.search(str(quote or "")))
+# 'Scent: Floral' (Amazon's attribute) is a family only when its value is family words alone - the same label
+# often holds the product's name ('Scent: Spark Up') or a note ('Scent: Lavender'); see is_family_words
+SCENT_LABEL = re.compile(r"\bscent(?:\s+type)?\s*[:\-]\s*([A-Za-z][A-Za-z ,&/'-]{1,40})", re.I)
+
+
+def states_a_family(quote, is_family_words=None) -> bool:
+    """The quote states a fragrance family (not only notes or a scent description). is_family_words(text):
+    the 'Scent: <value>' case (accepted only when the value is family words alone)."""
+    quote = str(quote or "")
+    if FAMILY_STATEMENT.search(quote):
+        return True
+    m = SCENT_LABEL.search(quote)
+    return bool(m and is_family_words and is_family_words(m.group(1)))
+
+
+# where a page states its family (user 2026-12-14: read by a rule, the model often does not copy the line)
+FAMILY_LABEL = re.compile(r"^\s*(?:(?:fragrance|olfactory|olfactive|scent|perfume)\s+(?:famil(?:y|ies)|group|category)"
+                          r"|famil(?:y|ies)|scent(?:\s+type)?)\s*$", re.I)
+FAMILY_IN_TEXT = re.compile(
+    r"\b(?:(?:fragrance|olfactory|olfactive|scent|perfume)\s+(?:famil(?:y|ies)|group|category)|scent(?:\s+type)?)"
+    r"\s*[:\-]\s*(?P<v>[A-Za-z][A-Za-z ,&/'-]{1,50}?)"
+    r"(?=\s+(?:top|heart|middle|base|notes?|fragrance|scent|product|item|special|expiry|gender|concentration|"
+    r"size|volume|for|with|by)\b|\s*[.;|\n(]|\s*$)"
+    r"|\b(?:is\s+an?|of\s+the)\s+(?P<s>[A-Za-z][A-Za-z ,&-]{1,50}?)\s+(?:fragrance|scent|perfume)"
+    r"(?:\s+famil(?:y|ies))?\b", re.I)
+
+
+def family_statements(facts, text) -> list:
+    """[(value words, quote)] a page states as its family: a label fact ('Fragrance Family': 'Citrus',
+    'Scent': 'Aquatic') or a line of its text ('Fragrance Family: Citrus Top Notes: ...', 'is a Floral
+    fragrance', 'of the oriental woody scent family'). The caller keeps only values made of family words."""
+    found = []
+    for fact in facts or []:
+        if isinstance(fact, (list, tuple)) and len(fact) == 2 and FAMILY_LABEL.match(str(fact[0])):
+            found.append((str(fact[1]).strip(), f"{fact[0]}: {fact[1]}"))
+    for m in FAMILY_IN_TEXT.finditer(str(text or "")):
+        value = m.group("v") or m.group("s")
+        found.append((value.strip(), m.group(0).strip()))
+    return found
 
 # what the online question adds to a field's line (online_answer.field_line): the proof the check wants
 ONLINE_FIELD_HINTS = {

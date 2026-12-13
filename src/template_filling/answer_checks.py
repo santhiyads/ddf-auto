@@ -100,7 +100,8 @@ def accept_answer(column, template, answer, sources, method, values) -> str:
     why = "" if proven_by_rule else _why_line_is_about_something_else(column, name, quote)
     if why:
         return why
-    if name in rules.FAMILY_COLUMNS and not rules.states_a_family(quote):     # also with a page-word rule
+    if name in rules.FAMILY_COLUMNS and not rules.states_a_family(               # also with a page-word rule
+            quote, lambda text: is_family_words(tname_of(template), column, text)):
         return "the line does not state a fragrance family (notes or a scent description are no family)"
     if "finish" in name.split() and is_not_a_finish(value):
         return f"'{value}' is a colour / markers, not a finish"
@@ -195,17 +196,29 @@ def tname_of(template) -> str:
     return (template or {}).get("name", "")
 
 
+FAMILY_JOINERS = {"and", "&", "with", "notes", "note"}
+
+
+def is_family_words(template_name, column, text) -> bool:
+    """Every word of the text is a fragrance family (an option or a page word the client-values file maps):
+    'Floral', 'Aquatic', 'Oriental Woody' yes; 'Spark Up', 'Lavender', 'captivating' no."""
+    words = [w for w in re.split(r"[\s,/;]+", str(text or "").strip().lower()) if w and w not in FAMILY_JOINERS]
+    return bool(words) and all(labels_named_in(w, column) or client_values.mapped(template_name, column, w)
+                               for w in words)
+
+
 def family_labels(template_name, column, value, labels) -> list:
     """The options a fragrance-family answer means: its own option words plus the family words the
     client-values file translates ('Citrus' -> Fresh, 'Amber Woody' -> Warm + Woody, 'Spicy Amber' ->
     Warm & Spicy; user 2026-12-14, Michael Edwards' Fragrance Wheel)."""
-    found = list(labels)
+    found = list(labels) + labels_named_in(value, column, many=True)        # the options' own words
     for part in re.split(r",|/|;|\band\b|&(?! spicy)", str(value or ""), flags=re.I):
         part = part.strip()
         if not part:
             continue
-        whole = client_values.mapped(template_name, column, part)
-        mapped = [whole] if whole else [client_values.mapped(template_name, column, w) for w in part.split()]
+        # the whole part ('spicy amber' -> Warm & Spicy) and each word ('oriental woody' -> Warm + Woody)
+        mapped = [client_values.mapped(template_name, column, part)]
+        mapped += [client_values.mapped(template_name, column, w) for w in part.split()] if " " in part else []
         found += [m for m in mapped if m and m in (column.get("codes") or {})]
     found = list(dict.fromkeys(found))
     if "Warm & Spicy" in found:                       # the combined option already says both

@@ -3204,6 +3204,23 @@ assert _GSS.round_queries({**_qp, 'DDF_TEMPLATE': 'Watches'}, [], 1, 'browser') 
 config.GAP_SEARCH_ENGINE = _gse
 print('page sources ok')
 
+# Fragrance Family read by a rule from the pages (user 2026-12-14)
+_ffp = {'ITEM_DESC': 'ADIDAS VIBES WONDER FORCE EDP 100ML', 'DDF_TEMPLATE': 'Perfume & Cologne'}
+def _famof(pages):
+    _r = {'values': {}, 'notes': []}
+    _FPG.family_from_pages(_ffp, _pt, {'pages': pages}, _r)
+    return (_r['values'].get(_fam['index']) or {}).get('value', '')
+_pg = lambda facts=(), desc='', ident='name', url='https://shop.example/p': {'url': url, 'identity': ident, 'title': '', 'facts': list(facts), 'description': desc}
+assert _famof([_pg(desc='Recycled glass Fragrance Family: Citrus Top Notes: Grapefruit')]) == 'Fresh'
+assert _famof([_pg(facts=[['Scent', 'Aquatic']])]) == 'Fresh'
+assert _famof([_pg(facts=[['Scent', 'Spark Up']])]) == ''                  # the product's name, not a family
+assert _famof([_pg(desc='Top notes: citrus, bergamot. Heart: rose')]) == ''     # notes are no family
+assert _famof([_pg(desc='Wonder Force is a Floral fragrance for women and men.')]) == 'Floral'
+assert _famof([_pg(facts=[['Fragrance Family', 'Fresh']]),
+               _pg(facts=[['Fragrance Family', 'Ambery']], ident='barcode', url='https://b.example/p')]) == 'Warm'   # barcode page wins
+assert _famof([_pg(desc='Amber Santal embodies the essence of the oriental woody scent family.')]) == 'Woody, Warm'
+print('family from pages ok')
+
 # Groq only (tests, user 2026-12-13): no Gemini request at all, the online step uses Groq
 from template_filling import model_providers as _MPG, online_answer as _OAG  # noqa: E402
 config.GROQ_ONLY = True
