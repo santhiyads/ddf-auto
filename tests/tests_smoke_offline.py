@@ -21,6 +21,11 @@ config.REVIEW_IMAGES_DIR = tmp / "images" / "review"; config.PAGE_CACHE_DIR = tm
 config.CACHE_DIR = tmp; config.TIMING_CSV = tmp / "t.csv"; config.OUTPUT_FILE = tmp / "out.xlsx"
 config.LOG_DIR = tmp / "logs"; config.RUN_LOG_DIR = tmp / "logs" / "runs"
 config.ECOSIA_HTML_DIR = tmp / "ecosia_html"; config.PAGE_FETCH_DELAY = (0, 0)
+# the Gemini code paths are tested with fakes (the real run setting GROQ_ONLY is tested at the end)
+_GROQ_ONLY_REAL = config.GROQ_ONLY
+config.GROQ_ONLY = False
+config.TEMPLATE_LLM = "gemini,gemini-batch,online"
+config.TEMPLATE_LLM_FALLBACK = {"groq": "gemini", "gemini": "groq"}
 config.LONG_BREAK_SECONDS = (0, 0)    # fake engines: no 10-30 s break every LONG_BREAK_EVERY searches
 config.TRUSTED_DOMAINS = {"OMEGA": ["omegawatches.com"]}
 config.OFFICIAL_SITES_FILE = None     # the real brand-website file is tested separately below
@@ -3090,5 +3095,25 @@ assert _wsn.cell(_wtp['first_data_row'] + 1, _wtp['columns'][0]['index']).value 
 _rvn = _WFN.write_review([_nf], path=tmp / 'nf_review.xlsx')
 assert set(pd.read_excel(_rvn, sheet_name='Values')['METHOD']) == {'NOT FOUND'}
 print('nothing found -> no template row ok')
+
+# Groq only (tests, user 2026-12-13): no Gemini request at all, the online step uses Groq
+assert _GROQ_ONLY_REAL is True
+from template_filling import model_providers as _MPG, online_answer as _OAG  # noqa: E402
+config.GROQ_ONLY = True
+_posted = []
+_real_post = _MPG.requests.post
+_MPG.requests.post = lambda *a, **k: _posted.append(a) or (_ for _ in ()).throw(AssertionError("no request"))
+for _call in (lambda: _MPG.ask_gemini("p", []), lambda: _OAG.ask_gemini_online("p")):
+    try:
+        _call()
+        raise AssertionError("Gemini was asked")
+    except RuntimeError as _e:
+        assert "GROQ_ONLY" in str(_e)
+assert not _posted
+_MPG.requests.post = _real_post
+_seen = []
+_OAG.fill_online([], None, "gemini", ask={"groq": lambda p: _seen.append("groq") or {}, "gemini": lambda p: _seen.append("gemini")})
+config.GROQ_ONLY = False
+print("groq only ok")
 
 print("SMOKE PASSED")

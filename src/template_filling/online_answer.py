@@ -224,6 +224,7 @@ def ask_groq_online(prompt) -> dict:
 
 def ask_gemini_online(prompt) -> dict:
     """Gemini + Google Search grounding; each key in turn. SearchNotAllowed when every key refuses it."""
+    model_providers.refuse_if_groq_only()
     settings = llm_profiles.profile("online_gemini")
     body = {"systemInstruction": {"parts": [{"text": llm_profiles.system_prompt("online_gemini")}]},
             "contents": [{"role": "user", "parts": [{"text": prompt}]}],
@@ -441,7 +442,7 @@ def fill_online(results, cache, provider=None, ask=None) -> dict:
         if q is not None:
             questions.append(q)
     stats["products"] = len(questions)
-    if provider == "gemini" and _gemini_refused["why"]:
+    if provider == "gemini" and (_gemini_refused["why"] or config.GROQ_ONLY):
         provider = "groq"
     size = config.ONLINE_BATCH_SIZE if provider == "gemini" else 1      # Groq search: one product a request
     for i in range(0, len(questions), size):

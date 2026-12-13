@@ -257,10 +257,17 @@ def gemini_models(own=None) -> list:
     return list(dict.fromkeys([config.GEMINI_MODEL] + config.GEMINI_MODELS_BACKUP))
 
 
+def refuse_if_groq_only():
+    """config.GROQ_ONLY (tests, user 2026-12-13): no Gemini request at all - the caller's Groq fallback answers."""
+    if config.GROQ_ONLY:
+        raise RuntimeError("Gemini is off (config.GROQ_ONLY: Groq only for tests)")
+
+
 def ask_gemini(prompt, columns, profile_name="gemini", schema=None, system=None):
     """Google Gemini (generateContent, JSON answer) - the backup when Groq is used up or fails
     (TEMPLATE_LLM_FALLBACK). A key at its daily quota or refused is set aside; the next key is used."""
     global gemini_calls, last_answered_by, last_usage
+    refuse_if_groq_only()
     keys = gemini_keys()
     if not keys:
         raise RuntimeError("no GEMINI_API_KEY in .env")

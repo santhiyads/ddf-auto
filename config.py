@@ -404,7 +404,9 @@ TEMPLATE_FILL_STATUSES = ("DONE", "LINK_ONLY", "SEARCH_FAILED", "NO_MATCH", "NO_
 # ---- Models for the columns rules can't fill (src/template_filling/fill_by_model.py): local first, then Groq
 # The per-model numbers below (context, characters, facts, tokens, timeouts) are used through LLM_PROFILES
 # further down - that block says what each model gets.
-TEMPLATE_LLM = "gemini,gemini-batch,online"   # user 2026-12-10 (fewer calls): the pages the gap search adds are
+GROQ_ONLY = True                 # user 2026-12-13: TESTS use Groq only - no Gemini call at all (free or paid key):
+                                 # pages, online search, marketing and translation all by Groq. False = TEMPLATE_LLM below
+TEMPLATE_LLM = "groq,online" if GROQ_ONLY else "gemini,gemini-batch,online"   # user 2026-12-10 (fewer calls): the pages the gap search adds are
                                  # read by ONE gemini-batch call per TEMPLATE_BATCH_SIZE products, not per product.
                                  # Gemini (free keys, flash-lite) reads the saved pages and writes the
                                  # marketing; Groq only for the online search (its tokens go there). Fallback both ways.
@@ -463,7 +465,8 @@ GROQ_MAX_COMPLETION_TOKENS = 4000
 # Gemini = Groq's BACKUP: when every Groq key is used up for the day (or Groq fails), the same single
 # request goes to Gemini - never both for one product (no double tokens). Key in .env as
 # GEMINI_API_KEY=... (more: GEMINI_API_KEY_2 ...). Template filling only, same quote checks.
-TEMPLATE_LLM_FALLBACK = {"groq": "gemini", "gemini": "groq"}   # a model used up / failing -> the other one
+TEMPLATE_LLM_FALLBACK = ({"gemini": "groq"} if GROQ_ONLY      # a model used up / failing -> the other one
+                         else {"groq": "gemini", "gemini": "groq"})
 GEMINI_MODEL = "gemini-3.8-flash"    # Google retired 2.5-flash for new users (2026-12)
 GEMINI_MODELS_BACKUP = ["gemini-3.5-flash", "gemini-3.5-flash-lite"]   # tried in order when a model is busy (503) or silent
 GEMINI_MAX_CALLS_PER_RUN = 300       # per key
