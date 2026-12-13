@@ -331,6 +331,7 @@ def field_lines(columns, template=None, folder=False, guidance_chars=None) -> li
             else spec.get("guidance")
         extra += f" ({guidance})" if guidance else ""
         extra += rules.FIELD_HINTS.get(normalize_text(column["attribute"]), "")    # Perfume family only
+        extra += rules.TEMPLATE_FIELD_HINTS.get(((template or {}).get("name", ""), normalize_text(column["attribute"])), "")
         lines.append(f"- {spec['name']}{extra}")
     return lines
 

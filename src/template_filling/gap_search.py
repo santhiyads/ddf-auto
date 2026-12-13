@@ -123,7 +123,8 @@ def name_site_query(p, brand) -> str:
     """No model code (perfume): the product's name words on the brand's site - 'Vibes Happy Feels site:adidas.com'
     (else '<brand> <name> official site')."""
     desc = p.get("ITEM_DESC", "")
-    name = " ".join(rules.name_words(desc, brand)).title()
+    name = (rules.search_name(desc, item_description.brand_of(desc)) if rules.is_shade_product(p)
+            else " ".join(rules.name_words(desc, brand)).title())
     domains = brand_websites.official_domains(desc)
     return f"{name} site:{domains[0]}" if domains else f"{brand.title()} {name} official site"
 
@@ -140,9 +141,9 @@ def round_queries(p, columns, round_no, engine) -> list:
     common = [c for c in columns if not is_rare(c)]
     if engine == "browser":
         if config.GAP_SEARCH_ENGINE == "browser" and round_no == 1:     # Ecosia / Google only: the brand site
-            if code:
-                return [first[0]]
-            return [name_site_query(p, brand)] if p.get("DDF_TEMPLATE") in config.GAP_SEARCH_BY_NAME_TEMPLATES else []
+            if p.get("DDF_TEMPLATE") in config.GAP_SEARCH_BY_NAME_TEMPLATES:      # by name (+ shade), not a shop SKU
+                return [name_site_query(p, brand)]
+            return [first[0]] if code else []
         return search_questions(p, common, code)[:config.GAP_SEARCH_BROWSER_QUESTIONS]
     questions = search_questions(p, columns, code)            # API: rare ones last, they cost little here
     per = config.GAP_SEARCH_QUESTIONS

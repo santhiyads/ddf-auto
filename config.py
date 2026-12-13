@@ -364,8 +364,8 @@ INFO_MIN_SCORE = 2               # a page counts as 'good' with this many templa
 INFO_PAGES_BY_TEMPLATE = {}      # a template that needs another number: {"<Template>": n} (else INFO_PAGES)
 INFO_PAGES_MIN = 3               # at least: fewer pages kept -> the template search's first round looks for more (one round)
 INFO_MAX_FETCH_BY_TEMPLATE = {}  # {"<Template>": n} (else INFO_MAX_FETCH)
-INFO_STRICT_TEMPLATES = ("Perfume & Cologne",)   # user 2026-12-13 (perfume: most shops refuse a download): a
-FOREIGN_PAGES_WITH_BARCODE = ("Perfume & Cologne",)   # ENGLISH_PAGES_ONLY exception (user 2026-12-14): a page in another
+INFO_STRICT_TEMPLATES = ("Perfume & Cologne", "Foundations & Concealers")   # user 2026-12-13 (perfume: most shops refuse a download): a
+FOREIGN_PAGES_WITH_BARCODE = ("Perfume & Cologne", "Foundations & Concealers")   # ENGLISH_PAGES_ONLY exception (user 2026-12-14): a page in another
                                   # language that shows OUR barcode is kept for these templates (Groq reads it)
                                  # page that does not download does not use up one of the INFO_MAX_FETCH tries
                                  # (at most INFO_MAX_ATTEMPTS downloads), and a page without information (no fact,
@@ -378,7 +378,7 @@ INFO_BRAND_SITE_BONUS = 2        # score bonus of the brand's own page (brand si
 # would ask ('what is the dial finish of the Tissot T150... watch'). New pages pass the identity gate;
 # the model is asked only the cells still empty; filled cells are never emptied. Nothing is guessed.
 GAP_SEARCH = True
-GAP_SEARCH_TEMPLATES = ("Watches", "Perfume & Cologne")   # Perfume added 2026-12-14 (user: better page sources)     # one template at a time (watches first)
+GAP_SEARCH_TEMPLATES = ("Watches", "Perfume & Cologne", "Foundations & Concealers")   # Perfume added 2026-12-14 (user: better page sources)     # one template at a time (watches first)
 GAP_SEARCH_MAX_QUERIES = 2             # queries of the first (brand site) round
 GAP_SEARCH_ROUNDS = 3                   # rounds at most; each round searches with NEW queries
 GAP_SEARCH_ENGINE = "browser"          # which engine each round uses (template_filling/gap_search.py):
@@ -401,9 +401,9 @@ BRAND_PAGE_WAIT = 4                     # seconds the brand page gets to load in
 BRAND_PAGE_LOAD_TIMEOUT = 60            # page-load limit for that brand page (search pages keep PAGE_LOAD_TIMEOUT);
                                         # still loading after it: what has loaded is read
 BRAND_PAGES_IN_BROWSER = 1              # brand pages opened in Chrome per product at most (English only)
-INFO_BRAND_PAGE_IN_BROWSER_TEMPLATES = ("Perfume & Cologne",)   # info collection: a brand page of the image search
+INFO_BRAND_PAGE_IN_BROWSER_TEMPLATES = ("Perfume & Cologne", "Foundations & Concealers")   # info collection: a brand page of the image search
                                   # that refuses plain downloads (adidas.com 403) is opened in the visible Chrome
-GAP_SEARCH_BY_NAME_TEMPLATES = ("Perfume & Cologne",)   # no model code: the brand-site round searches the
+GAP_SEARCH_BY_NAME_TEMPLATES = ("Perfume & Cologne", "Foundations & Concealers")   # no model code: the brand-site round searches the
                                   # product name ('Vibes Happy Feels site:adidas.com') instead of skipping
 # ---- Web-search API (search_engines/api_search.py): Groq's browser_search tool, the Groq keys of .env.
 # Only the search's own result links are used (~1,500 tokens a search); pages are fetched + checked by us.

@@ -32,6 +32,16 @@ def site_queries(barcode: str, desc: str, n: int) -> list:
     return [f"{key} site:{d}" for d in brand_websites.trusted_domains(desc)[:n]] if key else []
 
 
+def shade_search_name(desc, brand, cat) -> str:
+    """A foundation / concealer (user 2026-12-14): brand + line + type + shade, as shops write it
+    ('Make Up For Ever Hd Skin Concealer 1N14'), instead of the shorthand description; '' otherwise."""
+    import temporary_rules as rules
+    if cat != "cosmetics" or not rules.SHADE_AFTER.search(str(desc or "").upper()):
+        return ""
+    name = rules.search_name(desc, item_description.brand_of(desc))
+    return f"{brand} {name}".strip() if name else ""
+
+
 def build_queries(barcode: str, desc: str) -> list:
     """Ordered queries for one product (the caller stops once results are sufficient):
     brand + model code -> cleaned description (+ model code) -> site:<trusted domain>.
@@ -46,8 +56,11 @@ def build_queries(barcode: str, desc: str) -> list:
     si = item_description.size_info(desc)
     if si and clean and clean != brand and not item_description.size_check(clean, si)["match"]:
         clean = f"{clean} {item_description.size_label(si)}"      # '15X220GMS' was dropped: search the unit size
+    shade_name = shade_search_name(desc, brand, cat)
+    if shade_name:
+        clean = plain = shade_name                 # 'MAC Cosmetics Studio Fix 36Hr Smooth Angles Concealer NC35'
     vi = item_description.variant_info(desc)
-    if vi and not codes and clean and clean != brand:
+    if vi and not codes and clean and clean != brand and not shade_name:
         # no model code: force the variant word so the engine returns the exact variant
         # ('... BON BON "DARK" EDITION 220g'); a model code already identifies the variant
         for w in vi["required"]:
@@ -60,7 +73,7 @@ def build_queries(barcode: str, desc: str) -> list:
     if codes:
         qs.append(f"{brand} {codes[0]}".strip())
     if clean and clean != brand:
-        qs.append(f"{clean} {codes[0]}" if codes else clean)
+        qs.append(f"{clean} {codes[0]}" if codes and not shade_name else clean)   # shade name: no shop SKU
         # no plain-name fallback (user): it returns many loosely related pages, and every image
         # from them costs a slow vision check
     key = codes[0] if codes else (plain or bc)

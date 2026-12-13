@@ -285,6 +285,19 @@ def why_page_is_not_this_product(product, html, url) -> str:
         head = evidence.get("page_head") or title_url                  # title, h1, og:title, meta, URL
         if rules.perfume_named(product.get("ITEM_DESC", ""), perfume_brand(product), head):
             return ""
+    # a foundation / concealer (user 2026-12-14): every shade has its own barcode. Without ours, a page whose
+    # title / address names another shade or another product type is not ours; one naming our brand, line
+    # and shade is (a page of the whole line, naming no shade, goes on to the usual checks below)
+    if rules.is_shade_product(product) and not evidence.get("barcode_match"):
+        title_url = f"{evidence.get('page_title', '')} {str(url or '').replace('-', ' ').replace('_', ' ')}"
+        why = rules.shade_conflict(product.get("ITEM_DESC", ""), title_url)
+        if why:
+            return why
+        head = evidence.get("page_head") or title_url
+        from search_queries import item_description
+        if rules.shade_named(product.get("ITEM_DESC", ""), item_description.brand_forms(product.get("ITEM_DESC", "")),
+                             head):
+            return ""
     # the title-word check is for pages WITHOUT an exact identity: the client's short description
     # ('GRAND SEIKO MA 10V1 GS BRC TIT 3HD P.RES SBGA211G') shares few words with any shop title, so a
     # page with our barcode, or our model code in its title / heading / URL, is not judged by words
@@ -319,6 +332,10 @@ def why_record_is_not_this_product(product, record) -> str:
         return "another size"
     if rules.is_wine(product):
         why = rules.wine_conflict(description, head)
+        if why:
+            return why
+    if rules.is_shade_product(product) and record.get("identity") != "barcode":
+        why = rules.shade_conflict(description, head)
         if why:
             return why
     if rules.is_perfume_product(product) and record.get("identity") != "barcode":

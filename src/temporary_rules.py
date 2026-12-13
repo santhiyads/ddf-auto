@@ -376,6 +376,7 @@ DDF_ARTICLE_NUMBER = re.compile(r"(?<!\d)9935\d{7}(?!\d)")
 # =====================================================================================================
 from watch_rules import *  # noqa: E402,F401,F403  (the watch rules: src/watch_rules.py)
 from perfume_rules import *  # noqa: E402,F401,F403  (the perfume rules: src/perfume_rules.py)
+from cosmetics_rules import *  # noqa: E402,F401,F403  (shade cosmetics: src/cosmetics_rules.py)
 
 # Colour columns take a value only when it names a colour ('Dial: Crystal Glass' is the glass, not the
 # dial colour - watch test 2026-12-06). Used by template_filling/value_matching.py for every source.

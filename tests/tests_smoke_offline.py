@@ -3221,6 +3221,38 @@ assert _famof([_pg(facts=[['Fragrance Family', 'Fresh']]),
 assert _famof([_pg(desc='Amber Santal embodies the essence of the oriental woody scent family.')]) == 'Woody, Warm'
 print('family from pages ok')
 
+# Foundations & Concealers (user 2026-12-14): shade from the description, shade identity, Color = code + brand name
+import temporary_rules as _RC  # noqa: E402
+assert _RC.shade_of('MAC STUDIO FIX 36HR SMOOTH ANGLES CONCEALER S31S05 NC35') == {'code': 'NC35', 'name': ''}
+assert _RC.shade_of('MAC STUDIO RADIANCE SERUM-POWERED CONCEALER NC11.5 SYP903')['code'] == 'NC11.5'
+assert _RC.shade_of('MUFE HD SKIN FC CONCEALER-25 9ML 1N14 I000021614')['code'] == '1N14'
+assert _RC.shade_of("L'OREAL INFAILLIBLE 24H LIQUID FOUNDATION 130 -TRUE BEIGE A9601901") == {'code': '130', 'name': 'TRUE BEIGE'}
+assert _RC.shade_of('B BROWN WEIGHTLESS SKIN FOUNDATION - HONEY EW7105') == {'code': '', 'name': 'HONEY'}
+assert _RC.shade_of('KYLIE COSMETICS NATURAL BLUR POWDER FOUNDATION - 7W 99350194317 10 G')['code'] == '7W'
+assert _RC.shade_of('MAC STUDIO RADIANCE SERUM-POWERED FOUNDATION SYP850') == {'code': '', 'name': ''}
+_fd = 'MUFE HD SKIN FC CONCEALER-25 9ML 1N14 I000021614'
+assert _RC.shade_conflict(_fd, 'HD Skin Concealer 1Y08 | MAKE UP FOR EVER').startswith('another shade')
+assert _RC.shade_conflict(_fd, 'HD Skin Foundation 1N14 - Make Up For Ever').startswith('another product type')
+assert _RC.shade_conflict(_fd, 'HD Skin Smooth & Blur Concealer 1N14 - Make Up For Ever') == ''
+assert _RC.shade_named(_fd, ['MUFE', 'MAKE UP FOR EVER'], 'HD Skin Smooth & Blur Concealer 1N14 - Make Up For Ever')
+_fdt = _RTP('Foundations & Concealers')
+_ccol = next(c for c in _fdt['columns'] if c['attribute'] == 'Color')
+def _colour(desc, pages, current=None):
+    _r = {'values': {_ccol['index']: current} if current else {}, 'notes': []}
+    _FPG.shade_colour({'ITEM_DESC': desc, 'DDF_TEMPLATE': 'Foundations & Concealers'}, _fdt, {'pages': pages}, _r)
+    return (_r['values'].get(_ccol['index']) or {}).get('value', '')
+_shades = {'url': 'https://shop.example/hd-skin', 'identity': 'name', 'title': 'HD Skin Concealer', 'facts': [],
+           'description': 'Shades: 1Y08 Warm Beige, 1N14 Light Neutral, 1Y18 Golden'}
+assert _colour(_fd, [_shades]) == '1N14 Light Neutral'                     # our shade's name, not another one
+assert _colour(_fd, [], {'value': '1Y08 Warm Beige', 'method': 'llm-groq'}) == '1N14'   # a model's other shade replaced
+assert _colour("L'OREAL INFAILLIBLE 24H LIQUID FOUNDATION 130 -TRUE BEIGE A9601901", []) == '130 True Beige'
+assert _colour('MAC STUDIO RADIANCE SERUM-POWERED FOUNDATION SYP850', [], {'value': 'NC15', 'method': 'llm-groq'}) == ''
+assert _colour('MAC STUDIO RADIANCE SERUM-POWERED FOUNDATION SYP850',
+               [{'url': 'https://b.example/p', 'identity': 'barcode', 'title': 'Studio Radiance Serum-Powered Foundation NC35', 'facts': [], 'description': ''}]) == 'NC35'
+from search_queries.query_list import build_queries as _BQF  # noqa: E402
+assert any(q.endswith('Hd Skin Concealer 1N14') for q in _BQF('3548752206030', _fd)), _BQF('3548752206030', _fd)
+print('foundations & concealers ok')
+
 # Groq only (tests, user 2026-12-13): no Gemini request at all, the online step uses Groq
 from template_filling import model_providers as _MPG, online_answer as _OAG  # noqa: E402
 config.GROQ_ONLY = True

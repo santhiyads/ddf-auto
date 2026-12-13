@@ -118,7 +118,8 @@ def field_line(column, template=None) -> str:
     labels = allowed_labels(column) if column["kind"] == "code" else (
         client_values.choices(template.get("name", ""), column) if template else [])
     hint = rules.ONLINE_FIELD_HINTS.get(normalize_text(column["attribute"]), "") \
-        + rules.FIELD_HINTS.get(normalize_text(column["attribute"]), "")
+        + rules.FIELD_HINTS.get(normalize_text(column["attribute"]), "") \
+        + rules.TEMPLATE_FIELD_HINTS.get(((template or {}).get("name", ""), normalize_text(column["attribute"])), "")
     if labels and len(labels) <= config.ONLINE_MAX_OPTIONS:
         return f"- {column['attribute']}: one of {' | '.join(labels)}{hint}"
     return f"- {column['attribute']}{hint}"

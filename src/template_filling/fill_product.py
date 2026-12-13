@@ -75,6 +75,8 @@ def finish_group(results, cache, providers, ask=None):
                               cache.get_info(result["product"]["_KEY"]), result)
         family_from_pages(result["product"], read_template(result["template"]),
                           cache.get_info(result["product"]["_KEY"]), result)
+        shade_colour(result["product"], read_template(result["template"]),
+                     cache.get_info(result["product"]["_KEY"]), result)
     for result in results:                              # nothing of the product found: no template row
         clear_if_nothing_found(result)
     found = [r for r in results if not r.get("not_found")]
@@ -151,6 +153,7 @@ def fill_product_template(product, cache, providers=("local", "groq"), saved_rec
     drop_unproven_perfume_size(product, template, info, result)
     settle_perfume_gender(product, template, info, result)
     family_from_pages(product, template, info, result)
+    shade_colour(product, template, info, result)
     apply_clean_title(product, template, result)        # clean product title in the template's order
     log.info("%s %-45s %-22s %d page(s) | rules %d/%d -> %d/%d in %.0f s", product["_KEY"],
              product["ITEM_DESC"][:45], product["DDF_TEMPLATE"][:22], len(pages), rules_filled, compulsory,
@@ -168,8 +171,9 @@ def drop_unproven_perfume_size(product, template, info, result):
     only when a kept page shows our barcode; the description's own size is never touched."""
     import temporary_rules as rules
     from search_queries.item_description import size_info
-    if not rules.is_perfume_product(product, template) or size_info(product.get("ITEM_DESC", "")):
-        return
+    shade = rules.is_shade_product(product, template)        # foundations too (user 2026-12-14): a page of the
+    if not (rules.is_perfume_product(product, template) or shade) or size_info(product.get("ITEM_DESC", "")):
+        return                                                # whole line may be another size (mini / refill)
     if any(page.get("identity") == "barcode" for page in (info or {}).get("pages") or []):
         return
     for column in template["columns"]:
@@ -231,6 +235,34 @@ def settle_perfume_gender(product, template, info, result):
         del result["values"][column["index"]]
         note("Gender not written: pages disagree (" + "; ".join(f"{labels[g]} on {urlparse(u).netloc or u}"
                                                                 for g, u, _ in said) + ") and no brand page says it")
+    result["missing"] = [c for c in required_columns(template) if c["index"] not in result["values"]]
+
+
+def shade_colour(product, template, info, result):
+    """Foundations & Concealers (user 2026-12-14): Color = our shade code + the brand's shade name as a page
+    writes it ('NC35 Medium Beige', the client's '10N Light Medium'), read by a rule - a page listing every
+    shade must not give another one. Without a name on a page: what our description says ('110 Vanille Rose',
+    'NC35', 'Honey'). No shade in our description: only a page with our barcode may give one, so a model value
+    from another page is dropped."""
+    import temporary_rules as rules
+    if not rules.is_shade_product(product, template):
+        return
+    column = next((c for c in template["columns"] if c["attribute"].lower() == "color"), None)
+    if not column:
+        return
+    colour, url, quote = rules.shade_color(product.get("ITEM_DESC", ""), (info or {}).get("pages") or [])
+    current = result["values"].get(column["index"])
+    if colour:
+        if not current or current.get("value") != colour:
+            result["values"][column["index"]] = make_value(colour, encode_value(column, colour),
+                                                           url or "description", "page" if url else "desc",
+                                                           note=str(quote)[:200])
+            result.setdefault("notes", []).append(f"Color: our shade '{colour}'"
+                                                  + (f" (was '{current.get('value')}')" if current else ""))
+    elif current and current.get("method") not in ("desc", "auto"):
+        del result["values"][column["index"]]
+        result.setdefault("notes", []).append(f"Color '{current.get('value')}' not used: our description names no "
+                                              "shade and no page with our barcode names one")
     result["missing"] = [c for c in required_columns(template) if c["index"] not in result["values"]]
 
 
