@@ -182,7 +182,7 @@ def shade_color(description, pages) -> tuple:
     return "", "", ""
 
 
-SHADE_TITLE_WITH_SIZE = True     # the user's library: 'Brand + Range + Foundation/Concealer + Shade Code + Shade Name
+SHADE_TITLE_WITH_SIZE = True     # user 2026-12-14: keep the library order with size. The library: 'Brand + Range + Foundation/Concealer + Shade Code + Shade Name
                                  # + Size' (the client's 5 samples leave the size out: set False to match them)
 UNIT_SHORT = {"milliliter": "ml", "gram": "g", "ounce": "oz", "liter": "l", "centiliter": "cl"}
 
