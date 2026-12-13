@@ -3251,6 +3251,10 @@ assert _colour('MAC STUDIO RADIANCE SERUM-POWERED FOUNDATION SYP850',
                [{'url': 'https://b.example/p', 'identity': 'barcode', 'title': 'Studio Radiance Serum-Powered Foundation NC35', 'facts': [], 'description': ''}]) == 'NC35'
 from search_queries.query_list import build_queries as _BQF  # noqa: E402
 assert any(q.endswith('Hd Skin Concealer 1N14') for q in _BQF('3548752206030', _fd)), _BQF('3548752206030', _fd)
+assert _RC.shade_title(_fd, 'Make Up For Ever', '1N14 Light Neutral', '9', 'Milliliter') == 'Make Up For Ever HD Skin Concealer 1N14 Light Neutral 9 ml'
+assert _RC.shade_title("L'OREAL INFAILLIBLE 24H LIQUID FOUNDATION 130 -TRUE BEIGE A9601901", "L'Oreal Paris", '130 True Beige') == "L'Oreal Paris Infaillible 24H Liquid Foundation 130 True Beige"
+assert _colour('MAC STUDIO RADIANCE SERUM-POWERED FOUNDATION SYP850',
+               [{'url': 'https://b.example/p', 'identity': 'barcode', 'title': 'Serum foundation', 'facts': [['Shade', 'NC42 Deep Golden']], 'description': ''}]) == 'NC42 Deep Golden'
 print('foundations & concealers ok')
 
 # Groq only (tests, user 2026-12-13): no Gemini request at all, the online step uses Groq

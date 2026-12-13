@@ -172,11 +172,38 @@ def shade_color(description, pages) -> tuple:
     for page in ordered:                                    # no shade in our description: a barcode page only
         if page.get("identity") != "barcode":
             continue
+        for label, value in (f for f in page.get("facts") or [] if isinstance(f, (list, tuple)) and len(f) == 2):
+            if re.fullmatch(r"\s*(?:shade|colou?r|shade name)\s*", str(label), re.I) and 1 < len(str(value)) <= 40:
+                return str(value).strip(), page.get("url", ""), f"{label}: {value}"     # the library's 'Shade' label
         m = PAGE_SHADE_CODE.search(str(page.get("title", "")).upper())
         if m:
             found = shade_name_on_page(m.group(1), page.get("title", ""))
             return f"{m.group(1)} {found}".strip(), page.get("url", ""), page.get("title", "")
     return "", "", ""
+
+
+SHADE_TITLE_WITH_SIZE = True     # the user's library: 'Brand + Range + Foundation/Concealer + Shade Code + Shade Name
+                                 # + Size' (the client's 5 samples leave the size out: set False to match them)
+UNIT_SHORT = {"milliliter": "ml", "gram": "g", "ounce": "oz", "liter": "l", "centiliter": "cl"}
+
+
+def shade_title(description, brand, colour, size_value="", size_unit="") -> str:
+    """The template description (title) of a foundation / concealer, in the user's library order:
+    'Make Up For Ever HD Skin Concealer 1N14 Light Neutral 9 ml' (client sample: 'Dolce&Gabbana Blueberry
+    Nutri-Tint 10N Light Medium'). Shop SKUs (S31S05, I000021614) and DDF numbers are left out."""
+    shade = shade_of(description)
+    from search_queries.item_description import brand_of          # here: item_description imports temporary_rules
+    name = search_name(description, brand_of(description))         # the description's brand words ('MUFE') out
+    for part in (shade["name"].title(), shade["code"]):              # the shade comes from Color (with its name)
+        if part and name.endswith(" " + part):
+            name = name[: -len(part) - 1]
+    words = [w.upper() if len(w) <= 3 and re.search(r"\d", w) or w.upper() in {"HD", "BB", "CC", "SPF"} else w
+             for w in name.split()]
+    size = ""
+    if SHADE_TITLE_WITH_SIZE and size_value:
+        size = f"{size_value} {UNIT_SHORT.get(str(size_unit).lower(), size_unit)}".strip()
+    return " ".join(x for x in (str(brand or "").strip(), " ".join(words), colour or " ".join(
+        x for x in (shade["code"], shade["name"].title()) if x), size) if x)
 
 
 # what the page-reading question adds to a column's line, per template (fill_by_model.field_lines)

@@ -77,6 +77,8 @@ def finish_group(results, cache, providers, ask=None):
                           cache.get_info(result["product"]["_KEY"]), result)
         shade_colour(result["product"], read_template(result["template"]),
                      cache.get_info(result["product"]["_KEY"]), result)
+        if rules_shade(result):                         # the title names the shade + size found online too
+            apply_clean_title(result["product"], read_template(result["template"]), result)
     for result in results:                              # nothing of the product found: no template row
         clear_if_nothing_found(result)
     found = [r for r in results if not r.get("not_found")]
@@ -236,6 +238,11 @@ def settle_perfume_gender(product, template, info, result):
         note("Gender not written: pages disagree (" + "; ".join(f"{labels[g]} on {urlparse(u).netloc or u}"
                                                                 for g, u, _ in said) + ") and no brand page says it")
     result["missing"] = [c for c in required_columns(template) if c["index"] not in result["values"]]
+
+
+def rules_shade(result) -> bool:
+    import temporary_rules as rules
+    return rules.is_shade_product(result.get("product") or {}, {"name": result.get("template", "")})
 
 
 def shade_colour(product, template, info, result):

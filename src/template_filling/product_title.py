@@ -149,6 +149,10 @@ def build_title(p: dict, tpl: dict, values: dict) -> str:
         if v and v.get("value"):
             by_attr.setdefault(normalize_text(c["attribute"]), v["value"])
     brand = by_attr.get("brand name") or item_description.brand_of(desc)
+    import temporary_rules as rules
+    if rules.is_shade_product(p, tpl):                    # foundations: brand + range + type + shade + size
+        return rules.shade_title(desc, brand, by_attr.get("color", ""), by_attr.get("size value", ""),
+                                 by_attr.get("size unit", ""))
     bw = item_description.brand_of(desc).split()
     words = desc.split()
     if bw and [w.upper() for w in words[:len(bw)]] == [w.upper() for w in bw]:
