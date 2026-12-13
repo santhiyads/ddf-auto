@@ -238,6 +238,8 @@ class RunJob:
             if filled_here and not self._stop.is_set() and fill_product.uses_batch(providers):
                 self._set(label="Group steps: Gemini batch / online answers / product marketing ...")
                 fill_product.finish_group(filled_here, cache, providers)     # only products main.py did not fill
+            for r in results:                      # nothing of the product found: no values shown or written
+                write_files.clear_if_nothing_found(r)
             with self._lock:
                 self.state["results"] = [result_card(r, cache) for r in results]
             if results:

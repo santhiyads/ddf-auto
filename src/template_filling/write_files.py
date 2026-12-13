@@ -21,6 +21,13 @@ from template_filling.template_file import read_template, required_columns
 log = logging.getLogger(__name__)
 
 
+def clear_if_nothing_found(result) -> bool:
+    """The last check before a row is written (every run path ends here): a product nothing was found for
+    gets no row (template_filling/fill_product.clear_if_nothing_found)."""
+    from template_filling.fill_product import clear_if_nothing_found as clear
+    return clear(result) if "photo" in result or "info_pages" in result else bool(result.get("not_found"))
+
+
 def write_template(name: str, rows: list, out_dir=None) -> Path:
     """rows: [{'values': {col index: value dict}}] in product order."""
     import openpyxl
@@ -39,6 +46,8 @@ def write_template(name: str, rows: list, out_dir=None) -> Path:
     required = [c["index"] for c in required_columns(tpl) if prompt_files.fill_mode(tpl, c) != "never"]
     r = tpl["first_data_row"]
     for row in rows:
+        if clear_if_nothing_found(row):          # nothing of the product found: no row (fill_product.nothing_found)
+            continue
         vals = {int(k): v for k, v in row["values"].items()}
         for idx, v in vals.items():
             ws.cell(r, idx, v.get("code") or v.get("value"))
@@ -96,6 +105,7 @@ def write_review(results: list, path=None) -> Path:
     path = Path(path or Path(config.OUTPUT_DIR) / "template_review.xlsx")
     rows, cover = [], defaultdict(lambda: [0, 0, 0, 0])
     for res in results:
+        clear_if_nothing_found(res)
         p, name = res["product"], res["template"]
         tpl = read_template(name)
         for col in tpl["columns"]:
@@ -105,7 +115,7 @@ def write_review(results: list, path=None) -> Path:
             rows.append({"PRODUCT_ID": p.get("ITEM", ""), "BARCODE": p.get("BARCODE", ""), "ITEM_DESC": p.get("ITEM_DESC", ""), "TEMPLATE": name,
                          "COLUMN": col["header"], "COLOUR": col["colour"] or "optional",
                          "VALUE": (v or {}).get("value", ""), "WRITTEN": (v or {}).get("code", ""),
-                         "METHOD": (v or {}).get("method", "") or "EMPTY",
+                         "METHOD": (v or {}).get("method", "") or ("NOT FOUND" if res.get("not_found") else "EMPTY"),
                          "FILLED BY": filled_by(v),
                          "SOURCE (file / page)": where_from(v, p) if v else "",
                          "EVIDENCE": evidence(v, p) if v else ""})

@@ -69,9 +69,46 @@ def finish_group(results, cache, providers, ask=None):
         log.info("online answers: %s", online_answer.fill_online(results, cache))
     for result in results:                              # online may have filled a material
         fill_colour_from_material(read_template(result["template"]), result)
-    if writes_marketing(providers):
+    for result in results:                              # nothing of the product found: no template row
+        clear_if_nothing_found(result)
+    found = [r for r in results if not r.get("not_found")]
+    if writes_marketing(providers) and found:
         from template_filling import write_marketing
-        log.info("product marketing: %s", write_marketing.write_for(results, cache, providers))
+        log.info("product marketing: %s", write_marketing.write_for(found, cache, providers))
+
+
+# ---------------------------------------------------------------- nothing of the product found
+NOTHING_FOUND_NOTE = ("NOT FOUND: no photo and no page of this product (image search, product pages and online "
+                      "search) - template not filled; the description alone is not enough (user 2026-12-13)")
+
+
+def nothing_found(result) -> bool:
+    """True when neither the image search nor any page search found this product (user 2026-12-13): no photo,
+    no information page of it (identity-checked), and no value taken from a page - a page fact, a model that
+    read the pages, or a proven online answer. Values from the description, fixed values and the written
+    marketing alone do not count: such a product's template is not filled."""
+    if result.get("photo") or result.get("info_pages"):
+        return False
+    return not any(from_a_page(v) for v in (result.get("values") or {}).values())
+
+
+def from_a_page(value) -> bool:
+    """A value read from a page of the product (method 'page', 'llm-<model>', 'online')."""
+    method = str((value or {}).get("method", ""))
+    return method in ("page", "online") or method.startswith("llm-")
+
+
+def clear_if_nothing_found(result) -> bool:
+    """A product nothing was found for: its values from the description alone are dropped, so it gets no
+    template row (status NOT FILLED, delivery group 6) - it is searched again in the next run."""
+    if result.get("not_found") or not nothing_found(result):
+        return bool(result.get("not_found"))
+    template = read_template(result["template"])
+    result.update(values={}, missing=required_columns(template), not_found=True)
+    result.setdefault("notes", []).append(NOTHING_FOUND_NOTE)
+    log.info("%s %s: NOT FOUND (no photo, no page) - template not filled", result["product"].get("_KEY"),
+             str(result["product"].get("ITEM_DESC", ""))[:50])
+    return True
 
 
 def product_pages(product, cache, saved_record=None, info=None) -> list:
@@ -93,7 +130,8 @@ def fill_product_template(product, cache, providers=("local", "groq"), saved_rec
     Returns {'values', 'missing', 'notes', 'product', 'template', 'pages', 'rules_filled', 'seconds'}."""
     saved_record = saved_record if saved_record is not None else (cache.get_product(product["_KEY"]) or {})
     template = read_template(product["DDF_TEMPLATE"])
-    pages = product_pages(product, cache, saved_record, info)
+    info = info if info is not None else cache.get_info(product["_KEY"])
+    pages = product_pages(product, cache, saved_record, info or {})
     providers = per_product_providers(providers)          # 'gemini-batch' is asked later, for a group
     started = time.time()
     result = fill_by_rules(product, template, saved_record, pages)
@@ -107,8 +145,14 @@ def fill_product_template(product, cache, providers=("local", "groq"), saved_rec
     log.info("%s %-45s %-22s %d page(s) | rules %d/%d -> %d/%d in %.0f s", product["_KEY"],
              product["ITEM_DESC"][:45], product["DDF_TEMPLATE"][:22], len(pages), rules_filled, compulsory,
              compulsory - len(result["missing"]), compulsory, time.time() - started)
-    return {**result, "product": product, "template": product["DDF_TEMPLATE"], "pages": len(pages),
-            "rules_filled": rules_filled, "seconds": round(time.time() - started, 1)}
+    result = {**result, "product": product, "template": product["DDF_TEMPLATE"], "pages": len(pages),
+              "rules_filled": rules_filled, "seconds": round(time.time() - started, 1),
+              "photo": saved_record.get("PROCESSING_STATUS") in PHOTO_STATUSES,
+              "info_pages": len((info or {}).get("pages") or [])}
+    return result
+
+
+PHOTO_STATUSES = ("DONE", "LINK_ONLY")                  # a photo of the product was found (HD or link only)
 
 
 def start_run():
@@ -140,7 +184,9 @@ def save_result(cache, result, run_id):
         "missing": [c["index"] for c in result.get("missing") or []],
         "notes": [str(n) for n in result.get("notes") or []],
         "pages": result.get("pages") or 0, "rules_filled": result.get("rules_filled") or 0,
-        "seconds": result.get("seconds") or 0})
+        "seconds": result.get("seconds") or 0, "photo": bool(result.get("photo")),
+        "info_pages": result.get("info_pages") or 0,
+        "not_found": bool(result.get("not_found"))})
 
 
 def load_result(cache, product, run_id):
@@ -153,7 +199,8 @@ def load_result(cache, product, run_id):
             "values": {int(index): cell for index, cell in saved["values"].items()},
             "missing": [columns[i] for i in saved["missing"] if i in columns],
             "notes": saved["notes"], "pages": saved["pages"], "rules_filled": saved["rules_filled"],
-            "seconds": saved["seconds"]}
+            "seconds": saved["seconds"], "photo": saved.get("photo", False),
+            "info_pages": saved.get("info_pages", 0), "not_found": saved.get("not_found", False)}
 
 
 def write_templates_so_far(results_by_key: dict, template: str = None):

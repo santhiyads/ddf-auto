@@ -315,8 +315,13 @@ def merge_new_values(current, again) -> dict:
         values[i] = again["values"][i]
     missing = [c for c in current.get("missing", []) if c["index"] not in values]
     notes = list(current.get("notes") or []) + [n for n in again.get("notes") or [] if n not in (current.get("notes") or [])]
+    if current.get("not_found") and again.get("info_pages"):       # the template search found a page of it after all
+        from template_filling.fill_product import NOTHING_FOUND_NOTE
+        notes = [n for n in notes if n != NOTHING_FOUND_NOTE]
     return {**current, "values": values, "missing": missing, "notes": notes,
-            "pages": max(current.get("pages", 0), again.get("pages", 0)), "_added": added}
+            "pages": max(current.get("pages", 0), again.get("pages", 0)), "_added": added,
+            "info_pages": max(current.get("info_pages", 0), again.get("info_pages", 0)),
+            "not_found": bool(current.get("not_found")) and not again.get("info_pages")}
 
 
 def fill_with_pages(p, cache, providers, rec, info, pages, current, columns, round_no, engine):

@@ -3065,4 +3065,30 @@ _v = _FRP.fill_from_description({'ITEM_DESC': 'CHLOE ADF EDP150ML SANDALWOOD', '
 assert _v[_byp['Size Value']]['value'] == '150'                    # glued size
 print('perfume rules ok')
 
+# nothing of the product found (no photo, no page, no page value): no template row (user 2026-12-13)
+from template_filling import fill_product as _FPN  # noqa: E402
+from template_filling import write_files as _WFN  # noqa: E402
+_wtp = _RTP('Watches')
+_desc_only = {_wtp['columns'][0]['index']: {'value': 'Westar', 'method': 'auto'}, 99: {'value': 'Quartz', 'method': 'desc'},
+              98: {'value': 'This watch ...', 'method': 'written-gemini'}}
+assert _FPN.nothing_found({'photo': False, 'info_pages': 0, 'values': _desc_only})
+assert not _FPN.nothing_found({'photo': True, 'info_pages': 0, 'values': _desc_only})            # a photo
+assert not _FPN.nothing_found({'photo': False, 'info_pages': 2, 'values': _desc_only})           # a checked page
+for _m in ('page', 'online', 'llm-gemini'):                                                       # a page value
+    assert not _FPN.nothing_found({'photo': False, 'info_pages': 0, 'values': {**_desc_only, 5: {'value': 'x', 'method': _m}}})
+_nf = {'product': {'_KEY': '6291054079676', 'ITEM_DESC': 'WESTAR MQ EXECUTIVE GLDDL', 'BARCODE': '6291054079676'},
+       'template': 'Watches', 'values': dict(_desc_only), 'missing': [], 'notes': [], 'photo': False, 'info_pages': 0}
+assert _FPN.clear_if_nothing_found(_nf) and _nf['values'] == {} and _nf['not_found']
+assert len(_nf["missing"]) == len(_TFILE.required_columns(_wtp)) and _FPN.NOTHING_FOUND_NOTE in _nf['notes']
+_ok = {**_nf, 'values': {_wtp['columns'][0]['index']: {'value': 'Westar', 'method': 'auto'}}, 'not_found': False,
+       'photo': True, 'product': {**_nf['product'], 'BARCODE': '1'}}
+_twp = _WFN.write_template('Watches', [_nf, _ok], out_dir=tmp / 'nf_templates')
+import openpyxl as _oxn  # noqa: E402
+_wsn = _oxn.load_workbook(_twp).worksheets[0]
+assert _wsn.cell(_wtp['first_data_row'], _wtp['columns'][0]['index']).value == 'Westar'       # only the found product
+assert _wsn.cell(_wtp['first_data_row'] + 1, _wtp['columns'][0]['index']).value in (None, '')
+_rvn = _WFN.write_review([_nf], path=tmp / 'nf_review.xlsx')
+assert set(pd.read_excel(_rvn, sheet_name='Values')['METHOD']) == {'NOT FOUND'}
+print('nothing found -> no template row ok')
+
 print("SMOKE PASSED")

@@ -86,7 +86,7 @@ python tools\make_delivery.py --input <file.xlsx> --template Watches   :: DELIVE
    - Answers are saved per product, so a re-run costs nothing.
 6. **Answer shapes** (`answer_models.py`, Pydantic): every model answer (field answers, the Gemini batch `p/n/a/f/v/l`, online items, marketing parts) and every token-log row is read through a Pydantic model; a broken item is dropped, the rest kept. The batch `ANSWER_SCHEMA` is generated from `BatchAnswer`. Shape only: the values are judged by the next step.
 7. **`answer_checks.accept_answer`** drops any model answer whose quoted line isn't this product's or doesn't state the value. `template_file.encode_value()` is the only authority for codes: an invalid value becomes `''`.
-8. **`write_files`** copies the template (the original is never modified) and highlights compulsory cells left empty. `storage/status_summary` writes the per-product image/template status.
+8. **`write_files`** copies the template (the original is never modified) and highlights compulsory cells left empty. **Nothing found** (`fill_product.nothing_found`, user 2026-12-13): no photo, no identity-checked information page and no value from a page (`page` / `llm-*` / `online`) -> the description-only values are dropped, no template row, no marketing, review METHOD `NOT FOUND` (delivery group 6); checked after the group steps and again before writing. `storage/status_summary` writes the per-product image/template status.
 
 - **One approach per model:** `config.LLM_PROFILES` (via `llm_profiles.py`) sets, per provider:
   - model, fields per call, source characters, facts per page, examples, answer tokens, timeout;
