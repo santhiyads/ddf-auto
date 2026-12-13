@@ -117,9 +117,10 @@ def field_line(column, template=None) -> str:
     """'- Dial Finish: one of Sunray | Brushed | ...' (options only when the list is short)."""
     labels = allowed_labels(column) if column["kind"] == "code" else (
         client_values.choices(template.get("name", ""), column) if template else [])
+    hint = rules.ONLINE_FIELD_HINTS.get(normalize_text(column["attribute"]), "")
     if labels and len(labels) <= config.ONLINE_MAX_OPTIONS:
-        return f"- {column['attribute']}: one of {' | '.join(labels)}"
-    return f"- {column['attribute']}"
+        return f"- {column['attribute']}: one of {' | '.join(labels)}{hint}"
+    return f"- {column['attribute']}{hint}"
 
 
 def product_block(number, q) -> str:
@@ -317,6 +318,9 @@ def why_not_used(q, column, item, cache, pages_seen, tool=None) -> str:
         why = why_page_is_not_this_product(q["product"], html, url)
         if why:
             return f"not this product's page ({why})"
+        if (rules.is_perfume_product(q["product"]) and is_size_column(column)
+                and str(q["product"].get("BARCODE") or "x") not in html):
+            return "a size needs our barcode on the page (the page names the perfume, not its size)"
     if html is None or not quote_on_page(quote, text):
         # our copy does not open, or lacks the sentence (a page built by script): the search tool's copy
         seen = tool_text(tool, url)
@@ -327,7 +331,11 @@ def why_not_used(q, column, item, cache, pages_seen, tool=None) -> str:
             codes = [p for p in [str(q["product"].get("BARCODE") or "")]
                      + item_description.model_codes(q["product"].get("ITEM_DESC", "")) if len(p) >= 4]
             if not any(fuzzy.fold(c) in seen or fuzzy.fold(c) in fuzzy.fold(url) for c in codes):
-                return "not this product's page (no barcode / model code in the tool's page text)"
+                why = perfume_identity(q, url, tool_title(tool, url))     # a perfume: its name, nothing else
+                if why:
+                    return f"not this product's page ({why})"
+                if is_size_column(column):
+                    return "a size needs our barcode on the page (the page names the perfume, not its size)"
         text, via = seen, " (page text fetched by the search tool)"
     if not quote_on_page(quote, text):
         return "the sentence is not on the page" + via
@@ -341,6 +349,31 @@ def why_not_used(q, column, item, cache, pages_seen, tool=None) -> str:
     if via:
         values[column["index"]]["note"] = (str(values[column["index"]].get("note") or "") + via).strip()
     return ""
+
+
+TOOL_TITLE = re.compile(r"L\d+: URL: \S+\s*\n(?:L\d+: *\n)*L\d+: ([^\n]+)")
+
+
+def tool_title(tool, url) -> str:
+    """The page title in the search tool's copy ('L1: URL: ...' then 'L2: <title>'); the lines after it are
+    often the shop's menu naming OTHER perfumes (hofeurope, 2026-12-13), so only the title is the page's head."""
+    m = TOOL_TITLE.search((tool or {}).get(url) or "")
+    return m.group(1).strip() if m else ""
+
+
+def perfume_identity(q, url, title) -> str:
+    """'' when the search tool's copy of a page is this perfume by its URL + title (perfume_rules), else why
+    not. Not a perfume: the old rule (barcode / model code)."""
+    from template_filling.page_facts import perfume_brand
+    product = q["product"]
+    if not rules.is_perfume_product(product, q["template"]):
+        return "no barcode / model code in the tool's page text"
+    head = f"{url.replace('-', ' ').replace('_', ' ')} {title}"
+    return rules.why_not_this_perfume(product.get("ITEM_DESC", ""), perfume_brand(product), head)
+
+
+def is_size_column(column) -> bool:
+    return normalize_text(column["attribute"]) in ("size value", "size unit", "size")
 
 
 def use_headquarters(q, hq, cache, pages_seen, tool=None) -> str:

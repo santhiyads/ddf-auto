@@ -1,0 +1,20 @@
+# Perfume & Cologne: page words that mean a template option. Read by the program (template_filling/client_values.py).
+# [Column] page words -> Option     '+' = all these words, ',' = any of them; the first rule that fits wins.
+# Fragrance Family is still used only from a line that STATES the family ('Fragrance Family: ...',
+# 'is a ... fragrance'), never from notes (src/perfume_rules.py FAMILY_STATEMENT) - these rules only translate
+# the family word of such a line into one of the 8 options: Floral | Fresh | Fruity | Gourmand | Spicy | Warm |
+# Warm & Spicy | Woody. Several stated families are all written ('16817, 16826' in the client's sample).
+
+## Fragrance Family: the option's own word in another form (active)
+[Fragrance Family] florals, flowery, flowers -> Floral
+[Fragrance Family] woods -> Woody
+[Fragrance Family] fruits -> Fruity
+[Fragrance Family] spices, spiced -> Spicy
+
+## PROPOSED - your decision (JUDGEMENT): family words that are not an option. Remove the '# ' to use a line.
+## The client's own sample is not consistent here: L'Occitane Verbena (citrus) = Fresh, but Neroli & Orchidee
+## (orange, mandarin) = Fruity. Until a line is switched on, such a family stays EMPTY (no guess).
+# [Fragrance Family] amber + spicy, ambery + spicy, oriental + spicy -> Warm & Spicy
+# [Fragrance Family] amber, ambery, oriental -> Warm
+# [Fragrance Family] citrus, citrusy, aquatic, marine, green, fougere, aromatic -> Fresh
+# [Fragrance Family] chypre -> Woody

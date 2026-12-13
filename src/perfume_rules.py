@@ -65,3 +65,137 @@ def fragrance_type_from_description(description) -> str:
         if re.search(pattern, text):
             return option
     return ""
+
+
+# =====================================================================================================
+# THE PERFUME IDENTITY CHECK (user 2026-12-13: "frances is different so we need sep validation for fragrance").
+# A watch page is proven by its model code; a perfume has none - DDF's 9935... number is DDF's own article
+# number, never on a shop page. So a perfume page (or the page text the online search tool fetched) is THIS
+# product when it names our barcode, or - without the barcode - when it names the brand and every word of
+# our name, and nothing on it says another product: another type (EDT for our EDP, a mist, a set), another
+# gender (Femme for our Homme), another edition (Intense, Elixir, II ...). Used for information pages and
+# online answers, NEVER for photos (a VERIFIED photo still needs the barcode or a model code).
+# =====================================================================================================
+DDF_ARTICLE = re.compile(r"(?<!\d)9935\d{7}(?!\d)")         # DDF's own article number (also temporary_rules)
+
+# the type words a PAGE title / URL may say, the exact ones only ('Perfume' alone names no type)
+PAGE_TYPE_WORDS = [
+    (r"\bGIFT SET\b|\bSET\b|\bCOFFRET\b|\bKIT\b|\bMINIATURES?\b|\bDISCOVERY\b", "Perfume Set"),
+    (r"\bEXTRAIT( DE PARFUM)?\b", "Extrait de Parfum"),
+    (r"\b(EAU DE PARFUM|EDP) INT(ENSE)?\b|\bEDPI\b", "Eau de Parfum Intense"),
+    (r"\bEAU DE PARFUM\b|\bEDP\b", "Eau de Parfum"),
+    (r"\bEAU DE TOILETTE\b|\bEDT\b", "Eau de Toilette"),
+    (r"\bEAU DE COLOGNE\b|\bEDC\b", "Eau de Cologne"),
+    (r"\b(BODY|FRAGRANCE|PERFUME|PARFUM|SCENTED|HAIR) MIST\b|\bBODY SPRAY\b", "Perfume Mist"),
+    (r"\bSHOWER GEL\b|\bBODY LOTION\b|\bDEODORANT\b|\bAFTER ?SHAVE\b", "Body care"),
+]
+# a mist / body spray / hair mist count as one kind for the check (shops call a body mist a body spray)
+SAME_KIND = {"Hair Mist": "Perfume Mist", "Body Spray": "Perfume Mist", "Eau de Parfum Intense": "Eau de Parfum Intense",
+             "Shower Gel": "Body care", "Body Lotion": "Body care", "Deodorant": "Body care",
+             "After-Shave Balm": "Body care", "After-Shave Lotion": "Body care"}
+WOMEN_WORDS = {"HER", "FEMME", "WOMEN", "WOMAN", "WOMENS", "LADIES", "LADY", "ELLE", "DONNA", "MUJER", "SHE"}
+MEN_WORDS = {"HIM", "HOMME", "MEN", "MAN", "MENS", "UOMO", "HOMBRE", "HE"}
+# words that make a different edition of the same perfume (a 'flanker'): on the page but not in our name
+FLANKER_WORDS = {"INTENSE", "ELIXIR", "ABSOLU", "ABSOLUE", "EXTREME", "SPORT", "NIGHT", "NOIR", "PRIVE", "PRIVEE",
+                 "PURE", "LEGERE", "FRAICHE", "COLOGNE", "OUD", "ROUGE", "BLANC", "GOLD", "SILVER", "PLATINUM",
+                 "II", "III", "IV", "2", "3", "LIMITED", "COLLECTOR", "REFILL", "TESTER"}
+# words of our description that are no part of the perfume's name (type, size, packaging shorthand)
+NOT_NAME_WORDS = {"EDP", "EDT", "EDC", "EDPI", "PRFM", "EAU", "DE", "PARFUM", "TOILETTE", "COLOGNE", "SPRAY", "VAPO",
+                  "VAPORISATEUR", "BM", "ML", "FL", "OZ", "G", "GM", "NATURAL", "PERFUME", "FOR", "POUR", "THE",
+                  "AND", "&", "LTD", "EDITION", "NEW", "INT", "INTENSE"}
+WORD = re.compile(r"[A-Z0-9]+")
+SIZE_WORDS = re.compile(r"\b\d+(?:[.,]\d+)?\s*(?:ML|G|GM|GR|OZ|FL\.?\s?OZ|FLOZ|L)\b")
+
+
+def _type_of_page(text) -> str:
+    up = str(text or "").upper().replace("-", " ")
+    return next((option for pattern, option in PAGE_TYPE_WORDS if re.search(pattern, up)), "")
+
+
+def _kind(option) -> str:
+    return SAME_KIND.get(option, option)
+
+
+def _gender_words(words) -> str:
+    women, men = bool(set(words) & WOMEN_WORDS), bool(set(words) & MEN_WORDS)
+    return "women" if women and not men else "men" if men and not women else ""
+
+
+def name_words(description, brand="") -> list:
+    """The words of OUR perfume's name: the description without DDF's article number, the barcode tail
+    ('… 75ML 1124'), sizes, type / packaging shorthand, gender words and the brand's own words."""
+    text = DDF_ARTICLE.sub(" ", perfume_words(description))
+    text = SIZE_WORDS.sub(" ", text)                                                  # sizes
+    text = re.sub(r"(?<=\s)\d{4,}\s*$", " ", text)                                    # a barcode tail at the end
+    brand_words = set(WORD.findall(str(brand or "").upper()))
+    return [w for w in WORD.findall(text) if w not in NOT_NAME_WORDS and w not in WOMEN_WORDS | MEN_WORDS
+            and w not in brand_words and not (w.isdigit() and len(w) >= 4)]
+
+
+def _flat(text) -> str:
+    return re.sub(r"[^A-Z0-9]", "", str(text or "").upper())
+
+
+def perfume_conflict(description, head) -> str:
+    """'' when nothing in the page's title / heading / URL (`head`) says another product, else why: another
+    type, gender or edition. Not used when the page shows our barcode (the barcode proves it)."""
+    ours_type = _kind(fragrance_type_from_description(description))
+    page_type = _kind(_type_of_page(head))
+    if ours_type and page_type and ours_type != page_type:
+        return f"another type ({page_type}; ours {ours_type})"
+    if page_type == "Perfume Set" and ours_type != "Perfume Set":
+        return "a set (ours is one bottle)"
+    ours_words = WORD.findall(perfume_words(description))
+    page_text = SIZE_WORDS.sub(" ", str(head or "").upper().replace("-", " ").replace("_", " "))   # '3.4 oz' is no '3'
+    page_words = WORD.findall(page_text)
+    ours_g, page_g = _gender_words(ours_words), _gender_words(page_words)
+    if ours_g and page_g and ours_g != page_g:
+        return f"another gender ({page_g}; ours {ours_g})"
+    extra = [w for w in FLANKER_WORDS if w in page_words and w not in ours_words
+             and not (w == "INTENSE" and "INT" in ours_words) and not (w == "COLOGNE" and ours_type == "Eau de Cologne")]
+    if extra:
+        return f"another edition ({', '.join(sorted(extra))})"
+    return ""
+
+
+def perfume_named(description, brand, head) -> bool:
+    """The page's title / heading / URL names the brand and EVERY word of our perfume's name (letters and
+    digits only, so 'ADIDASVIBES' = 'adidas vibes', 'get-comfy' = 'GET COMFY')."""
+    words = name_words(description, brand)
+    flat = _flat(head)
+    brand_flat = _flat(brand)
+    return bool(words) and bool(brand_flat) and brand_flat in flat and all(_flat(w) in flat for w in words)
+
+
+def why_not_this_perfume(description, brand, head) -> str:
+    """'' when a page WITHOUT our barcode is this perfume by its name (and names nothing else), else why not."""
+    why = perfume_conflict(description, head)
+    if why:
+        return why
+    if not perfume_named(description, brand, head):
+        return "the page does not name this perfume (brand + every name word)"
+    return ""
+
+
+# =====================================================================================================
+# FRAGRANCE FAMILY: only from a line that STATES the family (user's library: "a note alone does not establish
+# family"). 'Fragrance Family: Woody', 'Fragrance category floral, woody', 'Olfactory Families Floral' and
+# fragrantica's 'X is a Floral Woody Musk fragrance' state it; 'With floral notes of lavender', 'Heart: Floral'
+# or 'opening in a floral scent of rosewood' do not (2026-12-13, from the perfume prompt logs).
+# =====================================================================================================
+FAMILY_COLUMNS = ("fragrance family",)
+FAMILY_STATEMENT = re.compile(
+    r"\b(?:fragrance|olfactory|olfactive|scent|perfume)\s+(?:famil(?:y|ies)|group|category|categories)\b"
+    r"|\bfamil(?:y|ies)\s*:"
+    r"|\bis\s+an?\s+(?!(?:note|heart|base|top)\b)[a-z ,&-]{0,60}?\b(?:fragrance|scent|perfume)s?\b", re.I)
+
+
+def states_a_family(quote) -> bool:
+    """The quote states a fragrance family (not only notes or a scent description)."""
+    return bool(FAMILY_STATEMENT.search(str(quote or "")))
+
+# what the online question adds to a field's line (online_answer.field_line): the proof the check wants
+ONLINE_FIELD_HINTS = {
+    "fragrance family": " (several allowed, comma-separated; copy the line that names the fragrance family, e.g. 'Fragrance Family: Woody' or "
+                        "'... is a Floral Woody fragrance'; notes or accords are not a family)",
+}

@@ -100,6 +100,8 @@ def accept_answer(column, template, answer, sources, method, values) -> str:
     why = "" if proven_by_rule else _why_line_is_about_something_else(column, name, quote)
     if why:
         return why
+    if name in rules.FAMILY_COLUMNS and not rules.states_a_family(quote):     # also with a page-word rule
+        return "the line does not state a fragrance family (notes or a scent description are no family)"
     if "finish" in name.split() and is_not_a_finish(value):
         return f"'{value}' is a colour / markers, not a finish"
     if name == "product marketing":
@@ -215,7 +217,8 @@ def _accept_code(column, template, name, value, quote, method, values) -> str:
             continue                       # page words that mean this option ('three hands' -> Analog), see the file
         if name == "gender":
             said = rules.gender_from_text(heard)
-            if not said or said not in normalize_text(label).replace("mens", "men").replace("womens", "women"):
+            # the whole gender: 'men' is inside 'women', so a part of the text proves nothing (review 2026-12-13)
+            if not said or said != rules.gender_from_text(label):
                 return f"the quote does not say '{label}'"
         else:
             words = [w for w in normalize_text(label).split() if len(w) > 1]

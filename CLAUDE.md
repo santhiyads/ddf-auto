@@ -65,6 +65,9 @@ python tools\make_delivery.py --input <file.xlsx> --template Watches   :: DELIVE
 **Template filling** (`src/template_filling/`; its `__init__.py` shows the flow). Cheapest source first, and every value carries its source, method and evidence. Per product, in `run.py` or `fill_product.fill_all_templates`:
 1. **`info_pages`** keeps the best information pages of THIS product: at most 5 (`INFO_PAGES`), every template; fewer than `INFO_PAGES_MIN` (3) starts the gap search. They are saved readable in `cache/product_info/<KEY>.json`. Page text is cleaned first (`page_facts.clean_record`: CSS, phone and e-mail lines out); links scoring below `OPEN_MIN_RELEVANCE` are not opened.
    - Identity gate: `page_facts.why_page_is_not_this_product` rejects another barcode, size, variant or sibling code.
+   - **Perfume identity** (`perfume_rules`, user 2026-12-13; Perfume only, never photos): without our barcode a page is this perfume when its title/heading/URL names the brand + every name word (`perfume_named`) and its title/URL names no other type, gender or edition (`perfume_conflict`); the online tool-text check uses the tool's URL + title (`online_answer.tool_title`). A page proven by name only gives no Size. DDF's article number `9935\d{7}` is never a model code (`item_description.model_codes`).
+   - `INFO_STRICT_TEMPLATES` (Perfume): a refused download uses up no try (`INFO_MAX_ATTEMPTS`), a page without facts or product text is not kept.
+   - **Fragrance Family** only from a line that states the family (`perfume_rules.FAMILY_STATEMENT`: 'Fragrance Family: …', '… is a Floral Woody fragrance'), never notes; family words -> options in `data/prompt/Perfume & Cologne/client_values.txt` (JUDGEMENT lines commented out until the user approves).
    - `ENGLISH_PAGES_ONLY`: a foreign page is read through its hreflang English version, or skipped.
 2. **`fill_by_rules`:**
    - known columns: GTIN, brand, barcode type, fixed values;

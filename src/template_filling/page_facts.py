@@ -274,6 +274,17 @@ def why_page_is_not_this_product(product, html, url) -> str:
     # is this watch's own (Chopard 168619-4001 is steel AND yellow gold; 2026-12-10 its page was rejected)
     if evidence.get("variant_conflict") and not (evidence.get("barcode_match") or evidence.get("model_in_head")):
         return "another variant"
+    # a perfume has no model code (user 2026-12-13): without our barcode, the page must name nothing else
+    # (type / gender / edition) and is this perfume when it names the brand + every word of our name
+    if rules.is_perfume_product(product) and not evidence.get("barcode_match"):
+        # conflicts from the title + URL only: a meta description says 'an intense fragrance' in prose
+        title_url = f"{evidence.get('page_title', '')} {str(url or '').replace('-', ' ').replace('_', ' ')}"
+        why = rules.perfume_conflict(product.get("ITEM_DESC", ""), title_url)
+        if why:
+            return why
+        head = evidence.get("page_head") or title_url                  # title, h1, og:title, meta, URL
+        if rules.perfume_named(product.get("ITEM_DESC", ""), perfume_brand(product), head):
+            return ""
     # the title-word check is for pages WITHOUT an exact identity: the client's short description
     # ('GRAND SEIKO MA 10V1 GS BRC TIT 3HD P.RES SBGA211G') shares few words with any shop title, so a
     # page with our barcode, or our model code in its title / heading / URL, is not judged by words
@@ -310,7 +321,17 @@ def why_record_is_not_this_product(product, record) -> str:
         why = rules.wine_conflict(description, head)
         if why:
             return why
+    if rules.is_perfume_product(product) and record.get("identity") != "barcode":
+        why = rules.perfume_conflict(description, head)
+        if why:
+            return why
     return ""
+
+
+def perfume_brand(product) -> str:
+    """The brand a perfume page writes ('ADIDASVIBES' -> 'ADIDAS' is in it either way)."""
+    from search_queries import item_shorthand
+    return item_shorthand.search_brand(product.get("ITEM_DESC", ""))
 
 
 def product_page_records(product, pages, notes=None) -> list:

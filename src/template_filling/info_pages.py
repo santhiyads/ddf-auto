@@ -101,22 +101,30 @@ def collect_information_pages(product, saved_record, cache, fetch=True) -> dict:
     """Find, check, score and save the best information pages of one product. Returns the record."""
     from image_search.page_images import fetch_page
     template = read_template(product["DDF_TEMPLATE"]) if product.get("DDF_TEMPLATE") else None
-    tried, kept, notes = 0, [], []
+    strict = product.get("DDF_TEMPLATE") in config.INFO_STRICT_TEMPLATES
+    tried, attempts, kept, notes = 0, 0, [], []
     for url in candidate_urls(saved_record):
         if tried >= config.INFO_MAX_FETCH_BY_TEMPLATE.get(product.get("DDF_TEMPLATE"), config.INFO_MAX_FETCH):
+            break
+        if strict and attempts >= config.INFO_MAX_ATTEMPTS:
             break
         html = cache.get_page(url)
         if html is None:
             if not fetch:
                 continue
             html = fetch_page(url, cache)
-        tried += 1
+        attempts += 1
         if not html:
+            tried += 0 if strict else 1           # strict: a refused download uses up no try
             notes.append(f"not fetched: {url[:90]}")
             continue
+        tried += 1
         page, why = checked_page(product, template, url, html, cache)
         if why:
             notes.append(f"not this product ({why}): {url[:90]}")
+            continue
+        if strict and not page["facts"] and len(page["description"]) < config.INFO_MIN_TEXT:
+            notes.append(f"no information on the page (no fact, no product text): {url[:90]}")
             continue
         kept.append(page)
         good = [k for k in kept if k["info_score"] >= config.INFO_MIN_SCORE]

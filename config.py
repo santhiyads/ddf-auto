@@ -364,6 +364,12 @@ INFO_MIN_SCORE = 2               # a page counts as 'good' with this many templa
 INFO_PAGES_BY_TEMPLATE = {}      # a template that needs another number: {"<Template>": n} (else INFO_PAGES)
 INFO_PAGES_MIN = 3               # at least: fewer pages kept -> the template search's first round looks for more (one round)
 INFO_MAX_FETCH_BY_TEMPLATE = {}  # {"<Template>": n} (else INFO_MAX_FETCH)
+INFO_STRICT_TEMPLATES = ("Perfume & Cologne",)   # user 2026-12-13 (perfume: most shops refuse a download): a
+                                 # page that does not download does not use up one of the INFO_MAX_FETCH tries
+                                 # (at most INFO_MAX_ATTEMPTS downloads), and a page without information (no fact,
+                                 # no product text) takes no place. Watches keep the old counting.
+INFO_MAX_ATTEMPTS = 20           # downloads tried per product at most (INFO_STRICT_TEMPLATES)
+INFO_MIN_TEXT = 80               # a page without facts needs this many characters of product text to be kept
 INFO_BRAND_SITE_BONUS = 2        # score bonus of the brand's own page (brand site = first trusted source)
 # ---- Template search (template_filling/gap_search.py): compulsory cells still empty after rules +
 # models -> search again in rounds with NEW queries: round 1 the brand site, then questions a person

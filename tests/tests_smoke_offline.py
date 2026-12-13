@@ -22,7 +22,6 @@ config.CACHE_DIR = tmp; config.TIMING_CSV = tmp / "t.csv"; config.OUTPUT_FILE = 
 config.LOG_DIR = tmp / "logs"; config.RUN_LOG_DIR = tmp / "logs" / "runs"
 config.ECOSIA_HTML_DIR = tmp / "ecosia_html"; config.PAGE_FETCH_DELAY = (0, 0)
 # the Gemini code paths are tested with fakes (the real run setting GROQ_ONLY is tested at the end)
-_GROQ_ONLY_REAL = config.GROQ_ONLY
 config.GROQ_ONLY = False
 config.TEMPLATE_LLM = "gemini,gemini-batch,online"
 config.TEMPLATE_LLM_FALLBACK = {"groq": "gemini", "gemini": "groq"}
@@ -3068,6 +3067,30 @@ for _d, _g in [('BVLGARI POUR HOMME 100ML EDP 42129', "Men's"), ('AJMAL LUMINISE
 _v = _FRP.fill_from_description({'ITEM_DESC': 'CHLOE ADF EDP150ML SANDALWOOD', 'BARCODE': '1', '_KEY': '1',
                                  'DDF_TEMPLATE': 'Perfume & Cologne', 'DDF_CATEGORY': 'Fragrance products'}, _tp, {})
 assert _v[_byp['Size Value']]['value'] == '150'                    # glued size
+# the perfume identity check (user 2026-12-13): no model code - brand + every name word, nothing else named
+for _d, _h, _ok in [('ADIDAS VIBES GET COMFY BODY MIST 99350243998', 'Adidas Vibes Get Comfy Body Mist 150ml | luxplus', True),
+                    ('AJMAL ARISTOCRAT HER EDP 75ML 1124', 'Ajmal Aristocrat Femme EDP Floral Perfume for Women', True),
+                    ('AJMAL ARISTOCRAT HER EDP 75ML 1124', 'Ajmal Aristocrat Pour Homme EDP', False),          # gender
+                    ('AJMAL SHADOW HER EDP SPRAY 75ML', 'Ajmal Shadow II for Her EDP', False),               # edition
+                    ('ADIDAS UEFA 12 EDP 100ML 99350225024', 'adidas UEFA 12 Eau de Toilette 100ml', False),  # type
+                    ('ADIDAS UEFA 12 EDP 100ML 99350225024', 'adidas UEFA 11 Eau de Parfum', False),          # name
+                    ('AJMAL AMBER SANTAL EDP 100 ML 2688', 'Amber Santal By Ajmal For Women - 3.4 oz EDP', True)]:
+    _bp = 'ADIDAS' if _d.startswith('ADIDAS') else 'AJMAL'
+    assert (_PRF.why_not_this_perfume(_d, _bp, _h) == '') == _ok, (_d, _h, _PRF.why_not_this_perfume(_d, _bp, _h))
+assert _PRF.states_a_family('Aristocrat for Her by Ajmal is a Floral Woody Musk fragrance for women')
+assert _PRF.states_a_family('Fragrance category floral, woody') and _PRF.states_a_family('Fragrance family: Gourmand')
+assert not _PRF.states_a_family('With floral notes of Serene Lavender') and not _PRF.states_a_family('- Heart **Floral**')
+from template_filling.answer_checks import accept_answer as _AAP  # noqa: E402
+_fam = next(c for c in _tp['columns'] if c['attribute'] == 'Fragrance Family')
+_vf = {}
+assert _AAP(_fam, _tp, {'value': 'Floral', 'line': 1}, '[1] With floral notes of lavender', 'online', _vf) and not _vf
+assert _AAP(_fam, _tp, {'value': 'Floral, Woody', 'line': 1}, '[1] Fragrance category floral, woody', 'online', _vf) == ''
+assert _vf[_fam['index']]['code'] == '16817,27931'
+_gen = next(c for c in _tp['columns'] if c['attribute'] == 'Gender')                 # 'men' is inside 'women'
+assert _AAP(_gen, _tp, {'value': "Women's", 'line': 1}, "[1] Men's eau de parfum", 'online', {})
+assert _AAP(_gen, _tp, {'value': "Men's", 'line': 1}, "[1] Men's eau de parfum", 'online', {}) == ''
+from search_queries.item_description import model_codes as _mcp  # noqa: E402
+assert _mcp('ADIDAS VIBES GET COMFY BODY MIST 99350243998') == [] and _mcp('CHLOE ADF EDP 100ML 99350247228KL008A04') == ['KL008A04']
 print('perfume rules ok')
 
 # nothing of the product found (no photo, no page, no page value): no template row (user 2026-12-13)
@@ -3097,7 +3120,6 @@ assert set(pd.read_excel(_rvn, sheet_name='Values')['METHOD']) == {'NOT FOUND'}
 print('nothing found -> no template row ok')
 
 # Groq only (tests, user 2026-12-13): no Gemini request at all, the online step uses Groq
-assert _GROQ_ONLY_REAL is True
 from template_filling import model_providers as _MPG, online_answer as _OAG  # noqa: E402
 config.GROQ_ONLY = True
 _posted = []

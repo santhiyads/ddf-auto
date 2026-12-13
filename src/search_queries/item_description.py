@@ -177,7 +177,10 @@ def model_codes(desc: str) -> list:
     if key in _CODES_CACHE:
         return list(_CODES_CACHE[key])
     out = []
-    for t in re.findall(r"[A-Za-z0-9][A-Za-z0-9.\-/]*[A-Za-z0-9]", dejunk(key).upper()):
+    # DDF's own article number (99350243998, also glued: '99350247228KL008A04') is on no shop page: no model
+    # code (user 2026-12-13; no watch description has one)
+    text = temporary_rules.DDF_ARTICLE_NUMBER.sub(" ", dejunk(key).upper())
+    for t in re.findall(r"[A-Za-z0-9][A-Za-z0-9.\-/]*[A-Za-z0-9]", text):
         t = t.strip(".-/")
         if len(t) < 5 or not any(c.isdigit() for c in t) or _UNIT.match(t):
             continue
@@ -192,7 +195,7 @@ def model_codes(desc: str) -> list:
             out.append(t)
     # longest / most specific first
     out = sorted(dict.fromkeys(out), key=lambda x: (-("-" in x), -len(x)))
-    out = item_shorthand.adjust_codes(dejunk(key), item_shorthand.category_of(key), out)
+    out = item_shorthand.adjust_codes(text, item_shorthand.category_of(key), out)
     if len(_CODES_CACHE) > 20000:
         _CODES_CACHE.clear()
     _CODES_CACHE[key] = out

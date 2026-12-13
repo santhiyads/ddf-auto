@@ -510,7 +510,7 @@ def _page_evidence(html, barcode, desc, url=""):
     return {"barcode_match": bool(barcode_match), "model_match": model_match, "model_in_head": bool(model_in_head),
             "foreign_gtin": foreign_gtin, "page_gtins": sorted(page_gtins)[:5],
             "brand_match": any(b in (head + " " + body[:4000]) for b in brand_forms(desc)),
-            "name_overlap": round(overlap, 3), "page_title": title[:200],
+            "name_overlap": round(overlap, 3), "page_title": title[:200], "page_head": head_url[:800],
             "size_match": size["match"], "pack_match": size["pack"], "size_conflict": size["conflict"],
             "sizes_seen": size["seen"],
             "variant_match": var["match"], "variant_missing": var["missing"],
