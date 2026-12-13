@@ -290,7 +290,7 @@ def why_page_is_not_this_product(product, html, url) -> str:
     # and shade is (a page of the whole line, naming no shade, goes on to the usual checks below)
     if rules.is_shade_product(product) and not evidence.get("barcode_match"):
         title_url = f"{evidence.get('page_title', '')} {str(url or '').replace('-', ' ').replace('_', ' ')}"
-        why = rules.shade_conflict(product.get("ITEM_DESC", ""), title_url)
+        why = rules.shade_conflict(product.get("ITEM_DESC", ""), title_url, product.get("DDF_TEMPLATE", ""))
         if why:
             return why
         head = evidence.get("page_head") or title_url
@@ -335,7 +335,7 @@ def why_record_is_not_this_product(product, record) -> str:
         if why:
             return why
     if rules.is_shade_product(product) and record.get("identity") != "barcode":
-        why = rules.shade_conflict(description, head)
+        why = rules.shade_conflict(description, head, product.get("DDF_TEMPLATE", ""))
         if why:
             return why
     if rules.is_perfume_product(product) and record.get("identity") != "barcode":

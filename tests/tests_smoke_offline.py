@@ -3256,6 +3256,19 @@ assert _RC.shade_title("L'OREAL INFAILLIBLE 24H LIQUID FOUNDATION 130 -TRUE BEIG
 assert _colour('MAC STUDIO RADIANCE SERUM-POWERED FOUNDATION SYP850',
                [{'url': 'https://b.example/p', 'identity': 'barcode', 'title': 'Serum foundation', 'facts': [['Shade', 'NC42 Deep Golden']], 'description': ''}]) == 'NC42 Deep Golden'
 print('foundations & concealers ok')
+# Eyeliner (user 2026-12-14): the shade is the identity, lip / brow pencils are other products, shorthand expanded
+_ed = 'MUF ART COLOR PENCIL 1.4G 610 VERSATILE CHES I000025610'
+assert _RC.is_shade_product({}, {'name': 'Eyeliner'})
+assert _RC.shade_of(_ed) == {'code': '610', 'name': 'VERSATILE CHES'}, _RC.shade_of(_ed)
+assert _RC.shade_conflict(_ed, 'Artist Color Pencil 604 Up & Down Tan', 'Eyeliner').startswith('another shade')
+assert _RC.shade_conflict(_ed, 'Artist Color Pencil Lip Liner 610', 'Eyeliner').startswith('another product')
+assert _RC.shade_conflict(_ed, 'Artist Color Pencil 24H Long-Wear 610 Versatile Chestnut', 'Eyeliner') == ''
+assert _RC.shade_name_on_page('610', 'Shades: 604 Up & Down Tan, 610 Versatile Chestnut') == 'Versatile Chestnut'
+from search_queries import item_description as _IDs
+assert _IDs.size_info('MUF ARTIST COLOR PENCIL 1,4G 500')['size'] == '1.4'
+assert _IDs.size_info('MAC CLR EXCSS GL PNL -GL .35GM SYMH01')['size'] == '0.35'
+assert _IDs.size_info('SAMSUNG A27 5G 128GB') is None
+print('eyeliner ok')
 
 # Groq only (tests, user 2026-12-13): no Gemini request at all, the online step uses Groq
 from template_filling import model_providers as _MPG, online_answer as _OAG  # noqa: E402

@@ -69,7 +69,15 @@ def size_info(desc: str):
     m = _MEASURE.search(d)
     if m:
         return {"count": None, "size": m.group("s").replace(",", "."), "unit": _FAMILY[m.group("u").upper()]}
+    # make-up weights: '1,4G' / '1.2G' (a decimal before a bare G; '5G' stays the network) and '.35GM'
+    m = _SMALL_WEIGHT.search(d)
+    if m:
+        size = m.group("s").replace(",", ".")
+        return {"count": None, "size": "0" + size if size.startswith(".") else size, "unit": "g"}
     return None
+
+
+_SMALL_WEIGHT = re.compile(r"(?<![A-Z0-9\-/.,])(?P<s>\d+[.,]\d+|[.]\d+)\s*(?:G|GM)(?![A-Z0-9])", re.I)
 
 
 def size_label(info) -> str:

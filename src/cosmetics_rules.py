@@ -10,7 +10,7 @@ Every shade of a foundation has its own barcode, and shop pages often list all s
 """
 import re
 
-SHADE_TEMPLATES = ("Foundations & Concealers",)
+SHADE_TEMPLATES = ("Foundations & Concealers", "Eyeliner")       # Eyeliner added 2026-12-14 (user)
 
 # words that name the product type: a page title naming one our description does not is another product
 TYPE_WORDS = {"FOUNDATION", "CONCEALER", "PRIMER", "REFILL", "PALETTE", "BLUSH", "BRONZER", "HIGHLIGHTER",
@@ -19,14 +19,24 @@ TYPE_WORDS = {"FOUNDATION", "CONCEALER", "PRIMER", "REFILL", "PALETTE", "BLUSH",
 # shorthand of the descriptions -> the word a page writes
 TYPE_ALIASES = {"CONCLR": "CONCEALER", "CONCEAL": "CONCEALER", "SKINCEAL": "CONCEALER", "FOUN": "FOUNDATION",
                 "FDN": "FOUNDATION", "FOUND": "FOUNDATION", "PWDR": "POWDER", "PREFILL": "", "FC": "",
-                "LIQ": "LIQUID", "COSMETICS": ""}
+                "LIQ": "LIQUID", "COSMETICS": "", "PNL": "PENCIL", "PENCILS": "PENCIL", "FLUIDLIN": "LINER",
+                "EYELINER": "LINER", "KHOL": "KAJAL", "KOHL": "KAJAL"}
+# Eyeliner: liner / pencil / kajal / marker / ink are one family (shops mix the words: 'Gel Pencil Eye Liner');
+# a page naming another make-up product is not ours (a lip liner, a brow pencil, a kit ...)
+TEMPLATE_CONFLICT_WORDS = {
+    "Eyeliner": {"LIP", "LIPS", "BROW", "BROWS", "EYEBROW", "MASCARA", "SHADOW", "EYESHADOW", "KIT", "SET", "REFILL",
+                 "FOUNDATION", "CONCEALER", "BLUSH", "LIPSTICK", "SHARPENER", "REMOVER", "PRIMER", "PALETTE", "DUO",
+                 "TRIO"},
+}
 # where the shade part of a description starts: after its last type word
-SHADE_AFTER = re.compile(r"\b(?:FOUNDATION|CONCEALER|CONCLR|CONCEAL AND CORRECT|SKIN TINT|TINT|FOUND|FOUN)\b"
+SHADE_AFTER = re.compile(r"\b(?:FOUNDATION|CONCEALER|CONCLR|CONCEAL AND CORRECT|SKIN TINT|TINT|FOUND|FOUN"
+                         r"|EYE ?LINER|LINER|PENCILS?|PNL|KAJAL|KHOL|KOHL|MARKER|INK|FLUIDLIN)\b"
                          r"(?:-\d{2}\b)?", re.I)
 SIZE = re.compile(r"\b\d+(?:[.,]\d+)?\s*(?:ML|G|GR|GM|OZ|FL\.?\s?OZ)\b", re.I)
 DDF_ARTICLE = re.compile(r"\b9935\d{6,8}\b")
 SHADE_SHORTHAND = {"CRM": "CREAM", "BGE": "BEIGE", "LT": "LIGHT", "MED": "MEDIUM", "DK": "DARK"}
-NOT_SHADE_WORDS = {"SHADE", "PREFILL", "REFILL", "AND", "CORRECT", "SPF", "THE", "WITH", "NEW", "TESTER", "MINI"}
+NOT_SHADE_WORDS = {"SHADE", "PREFILL", "REFILL", "AND", "CORRECT", "SPF", "WITH", "NEW", "TESTER", "MINI",
+                   "EXPR", "DUO", "TRIO", "SET", "KIT"}
 # shade codes by brand system: MAC NC35 / NW25, MUFE 1N14 / 1Y08 / 1.1(N), Kylie 7W / 8WN / 7.5W,
 # Clinique CN74 / WN01, numbers (L'Oreal 110, D&G 18, Revlon 001, MUFE tint 03)
 SHADE_CODE = re.compile(r"^(?:N[CW]\d{1,3}(?:\.\d)?|[NCW]\d{1,2}(?:\.\d)?|\d[NYRWC]\d{2}|\d\.\d\([A-Z]\)"
@@ -60,7 +70,8 @@ def shade_of(description) -> dict:
     tokens = [t.strip("-–:,") for t in re.split(r"[\s]+|(?<=\w)-(?=[A-Z])|\s-|-\s", tail) if t.strip("-–:,")]
     tokens = [t for t in tokens if t not in codes and t not in NOT_SHADE_WORDS and not re.fullmatch(r"\d{5,}", t)]
     code = next((t for t in tokens if SHADE_CODE.match(t)), "")
-    name = [SHADE_SHORTHAND.get(t, t) for t in tokens if t != code and re.fullmatch(r"[A-Z][A-Z']+", t)]
+    # a name word has 3+ letters: MAC's 'PENCILS-HI-D' / '-GL' are shop shorthand, not a shade name we can write
+    name = [SHADE_SHORTHAND.get(t, t) for t in tokens if t != code and re.fullmatch(r"[A-Z][A-Z'&]{2,}", t)]
     return {"code": code, "name": " ".join(name)}
 
 
@@ -77,7 +88,12 @@ def type_words(text) -> set:
     return words
 
 
-def shade_conflict(description, head) -> str:
+# a shade number in a page title ('Artist Color Pencil 604 Up & Down Tan'), not a duration / size / pack
+PAGE_SHADE_NUMBER = re.compile(r"(?<![\d.,#])(\d{2,3})(?![\d.,])(?!\s*(?:H|HR|HRS|HOURS?|ML|G|GM|GR|OZ|%|MM|CM|PCS?"
+                               r"|PIECES?|IN|X)\b)")
+
+
+def shade_conflict(description, head, template="") -> str:
     """Why a page whose title / address is `head` is NOT our shade product ('' when nothing conflicts):
     another shade code of the same kind, or a product type our description does not name."""
     ours = shade_of(description)
@@ -86,6 +102,14 @@ def shade_conflict(description, head) -> str:
         named = set(PAGE_SHADE_CODE.findall(head_up))
         if named and ours["code"] not in named:
             return f"another shade ({', '.join(sorted(named))[:30]}; ours {ours['code']})"
+    if re.fullmatch(r"\d{2,3}", ours["code"] or ""):           # a numbered shade (600, 05, 211)
+        named = {n.lstrip("0") for n in PAGE_SHADE_NUMBER.findall(head_up)}
+        if named and ours["code"].lstrip("0") not in named:
+            return f"another shade ({', '.join(sorted(named))[:30]}; ours {ours['code']})"
+    if template in TEMPLATE_CONFLICT_WORDS:
+        other = (_words(head_up) & TEMPLATE_CONFLICT_WORDS[template]) - _words(description) - {
+            TYPE_ALIASES.get(w, w) for w in _words(description)}
+        return f"another product ({', '.join(sorted(other))})" if other else ""
     other = type_words(head_up) - type_words(description)
     # 'liquid' / 'fluid' / 'powder' are a formula: a page naming another formula is another product, but
     # only when our description names a formula at all ('Studio Fix Fluid' vs our 'Studio Fix Powder Plus')
@@ -127,13 +151,26 @@ def line_words(description, brand="") -> list:
 
 
 
+def expand_shorthand(words) -> list:
+    """The client's cosmetics shorthand as shops write it ('INF' -> 'INFAILLIBLE', 'CLR EXCSS GL PNL' ->
+    'COLOUR EXCESS GEL PENCIL'; temporary_rules.CATEGORY_ABBREV['cosmetics'])."""
+    from search_queries import item_shorthand                       # here: it imports temporary_rules
+    ab = item_shorthand.abbreviations("cosmetics")
+    out = []
+    for w in words:
+        e = ab.get(w.upper()) if len(w) >= 2 else None
+        out += e.upper().split() if e else ([] if e == "" else [w])
+    return out
+
+
 def search_name(description, brand="") -> str:
     """What a shop calls the product: line + type + shade ('Studio Fix 36Hr Smooth Angles Concealer NC35')."""
     shade = shade_of(description)
     parts = list(SHADE_AFTER.finditer(str(description or "").upper()))
     kind = re.sub(r"-\d{2}$", "", parts[-1].group(0)) if parts else ""           # 'CONCEALER-25' -> 'CONCEALER'
-    kind = {"CONCLR": "CONCEALER", "FOUN": "FOUNDATION", "FOUND": "FOUNDATION"}.get(kind, kind)
-    line = [w for w in line_words(description, brand) if w not in kind.split()]
+    kind = {"CONCLR": "CONCEALER", "FOUN": "FOUNDATION", "FOUND": "FOUNDATION", "PNL": "PENCIL",
+            "FLUIDLIN": "FLUIDLINE", "KHOL": "KOHL"}.get(kind, kind)
+    line = [w for w in expand_shorthand(line_words(description, brand)) if w not in kind.split()]
     return " ".join(x for x in (" ".join(line).title(), kind.title(), shade["code"], shade["name"].title())
                     if x).strip()
 
