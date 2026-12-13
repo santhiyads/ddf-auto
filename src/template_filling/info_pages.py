@@ -97,8 +97,9 @@ def information_score(product, template, page, evidence, url) -> int:
     return score
 
 
-def collect_information_pages(product, saved_record, cache, fetch=True) -> dict:
-    """Find, check, score and save the best information pages of one product. Returns the record."""
+def collect_information_pages(product, saved_record, cache, fetch=True, app=None) -> dict:
+    """Find, check, score and save the best information pages of one product. Returns the record.
+    app: the run's browser (INFO_BRAND_PAGE_IN_BROWSER_TEMPLATES: a refused brand page is opened in Chrome)."""
     from image_search.page_images import fetch_page
     template = read_template(product["DDF_TEMPLATE"]) if product.get("DDF_TEMPLATE") else None
     strict = product.get("DDF_TEMPLATE") in config.INFO_STRICT_TEMPLATES
@@ -113,6 +114,8 @@ def collect_information_pages(product, saved_record, cache, fetch=True) -> dict:
             if not fetch:
                 continue
             html = fetch_page(url, cache)
+            if not html:
+                html = brand_page_in_browser(product, url, cache, app)
         attempts += 1
         if not html:
             tried += 0 if strict else 1           # strict: a refused download uses up no try
@@ -125,6 +128,9 @@ def collect_information_pages(product, saved_record, cache, fetch=True) -> dict:
             continue
         if strict and not page["facts"] and len(page["description"]) < config.INFO_MIN_TEXT:
             notes.append(f"no information on the page (no fact, no product text): {url[:90]}")
+            continue
+        if strict and page["info_score"] <= 0:
+            notes.append(f"no template fact on the page (score 0): {url[:90]}")
             continue
         kept.append(page)
         good = [k for k in kept if k["info_score"] >= config.INFO_MIN_SCORE]
@@ -140,6 +146,26 @@ def collect_information_pages(product, saved_record, cache, fetch=True) -> dict:
     log.info("  info pages: %d kept of %d tried (%s)", len(chosen), tried,
              ", ".join(f"{k['site']} {k['info_score']}" for k in chosen) or "none")
     return record
+
+
+_brand_pages_opened = {}        # product key -> brand pages opened in Chrome by the info collection this run
+
+
+def brand_page_in_browser(product, url, cache, app) -> str:
+    """A brand page (official site) that refused the plain download, opened once per product in the run's
+    visible Chrome (INFO_BRAND_PAGE_IN_BROWSER_TEMPLATES, user 2026-12-14). '' without a browser, for any
+    other site, a non-English locale, or a robot check (never solved: gap_search.browser_page)."""
+    from search_queries import brand_websites
+    from template_filling import gap_search
+    key = product.get("_KEY", "")
+    if (app is None or product.get("DDF_TEMPLATE") not in config.INFO_BRAND_PAGE_IN_BROWSER_TEMPLATES
+            or not brand_websites.is_brand_host(url, product.get("ITEM_DESC", ""))
+            or not gap_search.english_locale(url)
+            or _brand_pages_opened.get(key, 0) >= config.BRAND_PAGES_IN_BROWSER):
+        return ""
+    _brand_pages_opened[key] = _brand_pages_opened.get(key, 0) + 1
+    log.info("    brand page refused the download - opening it in Chrome: %s", url[:100])
+    return gap_search.browser_page(app, url, cache) or ""
 
 
 def pages_wanted(product) -> int:
@@ -226,9 +252,13 @@ def _checked_page(product, template, url, html):
             "gtins": evidence.get("page_gtins", [])}, ""
 
 
+IDENTITY_ORDER = {"barcode": 0, "model": 1, "name": 2}
+
+
 def _best_pages_one_per_site(kept, wanted=None) -> list:
-    """Best pages, one per site first (a second page of the same shop only fills a free place)."""
-    kept.sort(key=lambda k: -k["info_score"])
+    """Best pages, one per site first (a second page of the same shop only fills a free place). Strongest
+    proof first: a page with our barcode before a page matched by name (user 2026-12-14), then the score."""
+    kept.sort(key=lambda k: (IDENTITY_ORDER.get(k.get("identity"), 3), -k["info_score"]))
     chosen, sites = [], set()
     for page in kept:
         if page["site"] not in sites:

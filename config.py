@@ -378,7 +378,7 @@ INFO_BRAND_SITE_BONUS = 2        # score bonus of the brand's own page (brand si
 # would ask ('what is the dial finish of the Tissot T150... watch'). New pages pass the identity gate;
 # the model is asked only the cells still empty; filled cells are never emptied. Nothing is guessed.
 GAP_SEARCH = True
-GAP_SEARCH_TEMPLATES = ("Watches",)     # one template at a time (watches first)
+GAP_SEARCH_TEMPLATES = ("Watches", "Perfume & Cologne")   # Perfume added 2026-12-14 (user: better page sources)     # one template at a time (watches first)
 GAP_SEARCH_MAX_QUERIES = 2             # queries of the first (brand site) round
 GAP_SEARCH_ROUNDS = 3                   # rounds at most; each round searches with NEW queries
 GAP_SEARCH_ENGINE = "browser"          # which engine each round uses (template_filling/gap_search.py):
@@ -401,6 +401,10 @@ BRAND_PAGE_WAIT = 4                     # seconds the brand page gets to load in
 BRAND_PAGE_LOAD_TIMEOUT = 60            # page-load limit for that brand page (search pages keep PAGE_LOAD_TIMEOUT);
                                         # still loading after it: what has loaded is read
 BRAND_PAGES_IN_BROWSER = 1              # brand pages opened in Chrome per product at most (English only)
+INFO_BRAND_PAGE_IN_BROWSER_TEMPLATES = ("Perfume & Cologne",)   # info collection: a brand page of the image search
+                                  # that refuses plain downloads (adidas.com 403) is opened in the visible Chrome
+GAP_SEARCH_BY_NAME_TEMPLATES = ("Perfume & Cologne",)   # no model code: the brand-site round searches the
+                                  # product name ('Vibes Happy Feels site:adidas.com') instead of skipping
 # ---- Web-search API (search_engines/api_search.py): Groq's browser_search tool, the Groq keys of .env.
 # Only the search's own result links are used (~1,500 tokens a search); pages are fetched + checked by us.
 # (Gemini + Google Search grounding was tried 2026-12-04: not in the free tier of these keys - quota 0.)

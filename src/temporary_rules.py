@@ -45,7 +45,8 @@ SEARCH_QUESTION_DEFAULT = "what is the {column} of the {product}"
 # one question for several missing fields at once (user 2026-12-09: fewer searches, fewer robot checks)
 SEARCH_QUESTION_ALL = "{product} specifications"
 # the thing a product of the template is called in a question ('watch', not 'watches')
-SEARCH_QUESTION_NOUN = {"Watches": "watch", "Smartwatch": "smartwatch", "Watch Bands": "watch band"}
+SEARCH_QUESTION_NOUN = {"Watches": "watch", "Smartwatch": "smartwatch", "Watch Bands": "watch band",
+                        "Perfume & Cologne": "perfume"}
 
 # Page labels that mean a template column (lower case, accents ignored), beyond the column's own name
 TEMPLATE_FIELD_SYNONYMS = {

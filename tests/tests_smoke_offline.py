@@ -3110,13 +3110,13 @@ assert _szv['index'] in _rs['values']                                           
 assert _mcp('ADIDAS VIBES GET COMFY BODY MIST 99350243998') == [] and _mcp('CHLOE ADF EDP 100ML 99350247228KL008A04') == ['KL008A04']
 print('perfume rules ok')
 
-# nothing of the product found (no photo, no page, no page value): no template row (user 2026-12-13)
+# nothing of the product found (no page, no page value; a photo alone is not enough): no template row (user 2026-12-13/14)
 from template_filling import write_files as _WFN  # noqa: E402
 _wtp = _RTP('Watches')
 _desc_only = {_wtp['columns'][0]['index']: {'value': 'Westar', 'method': 'auto'}, 99: {'value': 'Quartz', 'method': 'desc'},
               98: {'value': 'This watch ...', 'method': 'written-gemini'}}
 assert _FPN.nothing_found({'photo': False, 'info_pages': 0, 'values': _desc_only})
-assert not _FPN.nothing_found({'photo': True, 'info_pages': 0, 'values': _desc_only})            # a photo
+assert _FPN.nothing_found({'photo': True, 'info_pages': 0, 'values': _desc_only})                # a photo alone: not found (2026-12-14)
 assert not _FPN.nothing_found({'photo': False, 'info_pages': 2, 'values': _desc_only})           # a checked page
 for _m in ('page', 'online', 'llm-gemini'):                                                       # a page value
     assert not _FPN.nothing_found({'photo': False, 'info_pages': 0, 'values': {**_desc_only, 5: {'value': 'x', 'method': _m}}})
@@ -3125,7 +3125,7 @@ _nf = {'product': {'_KEY': '6291054079676', 'ITEM_DESC': 'WESTAR MQ EXECUTIVE GL
 assert _FPN.clear_if_nothing_found(_nf) and _nf['values'] == {} and _nf['not_found']
 assert len(_nf["missing"]) == len(_TFILE.required_columns(_wtp)) and _FPN.NOTHING_FOUND_NOTE in _nf['notes']
 _ok = {**_nf, 'values': {_wtp['columns'][0]['index']: {'value': 'Westar', 'method': 'auto'}}, 'not_found': False,
-       'photo': True, 'product': {**_nf['product'], 'BARCODE': '1'}}
+       'photo': True, 'info_pages': 1, 'product': {**_nf['product'], 'BARCODE': '1'}}
 _twp = _WFN.write_template('Watches', [_nf, _ok], out_dir=tmp / 'nf_templates')
 import openpyxl as _oxn  # noqa: E402
 _wsn = _oxn.load_workbook(_twp).worksheets[0]
@@ -3185,6 +3185,24 @@ assert _gcol['index'] in _r['values']                    # Watches: not touched
 assert 'Perfume & Cologne' in config.FOREIGN_PAGES_WITH_BARCODE and 'Watches' not in config.FOREIGN_PAGES_WITH_BARCODE
 _BWG.official_sites = _bw_sites
 print('perfume decisions 2026-12-14 ok')
+
+# better page sources (user 2026-12-14): barcode pages first, summary column, brand page in Chrome only with a browser
+from template_filling import info_pages as _IPS, gap_search as _GSS  # noqa: E402
+from storage import status_summary as _SSS  # noqa: E402
+_pgs = [{'site': 'a.com', 'identity': 'name', 'info_score': 6}, {'site': 'b.com', 'identity': 'barcode', 'info_score': 2}]
+assert [x['site'] for x in _IPS._best_pages_one_per_site(list(_pgs), 1)] == ['b.com']
+assert _SSS.page_sources('X', []) == 'none' and _SSS.page_sources('X', _pgs).startswith('2 (1 barcode, 1 name')
+assert _IPS.brand_page_in_browser({'_KEY': 'k', 'DDF_TEMPLATE': 'Perfume & Cologne', 'ITEM_DESC': 'ADIDAS X'},
+                                  'https://www.adidas.com/us/x', None, None) == ''          # no browser: nothing
+assert 'Perfume & Cologne' in config.GAP_SEARCH_TEMPLATES and 'Watches' in config.GAP_SEARCH_TEMPLATES
+_qp = {'ITEM_DESC': 'AJMAL AMBER SANTAL EDP 100 ML 2688', 'DDF_TEMPLATE': 'Perfume & Cologne', 'BARCODE': '6293708012688'}
+_gse = config.GAP_SEARCH_ENGINE
+config.GAP_SEARCH_ENGINE = 'browser'
+_q1 = _GSS.round_queries(_qp, [], 1, 'browser')
+assert _q1 and 'Amber Santal' in _q1[0], _q1
+assert _GSS.round_queries({**_qp, 'DDF_TEMPLATE': 'Watches'}, [], 1, 'browser') == []     # Watches: as before (no code, no query)
+config.GAP_SEARCH_ENGINE = _gse
+print('page sources ok')
 
 # Groq only (tests, user 2026-12-13): no Gemini request at all, the online step uses Groq
 from template_filling import model_providers as _MPG, online_answer as _OAG  # noqa: E402

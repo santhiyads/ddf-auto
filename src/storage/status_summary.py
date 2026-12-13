@@ -74,7 +74,7 @@ def _image_row(rec) -> dict:
 COLUMNS = ["PRODUCT_ID", "BARCODE", "ITEM_DESC", "TEMPLATE", "OVERALL", "IMAGE_STATUS", "VERIFICATION",
            "PHOTOS_SAVED", "IMAGE_FOLDER", "IMAGE_LINK", "SOURCE_PAGE", "LOW_RES_LINKS", "PAGES_TO_CHECK",
            "TEMPLATE_STATUS", "COMPULSORY_FILLED", "COMPULSORY_TOTAL", "COMPULSORY_EMPTY", "INFO_PAGES",
-           "INFO_PAGE_LINKS"]
+           "PAGE_SOURCES", "INFO_PAGE_LINKS"]
 
 
 def product_rows(df, cache, review_path=None) -> pd.DataFrame:
@@ -109,8 +109,22 @@ def product_rows(df, cache, review_path=None) -> pd.DataFrame:
                      "OVERALL": overall, **img,
                      "TEMPLATE_STATUS": tstate, "COMPULSORY_FILLED": filled, "COMPULSORY_TOTAL": total,
                      "COMPULSORY_EMPTY": empty, "INFO_PAGES": len(info.get("pages") or []),
+                     "PAGE_SOURCES": page_sources(row.get("ITEM_DESC", ""), info.get("pages") or []),
                      "INFO_PAGE_LINKS": " | ".join(pg.get("url", "") for pg in (info.get("pages") or [])[:6])})
     return pd.DataFrame(rows, columns=COLUMNS)
+
+
+def page_sources(desc, pages) -> str:
+    """How well the kept information pages prove the product (user 2026-12-14: weak sources visible):
+    '3 (2 barcode, 1 name; brand site)'; 'none' without a page."""
+    if not pages:
+        return "none"
+    from collections import Counter
+    from search_queries import brand_websites
+    kinds = Counter(pg.get("identity") or "?" for pg in pages)
+    parts = ", ".join(f"{kinds[k]} {k}" for k in ("barcode", "model", "name", "?") if kinds.get(k))
+    brand = any(brand_websites.is_brand_host(pg.get("url", ""), desc) for pg in pages)
+    return f"{len(pages)} ({parts}{'; brand site' if brand else ''})"
 
 
 def write_status_summary(df, cache, review_path=None, path=None):

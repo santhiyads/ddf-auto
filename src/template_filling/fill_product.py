@@ -82,16 +82,17 @@ def finish_group(results, cache, providers, ask=None):
 
 
 # ---------------------------------------------------------------- nothing of the product found
-NOTHING_FOUND_NOTE = ("NOT FOUND: no photo and no page of this product (image search, product pages and online "
-                      "search) - template not filled; the description alone is not enough (user 2026-12-13)")
+NOTHING_FOUND_NOTE = ("NOT FOUND: no page of this product (product pages, template search and online search) - "
+                      "template not filled; a photo or the description alone is not enough (user 2026-12-13/14)")
 
 
 def nothing_found(result) -> bool:
-    """True when neither the image search nor any page search found this product (user 2026-12-13): no photo,
-    no information page of it (identity-checked), and no value taken from a page - a page fact, a model that
-    read the pages, or a proven online answer. Values from the description, fixed values and the written
-    marketing alone do not count: such a product's template is not filled."""
-    if result.get("photo") or result.get("info_pages"):
+    """True when no page of this product was found (user 2026-12-13, stricter 2026-12-14): no information page
+    of it (identity-checked) and no value taken from a page - a page fact, a model that read the pages, or an
+    online answer proven by its page URL + sentence. A photo alone does not count (it gives no facts), nor do
+    values from the description, fixed values or the written marketing: such a product's template is not
+    filled (the photo is still delivered)."""
+    if result.get("info_pages"):
         return False
     return not any(from_a_page(v) for v in (result.get("values") or {}).values())
 
@@ -110,7 +111,7 @@ def clear_if_nothing_found(result) -> bool:
     template = read_template(result["template"])
     result.update(values={}, missing=required_columns(template), not_found=True)
     result.setdefault("notes", []).append(NOTHING_FOUND_NOTE)
-    log.info("%s %s: NOT FOUND (no photo, no page) - template not filled", result["product"].get("_KEY"),
+    log.info("%s %s: NOT FOUND (no page of the product) - template not filled", result["product"].get("_KEY"),
              str(result["product"].get("ITEM_DESC", ""))[:50])
     return True
 

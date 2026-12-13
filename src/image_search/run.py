@@ -390,7 +390,7 @@ def main():
                         and not args.search_only):
                     try:                          # best information pages of this product (plain HTTP)
                         from template_filling.info_pages import collect_information_pages
-                        collect_information_pages(p, {**(prior or {}), **rec}, app.cache)
+                        collect_information_pages(p, {**(prior or {}), **rec}, app.cache, app=app)
                     except Exception as e:
                         log.warning("  info collection failed: %s", e)
                 if p.get("CATEGORY_SOURCE") == "llm":   # Ollama placed it: show it in the report
