@@ -11,10 +11,13 @@
 [Fragrance Family] fruits -> Fruity
 [Fragrance Family] spices, spiced -> Spicy
 
-## PROPOSED - your decision (JUDGEMENT): family words that are not an option. Remove the '# ' to use a line.
-## The client's own sample is not consistent here: L'Occitane Verbena (citrus) = Fresh, but Neroli & Orchidee
-## (orange, mandarin) = Fruity. Until a line is switched on, such a family stays EMPTY (no guess).
-# [Fragrance Family] amber + spicy, ambery + spicy, oriental + spicy -> Warm & Spicy
-# [Fragrance Family] amber, ambery, oriental -> Warm
-# [Fragrance Family] citrus, citrusy, aquatic, marine, green, fougere, aromatic -> Fresh
-# [Fragrance Family] chypre -> Woody
+## Family words that are not an option (user approved 2026-12-14, after online research):
+## Michael Edwards' Fragrance Wheel (the standard classification, fragrancesoftheworld.com/FragranceWheel):
+##   Fresh group = Citrus, Water (aquatic, marine), Green, Aromatic (fougere);
+##   Amber group = the former 'Oriental' (warm resins, vanilla, amber) -> our 'Warm'; spicy amber -> 'Warm & Spicy';
+##   Woody group = Woods, Mossy Woods (chypre: oakmoss, patchouli), Dry Woods (leather).
+## A line naming two families gives both ('Oriental, Floral' -> Warm + Floral; 'Amber Woody' -> Warm + Woody).
+[Fragrance Family] amber + spicy, ambery + spicy, oriental + spicy -> Warm & Spicy
+[Fragrance Family] amber, ambery, ambre, oriental, balsamic, resinous -> Warm
+[Fragrance Family] citrus, citrusy, citric, aquatic, marine, ozonic, green, fougere, aromatic -> Fresh
+[Fragrance Family] chypre, mossy -> Woody

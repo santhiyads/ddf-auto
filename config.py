@@ -365,6 +365,8 @@ INFO_PAGES_BY_TEMPLATE = {}      # a template that needs another number: {"<Temp
 INFO_PAGES_MIN = 3               # at least: fewer pages kept -> the template search's first round looks for more (one round)
 INFO_MAX_FETCH_BY_TEMPLATE = {}  # {"<Template>": n} (else INFO_MAX_FETCH)
 INFO_STRICT_TEMPLATES = ("Perfume & Cologne",)   # user 2026-12-13 (perfume: most shops refuse a download): a
+FOREIGN_PAGES_WITH_BARCODE = ("Perfume & Cologne",)   # ENGLISH_PAGES_ONLY exception (user 2026-12-14): a page in another
+                                  # language that shows OUR barcode is kept for these templates (Groq reads it)
                                  # page that does not download does not use up one of the INFO_MAX_FETCH tries
                                  # (at most INFO_MAX_ATTEMPTS downloads), and a page without information (no fact,
                                  # no product text) takes no place. Watches keep the old counting.

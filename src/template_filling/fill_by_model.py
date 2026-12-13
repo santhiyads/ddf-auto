@@ -263,7 +263,9 @@ def _pages_of_this_product(product, pages, cache) -> list:
     records = []
     for page in pages:
         if isinstance(page, dict):
-            foreign = config.ENGLISH_PAGES_ONLY and translate_sources.needs_translation(page.get("title", ""))
+            foreign = (config.ENGLISH_PAGES_ONLY and translate_sources.needs_translation(page.get("title", ""))
+                       and not (page.get("identity") == "barcode"           # kept by our barcode (Perfume)
+                                and product.get("DDF_TEMPLATE") in config.FOREIGN_PAGES_WITH_BARCODE))
             if not foreign and not why_record_is_not_this_product(product, page):
                 records.append(clean_record(page))
         elif config.ENGLISH_PAGES_ONLY and not is_english_page(page[1]):
@@ -328,6 +330,7 @@ def field_lines(columns, template=None, folder=False, guidance_chars=None) -> li
         guidance = short_text(spec["guidance"], guidance_chars) if guidance_chars and spec.get("guidance") \
             else spec.get("guidance")
         extra += f" ({guidance})" if guidance else ""
+        extra += rules.FIELD_HINTS.get(normalize_text(column["attribute"]), "")    # Perfume family only
         lines.append(f"- {spec['name']}{extra}")
     return lines
 

@@ -7,13 +7,15 @@
 import logging
 import time
 from collections import defaultdict
+from urllib.parse import urlparse
 
 import config
 from template_filling import model_providers
 from template_filling.fill_by_model import columns_to_ask, fill_empty_columns_with_models
 from template_filling.fill_by_rules import fill_by_rules, fill_colour_from_material
 from template_filling.product_title import apply_clean_title
-from template_filling.template_file import read_template, required_columns
+from template_filling.template_file import encode_value, read_template, required_columns
+from template_filling.value_matching import make_value
 from template_filling.write_files import write_review, write_template
 
 log = logging.getLogger("fill_templates")
@@ -67,8 +69,10 @@ def finish_group(results, cache, providers, ask=None):
     if ONLINE_PROVIDER in (providers or []):
         from template_filling import online_answer
         log.info("online answers: %s", online_answer.fill_online(results, cache))
-    for result in results:                              # online may have filled a material
+    for result in results:                              # online may have filled a material / a gender
         fill_colour_from_material(read_template(result["template"]), result)
+        settle_perfume_gender(result["product"], read_template(result["template"]),
+                              cache.get_info(result["product"]["_KEY"]), result)
     for result in results:                              # nothing of the product found: no template row
         clear_if_nothing_found(result)
     found = [r for r in results if not r.get("not_found")]
@@ -142,6 +146,7 @@ def fill_product_template(product, cache, providers=("local", "groq"), saved_rec
         result["models_read"] = True                    # the group call (gemini-batch) skips it unless new pages
     fill_colour_from_material(template, result)         # the models may have filled the material
     drop_unproven_perfume_size(product, template, info, result)
+    settle_perfume_gender(product, template, info, result)
     apply_clean_title(product, template, result)        # clean product title in the template's order
     log.info("%s %-45s %-22s %d page(s) | rules %d/%d -> %d/%d in %.0f s", product["_KEY"],
              product["ITEM_DESC"][:45], product["DDF_TEMPLATE"][:22], len(pages), rules_filled, compulsory,
@@ -173,7 +178,59 @@ def drop_unproven_perfume_size(product, template, info, result):
     result["missing"] = [c for c in required_columns(template) if c["index"] not in result["values"]]
 
 
-PHOTO_STATUSES = ("DONE", "LINK_ONLY")                  # a photo of the product was found (HD or link only)
+def page_gender(page) -> str:
+    """The gender a kept information page states: its 'Gender' fact, else its title + address ('for Women');
+    '' when it says none. The page description is not used (texts like 'gift for him or her')."""
+    import temporary_rules as rules
+    for fact in page.get("facts") or []:
+        if isinstance(fact, (list, tuple)) and len(fact) == 2 and "gender" in str(fact[0]).lower():
+            said = rules.gender_from_text(fact[1])
+            if said:
+                return said
+    return rules.gender_from_text(f"{page.get('title', '')} {urlparse(page.get('url', '')).path}")
+
+
+def settle_perfume_gender(product, template, info, result):
+    """Perfume pages often disagree on gender (shops list unisex mists under Women). User 2026-12-14: the
+    brand's own site is trusted; without a brand page that states it, pages that disagree leave Gender EMPTY
+    (no guess). One gender on every page that states one: the value stays as it is."""
+    import temporary_rules as rules
+    from search_queries import brand_websites
+    if not rules.is_perfume_product(product, template):
+        return
+    column = next((c for c in template["columns"] if c["attribute"].lower() == "gender"), None)
+    if not column:
+        return
+    official = brand_websites.official_domains(product.get("ITEM_DESC", ""))
+    said = []                                           # (gender, url, brand site?)
+    for page in (info or {}).get("pages") or []:
+        gender = page_gender(page)
+        host = urlparse(page.get("url", "")).netloc.lower().removeprefix("www.")
+        if gender:
+            said.append((gender, page.get("url", ""), any(host == d or host.endswith("." + d) for d in official)))
+    current = result["values"].get(column["index"])
+    if current and current.get("value"):
+        heard = rules.gender_from_text(current["value"])
+        if heard and not any(heard == g for g, _, _ in said):
+            said.append((heard, current.get("source", ""), False))
+    brand = [s for s in said if s[2]]
+    labels = {"men": "Men's", "women": "Women's", "unisex": "Unisex"}
+    note = result.setdefault("notes", []).append
+    if brand:
+        gender, url, _ = brand[0]
+        if not current or rules.gender_from_text(current.get("value", "")) != gender:
+            label = labels[gender]
+            result["values"][column["index"]] = make_value(label, encode_value(column, label), url, "page",
+                                                           note="the brand's own site (trusted, user 2026-12-14)")
+            note(f"Gender: the brand site says {label} ({url})")
+    elif len({g for g, _, _ in said}) > 1 and current:
+        del result["values"][column["index"]]
+        note("Gender not written: pages disagree (" + "; ".join(f"{labels[g]} on {urlparse(u).netloc or u}"
+                                                                for g, u, _ in said) + ") and no brand page says it")
+    result["missing"] = [c for c in required_columns(template) if c["index"] not in result["values"]]
+
+
+PHOTO_STATUSES = ("DONE", "LINK_ONLY")                # a photo of the product was found (HD or link only)
 
 
 def start_run():

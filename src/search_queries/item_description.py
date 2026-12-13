@@ -142,7 +142,21 @@ def brand_of(desc: str) -> str:
         if d == k.upper() or d.startswith(k.upper() + " "):
             return k.upper()
     m = re.match(r"\s*([A-Za-z0-9&'.-]+)", d)
-    return m.group(1).upper() if m else ""
+    first = m.group(1).upper() if m else ""
+    return glued_brand(first) or first
+
+
+def glued_brand(word: str) -> str:
+    """A known brand glued to the next word: 'ADIDASVIBES' -> 'ADIDAS' (user 2026-12-14). Known = a one-word
+    brand of the official-sites file or TRUSTED_DOMAINS, at least 4 letters, with 3+ letters after it."""
+    from search_queries import brand_websites        # here: brand_websites imports this module
+    word = (word or "").upper()
+    if len(word) < 7 or not word.isalpha():
+        return ""
+    known = {k.upper() for k in brand_websites.official_sites()} | {k.upper() for k in config.TRUSTED_DOMAINS}
+    fits = [k for k in known if k.isalpha() and len(k) >= 4 and word.startswith(k) and len(word) - len(k) >= 3
+            and word not in known]
+    return max(fits, key=len) if fits else ""
 
 
 def brand_forms(desc: str) -> list:

@@ -191,6 +191,28 @@ def _accept_country(column, template, value, quote, method, values) -> str:
     return ""
 
 
+def tname_of(template) -> str:
+    return (template or {}).get("name", "")
+
+
+def family_labels(template_name, column, value, labels) -> list:
+    """The options a fragrance-family answer means: its own option words plus the family words the
+    client-values file translates ('Citrus' -> Fresh, 'Amber Woody' -> Warm + Woody, 'Spicy Amber' ->
+    Warm & Spicy; user 2026-12-14, Michael Edwards' Fragrance Wheel)."""
+    found = list(labels)
+    for part in re.split(r",|/|;|\band\b|&(?! spicy)", str(value or ""), flags=re.I):
+        part = part.strip()
+        if not part:
+            continue
+        whole = client_values.mapped(template_name, column, part)
+        mapped = [whole] if whole else [client_values.mapped(template_name, column, w) for w in part.split()]
+        found += [m for m in mapped if m and m in (column.get("codes") or {})]
+    found = list(dict.fromkeys(found))
+    if "Warm & Spicy" in found:                       # the combined option already says both
+        found = [f for f in found if f not in ("Warm", "Spicy")]
+    return found if column.get("multi") else found[:1]
+
+
 def _accept_code(column, template, name, value, quote, method, values) -> str:
     many = bool(column.get("multi"))
     if encode_value(column, value):
@@ -198,6 +220,8 @@ def _accept_code(column, template, name, value, quote, method, values) -> str:
     else:
         labels = (labels_named_in(value, column, many)
                   or labels_named_in(rules.translate_foreign_words(value), column, many))
+    if name in rules.FAMILY_COLUMNS:
+        labels = family_labels(tname_of(template), column, value, labels)
     if not labels:
         return f"'{value}' is not an allowed value"
     # the quote must state THIS label: 'Parfum Intense' does not prove 'Eau de Parfum Intense'

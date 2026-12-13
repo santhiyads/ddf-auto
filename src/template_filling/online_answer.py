@@ -117,7 +117,8 @@ def field_line(column, template=None) -> str:
     """'- Dial Finish: one of Sunray | Brushed | ...' (options only when the list is short)."""
     labels = allowed_labels(column) if column["kind"] == "code" else (
         client_values.choices(template.get("name", ""), column) if template else [])
-    hint = rules.ONLINE_FIELD_HINTS.get(normalize_text(column["attribute"]), "")
+    hint = rules.ONLINE_FIELD_HINTS.get(normalize_text(column["attribute"]), "") \
+        + rules.FIELD_HINTS.get(normalize_text(column["attribute"]), "")
     if labels and len(labels) <= config.ONLINE_MAX_OPTIONS:
         return f"- {column['attribute']}: one of {' | '.join(labels)}{hint}"
     return f"- {column['attribute']}{hint}"

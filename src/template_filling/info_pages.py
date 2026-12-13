@@ -199,6 +199,12 @@ def checked_page(product, template, url, html, cache=None):
                 page["original_url"] = url
                 return page, ""
             log.info("    English version not used (%s): %s", why, alternate[:100])
+    if config.ENGLISH_PAGES_ONLY and (template or {}).get("name") in config.FOREIGN_PAGES_WITH_BARCODE:
+        page, why = _checked_page(product, template, url, html)
+        if page and page["identity"] == "barcode":          # proven by our barcode: the language does not matter
+            page["language"] = page_language(html) or "not English"
+            log.info("    page not in English kept (our barcode on it): %s", url[:100])
+            return page, ""
     if config.ENGLISH_PAGES_ONLY:
         return None, f"not in English ({page_language(html) or 'title'}) and no English version of this product"
     return _checked_page(product, template, url, html)

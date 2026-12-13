@@ -3151,6 +3151,41 @@ with _ULR.file_lock(tmp / 'lock_test.json'):
     pass
 print('review fixes 2 ok')
 
+# user 2026-12-14: glued brand, family words -> options, gender (brand site trusted), foreign pages with our barcode
+from search_queries import item_description as _IDG  # noqa: E402
+from template_filling import answer_checks as _ACF, fill_product as _FPG  # noqa: E402
+from search_queries import brand_websites as _BWG  # noqa: E402
+_bw_sites = _BWG.official_sites
+_BWG.official_sites = lambda: {'adidas': ['adidas.com']}     # the sandbox has no brand file
+assert _IDG.brand_of('ADIDASVIBES HAPPY FEELS BODY MIST 99350244182') == 'ADIDAS', _IDG.brand_of('ADIDASVIBES HAPPY FEELS')
+assert _IDG.brand_of('LONGINES L2.909') == 'LONGINES'
+_pt = _RTP('Perfume & Cologne')
+_fam = next(c for c in _pt['columns'] if c['attribute'] == 'Fragrance Family')
+for _v, _q, _want in [('Citrus', 'Fragrance Family: Citrus', 'Fresh'), ('Ambery', 'Fragrance Family: Ambery', 'Warm'),
+                      ('Oriental, Floral', 'Fragrance Family: Oriental, Floral', 'Floral, Warm'),
+                      ('Spicy Amber', 'Fragrance Family: Spicy Amber', 'Warm & Spicy'), ('Chypre', 'Fragrance Family: Chypre', 'Woody')]:
+    _vals = {}
+    assert _ACF._accept_code(_fam, _pt, 'fragrance family', _v, _q, 'llm', _vals) == '', _v
+    assert _vals[_fam['index']]['value'] == _want, (_v, _vals[_fam['index']]['value'])
+_gcol = next(c for c in _pt['columns'] if c['attribute'] == 'Gender')
+_gp = {'ITEM_DESC': 'ADIDAS VIBES HAPPY FEELS BODY MIST', 'DDF_TEMPLATE': 'Perfume & Cologne', 'BARCODE': '1'}
+_shop = {'url': 'https://shop.example/happy-feels-for-women', 'title': 'Happy Feels Mist For Women', 'facts': []}
+_frag = {'url': 'https://fragrantica.example/p/1', 'title': 'Happy Feels Adidas - a fragrance for women and men', 'facts': []}
+_brandp = {'url': 'https://www.adidas.com/us/happy-feels', 'title': 'Happy Feels', 'facts': [['Gender', 'Unisex']]}
+def _gres():
+    return {'values': {_gcol['index']: {'value': "Women's", 'code': '1415', 'source': _shop['url'], 'method': 'page'}}, 'notes': []}
+_r = _gres(); _FPG.settle_perfume_gender(_gp, _pt, {'pages': [_shop, _frag]}, _r)
+assert _gcol['index'] not in _r['values'] and 'disagree' in _r['notes'][-1], _r
+_r = _gres(); _FPG.settle_perfume_gender(_gp, _pt, {'pages': [_shop, _frag, _brandp]}, _r)
+assert _r['values'][_gcol['index']]['value'] == 'Unisex', _r
+_r = _gres(); _FPG.settle_perfume_gender(_gp, _pt, {'pages': [_shop]}, _r)
+assert _r['values'][_gcol['index']]['value'] == "Women's"
+_r = _gres(); _FPG.settle_perfume_gender({**_gp, 'DDF_TEMPLATE': 'Watches'}, _RTP('Watches'), {'pages': [_shop, _frag]}, _r)
+assert _gcol['index'] in _r['values']                    # Watches: not touched
+assert 'Perfume & Cologne' in config.FOREIGN_PAGES_WITH_BARCODE and 'Watches' not in config.FOREIGN_PAGES_WITH_BARCODE
+_BWG.official_sites = _bw_sites
+print('perfume decisions 2026-12-14 ok')
+
 # Groq only (tests, user 2026-12-13): no Gemini request at all, the online step uses Groq
 from template_filling import model_providers as _MPG, online_answer as _OAG  # noqa: E402
 config.GROQ_ONLY = True

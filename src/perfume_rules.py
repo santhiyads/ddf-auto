@@ -199,3 +199,9 @@ ONLINE_FIELD_HINTS = {
     "fragrance family": " (several allowed, comma-separated; copy the line that names the fragrance family, e.g. 'Fragrance Family: Woody' or "
                         "'... is a Floral Woody fragrance'; notes or accords are not a family)",
 }
+# what the page-reading question adds to a field's line (fill_by_model.field_lines), Perfume only: a family word
+# that is no option ('Citrus', 'Amber', 'Oriental') is answered as written, the program maps it (client_values.txt)
+FIELD_HINTS = {
+    "fragrance family": " (a family the page states in other words, e.g. 'Fragrance Family: Citrus' / 'Amber' / "
+                        "'Oriental': answer that word as written)",
+}
