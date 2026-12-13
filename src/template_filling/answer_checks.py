@@ -246,7 +246,7 @@ def _accept_number(column, template, value, quote, method, values) -> str:
     # the number itself must be in the quoted line (13.5 / 13,5), not only somewhere in the answer
     number = re.search(r"\d+(?:[.,]\d+)?", value)
     digits = re.split(r"[.,]", number.group(0)) if number else []
-    number_pattern = r"(?<![\d.,])" + r"[.,]".join(digits) + r"(?!\d)"
+    number_pattern = r"(?<![\d.,])" + r"[.,]".join(digits) + r"(?![.,]?\d)"     # '5' is not in '5.5 cm
     if not number or not re.search(number_pattern, quote):
         return f"the number '{value}' is not in its quote"
     if DIMENSIONS.search(quote):              # '42.5 × 28.5 × 6.7 mm': which one is the size is a guess

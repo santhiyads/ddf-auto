@@ -555,6 +555,8 @@ ONLINE_MAX_PAGES = 2              # pages the online search is asked to open per
                                   # ~8-10k input tokens: 3-4 pages cost ~36k a product on 2026-12-10); 0 = no limit
 ONLINE_BATCH_SIZE = 5             # products per Gemini request
 ONLINE_MAX_SEARCHES_COUNTED = 5   # paid-limit check: Google Search requests one online request may make, at most
+ONLINE_TOOL_TOKENS_WORST = 20000   # paid-limit check: input tokens the Google Search results may add to one
+                                  # online request (billed as input, unknown before the answer; review 2026-12-13)
 ONLINE_MAX_OPTIONS = 40           # a code field shows its options only when there are at most this many
 # ---- Gemini batch (template_filling/batch_fill.py): TEMPLATE_LLM "...,gemini-batch" = no model call per
 # product for what is left; the products are collected and ONE Gemini call answers all their missing fields

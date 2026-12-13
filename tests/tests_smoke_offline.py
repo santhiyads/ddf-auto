@@ -3135,6 +3135,22 @@ _rvn = _WFN.write_review([_nf], path=tmp / 'nf_review.xlsx')
 assert set(pd.read_excel(_rvn, sheet_name='Values')['METHOD']) == {'NOT FOUND'}
 print('nothing found -> no template row ok')
 
+# review fixes 2026-12-13: '5' is not in '5.5 cm'; a headquarters sentence names the WHOLE brand; spend lock
+from template_filling import answer_checks as _ACR, usage_ledger as _ULR, online_answer as _OAR  # noqa: E402
+_csz = next(c for c in _wtp['columns'] if c['attribute'] == 'Case Size Value')
+assert _ACR._accept_number(_csz, _wtp, '5', 'Width 5.5 cm', 'llm', {}) and _ACR._accept_number(_csz, _wtp, '40', 'Case Size: 40 mm', 'llm', {}) == ''
+_tf = _RTP('Perfume & Cologne')
+_qh = {'brand': 'TOM FORD', 'template': _tf, 'product': {'BARCODE': '1', 'ITEM_DESC': 'TOM FORD X'}, 'result': {'values': {}}}
+_saveh = _OAR.save_headquarters
+_OAR.save_headquarters = lambda *a, **k: None
+_why = _OAR.use_headquarters(_qh, {'c': 'United States', 'u': 'https://x.com/tom-tailor', 'q': 'Tom Tailor is headquartered in the United States'},
+                             None, {'https://x.com/tom-tailor': ('<title>Tom Tailor</title>', ' tom tailor is headquartered in the united states ')})
+assert _why, 'another company whose name starts like the brand'
+_OAR.save_headquarters = _saveh
+with _ULR.file_lock(tmp / 'lock_test.json'):
+    pass
+print('review fixes 2 ok')
+
 # Groq only (tests, user 2026-12-13): no Gemini request at all, the online step uses Groq
 from template_filling import model_providers as _MPG, online_answer as _OAG  # noqa: E402
 config.GROQ_ONLY = True

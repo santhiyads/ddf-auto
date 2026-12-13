@@ -88,6 +88,39 @@ def reset_spend(limit_inr=None, note="") -> dict:
     return data
 
 
+@contextlib.contextmanager
+def file_lock(path, tries=200):
+    """Only one process at a time inside (Windows: msvcrt byte lock on <path>.lock): the web server and the
+    main.py it starts both add to the spend file, and a read-add-write of one would erase the other's cost."""
+    try:
+        import msvcrt
+    except ImportError:                          # not Windows: no lock (the project runs on Windows)
+        yield
+        return
+    import time
+    lock = Path(str(path) + ".lock")
+    lock.parent.mkdir(parents=True, exist_ok=True)
+    with open(lock, "a+") as f:
+        locked = False
+        for _ in range(tries):
+            try:
+                f.seek(0)
+                msvcrt.locking(f.fileno(), msvcrt.LK_NBLCK, 1)
+                locked = True
+                break
+            except OSError:
+                time.sleep(0.05)
+        try:
+            yield
+        finally:
+            if locked:
+                try:
+                    f.seek(0)
+                    msvcrt.locking(f.fileno(), msvcrt.LK_UNLCK, 1)
+                except OSError:
+                    pass
+
+
 # ---------------------------------------------------------------- prices
 def price(model) -> dict:
     """{'in', 'cached', 'out'} USD per 1M tokens of a model (config.MODEL_PRICES_USD_PER_M); {} = unknown."""
@@ -146,11 +179,14 @@ def record(provider, model, key_label, paid, tokens_in=0, cached=0, out=0, think
     """Log one fresh call: a CSV row, the paid spend, the products' shares, the verbose console line."""
     usd = cost_usd(model, tokens_in, cached, out, thinking, searches) if paid else 0.0
     cost = inr(usd)
-    data = spend()
     if paid:
-        data["spent_inr"] += cost
-        data["calls"] += 1
-        save_spend(data)
+        with file_lock(spend_file()):           # read + add + write as one step (two processes, review 2026-12-13)
+            data = spend()
+            data["spent_inr"] += cost
+            data["calls"] += 1
+            save_spend(data)
+    else:
+        data = spend()
     _run["calls"] += 1
     _run["inr"] += cost
     products = _products["list"] or [("(no product)", 1)]

@@ -186,7 +186,7 @@ def start_run():
         cached.cache_clear()
     prompt_log._run_folder["path"] = None             # this run's prompts in their own folder
     online_answer._number["n"] = 0
-    online_answer._gemini_refused["why"] = ""
+    online_answer._gemini_refused.update(why="", free=False)
 
 
 # ---------------------------------------------------------------- results shared with the web app

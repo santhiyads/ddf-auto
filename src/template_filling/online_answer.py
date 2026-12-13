@@ -52,7 +52,7 @@ ANSWER_FORMAT = "1"                  # part of the saved-answer key: a new answe
 HQ_WORDS = re.compile(r"headquarter|head office|head-office|based in|based out of|seat|hq\b|"
                       r"registered office|corporate office|founded in", re.I)
 _number = {"n": 0}
-_gemini_refused = {"why": ""}        # every key refused Google Search this run -> Groq
+_gemini_refused = {"why": "", "free": False}   # every key refused Google Search this run -> Groq; a free key refused
 
 
 class SearchNotAllowed(RuntimeError):
@@ -233,17 +233,34 @@ def ask_gemini_online(prompt) -> dict:
             "generationConfig": {"temperature": 0, "maxOutputTokens": settings["max_answer_tokens"]}}
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{settings['model']}:generateContent"
     refused, keys = 0, model_providers.gemini_keys()
+    paid_keys = model_providers.paid_gemini_keys()
     for key in keys:
-        if key in model_providers.paid_gemini_keys():     # the hard limit, before the request
-            try:
-                usage_ledger.check_budget(settings["model"], len(json.dumps(body)), settings["max_answer_tokens"],
-                                          searches=config.ONLINE_MAX_SEARCHES_COUNTED)
-            except usage_ledger.BudgetReached as e:
-                usage_ledger.warn_once(str(e))
+        if key not in paid_keys and _gemini_refused.get("free"):
+            continue                      # a free key refused the search once: all free keys have quota 0
+        r = None
+        for attempt in range(2):          # the paid key: one wait on a per-minute 429
+            if key in paid_keys:          # the hard limit, before the request (search results count as input)
+                try:
+                    usage_ledger.check_budget(settings["model"],
+                                              len(json.dumps(body)) + 4 * config.ONLINE_TOOL_TOKENS_WORST,
+                                              settings["max_answer_tokens"], searches=config.ONLINE_MAX_SEARCHES_COUNTED)
+                except usage_ledger.BudgetReached as e:
+                    usage_ledger.warn_once(str(e))
+                    r = None
+                    break
+            r = requests.post(url, json=body, headers={"x-goog-api-key": key}, timeout=settings["timeout"])
+            if r.status_code == 429 and key in paid_keys and attempt == 0 and not re.search(r"per ?day|daily", r.text, re.I):
+                time.sleep(min(float(r.headers.get("retry-after", 20) or 20), 60))
                 continue
-        r = requests.post(url, json=body, headers={"x-goog-api-key": key}, timeout=settings["timeout"])
-        if r.status_code == 429:
+            break
+        if r is None:
+            continue
+        if r.status_code in (400, 401, 403, 429):    # refused (no search quota / not allowed): the next key
             refused += 1
+            if key not in paid_keys:
+                _gemini_refused["free"] = True
+            log.info("    online (gemini): key %s refused the search (HTTP %d) - next key",
+                     model_providers.gemini_key_label(key, keys), r.status_code)
             continue
         r.raise_for_status()
         data = r.json()
@@ -403,8 +420,14 @@ def use_headquarters(q, hq, cache, pages_seen, tool=None) -> str:
         return f"'{country}' is not a country of the template"
     # the brand named in the sentence, or the page is about the brand: an infobox line 'Headquarters Geneva,
     # Switzerland' on the brand's own Wikipedia / about page (its title or address names the brand)
-    brand = fuzzy.fold(q["brand"]).split()[0]
-    about_brand = brand in folded or brand in title or brand in fuzzy.fold(urlparse(url).path + " " + urlparse(url).netloc)
+    # every word of the brand (not only the first: 'TOM' of Tom Ford, 'LA' of La Prairie name other companies too);
+    # the page address may write it without spaces (tomford.com)
+    words = [w for w in fuzzy.fold(q["brand"]).split() if len(w) > 2] or fuzzy.fold(q["brand"]).split()
+    if not words:
+        return "no brand name to check the sentence against"
+    address = fuzzy.fold(urlparse(url).path + " " + urlparse(url).netloc)
+    about_brand = (all(w in folded for w in words) or all(w in title for w in words)
+                   or "".join(words) in address.replace(" ", "") or all(w in address for w in words))
     if not about_brand or not HQ_WORDS.search(quote) or not any(fuzzy.fold(x) in folded for x in {country, label} if x):
         return "the sentence does not say where the brand is headquartered"
     save_headquarters(q["brand"], label, url, quote)
@@ -416,10 +439,11 @@ def use_headquarters(q, hq, cache, pages_seen, tool=None) -> str:
 
 def save_headquarters(brand, country, url, quote):
     path = Path(config.BASE_DIR) / rules.BRAND_HEADQUARTERS_FILE
-    known = rules.learned_headquarters()
-    known[rules.brand_key(brand)] = {"country": country, "url": url, "quote": quote[:300],
-                                     "found": datetime.now().strftime("%Y-%m-%d")}
-    path.write_text(json.dumps(known, ensure_ascii=False, indent=1, sort_keys=True), encoding="utf-8")
+    with usage_ledger.file_lock(path):          # the web server and its main.py may learn one at the same time
+        known = rules.learned_headquarters()
+        known[rules.brand_key(brand)] = {"country": country, "url": url, "quote": quote[:300],
+                                         "found": datetime.now().strftime("%Y-%m-%d")}
+        path.write_text(json.dumps(known, ensure_ascii=False, indent=1, sort_keys=True), encoding="utf-8")
     log.info("    brand headquarters learned: %s -> %s (%s)", brand, country, url)
 
 
