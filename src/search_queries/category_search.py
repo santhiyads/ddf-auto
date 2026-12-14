@@ -98,7 +98,8 @@ def expand_shorthand(cat, text) -> str:
     return " ".join(text.split())
 
 
-_OPEN_END = {"grand", "premier", "petit", "saint", "st", "chateau", "domaine", "clos", "le", "la", "les"}
+_OPEN_END = {"grand", "premier", "petit", "saint", "st", "chateau", "domaine", "clos", "le", "la", "les",
+             "body", "hair", "face", "eye", "lip"}          # "BODY" -> "BODY MIST" (2026-12-14)
 
 
 def _cut(words, limit, type_word):
@@ -180,6 +181,10 @@ def category_queries(p, existing=()) -> list:
         return "" if not size or re.sub(r"[^a-z0-9]", "", size.lower()) in re.sub(r"[^a-z0-9]", "", text.lower()) else size
 
     head = _join(brand, short)          # brand + product line: 'PRETTY MISS HAIR BRUSH', not 'PRETTY'
+    # attributes the line already says are not repeated, nor one inside another ('eau de parfum' + 'parfum'
+    # gave 'ADIDAS UEFA 11 eau de parfum eau de 100ml', 2026-12-14)
+    attrs = [a for a in attrs if a.lower() not in head.lower()
+             and not any(a.lower() != b.lower() and a.lower() in b.lower() for b in attrs)]
     key_attrs = " ".join(attrs[:2])
 
     qs = [

@@ -415,6 +415,8 @@ def clean_description(desc: str) -> str:
         t = raw.upper().strip(",;")
         if t in codes or t in raw_codes or _SEASON.match(t) or re.fullmatch(r"NOS(:\d+)?|OSZ?|-+", t):
             continue                              # model code / season / stock flags
+        if temporary_rules.DDF_ARTICLE_NUMBER.fullmatch(t):
+            continue                              # DDF's own article number: no shop page names it (2026-12-14)
         if item_shorthand.never_code(t) and not legacy_keep(t, cat):
             continue                              # carats, lengths, CPU names: noise in a search
         if legacy and re.fullmatch(r"\d{1,3}(\.\d)?", t):

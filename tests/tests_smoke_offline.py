@@ -3304,6 +3304,12 @@ _tp = read_template('Perfume & Cologne') if 'read_template' in dir() else None
 import perfume_rules as _PRs
 assert _PRs.perfume_named('ADIDAS VIBES ALL SZN BODY MIST 99350244010', 'ADIDAS', 'Adidas Vibes All Season Body Mist 236ml')
 print('sources ok')
+# search queries (user 2026-12-14): no DDF article number, no repeated 'eau de', 'BODY MIST' kept whole
+from search_queries import item_description as _IDq, category_search as _CSq
+assert '99350210511' not in _IDq.clean_description('ADIDAS UEFA 11 EDP 100 ML 99350210511')
+_cq = _CSq.category_queries({'ITEM_DESC': 'ADIDAS UEFA 11 EDP 100 ML 99350210511', 'BARCODE': '1', 'DDF_CATEGORY': 'Fragrance products'})
+assert not any('99350210511' in q or 'eau de parfum eau de' in q for q in _cq), _cq
+print('search queries ok')
 
 # Groq only (tests, user 2026-12-13): no Gemini request at all, the online step uses Groq
 from template_filling import model_providers as _MPG, online_answer as _OAG  # noqa: E402
