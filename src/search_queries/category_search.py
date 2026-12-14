@@ -207,6 +207,7 @@ def category_queries(p, existing=()) -> list:
     qs.append(_join(head, code, variant, tw, image_word))  # 4. product image
     qs.append(_join(brand, name, tw, sz(name)))           # 5. fallback: whole description + type
     have = [_word_set(q) for q in existing]
+    qs = [item_description.tidy_query(q) for q in qs]          # no DDF number, no word said twice
     out = [q for q in drop_redundant([q for q in qs if len(q.split()) >= 2])
            if not any(_word_set(q) <= h for h in have)]
     return out[:config.CATEGORY_QUERIES_MAX]

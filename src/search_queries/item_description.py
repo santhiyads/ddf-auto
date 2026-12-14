@@ -397,11 +397,26 @@ def legacy_keep(token: str, cat: str) -> bool:
     return cat in ("electronics", "accessory") and bool(re.match(r"^\d+/\d+(GB|TB)?$|^\d{1,2}C$|^[UI]\d-", token))
 
 
+def tidy_query(query: str) -> str:
+    """A search query without DDF's article number and without a word or sign said twice in a row
+    ('NINTENDO Nintendo', 'ALIVE EAU eau de parfum', '+ +'; user 2026-12-14, query test of all input rows)."""
+    q = " ".join(temporary_rules.DDF_ARTICLE_NUMBER.sub(" ", str(query or "")).split())
+    words = []
+    for w in q.split():
+        if words and w.strip('"').lower() == words[-1].strip('"').lower():
+            continue
+        words.append(w)
+    return " ".join(words)
+
+
 def clean_description(desc: str) -> str:
     """Readable search text from the retail description: expands shorthand, drops sizes,
     seasons, pack counts and the model code (searched separately).
     'LACOSTE M POLO L1212-00-F9F 5 FW25' -> 'LACOSTE men POLO'"""
-    d = " ".join(dejunk(desc).split())
+    # DDF's article number also when glued to a size ('75ML99350247228'), and a word the input repeats
+    # ('CASIO MQ MQ EDIFICE', 'EDP EDP') once (user 2026-12-14, query test of all 6,178 input rows)
+    d = " ".join(temporary_rules.DDF_ARTICLE_NUMBER.sub(" ", dejunk(desc)).split())
+    d = re.sub(r"\b(\w+)(?:\s+\1\b)+", r"\1", d, flags=re.I)
     brand = brand_of(d)
     cat = item_shorthand.category_of(d)
     ab = item_shorthand.abbreviations(cat)

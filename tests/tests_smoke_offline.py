@@ -3310,6 +3310,28 @@ assert '99350210511' not in _IDq.clean_description('ADIDAS UEFA 11 EDP 100 ML 99
 _cq = _CSq.category_queries({'ITEM_DESC': 'ADIDAS UEFA 11 EDP 100 ML 99350210511', 'BARCODE': '1', 'DDF_CATEGORY': 'Fragrance products'})
 assert not any('99350210511' in q or 'eau de parfum eau de' in q for q in _cq), _cq
 print('search queries ok')
+# page finder (user 2026-12-14): the Groq search API lists addresses; search / social pages are left out;
+# the answer is saved, so a second call asks nothing; off -> nothing
+from template_filling import page_finder as _PFd
+class _FakeCache(dict):
+    def get_llm(self, k): return self.get(k)
+    def put_llm(self, k, v): self[k] = v
+_asked = []
+def _fake_find(prompt):
+    _asked.append(prompt)
+    return {"urls": ["https://brand.example/p/1", "https://www.google.com/search?q=x", "https://shop.example/a"],
+            "_pages": {"https://shop.example/b": "text"}}
+_fc, _pfp = _FakeCache(), {'ITEM_DESC': 'CASIO MQ EDIFICE BLKDL SSBRC MTD-145D-1AVDF', 'BARCODE': '4549526430930',
+                           '_KEY': '4549526430930', 'DDF_TEMPLATE': 'Watches'}
+_old_finder = config.INFO_PAGE_FINDER
+config.INFO_PAGE_FINDER = "groq"
+assert _PFd.find_urls(_pfp, _fc, ask=_fake_find) == ['https://brand.example/p/1', 'https://shop.example/a', 'https://shop.example/b']
+assert _PFd.find_urls(_pfp, _fc, ask=_fake_find) and len(_asked) == 1          # saved answer: asked once
+assert 'MTD-145D-1AVDF' in _asked[0] and '4549526430930' in _asked[0]
+config.INFO_PAGE_FINDER = "off"
+assert _PFd.find_urls(_pfp, _FakeCache(), ask=_fake_find) == []
+config.INFO_PAGE_FINDER = _old_finder
+print('page finder ok')
 
 # Groq only (tests, user 2026-12-13): no Gemini request at all, the online step uses Groq
 from template_filling import model_providers as _MPG, online_answer as _OAG  # noqa: E402

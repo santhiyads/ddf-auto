@@ -90,7 +90,7 @@ def build_queries(barcode: str, desc: str) -> list:
         # a last query without the size. Other-size pages stay REVIEW_REQUIRED (size_guard).
         qs.append(plain)
     seen, out = set(), []
-    for q in qs:
+    for q in (item_description.tidy_query(q) for q in qs):
         k = " ".join(q.lower().split())
         if k and k not in seen:
             seen.add(k)

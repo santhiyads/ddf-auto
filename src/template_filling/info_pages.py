@@ -136,6 +136,10 @@ def collect_information_pages(product, saved_record, cache, fetch=True, app=None
         good = [k for k in kept if k["info_score"] >= config.INFO_MIN_SCORE]
         if len({k["site"] for k in good}) >= pages_wanted(product):
             break
+    if fetch and len({k["site"] for k in kept}) < config.INFO_PAGES_MIN:
+        found = more_pages_from_finder(product, template, cache, {k["url"] for k in kept}, notes)
+        kept += found
+        tried += len(found)
     chosen = _best_pages_one_per_site(kept, pages_wanted(product))
     record = {"key": product.get("_KEY", ""), "barcode": product.get("BARCODE", ""), "item": product.get("ITEM", ""),
               "desc": product.get("ITEM_DESC", ""), "template": product.get("DDF_TEMPLATE", ""),
@@ -146,6 +150,38 @@ def collect_information_pages(product, saved_record, cache, fetch=True, app=None
     log.info("  info pages: %d kept of %d tried (%s)", len(chosen), tried,
              ", ".join(f"{k['site']} {k['info_score']}" for k in chosen) or "none")
     return record
+
+
+def more_pages_from_finder(product, template, cache, have, notes) -> list:
+    """Fewer than INFO_PAGES_MIN pages: the search API's addresses (template_filling.page_finder), each
+    downloaded and checked like any page; kept only with our barcode or model code on it (a valid product
+    card, user 2026-12-14) and with information on it."""
+    from image_search.page_images import fetch_page
+    from template_filling import page_finder
+    kept = []
+    for url in page_finder.find_urls(product, cache):
+        if url in have:
+            continue
+        html = cache.get_page(url) or fetch_page(url, cache)
+        if not html:
+            notes.append(f"finder: not fetched: {url[:90]}")
+            continue
+        page, why = checked_page(product, template, url, html, cache)
+        if why:
+            notes.append(f"finder: not this product ({why}): {url[:90]}")
+            continue
+        if page["identity"] not in ("barcode", "model"):
+            notes.append(f"finder: no barcode / model code on the page (name only): {url[:90]}")
+            continue
+        if not page["facts"] and len(page["description"]) < config.INFO_MIN_TEXT:
+            notes.append(f"finder: no information on the page: {url[:90]}")
+            continue
+        page["found_by"] = "finder"
+        kept.append(page)
+        have.add(url)
+    if kept:
+        log.info("    page finder: %d page(s) kept (%s)", len(kept), ", ".join(k["site"] for k in kept))
+    return kept
 
 
 _brand_pages_opened = {}        # product key -> brand pages opened in Chrome by the info collection this run
