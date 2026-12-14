@@ -136,7 +136,8 @@ def collect_information_pages(product, saved_record, cache, fetch=True, app=None
         good = [k for k in kept if k["info_score"] >= config.INFO_MIN_SCORE]
         if len({k["site"] for k in good}) >= pages_wanted(product):
             break
-    if fetch and len({k["site"] for k in kept}) < config.INFO_PAGES_MIN:
+    proven = {k["site"] for k in kept if k.get("identity") in ("barcode", "model")}
+    if fetch and len(proven) < config.INFO_PAGES_MIN:      # fewer than 3 pages with a valid product card
         found = more_pages_from_finder(product, template, cache, {k["url"] for k in kept}, notes)
         kept += found
         tried += len(found)

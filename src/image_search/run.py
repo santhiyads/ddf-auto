@@ -386,8 +386,9 @@ def main():
                     log.exception("BARCODE %s failed", p["_KEY"])
                     rec = empty_record("ERROR", reason=f"{type(e).__name__}: {e}"[:500])
                 rec = settle_result(p["_KEY"], rec, prior, product_name(p))
-                if (config.INFO_COLLECT and p.get("DDF_TEMPLATE") and rec.get("LINKS")
-                        and not args.search_only):
+                if (config.INFO_COLLECT and p.get("DDF_TEMPLATE") and not args.search_only
+                        and (rec.get("LINKS") or config.INFO_PAGE_FINDER != "off")):
+                    # no link (search blocked / nothing found): the page finder still looks (user 2026-12-14)
                     try:                          # best information pages of this product (plain HTTP)
                         from template_filling.info_pages import collect_information_pages
                         collect_information_pages(p, {**(prior or {}), **rec}, app.cache, app=app)
