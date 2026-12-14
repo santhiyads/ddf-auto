@@ -162,9 +162,11 @@ def perfume_named(description, brand, head) -> bool:
     """The page's title / heading / URL names the brand and EVERY word of our perfume's name (letters and
     digits only, so 'ADIDASVIBES' = 'adidas vibes', 'get-comfy' = 'GET COMFY')."""
     words = name_words(description, brand)
-    flat = _flat(head)
+    head_up = str(head or "").upper()
+    flat, head_words = _flat(head_up), set(WORD.findall(head_up))
     brand_flat = _flat(brand)
-    return bool(words) and bool(brand_flat) and brand_flat in flat and all(_flat(w) in flat for w in words)
+    return bool(words) and bool(brand_flat) and brand_flat in flat and all(
+        any(_flat(f) in flat for f in NAME_WORD_FORMS.get(w, (w,))) for w in words)
 
 
 # every description of the run's input file (storage.read_input.read_products): a page title naming ANOTHER
@@ -178,9 +180,16 @@ def remember_input(descriptions):
     _INPUT_DESCRIPTIONS[:] = list(dict.fromkeys(str(d or "").strip() for d in descriptions if str(d or "").strip()))
 
 
+# shorthand of perfume names in the client's descriptions -> how shops write them too (user 2026-12-14:
+# 'All SZN' is sold as 'All Season'); either spelling names the perfume
+NAME_WORD_FORMS = {"SZN": ("SZN", "SEASON"), "NITE": ("NITE", "NIGHT"), "LTD": ("LTD", "LIMITED")}
+
+
 def _names_word(word, title_flat, title_words) -> bool:
     """A name word in a title: a number exactly ('11' is not in '110 ml'), letters also glued ('ALLSZN')."""
-    return word in title_words if any(ch.isdigit() for ch in word) else _flat(word) in title_flat
+    if any(ch.isdigit() for ch in word):
+        return word in title_words
+    return any(_flat(form) in title_flat for form in NAME_WORD_FORMS.get(word, (word,)))
 
 
 def other_input_product(description, brand, title) -> str:

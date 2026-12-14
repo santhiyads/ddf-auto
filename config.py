@@ -365,6 +365,10 @@ INFO_PAGES_BY_TEMPLATE = {}      # a template that needs another number: {"<Temp
 INFO_PAGES_MIN = 3               # at least: fewer pages kept -> the template search's first round looks for more (one round)
 INFO_MAX_FETCH_BY_TEMPLATE = {}  # {"<Template>": n} (else INFO_MAX_FETCH)
 INFO_STRICT_TEMPLATES = ("Perfume & Cologne", "Foundations & Concealers")   # user 2026-12-13 (perfume: most shops refuse a download): a
+# templates whose page lines are cleaned of OTHER products' codes, barcodes and brands before rules and models
+# read them (user 2026-12-14: shop 'related products' were 75 of 91 lines). Not watches: a watch page's mpn /
+# reference is often this watch's own reference that our description does not carry.
+OTHER_PRODUCT_LINES_TEMPLATES = ("Perfume & Cologne", "Foundations & Concealers", "Eyeliner")
 FOREIGN_PAGES_WITH_BARCODE = ("Perfume & Cologne", "Foundations & Concealers")   # ENGLISH_PAGES_ONLY exception (user 2026-12-14): a page in another
                                   # language that shows OUR barcode is kept for these templates (Groq reads it)
                                  # page that does not download does not use up one of the INFO_MAX_FETCH tries

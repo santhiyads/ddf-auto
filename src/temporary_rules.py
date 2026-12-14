@@ -369,6 +369,33 @@ WATERMARK_PHOTO_HOSTS = ["thewatchcompany.com"]      # 'TWC' on every photo (out
 # so the extra photo search leaves it out of its queries (page_scan.photo_search_queries).
 DDF_ARTICLE_NUMBER = re.compile(r"(?<!\d)9935\d{7}(?!\d)")
 
+# ---- page sources (user 2026-12-14, prompt log review): foreign labels read as the English label both the
+# rules and the model check know ('Contenido neto: 236 ml' was refused as "about 'Contenido neto'"). Matched on
+# the whole label or its end ('ULTA Sub Marca'), accents and case ignored.
+FOREIGN_LABELS = {
+    "contenido neto": "net content", "contenido": "net content", "contenu": "net content",
+    "contenance": "net content", "inhalt": "net content", "nettoinhalt": "net content", "contenuto": "net content",
+    "contenuto netto": "net content", "volumen": "volume", "capacidad": "capacity", "conteudo": "net content",
+    "linea": "fragrance line", "linha": "fragrance line",
+    "ligne": "fragrance line", "linie": "fragrance line", "coleccion": "fragrance line", "collezione": "fragrance line",
+    "genero": "gender", "genere": "gender", "geschlecht": "gender", "sexo": "gender", "sexe": "gender",
+    "familia olfativa": "fragrance family", "famille olfactive": "fragrance family",
+    "famiglia olfattiva": "fragrance family", "duftfamilie": "fragrance family", "familia olfactiva": "fragrance family",
+    "notas de salida": "top notes", "notas de cabeza": "top notes", "notes de tete": "top notes",
+    "note di testa": "top notes", "kopfnote": "top notes", "notas de corazon": "heart notes",
+    "notes de coeur": "heart notes", "note di cuore": "heart notes", "herznote": "heart notes",
+    "notas de fondo": "base notes", "notes de fond": "base notes", "note di fondo": "base notes",
+    "basisnote": "base notes", "marca": "brand", "marke": "brand", "marque": "brand",
+}
+# page lines about the shop, not the product: prices, discounts, delivery, returns, payment
+SHOP_FACT_LABEL = re.compile(
+    r"\b(?:price|prices|precio|prezzo|preis|prix|ribasso|sconto|discount|recesso|gruppo merceologico|consegna"
+    r"|delivery|shipping|envio|versand|livraison|installments?|cuotas|availability|disponibilidad|stock"
+    r"|return policy|devoluciones|apertura e commerce)\b", re.I)
+# labels of shop / product codes: such a line is kept only when it names OUR code (barcode or model code)
+CODE_FACT_LABEL = re.compile(r"^(?:\w+ )?(?:sku|gtin\d*|mpn|ean|upc|cod|codigo|codigo upc|referencia|riferimento"
+                             r"|reference|ref|item code|article number|art nr|af talla)$", re.I)
+
 
 # =====================================================================================================
 # TEMPORARY (hard-coded): watch shorthand in our descriptions, watch facts in shop titles and the Watches

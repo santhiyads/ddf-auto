@@ -547,6 +547,7 @@ def _ask_and_check(group, cache, ask, provider, stats) -> str:
     prompt = build_prompt(group)
     key = saved_key(group, provider, prompt)
     answer = cache.get_llm(key) if cache else None
+    log_path = None                                        # a saved answer has no new log file
     if answer is not None:
         stats["saved"] += 1
     else:
@@ -566,17 +567,35 @@ def _ask_and_check(group, cache, ask, provider, stats) -> str:
         except Exception as e:
             error = f"{type(e).__name__}: {e}"[:300]
             log.warning("  online answers (%s) failed: %s", provider, error)
-        _log(group, provider, prompt, answer, error, time.time() - started)
+        log_path = _log(group, provider, prompt, answer, error, time.time() - started)
         if answer is None:
             return provider
         if cache:
             cache.put_llm(key, answer)
     parts = answer.get("p") if len(group) > 1 else [dict(answer, n=1)]
+    checked = []
     for i, q in enumerate(group, 1):
         part = next((x for x in parts or [] if isinstance(x, dict) and x.get("n") == i), None)
         if part is not None:
-            stats["used"] += check(q, part, cache, provider)
+            notes = q["result"].setdefault("notes", [])
+            before = len(notes)
+            used = check(q, part, cache, provider)
+            stats["used"] += used
+            checked.append(f"  product {i} ({q['product'].get('_KEY')}): {used} used")
+            checked += ["    " + n for n in notes[before:] if n.startswith("online")]
+    _log_checked(log_path, checked)
     return provider
+
+
+def _log_checked(path, lines):
+    """The CHECKED part of an online log (user 2026-12-14): every answer, used or why not."""
+    if not path or not lines:
+        return
+    try:
+        with open(path, "a", encoding="utf-8") as f:
+            f.write("===== CHECKED\n" + "\n".join(lines) + "\n")
+    except OSError as e:
+        log.warning("  online log not completed: %s", e)
 
 
 def _log(group, provider, prompt, answer, error, seconds):
@@ -585,7 +604,7 @@ def _log(group, provider, prompt, answer, error, seconds):
     log.info("  online %d (%s): %d product(s), %.0f s, %s in + %s out tokens%s", _number["n"], provider,
              len(group), seconds, usage.get("in", "?"), usage.get("out", "?"), f" - FAILED {error}" if error else "")
     if not config.TEMPLATE_PROMPT_LOG:
-        return
+        return None
     try:
         path = prompt_log.prompt_log_folder() / f"online_{_number['n']:03d}__{provider}.txt"
         lines = [f"===== ONLINE {_number['n']} | {provider} | {datetime.now():%Y-%m-%d %H:%M:%S} | "
@@ -593,5 +612,7 @@ def _log(group, provider, prompt, answer, error, seconds):
                  f"===== SYSTEM   {llm_profiles.system_prompt('online_' + provider)}",
                  "===== PROMPT", prompt, "===== ANSWER", json.dumps(answer, ensure_ascii=False, indent=1)]
         path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+        return path
     except Exception as e:
         log.warning("  online log not written: %s", e)
+        return None

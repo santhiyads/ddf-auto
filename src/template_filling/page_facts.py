@@ -15,6 +15,7 @@ from urllib.parse import unquote, urlparse
 
 from bs4 import BeautifulSoup
 
+import config
 import fuzzy
 from search_queries import item_description
 import temporary_rules as rules
@@ -208,8 +209,67 @@ def clean_record(record) -> dict:
     if not isinstance(record, dict):
         return record
     clean = dict(record)
-    clean["facts"] = [(label, value) for label, value in record.get("facts") or [] if not is_junk_fact(label, value)]
+    clean["facts"] = [(english_label(label), value) for label, value in record.get("facts") or []
+                      if not is_junk_fact(label, value)]
     clean["description"] = clean_description(record.get("description", ""))
+    return clean
+
+
+def english_label(label) -> str:
+    """A foreign page label as the English one the rules and checks know (temporary_rules.FOREIGN_LABELS):
+    'Contenido neto' -> 'net content', 'ULTA Sub Marca' -> 'fragrance line'; other labels as they are."""
+    folded = normalize_text(label)
+    for foreign, english in rules.FOREIGN_LABELS.items():
+        if folded == foreign or folded.endswith(" " + foreign):
+            return english
+    return label
+
+
+BARCODE_LIKE = re.compile(r"(?<!\d)\d{8,14}(?!\d)")
+
+
+def our_codes(product) -> set:
+    """Our barcode and model codes, letters and digits only ('3616307080736', 'FS5061')."""
+    codes = {re.sub(r"[^A-Z0-9]", "", str(product.get("BARCODE", "")).upper())}
+    codes |= {re.sub(r"[^A-Z0-9]", "", c.upper()) for c in item_description.model_codes(product.get("ITEM_DESC", ""))}
+    return {c for c in codes if c}
+
+
+def is_other_product_fact(product, label, value) -> str:
+    """Why a page line is NOT about this product ('' when it may be): the shop's prices / delivery / promos,
+    a shop or product code that is not ours, another barcode, another brand (user 2026-12-14: 75 of 91
+    lines a model read for UEFA 12 EDT were the shop's 'related products' - Valentino, Versace ...)."""
+    label, value = str(label or ""), str(value or "")
+    folded = normalize_text(label)
+    if rules.SHOP_FACT_LABEL.search(folded) and not re.search(r"\b(?:size|diameter|dimension|width)\b", folded):
+        return "shop line"                                       # 'In stock available size s: 33' stays
+    if product.get("DDF_TEMPLATE") not in config.OTHER_PRODUCT_LINES_TEMPLATES:
+        return ""
+    ours = our_codes(product)
+    flat_value = re.sub(r"[^A-Z0-9]", "", value.upper())
+    if rules.CODE_FACT_LABEL.match(normalize_text(label)):
+        return "" if any(c and (c in flat_value or flat_value in c and len(flat_value) >= 4) for c in ours) \
+            else "a code that is not ours"
+    barcode = re.sub(r"\D", "", str(product.get("BARCODE", "")))
+    others = [n for n in BARCODE_LIKE.findall(value) if n.lstrip("0") != barcode.lstrip("0")
+              and not rules.DDF_ARTICLE_NUMBER.fullmatch(n)]
+    if others and len(others[0]) >= 12 and barcode not in re.sub(r"\D", "", value):
+        return "another barcode"
+    if normalize_text(label) == "brand":
+        forms = {normalize_text(b).replace(" ", "") for b in item_description.brand_forms(product.get("ITEM_DESC", ""))}
+        said = normalize_text(value).replace(" ", "")
+        if forms and said and not any(f and (f in said or said in f) for f in forms):
+            return "another brand"
+    return ""
+
+
+def drop_other_product_facts(product, record) -> dict:
+    """A page record without the lines that are not about this product (is_other_product_fact)."""
+    if not isinstance(record, dict) or not product:
+        return record
+    clean = dict(record)
+    clean["facts"] = [(label, value) for label, value in record.get("facts") or []
+                      if not is_other_product_fact(product, label, value)]
     return clean
 
 
@@ -377,7 +437,7 @@ def product_page_records(product, pages, notes=None) -> list:
                 if notes is not None:
                     notes.append(f"page not used ({why}): {str(page.get('url', ''))[:90]}")
                 continue
-            records.append(clean_record(page))
+            records.append(drop_other_product_facts(product, clean_record(page)))
             continue
         url, html = page
         why = why_page_is_not_this_product(product, html, url)
@@ -385,5 +445,5 @@ def product_page_records(product, pages, notes=None) -> list:
             if notes is not None:
                 notes.append(f"page not used ({why}): {url[:90]}")
             continue
-        records.append(read_page_facts(html, url))
+        records.append(drop_other_product_facts(product, read_page_facts(html, url)))
     return records

@@ -3286,6 +3286,24 @@ _PRq.remember_input([])
 from template_filling.product_title import title_description as _td
 assert _td('ADIDAS UEFA 12 EDT 100ML 99350225023') == 'ADIDAS UEFA 12 EDT 100ML'
 print('output quality ok')
+# sources (user 2026-12-14, prompt log review): foreign labels in English, other products' lines out
+from template_filling import page_facts as _PFs
+assert _PFs.english_label('Contenido neto') == 'net content' and _PFs.english_label('Género') == 'gender'
+assert _PFs.english_label('Case Size') == 'Case Size'
+_pp = {'ITEM_DESC': 'ADIDAS UEFA 12 EDT 100ML 99350225023', 'BARCODE': '3616306128170', 'DDF_TEMPLATE': 'Perfume & Cologne'}
+assert _PFs.is_other_product_fact(_pp, 'Cod', '3614274798180 Ean: 3614274798180 Valentino') == 'a code that is not ours'
+assert _PFs.is_other_product_fact(_pp, 'brand', 'Valentino') == 'another brand'
+assert _PFs.is_other_product_fact(_pp, 'brand', 'Adidas') == ''
+assert _PFs.is_other_product_fact(_pp, 'Riferimento', '3616306128170') == ''
+assert _PFs.is_other_product_fact(_pp, 'Precio sin Impuestos Nacionales', '$ 16.748') == 'shop line'
+_pw = {'ITEM_DESC': 'OMEGA LQ CONSTELLATION SILVDL', 'BARCODE': '1', 'DDF_TEMPLATE': 'Watches'}
+assert _PFs.is_other_product_fact(_pw, 'mpn', '13110286003002') == ''          # a watch's own reference stays
+assert _PFs.is_other_product_fact(_pw, 'In stock available size s', '33') == ''
+from template_filling import fill_by_model as _FBMs
+_tp = read_template('Perfume & Cologne') if 'read_template' in dir() else None
+import perfume_rules as _PRs
+assert _PRs.perfume_named('ADIDAS VIBES ALL SZN BODY MIST 99350244010', 'ADIDAS', 'Adidas Vibes All Season Body Mist 236ml')
+print('sources ok')
 
 # Groq only (tests, user 2026-12-13): no Gemini request at all, the online step uses Groq
 from template_filling import model_providers as _MPG, online_answer as _OAG  # noqa: E402

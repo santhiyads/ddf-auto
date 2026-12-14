@@ -38,7 +38,10 @@ from template_filling.value_matching import (SKIPPED_COLUMN_KINDS, column_synony
 log = logging.getLogger(__name__)
 
 GENERIC_WORDS = {"value", "unit", "type", "product", "other", "others", "with", "from", "details", "information",
-                 "features", "feature"}
+                 "features", "feature",
+                 # words of every shop page (2026-12-14 prompt logs: 'Best With' asked because of 'the best in
+                 # fragrances', Ingredients because of 'contains')
+                 "best", "contains", "combine", "full", "list"}
 _page_of_line = {}      # sha1(source text) -> {line number: page URL}, so every answer names its page
 _original_of_line = {}  # sha1(source text) -> {line number: the line before it was translated}
 
@@ -97,20 +100,26 @@ def columns_the_pages_mention(columns, sources) -> list:
     if not config.TEMPLATE_ASK_ONLY_MENTIONED:
         return columns
     text = " " + fuzzy.fold(sources) + " "
-    out = []
-    for column in columns:
-        if column["required"]:
-            out.append(column)
-            continue
-        synonyms = column_synonyms(column)
-        words = {w for s in synonyms for w in re.findall(r"[a-z]{4,}", s)} - GENERIC_WORDS
-        short = {w for s in synonyms for w in re.findall(r"[a-z0-9]{2,3}", s)
-                 if w not in ("and", "the", "for", "per", "of", "in")}      # SPF, ABV, USB, 4G: whole word only
-        if any(f" {w}" in text for w in words) \
-                or any(re.search(rf"(?<![a-z0-9]){w}(?![a-z0-9])", text) for w in short) \
-                or any(f" {fuzzy.fold(s)} " in text for s in synonyms if len(s) > 3):
-            out.append(column)
-    return out
+    return [column for column in columns if column["required"] or page_mentions(column, text)]
+
+
+def page_mentions(column, text) -> bool:
+    """The folded source text names this column: one of its name words of 4+ letters, a short code word
+    (SPF, ABV) as a whole word, or a whole synonym."""
+    synonyms = column_synonyms(column)
+    words = {w for s in synonyms for w in re.findall(r"[a-z]{4,}", s)} - GENERIC_WORDS
+    short = {w for s in synonyms for w in re.findall(r"[a-z0-9]{2,3}", s)
+             if w not in ("and", "the", "for", "per", "of", "in")}          # SPF, ABV, USB, 4G: whole word only
+    return any(f" {w}" in text for w in words) \
+        or any(re.search(rf"(?<![a-z0-9]){w}(?![a-z0-9])", text) for w in short) \
+        or any(f" {fuzzy.fold(s)} " in text for s in synonyms if len(s) > 3)
+
+
+def nothing_the_pages_can_fill(columns, sources) -> bool:
+    """True when the sources name NONE of the asked columns, compulsory ones included: the call could only
+    answer '' (user 2026-12-14: UEFA 12 EDT, 2,773 tokens for 9 fields no line was about)."""
+    text = " " + fuzzy.fold(sources) + " "
+    return bool(columns) and not any(page_mentions(c, text) for c in columns)
 
 
 # ---------------------------------------------------------------- 2. what the model reads
@@ -569,6 +578,9 @@ def _ask_one_call(product, template, pages, values, notes, cache, provider, colu
     prompt_template = None if local else template
     folder = prompt_folder.is_used_by(provider)                    # the user's data/prompt/ texts
     if not local:
+        if config.TEMPLATE_ASK_ONLY_MENTIONED and nothing_the_pages_can_fill(columns, sources):
+            notes.append(f"{provider}: the pages name none of the asked fields - model not asked")
+            return "nothing to ask"
         columns = columns_the_pages_mention(columns, sources)
     examples = examples_for(cache, template, columns, settings["examples"], sources, product)
     columns = fit_token_budget(product, columns, sources, examples, prompt_template, settings.get("prompt_max_tokens"),
