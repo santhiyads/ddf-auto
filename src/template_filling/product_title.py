@@ -133,12 +133,26 @@ def _case(word: str, keep: bool = False) -> str:
     # (each part after '-', ':' or '/' gets its capital: 'Mesmera:Bracelet', 'Two-Tone', "O'Leary")
 
 
+def title_description(desc: str) -> str:
+    """Our description as a title starts from it (user 2026-12-14): DDF's own article number ('99350225023')
+    is never written, and a brand glued to the next word is split ('ADIDASVIBES HAPPY' -> 'ADIDAS VIBES HAPPY')."""
+    import temporary_rules as rules
+    from search_queries import item_description
+    desc = " ".join(rules.DDF_ARTICLE_NUMBER.sub(" ", desc or "").split())
+    first = desc.split(" ", 1)[0] if desc else ""
+    glued = item_description.glued_brand(first)
+    if glued:
+        desc = f"{first[:len(glued)]} {first[len(glued):]}{desc[len(first):]}"
+    return desc
+
+
 def build_title(p: dict, tpl: dict, values: dict) -> str:
     """Clean title from our description in the template's order. values: the filled template values
     ({column index: value dict}) - only brand, gender and colour-free facts of it are used."""
     from search_queries import item_shorthand
     from search_queries import item_description
     desc = " ".join(str(p.get("ITEM_DESC", "")).replace(" ", " ").split())
+    desc = title_description(desc)
     if not desc:
         return ""
     spec = prompt_files.title_spec(tpl)

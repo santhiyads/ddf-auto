@@ -38,6 +38,8 @@ def read_products(path) -> pd.DataFrame:
     df["_KEY"] = [b if b else (f"ITEM_{i}" if i else "") for b, i in zip(df["BARCODE"], df["ITEM"])]
     df["_DUP"] = df["_KEY"].duplicated(keep="first") & (df["_KEY"] != "")
     df["_VALID"] = (df["_KEY"] != "") & ((df["BARCODE"] != "") | (df["ITEM_DESC"] != ""))
+    import perfume_rules
+    perfume_rules.remember_input(df["ITEM_DESC"])           # a page naming another input perfume is not ours
     log.info("Read %d rows: %d valid, %d duplicate barcodes, %d invalid",
              len(df), int(df["_VALID"].sum()), int(df["_DUP"].sum()), int((~df["_VALID"]).sum()))
     return df

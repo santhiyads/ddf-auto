@@ -3269,6 +3269,23 @@ assert _IDs.size_info('MUF ARTIST COLOR PENCIL 1,4G 500')['size'] == '1.4'
 assert _IDs.size_info('MAC CLR EXCSS GL PNL -GL .35GM SYMH01')['size'] == '0.35'
 assert _IDs.size_info('SAMSUNG A27 5G 128GB') is None
 print('eyeliner ok')
+# output quality (user 2026-12-14): a page title naming another input perfume is not ours, even with our
+# barcode; name pages must name us in the title / address; no DDF article number and no glued brand in titles
+import perfume_rules as _PRq
+_PRq.remember_input(['ADIDAS VIBES ALL SZN BODY MIST 99350244010', 'ADIDAS VIBES DREAM GLAZE BODY MIST 99350244011',
+                     'ADIDAS VIBES CHILL ZONE BODY MIST 99350243988', 'ADIDAS VIBES GET COMFY BODY MIST 99350243998',
+                     'ADIDAS UEFA 11 EDP 100 ML 99350210511', 'ADIDAS UEFA 12 EDP 100ML 99350225024'])
+assert _PRq.other_input_product('ADIDAS VIBES ALL SZN BODY MIST 99350244010', 'ADIDAS',
+                                'BODY MIST ADIDAS VIBES DREAM GLAZE X 236 ML | Exty') == 'Vibes Dream Glaze'
+assert _PRq.other_input_product('ADIDAS VIBES CHILL ZONE BODY MIST 99350243988', 'ADIDAS',
+                                'adidas Vibes Fragrance Hair & Body Mist Get Comfy. 8 fl oz') == 'Vibes Get Comfy'
+assert _PRq.other_input_product('ADIDAS VIBES CHILL ZONE BODY MIST 99350243988', 'ADIDAS',
+                                'Buy Adidas Vibes Chill Zone Body Mist 150ml') == ''
+assert _PRq.other_input_product('ADIDAS UEFA 11 EDP 100 ML 99350210511', 'ADIDAS', 'Adidas UEFA 11 Eau de Parfum 110 ml') == ''
+_PRq.remember_input([])
+from template_filling.product_title import title_description as _td
+assert _td('ADIDAS UEFA 12 EDT 100ML 99350225023') == 'ADIDAS UEFA 12 EDT 100ML'
+print('output quality ok')
 
 # Groq only (tests, user 2026-12-13): no Gemini request at all, the online step uses Groq
 from template_filling import model_providers as _MPG, online_answer as _OAG  # noqa: E402

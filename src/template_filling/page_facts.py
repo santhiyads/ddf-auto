@@ -276,13 +276,21 @@ def why_page_is_not_this_product(product, html, url) -> str:
         return "another variant"
     # a perfume has no model code (user 2026-12-13): without our barcode, the page must name nothing else
     # (type / gender / edition) and is this perfume when it names the brand + every word of our name
+    if rules.is_perfume_product(product):
+        # the title names another perfume of our input (user 2026-12-14): not ours, even with our barcode
+        other = rules.other_input_product(product.get("ITEM_DESC", ""), perfume_brand(product),
+                                          evidence.get("page_title", ""))
+        if other:
+            return f"the page title names another product ({other})"
     if rules.is_perfume_product(product) and not evidence.get("barcode_match"):
         # conflicts from the title + URL only: a meta description says 'an intense fragrance' in prose
         title_url = f"{evidence.get('page_title', '')} {str(url or '').replace('-', ' ').replace('_', ' ')}"
         why = rules.perfume_conflict(product.get("ITEM_DESC", ""), title_url)
         if why:
             return why
-        head = evidence.get("page_head") or title_url                  # title, h1, og:title, meta, URL
+        # named in the title or the address (user 2026-12-14): a heading / meta text of a shop page may list
+        # every variant of the line ('Get Comfy' page kept for 'Chill Zone'); without a title, the heading
+        head = title_url if str(evidence.get("page_title", "")).strip() else (evidence.get("page_head") or title_url)
         if rules.perfume_named(product.get("ITEM_DESC", ""), perfume_brand(product), head):
             return ""
     # a foundation / concealer (user 2026-12-14): every shade has its own barcode. Without ours, a page whose
@@ -338,10 +346,16 @@ def why_record_is_not_this_product(product, record) -> str:
         why = rules.shade_conflict(description, head, product.get("DDF_TEMPLATE", ""))
         if why:
             return why
+    if rules.is_perfume_product(product):
+        other = rules.other_input_product(description, perfume_brand(product), record.get("title", ""))
+        if other:
+            return f"the page title names another product ({other})"
     if rules.is_perfume_product(product) and record.get("identity") != "barcode":
         why = rules.perfume_conflict(description, head)
         if why:
             return why
+        if record.get("identity") == "name" and not rules.perfume_named(description, perfume_brand(product), head):
+            return "the page title / address does not name this perfume"     # 'open price modal' (2026-12-14)
     return ""
 
 

@@ -167,6 +167,43 @@ def perfume_named(description, brand, head) -> bool:
     return bool(words) and bool(brand_flat) and brand_flat in flat and all(_flat(w) in flat for w in words)
 
 
+# every description of the run's input file (storage.read_input.read_products): a page title naming ANOTHER
+# perfume of the input is not ours, even with our barcode (user 2026-12-14: two shops listed All SZN's
+# barcode as 'Dream Glaze'; an amazon 'Get Comfy' page was kept for Chill Zone)
+_INPUT_DESCRIPTIONS = []
+_MIST_WORDS = {"MIST", "SPRAY", "SPLASH"}
+
+
+def remember_input(descriptions):
+    _INPUT_DESCRIPTIONS[:] = list(dict.fromkeys(str(d or "").strip() for d in descriptions if str(d or "").strip()))
+
+
+def _names_word(word, title_flat, title_words) -> bool:
+    """A name word in a title: a number exactly ('11' is not in '110 ml'), letters also glued ('ALLSZN')."""
+    return word in title_words if any(ch.isdigit() for ch in word) else _flat(word) in title_flat
+
+
+def other_input_product(description, brand, title) -> str:
+    """The name of ANOTHER product of the input file that the page title names while it does not name all of
+    ours ('' when none): 'BODY MIST ADIDAS VIBES DREAM GLAZE X 236 ML' for our 'ADIDAS VIBES ALL SZN'."""
+    brand_flat = _flat(brand)
+    title_up = SIZE_WORDS.sub(" ", str(title or "").upper().replace("-", " ").replace("_", " "))
+    title_flat, title_words = _flat(title_up), set(WORD.findall(title_up))
+    ours = name_words(description, brand)
+    if not brand_flat or brand_flat not in title_flat or not ours:
+        return ""
+    if all(_names_word(w, title_flat, title_words) for w in ours):
+        return ""                                               # the title names us (and maybe a set of both)
+    for other in _INPUT_DESCRIPTIONS:
+        if other == description or brand_flat not in _flat(other):
+            continue
+        words = name_words(other, brand)
+        own = [w for w in words if w not in ours]               # what tells the other product from ours
+        if own and all(_names_word(w, title_flat, title_words) for w in words):
+            return " ".join(words).title()
+    return ""
+
+
 def why_not_this_perfume(description, brand, head) -> str:
     """'' when a page WITHOUT our barcode is this perfume by its name (and names nothing else), else why not."""
     why = perfume_conflict(description, head)
