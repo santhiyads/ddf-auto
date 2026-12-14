@@ -3332,6 +3332,10 @@ config.INFO_PAGE_FINDER = "off"
 assert _PFd.find_urls(_pfp, _FakeCache(), ask=_fake_find) == []
 config.INFO_PAGE_FINDER = _old_finder
 print('page finder ok')
+# cost if paid (user 2026-12-14): a free-key or Groq call priced as the paid Google key
+from template_filling import usage_ledger as _ULp
+assert _ULp.cost_if_paid_inr('openai/gpt-oss-120b', 2000, 0, 400, 200) == _ULp.cost_if_paid_inr(config.ESTIMATE_PAID_MODEL, 2000, 0, 400, 200) > 0
+print('cost if paid ok')
 
 # Groq only (tests, user 2026-12-13): no Gemini request at all, the online step uses Groq
 from template_filling import model_providers as _MPG, online_answer as _OAG  # noqa: E402

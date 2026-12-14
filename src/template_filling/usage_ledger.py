@@ -31,12 +31,13 @@ class BudgetReached(RuntimeError):
 
 COLUMNS = ["TIME", "RUN", "PRODUCTS", "PROVIDER", "MODEL", "KEY", "PAID", "TOKENS IN", "TOKENS CACHED",
            "TOKENS OUT", "TOKENS THINKING", "SEARCHES", "SECONDS", "FINISH", "COST USD", "COST INR",
-           "PAID SPENT INR", "PAID LEFT INR"]
+           "PAID SPENT INR", "PAID LEFT INR", "COST IF PAID INR"]
 PRODUCT_COLUMNS = ["RUN", "PRODUCT", "CALLS", "TOKENS IN", "TOKENS CACHED", "TOKENS OUT", "TOKENS THINKING",
-                   "SEARCHES", "COST INR"]
+                   "SEARCHES", "COST INR", "COST IF PAID INR"]
 
 _products = {"list": []}                        # [(product key, weight)] of the calls being made now
-_run = {"id": "", "calls": 0, "inr": 0.0, "by_product": defaultdict(lambda: defaultdict(float)), "warned": False}
+_run = {"id": "", "calls": 0, "inr": 0.0, "if_paid": 0.0, "by_product": defaultdict(lambda: defaultdict(float)),
+        "warned": False}
 last_cost = {}                                  # the last record(): {'inr', 'cached', 'thinking'} (prompt log)
 
 
@@ -138,6 +139,13 @@ def cost_usd(model, tokens_in=0, cached=0, out=0, thinking=0, searches=0) -> flo
     return usd + int(searches or 0) * config.SEARCH_PRICE_USD_PER_1000 / 1000
 
 
+def cost_if_paid_inr(model, tokens_in=0, cached=0, out=0, thinking=0, searches=0) -> float:
+    """What a call would have cost on the paid Google key (user 2026-12-14: tests run on free keys, the
+    real tokens give the paid price). A model without a price (Groq) is priced as config.ESTIMATE_PAID_MODEL."""
+    priced = model if price(model) else config.ESTIMATE_PAID_MODEL
+    return inr(cost_usd(priced, tokens_in, cached, out, thinking, searches))
+
+
 def inr(usd) -> float:
     return float(usd) * float(config.USD_TO_INR)
 
@@ -179,6 +187,7 @@ def record(provider, model, key_label, paid, tokens_in=0, cached=0, out=0, think
     """Log one fresh call: a CSV row, the paid spend, the products' shares, the verbose console line."""
     usd = cost_usd(model, tokens_in, cached, out, thinking, searches) if paid else 0.0
     cost = inr(usd)
+    if_paid = cost if paid else cost_if_paid_inr(model, tokens_in, cached, out, thinking, searches)
     if paid:
         with file_lock(spend_file()):           # read + add + write as one step (two processes, review 2026-12-13)
             data = spend()
@@ -189,6 +198,7 @@ def record(provider, model, key_label, paid, tokens_in=0, cached=0, out=0, think
         data = spend()
     _run["calls"] += 1
     _run["inr"] += cost
+    _run["if_paid"] += if_paid
     products = _products["list"] or [("(no product)", 1)]
     total_weight = sum(w for _, w in products) or 1
     for key, weight in products:
@@ -196,7 +206,8 @@ def record(provider, model, key_label, paid, tokens_in=0, cached=0, out=0, think
         row = _run["by_product"][key]
         row["CALLS"] += share
         for name, value in (("TOKENS IN", tokens_in), ("TOKENS CACHED", cached), ("TOKENS OUT", out),
-                            ("TOKENS THINKING", thinking), ("SEARCHES", searches), ("COST INR", cost)):
+                            ("TOKENS THINKING", thinking), ("SEARCHES", searches), ("COST INR", cost),
+                            ("COST IF PAID INR", if_paid)):
             row[name] += float(value or 0) * share
     last_cost.clear()
     last_cost.update({"inr": round(cost, 4), "cached": cached, "thinking": thinking})
@@ -206,7 +217,7 @@ def record(provider, model, key_label, paid, tokens_in=0, cached=0, out=0, think
                         key=key_label, paid=paid, tokens_in=tokens_in, tokens_cached=cached, tokens_out=out,
                         tokens_thinking=thinking, searches=searches, seconds=seconds or 0, finish=finish or "",
                         cost_usd=usd, cost_inr=cost, paid_spent_inr=data["spent_inr"],
-                        paid_left_inr=left).csv_row())
+                        paid_left_inr=left, cost_if_paid_inr=if_paid).csv_row())
     if config.GEMINI_VERBOSE and provider.startswith("gemini"):
         log.info("    [google] %s | %s | in %s (cached %s) out %s thinking %s%s | Rs %.4f this call | run Rs %.2f | "
                  "paid Rs %.2f of %.0f (left %.2f) | %s | %.1f s", model, key_label, tokens_in, cached, out, thinking,
@@ -219,6 +230,7 @@ def _write_row(row):
     try:
         path = usage_file()
         path.parent.mkdir(parents=True, exist_ok=True)
+        _new_header(path, COLUMNS)
         new = not path.exists()
         with open(path, "a", newline="", encoding="utf-8-sig") as f:
             writer = csv.writer(f)
@@ -229,6 +241,16 @@ def _write_row(row):
         log.warning("    token log not written: %s", e)
 
 
+def _new_header(path, columns):
+    """A file written before a column was added: kept as <name>_until_<date>.csv, a new file starts."""
+    if not path.exists():
+        return
+    with open(path, encoding="utf-8-sig") as f:
+        header = f.readline().strip().split(",")
+    if header != list(columns):
+        path.rename(path.with_name(f"{path.stem}_until_{datetime.now():%Y%m%d_%H%M%S}{path.suffix}"))
+
+
 def run_id() -> str:
     if not _run["id"]:
         _run["id"] = datetime.now().strftime("%Y%m%d_%H%M%S")
@@ -237,7 +259,7 @@ def run_id() -> str:
 
 def reset_run():
     """A new run in the same process (the web app)."""
-    _run.update(id="", calls=0, inr=0.0, warned=False)
+    _run.update(id="", calls=0, inr=0.0, if_paid=0.0, warned=False)
     _run["by_product"].clear()
     _products["list"] = []
     last_cost.clear()
@@ -258,6 +280,7 @@ def write_run_totals():
     try:
         path = product_file()
         path.parent.mkdir(parents=True, exist_ok=True)
+        _new_header(path, PRODUCT_COLUMNS)
         new = not path.exists()
         with open(path, "a", newline="", encoding="utf-8-sig") as f:
             writer = csv.writer(f)
@@ -265,7 +288,8 @@ def write_run_totals():
                 writer.writerow(PRODUCT_COLUMNS)
             for key, v in rows.items():
                 writer.writerow([run_id(), key, round(v["CALLS"], 2)] +
-                                [round(v[c]) for c in PRODUCT_COLUMNS[3:8]] + [round(v["COST INR"], 4)])
+                                [round(v[c]) for c in PRODUCT_COLUMNS[3:8]] + [round(v["COST INR"], 4),
+                                                                               round(v["COST IF PAID INR"], 4)])
     except OSError as e:
         log.warning("token cost per product not written: %s", e)
     real = [k for k in rows if k != "(no product)"] or list(rows)
@@ -274,3 +298,6 @@ def write_run_totals():
              "Rs %.2f of Rs %.0f spent since %s, Rs %.2f left | %s", _run["calls"], _run["inr"],
              _run["inr"] / max(len(real), 1), len(real), data["spent_inr"], data["limit_inr"], data["since"],
              data["limit_inr"] - data["spent_inr"], product_file())
+    log.info("IF PAID (the same tokens on the paid Google key, %s for Groq calls): Rs %.2f this run, Rs %.3f per "
+             "product -> Rs %.0f per 1,000 products", config.ESTIMATE_PAID_MODEL, _run["if_paid"],
+             _run["if_paid"] / max(len(real), 1), 1000 * _run["if_paid"] / max(len(real), 1))

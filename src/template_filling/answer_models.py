@@ -139,6 +139,7 @@ class UsageRow(BaseModel):
     cost_inr: float = 0.0
     paid_spent_inr: float = 0.0
     paid_left_inr: float = 0.0
+    cost_if_paid_inr: float = 0.0       # free-key / Groq test call priced as the paid Google key (user 2026-12-14)
 
     @field_validator("tokens_in", "tokens_cached", "tokens_out", "tokens_thinking", "searches", mode="before")
     @classmethod
@@ -153,7 +154,7 @@ class UsageRow(BaseModel):
         d["paid"] = "yes" if self.paid else "no"
         for k in ("cost_usd",):
             d[k] = round(d[k], 6)
-        for k in ("cost_inr", "paid_spent_inr", "paid_left_inr"):
+        for k in ("cost_inr", "paid_spent_inr", "paid_left_inr", "cost_if_paid_inr"):
             d[k] = round(d[k], 4)
         d["seconds"] = round(d["seconds"], 1)
         return list(d.values())

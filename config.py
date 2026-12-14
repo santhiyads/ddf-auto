@@ -508,6 +508,8 @@ MODEL_PRICES_USD_PER_M = {
     "gemini-3.5-flash-lite": {"in": 0.30, "cached": 0.03, "out": 2.50},
     "gemini-3.5-flash": {"in": 1.50, "cached": 0.15, "out": 9.00},
 }
+ESTIMATE_PAID_MODEL = "gemini-3.5-flash-lite"   # tests on free keys / Groq: their tokens priced as this paid model
+                                               # (token_usage.csv COST IF PAID INR, user 2026-12-14)
 SEARCH_PRICE_USD_PER_1000 = 14.0     # Grounding with Google Search, counted for every request (5,000 a month are free)
 API_SPEND_FILE = None                # None = CACHE_DIR \ api_spend.json (the paid spend since the last reset)
 GEMINI_VERBOSE = True                # one console line per Google call: tokens, Rs this call, run, left of the limit

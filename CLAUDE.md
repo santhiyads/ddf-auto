@@ -35,6 +35,7 @@ python tools\make_delivery.py --input <file.xlsx> --template Watches   :: DELIVE
 ```
 
 - **Logs:** `output/logs/run_<date>.log` (the run), `output/logs/timing.csv` (seconds per step), `output/logs/prompts/<run>/` + `prompts_index.csv` (every model question and answer; the `CHECKED` part says why a value was not used), `output/logs/token_usage.csv` + `token_cost_per_product.csv` (tokens and Rs per call / product, `template_filling/usage_ledger.py`).
+- **Cost if paid** (user 2026-12-14): every free-key / Groq call is also priced as the paid Google key (`usage_ledger.cost_if_paid_inr`, `ESTIMATE_PAID_MODEL` for Groq): column `COST IF PAID INR` in token_usage.csv and token_cost_per_product.csv, and an 'IF PAID' line at the end of the run (Rs per product and per 1,000 products). An old CSV without the column is kept as `<name>_until_<date>.csv`.
 - **Paid Google key:** `.env` `paid_gkey` (or `GEMINI_PAID_API_KEY`, `GEMINI_PAID_KEY_NAMES`); hard limit `PAID_SPEND_LIMIT_INR` (150), checked before every paid request (`usage_ledger.check_budget`, spend in `cache/api_spend.json`); `python tools\api_spend.py --show` / `--reset`. A model without a price in `MODEL_PRICES_USD_PER_M` is never called with the paid key.
 
 - **The smoke test** is one script, not pytest. It sandboxes `config` paths in a temp dir and fakes the search engines, HTTP, Ollama, Groq and Gemini, so it runs offline. To test something narrower, add an assertion block to that script, or write a throwaway script with the same `sys.path[:0] = [ROOT, ROOT/"src"]` setup.
