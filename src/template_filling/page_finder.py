@@ -18,24 +18,24 @@ from search_queries import item_description, item_shorthand
 
 log = logging.getLogger(__name__)
 
-PROMPT_VERSION = 1           # part of the saved-answer key: a new prompt asks again
+PROMPT_VERSION = 3           # part of the saved-answer key: a new prompt asks again
 
 
 def question(product) -> str:
-    """The request: the addresses of this product's pages, the brand's own page first."""
+    """The request: a search, the addresses of the results only (no page opened: page text costs tokens;
+    we download and check every address ourselves)."""
     desc = product.get("ITEM_DESC", "")
     brand = item_shorthand.search_brand(desc) or item_description.brand_of(desc)
-    codes = [c for c in item_description.model_codes(desc)][:1]
     name = item_description.clean_description(desc)
-    return (f"Find web pages about this exact product.\n"
-            f"Barcode (EAN/GTIN): {product.get('BARCODE', '')}\nBrand: {brand}\n"
-            + (f"Model code: {codes[0]}\n" if codes else "")
-            + f"Name: {name}\n\n"
-            f"Search by the barcode, then by the model code or name. List up to {config.INFO_PAGE_FINDER_URLS} "
-            "addresses of product pages that show THIS product (same barcode or model code, same size and "
-            "variant): the brand's own product page first, then shop pages with a product specification. No "
-            "search result pages, category pages, news, blogs, forums or videos. Do not open more than 2 pages.\n"
-            'JSON only: {"urls": ["<page address>", ...]}')
+    if brand and not name.lower().startswith(brand.lower()):
+        name = f"{brand} {name}"
+    codes = item_description.model_codes(desc)[:1]
+    if codes and codes[0].lower() not in name.lower():
+        name = f"{name} {codes[0]}"                 # the model code finds the brand's own page
+    return (f"Search the web for: {product.get('BARCODE', '')} {name}\n"
+            "Do NOT open any page: use only the search results list. Reply with JSON text only, not a tool call: "
+            f'{{"urls": [up to {config.INFO_PAGE_FINDER_URLS} addresses of product pages of this exact product, '
+            "the brand's own site first, no search / category / news / video pages]}")
 
 
 def saved_key(product) -> str:
@@ -57,20 +57,42 @@ def find_urls(product, cache, ask=None) -> list:
         from template_filling import online_answer, usage_ledger
         try:
             with usage_ledger.for_products([product]):
-                answer = (ask or online_answer.ask_groq_online)(question(product))
+                answer = (ask(question(product)) if ask else
+                          online_answer.ask_groq_online(question(product), profile_name="finder_groq"))
         except Exception as e:                       # no key left, rate limits: the run goes on without
             log.warning("    page finder (groq) failed: %s", str(e)[:200])
             return []
         if cache is not None:
             cache.put_llm(key, answer)
-    urls = [u for u in (answer or {}).get("urls") or [] if isinstance(u, str)]
-    urls += [u for u in ((answer or {}).get("_pages") or {}) if u not in urls]      # pages the tool opened
-    clean = []
-    for url in urls:
-        url = url.strip()
-        if re.match(r"https?://", url) and url not in clean and not re.search(
-                r"/search\b|[?&](?:q|query|search|k)=|google\.|bing\.|ecosia\.|youtube\.|facebook\.|instagram\.",
-                url, re.I):
-            clean.append(url)
+    clean = [url for url in ranked_urls(product, answer) if usable(url)]
     log.info("    page finder (groq): %d address(es) for %s", len(clean), product.get("_KEY", ""))
     return clean[:config.INFO_PAGE_FINDER_URLS]
+
+
+_NOT_A_PRODUCT_PAGE = re.compile(r"/search\b|[?&](?:q|query|search|k)=|google\.|bing\.|ecosia\.|exa\.ai|youtube\.|"
+                                 r"facebook\.|instagram\.|/collections?/|/category/|/group/", re.I)
+
+
+def usable(url) -> bool:
+    return bool(re.match(r"https?://", url or "")) and not _NOT_A_PRODUCT_PAGE.search(url)
+
+
+def ranked_urls(product, answer) -> list:
+    """The addresses to try, best first, from the search tool's REAL results (answer['_results']); the model's
+    own list only orders them (an address it names that no search returned is not used: the small model
+    makes some up). Order: our barcode in the address, the brand's site, named by the model, then the
+    addresses most searches returned."""
+    from collections import Counter
+    from search_queries import brand_websites
+    answer = answer or {}
+    results = [u.strip() for u in answer.get("_results") or [] if isinstance(u, str)]
+    named = [u.strip() for u in answer.get("urls") or [] if isinstance(u, str)]
+    if not results:                                 # an old saved answer / a tool without results
+        results = named + list(answer.get("_pages") or {})
+    seen = Counter(results)
+    barcode, desc = product.get("BARCODE", ""), product.get("ITEM_DESC", "")
+
+    def rank(url):
+        brand = brand_websites.is_brand_host(url, desc) if desc else False
+        return (0 if barcode and barcode in url else 1, 0 if brand else 1, 0 if url in named else 1, -seen[url])
+    return sorted(dict.fromkeys(results), key=rank)

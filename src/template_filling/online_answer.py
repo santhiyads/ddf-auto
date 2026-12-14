@@ -176,13 +176,25 @@ def tool_pages(message) -> dict:
     return pages
 
 
-def ask_groq_online(prompt) -> dict:
+def tool_result_urls(message) -> list:
+    """Every address the search tool returned, in order, each once: real addresses (a model's own list may
+    make some up - 5-perfume test 2026-12-14)."""
+    urls = []
+    for tool in message.get("executed_tools") or []:
+        for x in ((tool or {}).get("search_results") or {}).get("results") or []:
+            if x.get("url"):
+                urls.append(x["url"])
+    return urls
+
+
+def ask_groq_online(prompt, profile_name="online_groq") -> dict:
     """Groq gpt-oss + browser_search; the keys of .env in turn (a key at its daily limit is set aside).
-    The answer carries '_pages' = tool_pages(). A broken answer (no JSON) is asked once more."""
-    settings = llm_profiles.profile("online_groq")
+    The answer carries '_pages' = tool_pages(). A broken answer (no JSON) is asked once more.
+    profile_name: 'finder_groq' for the page finder (small model, addresses only)."""
+    settings = llm_profiles.profile(profile_name)
     body = {"model": settings["model"], "temperature": 0, "reasoning_effort": settings.get("reasoning") or "low",
             "max_completion_tokens": settings["max_answer_tokens"], "tools": [{"type": "browser_search"}],
-            "messages": [{"role": "system", "content": llm_profiles.system_prompt("online_groq")},
+            "messages": [{"role": "system", "content": llm_profiles.system_prompt(profile_name)},
                          {"role": "user", "content": prompt}]}
     broken = False
     for _ in range(len(model_providers.groq_keys()) + 4):
@@ -206,7 +218,7 @@ def ask_groq_online(prompt) -> dict:
         data = r.json()
         usage = data.get("usage") or {}
         model_providers.last_usage = {"in": usage.get("prompt_tokens", "?"), "out": usage.get("completion_tokens", "?")}
-        usage_ledger.record("groq-online", settings["model"], f"groq {model_providers._groq_key_number(key)}", False,
+        usage_ledger.record("groq-finder" if profile_name == "finder_groq" else "groq-online", settings["model"], f"groq {model_providers._groq_key_number(key)}", False,
                             usage.get("prompt_tokens") or 0, model_providers.groq_cached_tokens(usage),
                             usage.get("completion_tokens") or 0,
                             (usage.get("completion_tokens_details") or {}).get("reasoning_tokens") or 0,
@@ -221,6 +233,7 @@ def ask_groq_online(prompt) -> dict:
             log.info("    online (groq): answer without JSON - asked once more")
             continue
         answer["_pages"] = tool_pages(message)
+        answer["_results"] = tool_result_urls(message)
         return answer
     raise RuntimeError("Groq: still rate limited")
 

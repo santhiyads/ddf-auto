@@ -176,15 +176,18 @@ def drop_unproven_perfume_size(product, template, info, result):
     shade = rules.is_shade_product(product, template)        # foundations too (user 2026-12-14): a page of the
     if not (rules.is_perfume_product(product, template) or shade) or size_info(product.get("ITEM_DESC", "")):
         return                                                # whole line may be another size (mini / refill)
-    if any(page.get("identity") == "barcode" for page in (info or {}).get("pages") or []):
-        return
+    # the size's OWN page must show our barcode: another kept page with it does not prove a size read from a
+    # page matched by name (5-perfume test 2026-12-14: Chill Zone 236 ml got '150 ML' from a name page)
+    barcode_pages = {page.get("url") for page in (info or {}).get("pages") or [] if page.get("identity") == "barcode"}
     for column in template["columns"]:
         value = result["values"].get(column["index"])
+        if str((value or {}).get("source", "")) in barcode_pages:
+            continue
         if column["attribute"].lower().startswith("size") and value and value.get("method") not in ("desc", "auto"):
             del result["values"][column["index"]]
             result.setdefault("notes", []).append(
-                f"{column['attribute']} '{value.get('value')}' not used: our description names no size and no page "
-                "shows our barcode (a page matched by name may be another size)")
+                f"{column['attribute']} '{value.get('value')}' not used: our description names no size and its page "
+                "does not show our barcode (a page matched by name may be another size)")
     result["missing"] = [c for c in required_columns(template) if c["index"] not in result["values"]]
 
 

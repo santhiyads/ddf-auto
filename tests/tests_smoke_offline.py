@@ -3104,9 +3104,13 @@ _szv = next(c for c in _tp['columns'] if c['attribute'] == 'Size Value')
 _rs = {'values': {_szv['index']: {'value': '150', 'method': 'page'}}, 'missing': []}
 _FPN.drop_unproven_perfume_size(_pm, _tp, {'pages': [{'identity': 'name'}]}, _rs)
 assert _szv['index'] not in _rs['values'] and _rs['notes']                       # name-only page: no size
-_rs = {'values': {_szv['index']: {'value': '150', 'method': 'page'}}, 'missing': []}
-_FPN.drop_unproven_perfume_size(_pm, _tp, {'pages': [{'identity': 'barcode'}]}, _rs)
-assert _szv['index'] in _rs['values']                                             # our barcode on a page: kept
+_rs = {'values': {_szv['index']: {'value': '236', 'method': 'page', 'source': 'https://b.example/p'}}, 'missing': []}
+_FPN.drop_unproven_perfume_size(_pm, _tp, {'pages': [{'identity': 'barcode', 'url': 'https://b.example/p'}]}, _rs)
+assert _szv['index'] in _rs['values']                                             # its page shows our barcode: kept
+_rs = {'values': {_szv['index']: {'value': '150', 'method': 'page', 'source': 'https://n.example/p'}}, 'missing': []}
+_FPN.drop_unproven_perfume_size(_pm, _tp, {'pages': [{'identity': 'barcode', 'url': 'https://b.example/p'},
+                                                     {'identity': 'name', 'url': 'https://n.example/p'}]}, _rs)
+assert _szv['index'] not in _rs['values']          # read from a NAME page, though another page shows our barcode
 assert _mcp('ADIDAS VIBES GET COMFY BODY MIST 99350243998') == [] and _mcp('CHLOE ADF EDP 100ML 99350247228KL008A04') == ['KL008A04']
 print('perfume rules ok')
 
@@ -3330,6 +3334,12 @@ assert _PFd.find_urls(_pfp, _fc, ask=_fake_find) and len(_asked) == 1          #
 assert 'MTD-145D-1AVDF' in _asked[0] and '4549526430930' in _asked[0]
 config.INFO_PAGE_FINDER = "off"
 assert _PFd.find_urls(_pfp, _FakeCache(), ask=_fake_find) == []
+# the search tool's real results are used; a made-up address (named, never returned) is not; our barcode first
+assert _PFd.ranked_urls(_pfp, {"urls": ["https://made.up/x", "https://b.example/p"],
+                               "_results": ["https://a.example/p", "https://b.example/p", "https://c.example/4549526430930",
+                                            "https://a.example/p"]}) == \
+    ["https://c.example/4549526430930", "https://b.example/p", "https://a.example/p"]
+assert not _PFd.usable("https://exa.ai/search?q=x") and not _PFd.usable("https://shop.example/collections/men")
 config.INFO_PAGE_FINDER = _old_finder
 print('page finder ok')
 # cost if paid (user 2026-12-14): a free-key or Groq call priced as the paid Google key

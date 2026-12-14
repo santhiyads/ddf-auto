@@ -550,6 +550,11 @@ LLM_PROFILES = {
     # online answers with evidence (template_filling/online_answer.py): a web-search model, JSON in its text
     "online_groq": {"model": "openai/gpt-oss-120b", "max_answer_tokens": 4000, "reasoning": "low",
                     "timeout": 180, "system_prompt": "online_groq_system.txt"},
+    # the page finder (template_filling/page_finder.py): page ADDRESSES only, no page opened. The small model
+    # (5-perfume test 2026-12-14: ~7.5k tokens a request, vs 38k-92k for gpt-oss-120b, which also refused the
+    # short request); its own daily limit at Groq. User target: under Rs 1 a product if it were paid.
+    "finder_groq": {"model": "openai/gpt-oss-20b", "max_answer_tokens": 2000, "reasoning": "low",
+                    "timeout": 120, "system_prompt": "finder_groq_system.txt"},
     "online_gemini": {"model": "gemini-3.5-flash", "max_answer_tokens": 8000, "reasoning": None,
                       "timeout": 240, "system_prompt": "online_gemini_system.txt"},
     # one Gemini call for a GROUP of products (template_filling/batch_fill.py): same sources per product,
