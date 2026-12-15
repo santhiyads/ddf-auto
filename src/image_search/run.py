@@ -22,7 +22,7 @@ from search_queries.item_shorthand import category_of
 from search_queries import ddf_classify
 from search_queries.item_description import brand_of, model_codes, product_desc
 from image_search.product_search import App
-from image_search.results import COMPLETE, StopRun, settle_result, skip_product
+from image_search.results import COMPLETE, TEMPLATES_ONLY_REPLACES, StopRun, settle_result, skip_product
 
 log = logging.getLogger("main")
 
@@ -256,6 +256,8 @@ def main():
     ap.add_argument("--search-only", action="store_true",
                     help="only run Ecosia/Google searches and save to cache (no images/LLM)")
     ap.add_argument("--report-only", action="store_true", help="just rebuild the Excel report")
+    ap.add_argument("--templates-only", action="store_true",
+                    help="search links + information pages + templates only; no photo is opened or saved")
     ap.add_argument("--redo", action="store_true", help="ignore saved state for selected items")
     ap.add_argument("--redo-unverified", action="store_true",
                     help="one-time pass: run again every product that is not VERIFIED; restarting "
@@ -282,6 +284,10 @@ def main():
     if args.ollama_url:
         config.TEMPLATE_LLM_LOCAL_URL = args.ollama_url
     config.RESULT_RUN_ID = args.run_id
+    if args.templates_only:
+        config.TEMPLATES_ONLY = True
+    if config.TEMPLATES_ONLY:
+        log.info("TEMPLATES ONLY: search links, information pages and templates - no photos this run")
     from template_filling import online_answer
     online_answer.choose_provider(args.online)
 
@@ -303,7 +309,8 @@ def main():
         log.info("One-time redo pass (started %s): every product that is not VERIFIED runs again; "
                  "products finished during this pass are skipped",
                  datetime.fromtimestamp(redo_since).strftime("%Y-%m-%d %H:%M"))
-    app = App(need_browser=not args.brand_sites_only, need_llm=not args.search_only)
+    app = App(need_browser=not args.brand_sites_only,
+              need_llm=not (args.search_only or config.TEMPLATES_ONLY))   # no photo check: no vision model
     done = 0
     run_t0, summary, interrupted = time.time(), Counter(), False
     filled = {}                           # product key -> template result filled during this run
@@ -311,14 +318,15 @@ def main():
         for _, row in df[~df["_VALID"]].iterrows():
             if row["_KEY"] and not cache.get_product(row["_KEY"]):
                 cache.put_product(row["_KEY"], empty_record("SKIPPED_MISSING_DATA", reason="missing data"))
-        passes = 1 if (args.search_only or args.brand_sites_only) else 1 + config.RETRY_PASSES
+        passes = 1 if (args.search_only or args.brand_sites_only or config.TEMPLATES_ONLY) else 1 + config.RETRY_PASSES
         this_run = set()                  # products processed in pass 0 (retry passes use only these)
         for pass_no in range(passes):     # later passes retry SEARCH_FAILED / ERROR
             todo = []
             for _, row in select_rows(df, args).iterrows():
                 st = cache.get_product(row["_KEY"])
                 if pass_no == 0:
-                    if not args.redo and skip_product(st, cache.product_time(row["_KEY"]), redo_since):
+                    if not args.redo and skip_product(st, cache.product_time(row["_KEY"]), redo_since,
+                                                      templates_only=config.TEMPLATES_ONLY):
                         continue
                 elif row["_KEY"] not in this_run or (st and st["PROCESSING_STATUS"] in COMPLETE | {"LINK_ONLY"}):
                     continue
@@ -362,6 +370,10 @@ def main():
                                 for r in ranked[:10]:
                                     log.info("  %.2f %s %s", r["relevance"], r["engine"], r["url"])
                                 rec = None
+                            elif config.TEMPLATES_ONLY:
+                                rec = app.links_only(p)
+                                if prior and prior.get("PROCESSING_STATUS") not in TEMPLATES_ONLY_REPLACES:
+                                    rec = {**prior, "_KEPT": True}   # an earlier photo result stays as it is
                             else:
                                 rec = app.process_product(p, brand_only=args.brand_sites_only)
                                 if rec is None:

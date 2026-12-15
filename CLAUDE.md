@@ -25,6 +25,7 @@ python src\main.py --limit 3                 :: image search + template on a few
 python src\main.py --input <file.xlsx>       :: a given input (resumes; --redo starts over)
 python src\main.py --item <BARCODE> --redo   :: one product, ignoring saved state
 python src\main.py --report-only             :: rebuild output\product_image_results.xlsx
+python src\main.py --input <file.xlsx> --templates-only --online off   :: templates only (images frozen): links + pages + templates, no photo; status TEMPLATES_ONLY, a normal run still does the photos
 python src\fill_templates.py --input <file.xlsx> --template Watches --searched-only   :: templates from cache, no browser
 python src\collect_info.py --search --template Watches --items-file <list.txt>        :: re-collect pages + template search
 python src\ddf_product_category_mapper.py [--use-llm]  :: stand-alone: categories of every input row -> output\ddf_input_categorized.xlsx

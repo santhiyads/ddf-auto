@@ -144,6 +144,25 @@ class App(PageScan):
                      r.get("engine", ""), r["url"][:110])
         return used or queries, ranked, states
 
+    def links_only(self, p) -> dict:
+        """Templates-only run (config.TEMPLATES_ONLY, user 2026-12-15: images frozen): the product's search
+        links, nothing else - no page is opened for photos, nothing downloaded or checked. Ecosia; Google
+        while Ecosia rests. The record (status TEMPLATES_ONLY) feeds the information pages + template filling;
+        a later normal run still searches its photos (results.skip_product)."""
+        engine = "google" if (self.ecosia is not None and self.ecosia.blocked
+                              and self.google is not None and not self.google.blocked) else "ecosia"
+        queries, ranked, _ = self.get_ranked(p, engine)
+        if not ranked and engine == "ecosia" and self.google is not None and not self.google.blocked:
+            engine = "google"                      # Ecosia found nothing: Google once
+            queries, ranked, _ = self.get_ranked(p, engine)
+        if self.engines_all_resting() and not ranked:
+            raise StopRun("both engines blocked")
+        rec = empty_record("TEMPLATES_ONLY", "NOT_RUN", "templates only: photos not searched")
+        rec["LINKS"] = sorted(PageScan._link_table(ranked).values(), key=lambda x: x["RANK"])
+        rec["QUERY_USED"] = " | ".join(queries)
+        rec["SEARCH_ENGINE"] = engine
+        return rec
+
     @staticmethod
     def rank(p, found):
         """rank_results + the category's section-7 rules (data/CATEGORY_SEARCH_RULES.py):

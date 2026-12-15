@@ -225,6 +225,22 @@ assert goo.calls, "Ecosia answer not VERIFIED -> Google must be tried"
 assert rec3["SEARCH_ENGINE"] == "ecosia"              # Google's page was not better: Ecosia image kept
 assert any(lk["ENGINE"] == "google" for lk in rec3["LINKS"])   # Google link still in the Links sheet
 
+# ---- templates-only run (user 2026-12-15, images frozen): links only - no page opened, no photo downloaded
+from image_search.results import skip_product, TEMPLATES_ONLY_REPLACES
+_fp, _db = _PS.fetch_page, _PS.download_best
+_PS.fetch_page = _PS.download_best = lambda *a, **k: (_ for _ in ()).throw(AssertionError("photo step in templates-only"))
+_to = app.links_only({"_KEY": "7612586366299", "ITEM": "", "BARCODE": "7612586366299", "ITEM_DESC": "OMEGA SPEEDMASTER"})
+_PS.fetch_page, _PS.download_best = _fp, _db
+assert _to["PROCESSING_STATUS"] == "TEMPLATES_ONLY" and _to["LINKS"] and not _to["IMAGE_PATH"], _to
+assert _to["LINKS"][0]["URL"] and _to["LINKS"][0]["RANK"] == 1
+assert "TEMPLATES_ONLY" in config.TEMPLATE_FILL_STATUSES            # its template is filled
+assert not skip_product(_to)                                        # a normal run still does its photos
+assert skip_product(_to, templates_only=True)                       # a templates-only run resumes past it
+assert skip_product({"PROCESSING_STATUS": "DONE"}, templates_only=True)
+assert not skip_product({"PROCESSING_STATUS": "SEARCH_FAILED"}, templates_only=True)
+assert "DONE" not in TEMPLATES_ONLY_REPLACES                        # an earlier photo result is kept
+print("templates only ok")
+
 # ---- report: duplicate image recorded, duplicate barcode flagged
 # (product 1 now takes its own barcode-named photo; make the 'same photo for a size variant' case
 # explicit so the ALSO_USED_BY column is still checked)

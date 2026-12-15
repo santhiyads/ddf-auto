@@ -11,6 +11,9 @@ log = logging.getLogger("main")
 
 
 COMPLETE = {"DONE", "NO_SEARCH_RESULTS", "NO_IMAGE_CANDIDATES", "NO_MATCH", "SKIPPED_MISSING_DATA"}
+# a templates-only run (config.TEMPLATES_ONLY) writes its links-only record over these; any other saved
+# result (a photo search) is kept as it is. TEMPLATES_ONLY is not in COMPLETE: a normal run still does the photos
+TEMPLATES_ONLY_REPLACES = {None, "", "PENDING", "TEMPLATES_ONLY", "SEARCH_FAILED", "ERROR"}
 
 
 class StopRun(Exception):
@@ -70,17 +73,21 @@ def settle_result(key, rec, prior, name=None):
     return rec
 
 
-def skip_product(st, st_time=None, redo_since=None) -> bool:
+def skip_product(st, st_time=None, redo_since=None, templates_only=False) -> bool:
     """Should a product with saved state `st` be skipped at the start of a run?
 
     Normal run: skip every finished status (COMPLETE) - products already tried are not tried
     again; SEARCH_FAILED / ERROR / new ones are processed, in file order.
     One-time --redo-unverified pass (redo_since = when that pass started): skip only VERIFIED
     products, missing-data rows, and products already finished during this pass (so an
-    interrupted pass resumes where it stopped). Everything else runs again in full."""
+    interrupted pass resumes where it stopped). Everything else runs again in full.
+    Templates-only run: skip every product already searched (photo run or templates-only); a normal
+    run never skips TEMPLATES_ONLY (its photos are still to do)."""
     if not st:
         return False
     status = st.get("PROCESSING_STATUS")
+    if templates_only:
+        return status in COMPLETE | {"TEMPLATES_ONLY", "LINK_ONLY"}
     if redo_since is None:
         return status in COMPLETE
     if (status == "DONE" and st.get("VERIFICATION_STATUS") == "VERIFIED") \

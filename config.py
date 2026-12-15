@@ -352,6 +352,9 @@ TEMPLATE_OUTPUT_DIR = BASE_DIR / "output" / "templates"
 TEMPLATE_WRITE_EACH_PRODUCT = True   # write the product's template file right after each product
 TEMPLATE_FILL_AFTER_RUN = True  # main.py fills the templates of all searched products at the end of a
                                 # run (output\templates + output\template_review.xlsx); --search-only skips it
+TEMPLATES_ONLY = False          # True (or main.py --templates-only, user 2026-12-15: images frozen): per product only
+                                # the search links + information pages + template filling - no photo is opened,
+                                # downloaded or checked. Status TEMPLATES_ONLY; a later normal run still does its photos
 # The hard-coded word lists of template filling (watch shorthand, gender / origin / country words,
 # wine appellations, page-label synonyms, model guidance ...) are in src/temporary_rules.py.
 PAGE_CACHE_GZIP = True           # save product pages compressed (*.html.gz, ~5-8x smaller)
@@ -423,7 +426,7 @@ API_SEARCH_MODEL = "openai/gpt-oss-20b"
 API_SEARCH_MAX_PER_RUN = 1500
 API_SEARCH_TIMEOUT = 60
 TEMPLATE_FILL_STATUSES = ("DONE", "LINK_ONLY", "SEARCH_FAILED", "NO_MATCH", "NO_IMAGE_CANDIDATES",
-                          "NO_SEARCH_RESULTS")   # templates are filled also without a photo (pages from the API)
+                          "NO_SEARCH_RESULTS", "TEMPLATES_ONLY")   # templates are filled also without a photo (pages from the API)
 # ---- Models for the columns rules can't fill (src/template_filling/fill_by_model.py): local first, then Groq
 # The per-model numbers below (context, characters, facts, tokens, timeouts) are used through LLM_PROFILES
 # further down - that block says what each model gets.
