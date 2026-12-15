@@ -268,6 +268,15 @@ _pbc = _SEARCH.search_barcode("3616305869326")
 assert _SEARCH.App.google_queries({"DDF_CATEGORY": "Fragrance products", "BARCODE": "3616305869326"},
                                   [_pbc, "MARC JACOBS PERFECT ABSOLU 100ml"]) == ["MARC JACOBS PERFECT ABSOLU 100ml"]
 print("perfume search plan ok")
+# ---- Make Up For Ever shades (user 2026-12-15: in 'MUFE HD SKIN CONCEALER-23 5ML 1.1(N)' the shade is 1.1(N))
+import re as _re
+from search_queries import item_shorthand as _ISH
+_sh = _ISH._shade("MUFE HD SKIN CONCEALER-23 5ML 1.1(N) I000048011", [])
+assert list(_sh) == ["1.1(N)"], _sh
+assert _re.search(_sh["1.1(N)"]["rx"], "HD SKIN CONCEALER 1.1 (N)") and not _re.search(_sh["1.1(N)"]["rx"], "1.12 (N)")
+assert _re.search(_sh["1.1(N)"]["family"], "HD SKIN CONCEALER 1.2 (N)")                     # another shade
+assert list(_ISH._shade("MUFE HD SKIN FC CONCEALER-25 9ML 1N14 I000021614", [])) == ["1N14"]
+print("mufe shades ok")
 
 # ---- report: duplicate image recorded, duplicate barcode flagged
 # (product 1 now takes its own barcode-named photo; make the 'same photo for a size variant' case

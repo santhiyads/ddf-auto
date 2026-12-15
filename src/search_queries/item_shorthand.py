@@ -190,9 +190,12 @@ _EDITIONS = ["DELUXE", "GOLD", "ULTIMATE", "LAUNCH", "DEFINITIVE", "COMPLETE", "
 
 
 _SHADE_RX = [   # (shade regex in a description, family regex for other shades on a page)
+    # Make Up For Ever '1.1(N)' (user 2026-12-15: in 'MUFE HD SKIN CONCEALER-23 5ML 1.1(N)' the shade is 1.1(N))
+    (r"(?<![A-Z0-9.])(\d\.\d{1,2}\s?\([NWCRY]\))", r"(?<![A-Z0-9.])\d\.\d{1,2}\s?\(?[NWCRY]\)?(?![0-9A-Z])"),
     (r"(?<![A-Z0-9])((?:NC|NW|CN|WN)\s?\d{1,2}(?:\.\d)?)(?![0-9])", r"(?<![A-Z0-9])(?:NC|NW|CN|WN)\s?\d{1,2}(?:\.\d)?(?![0-9])"),
     (r"(?<![A-Z0-9])([CNW]\d{1,2}(?:\.\d)?)(?![0-9A-Z])", r"(?<![A-Z0-9])[CNW]\d{1,2}(?:\.\d)?(?![0-9A-Z])"),
-    (r"(?<![A-Z0-9])(\d[NWC]\d)(?![0-9A-Z])", r"(?<![A-Z0-9])\d[NWC]\d(?![0-9A-Z])"),
+    # '2N2', MUFE '1N14' / '1R06' / '2Y32' (2026-12-15)
+    (r"(?<![A-Z0-9])(\d[NWCRY]\d{1,2})(?![0-9A-Z])", r"(?<![A-Z0-9])\d[NWCRY]\d{1,2}(?![0-9A-Z])"),
     (r"(?<![A-Z0-9.])(\d{1,2}[NWC])(?![0-9A-Z])", r"(?<![A-Z0-9.])\d{1,2}[NWC](?![0-9A-Z])"),
 ]
 
@@ -214,6 +217,10 @@ def _shade(desc, codes):
             # 'NW 57' on the description = 'NW57' on a page and vice versa
             letters, num = re.match(r"([A-Z]*)(.*)", code).groups()
             items[code]["rx"] = r"(?<![A-Z0-9])" + re.escape(letters) + r"[\s\-]?" + re.escape(num) + r"(?![0-9])"
+            m2 = re.fullmatch(r"(\d\.\d{1,2})\(([A-Z])\)", code)
+            if m2:                                   # '1.1(N)' = '1.1 (N)' = '1.1N' on a page, never '1.12'
+                items[code]["rx"] = (r"(?<![A-Z0-9.])" + re.escape(m2.group(1)) + r"\s?\(?" + m2.group(2)
+                                     + r"\)?(?![0-9A-Z])")
             break
     if not items:
         tail = re.split(r"\s-\s*|-(?=\d{3}\b)", d)
