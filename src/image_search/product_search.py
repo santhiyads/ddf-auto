@@ -14,7 +14,7 @@ from search_queries.item_shorthand import category_of
 from search_queries import brand_site_learning, category_search, ddf_classify
 from search_queries.barcode_numbers import search_barcode
 from search_queries.item_description import size_info, size_label, variant_info
-from search_queries.query_list import build_queries, site_queries, watch_queries
+from search_queries.query_list import build_queries, short_plan_queries, site_queries
 from image_search.rank_links import is_sufficient, merge_dedupe, normalize_url, rank_results
 from search_engines.search_base import SearchBlocked
 from image_search.url_validator import UrlValidator
@@ -146,9 +146,9 @@ class App(PageScan):
 
     def query_plan(self, p) -> list:
         """The searches of a product, in order (config.CATEGORY_QUERIES_MODE): the photo search and the
-        templates-only run use the same plan. Watches: the short plan (config.WATCH_SEARCH_PLAN_CATEGORIES)."""
-        if p.get("DDF_CATEGORY") in config.WATCH_SEARCH_PLAN_CATEGORIES:
-            return watch_queries(p["BARCODE"], p["ITEM_DESC"])
+        templates-only run use the same plan. Watches, perfume: the short plans (config.SHORT_SEARCH_PLANS)."""
+        if p.get("DDF_CATEGORY") in config.SHORT_SEARCH_PLANS:
+            return short_plan_queries(p["DDF_CATEGORY"], p["BARCODE"], p["ITEM_DESC"])
         all_queries = build_queries(p["BARCODE"], p["ITEM_DESC"])
         mode = config.CATEGORY_QUERIES_MODE
         if mode == "primary":
@@ -167,7 +167,7 @@ class App(PageScan):
     def google_queries(p, queries, ecosia_down=False) -> list:
         """Google's searches: a short-plan product (watches) skips the barcode search - Google found
         almost nothing with it (0.3-1.2 links, review 2026-12-15) - unless Ecosia is down."""
-        if ecosia_down or p.get("DDF_CATEGORY") not in config.WATCH_SEARCH_PLAN_CATEGORIES:
+        if ecosia_down or p.get("DDF_CATEGORY") not in config.SHORT_SEARCH_PLANS:
             return list(queries)
         bc = search_barcode(p["BARCODE"])
         rest = [q for q in queries if q != bc]

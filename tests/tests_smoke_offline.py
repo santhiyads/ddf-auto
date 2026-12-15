@@ -244,7 +244,7 @@ print("templates only ok")
 # ---- short watch search plan (user 2026-12-15, docs/watch_search_queries_review_2026-12-15.md)
 from search_queries.query_list import watch_queries, watch_search_code
 _wq = watch_queries("7612356235550", "LONGINES LA MASTER MOPDL 30MM REDDLTHRSTRP L24495892")
-assert len(_wq) <= config.WATCH_SEARCH_MAX, _wq
+assert len(_wq) <= config.SHORT_SEARCH_MAX, _wq
 assert "LONGINES L24495892" in _wq and not any('"' in q for q in _wq), _wq          # brand + code, no quotes
 assert _wq.index("LONGINES L24495892") < len(_wq) - 1                               # before the name search
 assert "REDDLTHRSTRP" not in _wq[-1] and "women" not in _wq[-1] and "mother of pearl dial" in _wq[-1], _wq
@@ -256,6 +256,18 @@ assert _SEARCH.App.google_queries(_wp, _gq) == ["LONGINES L24495892"]           
 assert _SEARCH.App.google_queries(_wp, _gq, True) == _gq                            # ... unless Ecosia is down
 assert _SEARCH.App.google_queries({"DDF_CATEGORY": "Fragrances", "BARCODE": "1"}, ["1", "x"]) == ["1", "x"]
 print("watch search plan ok")
+# ---- short perfume plan (user 2026-12-15): the name leads, the supplier code only last
+from search_queries.query_list import perfume_queries
+_pq = perfume_queries("3616305869326", "MARC JACOBS PERFECT ABSOLU 100ML 99350216674")
+assert len(_pq) <= config.SHORT_SEARCH_MAX and "MARC JACOBS PERFECT ABSOLU 100ml" in _pq, _pq     # flanker word kept
+_pq = perfume_queries("197575023227", "VS SP25 8.4OZ LOVE SPELL MIST 26965612")
+assert not any("SP25" in q or '"' in q for q in _pq), _pq                                         # no season code
+assert _pq[-1].endswith("26965612") and any("LOVE SPELL" in q and "8.4oz" in q for q in _pq), _pq  # code last
+assert not any("/2.5LG" in q for q in perfume_queries("1", "VS BOMBSHELL INT 75ML/2.5LG TRVL MIST 26031326"))
+_pbc = _SEARCH.search_barcode("3616305869326")
+assert _SEARCH.App.google_queries({"DDF_CATEGORY": "Fragrance products", "BARCODE": "3616305869326"},
+                                  [_pbc, "MARC JACOBS PERFECT ABSOLU 100ml"]) == ["MARC JACOBS PERFECT ABSOLU 100ml"]
+print("perfume search plan ok")
 
 # ---- report: duplicate image recorded, duplicate barcode flagged
 # (product 1 now takes its own barcode-named photo; make the 'same photo for a size variant' case

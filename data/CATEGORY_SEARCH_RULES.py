@@ -35,7 +35,8 @@ CATEGORY_SEARCH_RULES = {
         "type": "perfume", "image": "bottle",
         "abbrev": {"EDP": "eau de parfum", "EDT": "eau de toilette", "EDC": "eau de cologne",
                    "EDPI": "eau de parfum intense", "COL": "cologne", "EXT": "extrait de parfum",
-                   "PARF": "parfum", "INT": "intense", "SPR": "spray"},
+                   "PARF": "parfum", "INT": "intense", "SPR": "spray",
+                   "TRVL": "travel", "SP": "spray"},     # 2026-12-15 perfume search review ('SP25' stays a season)
         "attrs": [r"\beau de (?:parfum|toilette|cologne)\b",
                   r"\bextrait(?: de parfum)?\b",
                   r"\bparfum\b",

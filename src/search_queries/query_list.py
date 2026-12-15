@@ -75,8 +75,8 @@ def _watch_word(word: str) -> str:
 
 
 def watch_queries(barcode: str, desc: str) -> list:
-    """The short watch plan (config.WATCH_SEARCH_PLAN_CATEGORIES, user 2026-12-15), at most
-    config.WATCH_SEARCH_MAX searches: barcode -> '<code> site:<brand site>' -> '<BRAND> <code>' -> one name
+    """The short watch plan (config.SHORT_SEARCH_PLANS, user 2026-12-15), at most
+    config.SHORT_SEARCH_MAX searches: barcode -> '<code> site:<brand site>' -> '<BRAND> <code>' -> one name
     search ('LONGINES MASTER mother of pearl dial 30MM watch L24495892')."""
     bc = barcode_numbers.search_barcode(barcode)
     cat = item_shorthand.category_of(desc)
@@ -104,6 +104,11 @@ def watch_queries(barcode: str, desc: str) -> list:
     if code and brand:
         qs.append(f"{brand} {code}")
     qs.append(" ".join(x for x in (brand, line, code) if x))
+    return _finish_plan(bc, qs)
+
+
+def _finish_plan(bc, qs) -> list:
+    """The barcode where config.BARCODE_QUERY puts it, each search once, at most config.SHORT_SEARCH_MAX."""
     mode = config.BARCODE_QUERY
     if bc and (mode == "first" or not qs):
         qs.insert(0, bc)
@@ -115,7 +120,57 @@ def watch_queries(barcode: str, desc: str) -> list:
         if k and k not in seen:
             seen.add(k)
             out.append(q)
-    return out[:config.WATCH_SEARCH_MAX]
+    return out[:config.SHORT_SEARCH_MAX]
+
+
+_SEASON_CODE = re.compile(r"^(?:SP|SS|FW|AW|SU|HO)\d{2}$", re.I)       # 'VS SP25 8.4OZ LOVE SPELL MIST'
+# the type words left out of the name alone; 'intense', 'elixir', 'absolu', 'parfum' stay: they name another
+# perfume ('PERFECT ABSOLU' is not 'PERFECT', 'BOMBSHELL INTENSE' is not 'BOMBSHELL')
+_PERFUME_TYPES = re.compile(r"\b(?:eau de (?:parfum|toilette|cologne)|extrait de parfum|body mist|hair mist|mist|"
+                            r"spray|travel|perfume)\b", re.I)
+
+
+def perfume_queries(barcode: str, desc: str) -> list:
+    """The short perfume plan (config.SHORT_SEARCH_PLANS, user 2026-12-15): barcode -> '<name> site:<brand
+    site>' -> '<BRAND> <name> <type> <size>' -> '<BRAND> <code>' (else '<BRAND> <name> perfume'). The name
+    leads: a perfume's code is mostly a supplier number no shop prints (2 of 22 perfumes had it on a page)."""
+    from search_queries import category_search
+    bc = barcode_numbers.search_barcode(barcode)
+    cat = item_shorthand.category_of(desc)
+    brand = item_shorthand.search_brand(desc, cat) if desc else ""
+    codes = item_description.model_codes(desc)
+    si = item_description.size_info(desc)
+    size = item_description.size_label(si) if si else ""
+    clean = item_description.clean_description(desc)
+    if si:
+        clean = item_description.product_desc(clean)            # no size in the name
+    clean = category_search.expand_shorthand("Fragrance products", clean)
+    rest = clean[len(brand):] if brand and clean.upper().startswith(brand.upper()) else clean
+    words = [w for w in rest.split() if not _SEASON_CODE.match(w) and w.lower() not in _GENDER_WORDS
+             and not any(c.upper() in w.upper() for c in codes)
+             and not w.startswith("/") and not item_shorthand.is_size_token(w.upper())]   # '75ML/2.5LG' rest
+    line = " ".join(words[:8])                                  # name + type ('PRIVATE TALK eau de parfum')
+    name = " ".join(_PERFUME_TYPES.sub(" ", line).split())      # the name alone ('PRIVATE TALK')
+    domains = (brand_websites.official_domains(desc)
+               or [d for d in brand_websites.trusted_domains(desc) if brand_websites.named_after_brand(d, desc)])[:1]
+    qs = []
+    if domains and (name or codes):
+        qs.append(f"{name or codes[0]} site:{domains[0]}")
+    elif brand and name:
+        qs.append(f"{brand} {name} official site")              # the brand site it finds is learned
+    if line:
+        qs.append(" ".join(x for x in (brand, line, size) if x))
+    if codes and brand:
+        qs.append(f"{brand} {codes[0]}")
+    elif name:
+        qs.append(" ".join(x for x in (brand, name, "perfume") if x))
+    return _finish_plan(bc, qs)
+
+
+def short_plan_queries(category: str, barcode: str, desc: str) -> list:
+    """The short plan of a category in config.SHORT_SEARCH_PLANS."""
+    plan = config.SHORT_SEARCH_PLANS.get(category)
+    return perfume_queries(barcode, desc) if plan == "perfume" else watch_queries(barcode, desc)
 
 
 def shade_search_name(desc, brand, cat) -> str:

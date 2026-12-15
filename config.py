@@ -88,12 +88,15 @@ STRONG_RESULT_SCORE = 0.8       # result matching barcode/model strongly ...
 STRONG_HITS_ENOUGH = 2          # ... this many of them = stop searching for this product
 MAX_QUERIES_PER_PRODUCT = 4     # barcode, brand+model, then site:<trusted domain> queries
 BARCODE_QUERY = "first"         # barcode search first; description searches only if it finds too little
-# Short search plan (user 2026-12-15, docs/watch_search_queries_review_2026-12-15.md): these DDF categories
-# search at most WATCH_SEARCH_MAX times: barcode -> '<code> site:<brand site>' -> '<BRAND> <code>' -> one clean
-# name search (shop shorthand written out or left out, no quotes). Google skips the barcode search for them
-# (it found almost nothing there), unless Ecosia is blocked (query_list.watch_queries)
-WATCH_SEARCH_PLAN_CATEGORIES = ("Traditional watches",)
-WATCH_SEARCH_MAX = 4
+# Short search plans (user 2026-12-15, docs/watch_search_queries_review_2026-12-15.md and
+# docs/perfume_search_queries_review_2026-12-15.md): DDF category -> plan, at most SHORT_SEARCH_MAX searches,
+# no quotes, shop shorthand written out or left out (query_list.short_plan_queries). Google skips the barcode
+# search for them (it found almost nothing there), unless Ecosia is blocked.
+#   watch:   barcode -> '<code> site:<brand site>' -> '<BRAND> <code>' -> one clean name search
+#   perfume: barcode -> '<name> site:<brand site>' -> '<BRAND> <name> <type> <size>' -> '<BRAND> <code>'
+#            (a perfume's code is mostly a supplier number no shop prints: the name leads)
+SHORT_SEARCH_PLANS = {"Traditional watches": "watch", "Fragrance products": "perfume"}
+SHORT_SEARCH_MAX = 4
 NO_AI_ON_LISTING_PAGES = True   # search/category pages: only the free name/text checks, no LLM/vision
 REGEX_IMAGES_ENABLED = True     # also find image URLs written inside scripts/JSON (JS galleries)
 PAGE_READER_ENABLED = True      # Ollama text model reads a page summary + numbered image list once
