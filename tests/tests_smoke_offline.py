@@ -287,6 +287,17 @@ assert config.SHORT_SEARCH_PLANS["Writing instruments"] == "code"
 assert short_plan_queries("Jewellery", "5700302986181", "PANDORA CAMPING STERLING SLV DANGLE WITH ENAMEL 791686C01") \
     == code_queries("5700302986181", "PANDORA CAMPING STERLING SLV DANGLE WITH ENAMEL 791686C01", "Jewellery")
 print("code search plan ok")
+# ---- group B name plan (user 2026-12-15): cosmetics by the shade name, food by the unit size, supplier code last
+from search_queries.query_list import name_queries
+_nq = name_queries("3548752217385", "MUFE HD SKIN PRESSED POWDER-25 10G 2.0 I000039520", "Colour cosmetics")
+assert len(_nq) <= config.SHORT_SEARCH_MAX and any("PRESSED POWDER 2.0" in q.upper() for q in _nq), _nq   # '-25' cut
+assert _nq[-1].endswith("I000039520") and not any('"' in q or "swatch" in q for q in _nq), _nq
+_nq = name_queries("5000159559379", "TWIX MINI SALT CARAMEL POUCH 15X440GMS 409705", "Packaged food and confectionery")
+assert any(q.endswith("440g") for q in _nq) and not any("15X" in q.upper() for q in _nq), _nq            # unit size
+_nq = name_queries("4064941615262", "KYLIE COSMETICS NATURAL BLUR POWDER FOUNDATION - 1N 99350194319 10 G", "Colour cosmetics")
+assert any(q.endswith("Foundation 1N") for q in _nq) and not any(q.endswith(" 10") for q in _nq), _nq   # shade, no '10'
+assert config.SHORT_SEARCH_PLANS["Colour cosmetics"] == "name"
+print("name search plan ok")
 
 # ---- report: duplicate image recorded, duplicate barcode flagged
 # (product 1 now takes its own barcode-named photo; make the 'same photo for a size variant' case

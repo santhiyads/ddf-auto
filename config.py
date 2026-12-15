@@ -106,7 +106,12 @@ SHORT_SEARCH_PLANS = {"Traditional watches": "watch", "Fragrance products": "per
                           "Toys, board games and puzzles", "Camera batteries and chargers", "Computer input peripherals",
                           "Watch straps and bands", "Camera accessories and support", "Digital storage",
                           "Multimedia projectors", "Portable game console accessories", "GPS navigation devices",
-                          "Swimming goggles and masks", "Vehicle magnets")}}
+                          "Swimming goggles and masks", "Vehicle magnets")},
+#   name:    barcode -> '<name> site:<brand site>' -> '<BRAND> <name> <shade / size>' -> '<BRAND> <code>': products whose
+#            code is a supplier number (group B: cosmetics 0-33% on pages, skincare, food); cosmetics: the shade name
+                      **{c: "name" for c in (
+                          "Colour cosmetics", "Skincare, body and hair products", "Packaged food and confectionery",
+                          "Shaving products and accessories", "Air fresheners")}}
 SHORT_SEARCH_MAX = 4
 NO_AI_ON_LISTING_PAGES = True   # search/category pages: only the free name/text checks, no LLM/vision
 REGEX_IMAGES_ENABLED = True     # also find image URLs written inside scripts/JSON (JS galleries)

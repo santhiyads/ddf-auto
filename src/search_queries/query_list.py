@@ -199,6 +199,57 @@ def code_queries(barcode: str, desc: str, category: str) -> list:
     return _finish_plan(bc, qs)
 
 
+_SPACED_SIZE = re.compile(r"\b(\d+(?:[.,]\d+)?)\s+(ML|G|GM|GMS|GR|OZ|KG|L)\b", re.I)    # 'POWDER 10 G' -> '10G'
+_IMAGE_WORDS = re.compile(r"\b(?:makeup swatch|swatch|product image|packshot|bottle)\b", re.I)
+
+
+def name_queries(barcode: str, desc: str, category: str) -> list:
+    """The short plan of a product whose code is a supplier number (config.SHORT_SEARCH_PLANS 'name', user
+    2026-12-15; cosmetics, skincare, food): barcode -> '<name> site:<brand site>' -> '<BRAND> <name> <shade /
+    size>' -> '<BRAND> <code>' (else '<BRAND> <name>'). A foundation / concealer is searched by its shade name
+    ('MAC Cosmetics Studio Radiance Serum Powered Concealer NC25'); food by the unit size, not the carton."""
+    from search_queries import category_search
+    desc = _SPACED_SIZE.sub(r"\1\2", str(desc or ""))
+    if category == "Colour cosmetics":                          # MUFE 'PRESSED POWDER-25', 'SKIN TINT-24', 'CONCEALER-23':
+        desc = re.sub(r"(?<=[A-Za-z])-2\d(?=\s|$)", "", desc)  # a version ending, not part of the name (user 2026-12-15)
+    bc = barcode_numbers.search_barcode(barcode)
+    cat = item_shorthand.category_of(desc)
+    brand = item_shorthand.search_brand(desc, cat) if desc else ""
+    codes = item_description.model_codes(desc)
+    si = item_description.size_info(desc)
+    size = item_description.size_label(si) if si else ""
+    clean = item_description.clean_description(desc)
+    if si:
+        clean = item_description.product_desc(clean)            # the size is added once, as the unit size
+    clean = category_search.expand_shorthand(category, clean)
+    rest = clean[len(brand):] if brand and clean.upper().startswith(brand.upper()) else clean
+    words = [w for w in _IMAGE_WORDS.sub(" ", rest).split()
+             if not _SEASON_CODE.match(w) and w.lower() not in _GENDER_WORDS
+             and not any(c.upper() in w.upper() for c in codes)
+             and not w.startswith("/") and not item_shorthand.is_size_token(w.upper())]
+    shade_name = shade_search_name(desc, brand, cat)            # brand + line + type + shade, as shops write it
+    if shade_name:
+        full = shade_name
+        name = shade_name[len(brand):].strip() if shade_name.upper().startswith(brand.upper()) else shade_name
+    else:
+        name = " ".join(words[:8])
+        full = " ".join(x for x in (brand, name, size) if x)
+    domains = (brand_websites.official_domains(desc)
+               or [d for d in brand_websites.trusted_domains(desc) if brand_websites.named_after_brand(d, desc)])[:1]
+    qs = []
+    if domains and name:
+        qs.append(f"{name} site:{domains[0]}")
+    elif brand and name:
+        qs.append(f"{brand} {name} official site")              # the brand site it finds is learned
+    if name:
+        qs.append(full)
+    if codes and brand:
+        qs.append(f"{brand} {codes[0]}")
+    elif name and size:
+        qs.append(f"{brand} {name}".strip())                     # without the size: other sizes' pages name it too
+    return _finish_plan(bc, qs)
+
+
 def short_plan_queries(category: str, barcode: str, desc: str) -> list:
     """The short plan of a category in config.SHORT_SEARCH_PLANS."""
     plan = config.SHORT_SEARCH_PLANS.get(category)
@@ -206,6 +257,8 @@ def short_plan_queries(category: str, barcode: str, desc: str) -> list:
         return perfume_queries(barcode, desc)
     if plan == "code":
         return code_queries(barcode, desc, category)
+    if plan == "name":
+        return name_queries(barcode, desc, category)
     return watch_queries(barcode, desc)
 
 

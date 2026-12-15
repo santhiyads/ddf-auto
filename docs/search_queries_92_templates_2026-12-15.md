@@ -106,4 +106,9 @@ Answered by the web check: `AOD` (Valentino) = **Anatomy of Dreams**, the collec
   - Without a code: the name on the brand site, then the name.
   - Google skips the barcode search; an inch sign `14"` becomes `14 inch`.
   - Result: every Group A template now has at most 4 searches (it was 5–7) and no quotes. Example (Pandora): `792552C01 site:pandora.net` → `PANDORA 792552C01`.
-- Next: step 2 (Group B name plan), step 3 (MAC English site, shorthand, region code).
+- **Step 2 done (v0.80): Group B name plan** (`query_list.name_queries`; `config.SHORT_SEARCH_PLANS` value "name": colour cosmetics, skincare, food, shaving, air fresheners).
+  - Plan: barcode → `<name> site:<brand site>` → `<BRAND> <name> <shade / size>` → `<BRAND> <code>` (else `<BRAND> <name>`).
+  - Cosmetics are searched by the shade name (`MAC Cosmetics Studio Radiance Serum Powered Concealer NC25`); food by the unit size (`440g`, not `15X440GMS`).
+  - Left out: quotes, "makeup swatch", MUFE version endings (`POWDER-25` → `POWDER`).
+  - Result: every Group B template now has at most 4 searches (it was 4.2–6.2) and no quotes.
+- Next: step 3 (MAC English site, certain shorthand, region code), then the real test run.
