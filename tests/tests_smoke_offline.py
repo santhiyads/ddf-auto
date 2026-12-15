@@ -1293,6 +1293,11 @@ assert app.cache.info_path(_bc).exists()                                        
 _ip2 = {**_ip, "_KEY": "ITEM_77", "BARCODE": ""}                                   # no barcode: saved by ITEM id
 _IP.collect_information_pages(_ip2, _irec, app.cache, fetch=False)
 assert app.cache.get_info("ITEM_77") is not None
+# a templates-only record (links only, no SOURCE_PAGE) gives the same pages
+_tor = {"PROCESSING_STATUS": "TEMPLATES_ONLY", "LINKS": sorted(_PS.PageScan._link_table(
+    [{"url": u, "title": "", "engine": "ecosia", "relevance": 0.5} for u in _ipages]).values(), key=lambda x: x["RANK"])}
+_tinfo = _IP.collect_information_pages({**_ip, "_KEY": "ITEM_78", "BARCODE": _bc}, _tor, app.cache, fetch=False)
+assert [pg["site"] for pg in _tinfo["pages"]][0] == "a.example.com" and len(_tinfo["pages"]) == 3, _tinfo["pages"]
 # filling reads the record: its facts fill the template without any HTML
 _wr = _FR.fill_by_rules(_ip, _TFILE.read_template("Watches"), {}, _info["pages"])
 _by = {c["attribute"]: _wr["values"].get(c["index"]) for c in _TFILE.required_columns(_TFILE.read_template("Watches"))}

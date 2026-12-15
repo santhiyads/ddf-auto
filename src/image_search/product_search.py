@@ -144,19 +144,45 @@ class App(PageScan):
                      r.get("engine", ""), r["url"][:110])
         return used or queries, ranked, states
 
+    def query_plan(self, p) -> list:
+        """The searches of a product, in order (config.CATEGORY_QUERIES_MODE): the photo search and the
+        templates-only run use the same plan."""
+        all_queries = build_queries(p["BARCODE"], p["ITEM_DESC"])
+        mode = config.CATEGORY_QUERIES_MODE
+        if mode == "primary":
+            # 1. barcode  2. the category's rule-based queries  3. older queries not yet planned
+            bc = search_barcode(p["BARCODE"])
+            first = [bc] if bc else []
+            cat_qs = self.ddf_queries(p, first)
+            # older queries that add nothing (all their words already planned) are dropped
+            older = [category_search.expand_shorthand(p.get("DDF_CATEGORY") or ddf_classify.OTHER, q) for q in all_queries]
+            all_queries = category_search.drop_redundant(first + cat_qs + older)
+        elif mode == "always":
+            all_queries = all_queries + self.ddf_queries(p, all_queries)
+        return all_queries
+
     def links_only(self, p) -> dict:
         """Templates-only run (config.TEMPLATES_ONLY, user 2026-12-15: images frozen): the product's search
         links, nothing else - no page is opened for photos, nothing downloaded or checked. Ecosia; Google
         while Ecosia rests. The record (status TEMPLATES_ONLY) feeds the information pages + template filling;
         a later normal run still searches its photos (results.skip_product)."""
+        try:                                       # the brand's own product page (sitemap), first
+            hits = self.brand_sites.lookup(p) if getattr(self, "brand_sites", None) else []
+        except BrandSiteResting as e:
+            log.info("  %s - search engines only", e)
+            hits = []
+        plan = self.query_plan(p)
         engine = "google" if (self.ecosia is not None and self.ecosia.blocked
                               and self.google is not None and not self.google.blocked) else "ecosia"
-        queries, ranked, _ = self.get_ranked(p, engine)
+        queries, ranked, _ = self.get_ranked(p, engine, plan)
         if not ranked and engine == "ecosia" and self.google is not None and not self.google.blocked:
             engine = "google"                      # Ecosia found nothing: Google once
-            queries, ranked, _ = self.get_ranked(p, engine)
-        if self.engines_all_resting() and not ranked:
+            queries, ranked, _ = self.get_ranked(p, engine, plan, config.GOOGLE_MAX_QUERIES)
+        if self.engines_all_resting() and not ranked and not hits:
             raise StopRun("both engines blocked")
+        seen = {normalize_url(h["url"]) for h in hits}
+        ranked = [{**h, "rank": i} for i, h in enumerate(hits, 1)] + \
+            [r for r in ranked if normalize_url(r["url"]) not in seen]
         rec = empty_record("TEMPLATES_ONLY", "NOT_RUN", "templates only: photos not searched")
         rec["LINKS"] = sorted(PageScan._link_table(ranked).values(), key=lambda x: x["RANK"])
         rec["QUERY_USED"] = " | ".join(queries)
@@ -237,18 +263,8 @@ class App(PageScan):
             return None
 
         # ---- 2) Ecosia: full pass (search -> pages -> images -> verification)
-        all_queries = build_queries(p["BARCODE"], p["ITEM_DESC"])
+        all_queries = self.query_plan(p)
         mode = config.CATEGORY_QUERIES_MODE
-        if mode == "primary":
-            # 1. barcode  2. the category's rule-based queries  3. older queries not yet planned
-            bc = search_barcode(p["BARCODE"])
-            first = [bc] if bc else []
-            cat_qs = self.ddf_queries(p, first)
-            # older queries that add nothing (all their words already planned) are dropped
-            older = [category_search.expand_shorthand(p.get("DDF_CATEGORY") or ddf_classify.OTHER, q) for q in all_queries]
-            all_queries = category_search.drop_redundant(first + cat_qs + older)
-        elif mode == "always":
-            all_queries = all_queries + self.ddf_queries(p, all_queries)
         self.planned_queries = all_queries
         si = size_info(p["ITEM_DESC"])
         vi = variant_info(p["ITEM_DESC"])
