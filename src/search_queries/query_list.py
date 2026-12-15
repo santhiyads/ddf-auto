@@ -116,6 +116,8 @@ def _finish_plan(bc, qs) -> list:
         qs.append(bc)
     seen, out = set(), []
     for q in (item_description.tidy_query(q) for q in qs):
+        # an inch sign ('14"') is a lone quote mark: the engine would read an exact phrase (2026-12-15)
+        q = " ".join(re.sub(r'(?<=\d)"', " inch", q).replace('"', " ").split())
         k = " ".join(q.lower().split())
         if k and k not in seen:
             seen.add(k)
@@ -167,10 +169,44 @@ def perfume_queries(barcode: str, desc: str) -> list:
     return _finish_plan(bc, qs)
 
 
+def code_queries(barcode: str, desc: str, category: str) -> list:
+    """The short plan of a product whose code shops print (config.SHORT_SEARCH_PLANS 'code', user 2026-12-15;
+    jewellery, pens, electronics): barcode -> '<code> site:<brand site>' -> '<BRAND> <code>' -> one name search
+    ('PANDORA moon silver double dangle 794272C01'). Without a code: the name on the brand site, then the name."""
+    from search_queries import category_search
+    bc = barcode_numbers.search_barcode(barcode)
+    cat = item_shorthand.category_of(desc)
+    brand = item_shorthand.search_brand(desc, cat) if desc else ""
+    codes = item_description.model_codes(desc)
+    code = codes[0] if codes else ""
+    clean = category_search.expand_shorthand(category, item_description.clean_description(desc))
+    rest = clean[len(brand):] if brand and clean.upper().startswith(brand.upper()) else clean
+    words = [w for w in rest.split() if w.lower() not in _GENDER_WORDS and "+" not in w
+             and not any(c.upper() in w.upper() for c in codes)]
+    line = " ".join(words[:8])
+    domains = (brand_websites.official_domains(desc)
+               or [d for d in brand_websites.trusted_domains(desc) if brand_websites.named_after_brand(d, desc)])[:1]
+    short = code or " ".join(words[:5])
+    qs = []
+    if domains and short:
+        qs.append(f"{short} site:{domains[0]}")
+    elif brand and short:
+        qs.append(f"{brand} {short} official site")            # the brand site it finds is learned
+    if code and brand:
+        qs.append(f"{brand} {code}")
+    if line or code:
+        qs.append(" ".join(x for x in (brand, line, code) if x))
+    return _finish_plan(bc, qs)
+
+
 def short_plan_queries(category: str, barcode: str, desc: str) -> list:
     """The short plan of a category in config.SHORT_SEARCH_PLANS."""
     plan = config.SHORT_SEARCH_PLANS.get(category)
-    return perfume_queries(barcode, desc) if plan == "perfume" else watch_queries(barcode, desc)
+    if plan == "perfume":
+        return perfume_queries(barcode, desc)
+    if plan == "code":
+        return code_queries(barcode, desc, category)
+    return watch_queries(barcode, desc)
 
 
 def shade_search_name(desc, brand, cat) -> str:

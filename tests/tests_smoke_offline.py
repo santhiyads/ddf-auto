@@ -277,6 +277,16 @@ assert _re.search(_sh["1.1(N)"]["rx"], "HD SKIN CONCEALER 1.1 (N)") and not _re.
 assert _re.search(_sh["1.1(N)"]["family"], "HD SKIN CONCEALER 1.2 (N)")                     # another shade
 assert list(_ISH._shade("MUFE HD SKIN FC CONCEALER-25 9ML 1N14 I000021614", [])) == ["1N14"]
 print("mufe shades ok")
+# ---- group A code plan (user 2026-12-15): jewellery, pens, electronics - the code shops print leads
+from search_queries.query_list import code_queries, short_plan_queries
+_cq = code_queries("5700302986181", "PANDORA CAMPING STERLING SLV DANGLE WITH  ENAMEL 791686C01", "Jewellery")
+assert len(_cq) <= config.SHORT_SEARCH_MAX and "PANDORA 791686C01" in _cq and not any('"' in q for q in _cq), _cq
+_cq = code_queries("195951082868", 'APPLE MACBOOK PRO 14" M6 12C CPU AND 12C GPU 32GB 1TB SILVER MHWY4ZS/A', "Laptops")
+assert not any('"' in q for q in _cq) and any("14 inch" in q for q in _cq), _cq                   # inch sign
+assert config.SHORT_SEARCH_PLANS["Writing instruments"] == "code"
+assert short_plan_queries("Jewellery", "5700302986181", "PANDORA CAMPING STERLING SLV DANGLE WITH ENAMEL 791686C01") \
+    == code_queries("5700302986181", "PANDORA CAMPING STERLING SLV DANGLE WITH ENAMEL 791686C01", "Jewellery")
+print("code search plan ok")
 
 # ---- report: duplicate image recorded, duplicate barcode flagged
 # (product 1 now takes its own barcode-named photo; make the 'same photo for a size variant' case

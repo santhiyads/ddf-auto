@@ -95,7 +95,18 @@ BARCODE_QUERY = "first"         # barcode search first; description searches onl
 #   watch:   barcode -> '<code> site:<brand site>' -> '<BRAND> <code>' -> one clean name search
 #   perfume: barcode -> '<name> site:<brand site>' -> '<BRAND> <name> <type> <size>' -> '<BRAND> <code>'
 #            (a perfume's code is mostly a supplier number no shop prints: the name leads)
-SHORT_SEARCH_PLANS = {"Traditional watches": "watch", "Fragrance products": "perfume"}
+#   code:    barcode -> '<code> site:<brand site>' -> '<BRAND> <code>' -> one clean name search: products whose code
+#            shops print (docs/search_queries_92_templates_2026-12-15.md, group A: jewellery 100%, pens, electronics)
+SHORT_SEARCH_PLANS = {"Traditional watches": "watch", "Fragrance products": "perfume",
+                      **{c: "code" for c in (
+                          "Jewellery", "Writing instruments", "Mobile phone protection, stands and stylus",
+                          "Mobile phones and tablets", "Smart wearables and activity trackers", "Audio and wireless devices",
+                          "Power adapters and chargers", "Laptops", "Personal-care electrical devices", "Oral-care devices",
+                          "Bags and luggage", "Video game consoles", "Digital and surveillance cameras",
+                          "Toys, board games and puzzles", "Camera batteries and chargers", "Computer input peripherals",
+                          "Watch straps and bands", "Camera accessories and support", "Digital storage",
+                          "Multimedia projectors", "Portable game console accessories", "GPS navigation devices",
+                          "Swimming goggles and masks", "Vehicle magnets")}}
 SHORT_SEARCH_MAX = 4
 NO_AI_ON_LISTING_PAGES = True   # search/category pages: only the free name/text checks, no LLM/vision
 REGEX_IMAGES_ENABLED = True     # also find image URLs written inside scripts/JSON (JS galleries)

@@ -99,3 +99,11 @@ Values are the share of products with that problem:
 6. **Watches:** official websites of Tsar Bomba and Continental? Is `49004` the model number of the Sekonda gift set?
 
 Answered by the web check: `AOD` (Valentino) = **Anatomy of Dreams**, the collection of Private Talk.
+
+## Status
+- **Step 1 done (v0.79): Group A code plan** (`query_list.code_queries`; `config.SHORT_SEARCH_PLANS` value "code", 24 categories).
+  - Plan: barcode → `<code> site:<brand site>` (else `<BRAND> <code> official site`) → `<BRAND> <code>` → one name search.
+  - Without a code: the name on the brand site, then the name.
+  - Google skips the barcode search; an inch sign `14"` becomes `14 inch`.
+  - Result: every Group A template now has at most 4 searches (it was 5–7) and no quotes. Example (Pandora): `792552C01 site:pandora.net` → `PANDORA 792552C01`.
+- Next: step 2 (Group B name plan), step 3 (MAC English site, shorthand, region code).
