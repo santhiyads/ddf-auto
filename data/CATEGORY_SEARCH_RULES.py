@@ -59,6 +59,7 @@ CATEGORY_SEARCH_RULES = {
     # ---- 2. Colour cosmetics
     "Colour cosmetics": {
         "type": "makeup", "image": "swatch",
+        "abbrev": {"FNDT": "foundation", "LPSTCK": "lipstick"},
         "attrs": [r"\bshade\s+[\w.-]+",
                   r"\bno\.?\s*\d+\b",
                   r"(?<![\w.])\d{2,3}[a-z]?(?![\w.%])",
@@ -401,6 +402,7 @@ CATEGORY_SEARCH_RULES = {
     # ---- 33. Writing instruments
     "Writing instruments": {
         "type": "pen", "image": "product image",
+        "abbrev": {"BLK": "black"},
         "attrs": [r"\b(?:fountain pen|rollerball|ballpoint|fineliner|mechanical pencil)\b",
                   r"\b(?:ef|f|m|b)\s*nib\b",
                   r"\bspecial edition\b",

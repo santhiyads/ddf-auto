@@ -299,6 +299,19 @@ assert any(q.endswith("Foundation 1N") for q in _nq) and not any(q.endswith(" 10
 assert config.SHORT_SEARCH_PLANS["Colour cosmetics"] == "name"
 print("name search plan ok")
 
+# ---- step 3 (user 2026-12-15): shorthand written out, watch gender code out, Samsung region ending out of the name search
+from search_queries.query_list import watch_queries
+_wq = " ".join(watch_queries("", "TISSOT MQ EVERYTIME SS BRCLT BLK DL T1094101107200"))
+assert "bracelet" in _wq and "BRCLT" not in _wq, _wq
+_wq = watch_queries("", "SWATCH UQ BLACK CLASSINESS AGAIN SS08K103")
+assert not any(" UQ " in f" {q} " for q in _wq), _wq
+assert any("lipstick" in q and "LPSTCK" not in q for q in name_queries("", "MAC MACXIMAL MATTE LPSTCK ICONIC PHOTO NY9N23", "Colour cosmetics"))
+assert any("foundation" in q for q in name_queries("", "BURBERRY BW MATTE FL FNDT 30 LIGHT COOL", "Colour cosmetics"))
+assert any("black" in q for q in code_queries("", "MONTBLANC BP MONTBLANC HERITAGE ROUGE&NOIR BLK 132110", "Writing instruments"))
+_cq = code_queries("", "SAMSUNG GALAXY A07 6/128GB 5G BLACK SM-A076EZKCMEA", "Mobile phones and tablets")
+assert any(q.endswith("SM-A076EZKC") for q in _cq) and any("SM-A076EZKCMEA" in q for q in _cq), _cq
+print("shorthand fixes ok")
+
 # ---- report: duplicate image recorded, duplicate barcode flagged
 # (product 1 now takes its own barcode-named photo; make the 'same photo for a size variant' case
 # explicit so the ALSO_USED_BY column is still checked)

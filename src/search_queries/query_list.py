@@ -35,6 +35,9 @@ def site_queries(barcode: str, desc: str, n: int) -> list:
 _JOINED_CODE = re.compile(r"\b([A-Z0-9][A-Z0-9.\-]*\d[A-Z0-9.\-]*)\+[A-Z0-9][A-Z0-9.\-]*")
 _LAST_NUMBER = re.compile(r"(?<![\d.])(\d{4,6})\s*$")
 _GENDER_WORDS = {"men", "women", "unisex", "kids", "ladies", "gents"}
+_WATCH_GENDER_CODE = re.compile(r"[MLUKGA][QA]")                 # gender + movement code after the brand
+# a Samsung code's Middle East region ending: other shops list the same product without it (2026-12-15)
+_REGION_END = re.compile(r"^(SM-[A-Z0-9]{6,})(?:MEA|XSG)$")
 
 
 def watch_search_code(desc: str, brand: str) -> str:
@@ -89,6 +92,8 @@ def watch_queries(barcode: str, desc: str) -> list:
     words = []
     for w in rest.split():
         if w.lower() in _GENDER_WORDS or (code and code.upper() in w.upper()) or "+" in w:
+            continue
+        if _WATCH_GENDER_CODE.fullmatch(w.upper()):   # 'UQ' unisex quartz, 'KQ', 'AQ': no shop writes it
             continue
         w = _watch_word(w)
         if w:
@@ -194,8 +199,8 @@ def code_queries(barcode: str, desc: str, category: str) -> list:
         qs.append(f"{brand} {short} official site")            # the brand site it finds is learned
     if code and brand:
         qs.append(f"{brand} {code}")
-    if line or code:
-        qs.append(" ".join(x for x in (brand, line, code) if x))
+    if line or code:                                           # the name search: code without a region ending
+        qs.append(" ".join(x for x in (brand, line, _REGION_END.sub(r"\1", code)) if x))
     return _finish_plan(bc, qs)
 
 

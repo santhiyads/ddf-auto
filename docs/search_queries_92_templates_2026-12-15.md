@@ -111,4 +111,9 @@ Answered by the web check: `AOD` (Valentino) = **Anatomy of Dreams**, the collec
   - Cosmetics are searched by the shade name (`MAC Cosmetics Studio Radiance Serum Powered Concealer NC25`); food by the unit size (`440g`, not `15X440GMS`).
   - Left out: quotes, "makeup swatch", MUFE version endings (`POWDER-25` → `POWDER`).
   - Result: every Group B template now has at most 4 searches (it was 4.2–6.2) and no quotes.
-- Next: step 3 (MAC English site, certain shorthand, region code), then the real test run.
+- **Step 3 done (v0.81): small fixes.**
+  - Shorthand written out: `BRCLT` → bracelet (watches: `SSBRCLT` → stainless steel bracelet), `FNDT` → foundation, `LPSTCK` → lipstick, `BLK` → black (pens).
+  - Watch gender + movement codes (`UQ`, `KQ`, `AQ`) left out of the name search, like `MQ`.
+  - Samsung region ending: the name search uses `SM-A076EZKC` (not `…MEA`); the brand-site and brand + code searches keep the full code (samsung.com/ae lists it).
+  - Not yet: the MAC English site (`fr.maccosmetics.ca` → `maccosmetics.com` in `data/Official_Brand_Worldwide_Websites.xlsx`). The running test writes that file, so it is changed after the run ends.
+- Next: the MAC site, then the real test run.

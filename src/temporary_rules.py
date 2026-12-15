@@ -757,7 +757,7 @@ BRAND_SEARCH_NAMES_BY_CATEGORY = {("MAC", "cosmetics"): "MAC Cosmetics"}
 # Category shorthand -> words a page uses ("" = drop). The global ABBREV in search_queries/item_description (watch
 # shorthand: M=men, GD=gold, ...) is used only for watch / jewellery / apparel.
 CATEGORY_ABBREV = {
-    "cosmetics": {"DW": "double wear", "FU": "futurist", "FUT": "futurist", "ESSNTL": "essential",
+    "cosmetics": {"FNDT": "foundation", "LPSTCK": "lipstick", "DW": "double wear", "FU": "futurist", "FUT": "futurist", "ESSNTL": "essential",
                   "RN": "re-nutriv", "UD": "ultimate diamond", "LTN": "lotion", "SER": "serum",
                   "PWR": "power", "CLLCTN": "collection", "MOIST": "moisture", "EXF": "exfoliating",
                   "BRT": "bright", "SOL": "solar", "MU": "makeup", "BRIL": "brilliance", "AQUA": "aqua",

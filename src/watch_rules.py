@@ -8,7 +8,7 @@ import re
 # Watch descriptions glue colour + material + part into one word ('BLKLTHRSTRP' = black leather
 # strap, 'WHMOPDL' = white mother of pearl dial). Split for template filling only (search queries
 # keep their own shorthand). 'SIL' = silver before DL, silicone before STRP / BRC.
-WATCH_PARTS = {"DL": "dial", "STRP": "strap", "STP": "strap", "BRC": "bracelet", "BRCT": "bracelet",
+WATCH_PARTS = {"DL": "dial", "STRP": "strap", "STP": "strap", "BRC": "bracelet", "BRCT": "bracelet", "BRCLT": "bracelet",
                "BNGL": "bangle"}
 WATCH_COLOURS = {"BLK": "black", "BLU": "blue", "BLUE": "blue", "WH": "white", "WHT": "white", "WHITE": "white",
                  "SLV": "silver", "SIL": "silver", "SILV": "silver", "GLD": "gold", "GLDN": "golden", "GL": "gold", "YG": "yellow gold",
