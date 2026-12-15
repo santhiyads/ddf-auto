@@ -32,6 +32,92 @@ def site_queries(barcode: str, desc: str, n: int) -> list:
     return [f"{key} site:{d}" for d in brand_websites.trusted_domains(desc)[:n]] if key else []
 
 
+_JOINED_CODE = re.compile(r"\b([A-Z0-9][A-Z0-9.\-]*\d[A-Z0-9.\-]*)\+[A-Z0-9][A-Z0-9.\-]*")
+_LAST_NUMBER = re.compile(r"(?<![\d.])(\d{4,6})\s*$")
+_GENDER_WORDS = {"men", "women", "unisex", "kids", "ladies", "gents"}
+
+
+def watch_search_code(desc: str, brand: str) -> str:
+    """The code a watch search uses (search only; item_description.model_codes stays the identity code):
+    'TB82181+7CF-01' -> 'TB82181' (the reference before '+'), else the first model code, else a plain
+    number that ends the description of a known brand ('SEKONDA ... BRC 49004' -> '49004')."""
+    text = str(desc or "").upper()
+    m = _JOINED_CODE.search(text)
+    if m:
+        return m.group(1)
+    codes = item_description.model_codes(desc)
+    if codes:
+        return codes[0]
+    m = _LAST_NUMBER.search(text)
+    return m.group(1) if (m and brand) else ""
+
+
+def _watch_word(word: str) -> str:
+    """One word of the name search: shop shorthand written out ('LTHRSTRP' -> 'leather strap',
+    'BRC' -> 'bracelet'), '' when it is shorthand no shop writes ('GPBRC', 'REDDLTHRSTRP', 'SLEKDL')."""
+    import temporary_rules as rules
+    parts = []
+    for part in word.split("/"):
+        up = re.sub(r"[^A-Z]", "", part.upper())
+        if not up:
+            parts.append(part)                       # a size or number: '44.5MM' stays
+        elif up in rules.WATCH_PARTS:
+            parts.append(rules.WATCH_PARTS[up])
+        elif up in item_description.ABBREV and part.isupper():
+            parts.append(item_description.ABBREV[up])
+        elif rules.split_watch_token(up):
+            parts.append(rules.split_watch_token(up))
+        elif part.isupper() and any(up.endswith(s) for s in rules.WATCH_PARTS):
+            continue                                 # glued shorthand we cannot read: left out
+        else:
+            parts.append(part)
+    return " ".join(p for p in parts if p)
+
+
+def watch_queries(barcode: str, desc: str) -> list:
+    """The short watch plan (config.WATCH_SEARCH_PLAN_CATEGORIES, user 2026-12-15), at most
+    config.WATCH_SEARCH_MAX searches: barcode -> '<code> site:<brand site>' -> '<BRAND> <code>' -> one name
+    search ('LONGINES MASTER mother of pearl dial 30MM watch L24495892')."""
+    bc = barcode_numbers.search_barcode(barcode)
+    cat = item_shorthand.category_of(desc)
+    brand = item_shorthand.search_brand(desc, cat) if desc else ""
+    code = watch_search_code(desc, brand)
+    domains = (brand_websites.official_domains(desc)
+               or [d for d in brand_websites.trusted_domains(desc) if brand_websites.named_after_brand(d, desc)])[:1]
+    clean = item_description.clean_description(desc)
+    rest = clean[len(brand):] if brand and clean.upper().startswith(brand.upper()) else clean
+    words = []
+    for w in rest.split():
+        if w.lower() in _GENDER_WORDS or (code and code.upper() in w.upper()) or "+" in w:
+            continue
+        w = _watch_word(w)
+        if w:
+            words.extend(w.split())
+    line = " ".join(words[:8])
+    if "watch" not in line.lower():
+        line = f"{line} watch".strip()
+    qs = []
+    if domains:
+        qs.append(f"{code or line} site:{domains[0]}")
+    elif code and brand:
+        qs.append(f"{brand} {code} official site")       # the brand site it finds is learned
+    if code and brand:
+        qs.append(f"{brand} {code}")
+    qs.append(" ".join(x for x in (brand, line, code) if x))
+    mode = config.BARCODE_QUERY
+    if bc and (mode == "first" or not qs):
+        qs.insert(0, bc)
+    elif bc and mode == "last":
+        qs.append(bc)
+    seen, out = set(), []
+    for q in (item_description.tidy_query(q) for q in qs):
+        k = " ".join(q.lower().split())
+        if k and k not in seen:
+            seen.add(k)
+            out.append(q)
+    return out[:config.WATCH_SEARCH_MAX]
+
+
 def shade_search_name(desc, brand, cat) -> str:
     """A foundation / concealer (user 2026-12-14): brand + line + type + shade, as shops write it
     ('Make Up For Ever Hd Skin Concealer 1N14'), instead of the shorthand description; '' otherwise."""

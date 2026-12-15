@@ -89,9 +89,10 @@ def brand_keys(desc: str) -> list:
     """The brand written as a site name would write it: 'TAG HEUER' -> 'tagheuer'."""
     keys = []
     for b in item_description.brand_forms(desc):
-        k = _brand_key(b)
-        if len(k) >= 3 and k not in keys:
-            keys.append(k)
+        # '&' as 'and' and as 'et' (baume-et-mercier.com, 2026-12-15)
+        for k in (_brand_key(b), _brand_key(b.replace("&", " et "))):
+            if len(k) >= 3 and k not in keys:
+                keys.append(k)
     return keys
 
 

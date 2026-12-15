@@ -14,7 +14,7 @@ from search_queries.item_shorthand import category_of
 from search_queries import brand_site_learning, category_search, ddf_classify
 from search_queries.barcode_numbers import search_barcode
 from search_queries.item_description import size_info, size_label, variant_info
-from search_queries.query_list import build_queries, site_queries
+from search_queries.query_list import build_queries, site_queries, watch_queries
 from image_search.rank_links import is_sufficient, merge_dedupe, normalize_url, rank_results
 from search_engines.search_base import SearchBlocked
 from image_search.url_validator import UrlValidator
@@ -146,7 +146,9 @@ class App(PageScan):
 
     def query_plan(self, p) -> list:
         """The searches of a product, in order (config.CATEGORY_QUERIES_MODE): the photo search and the
-        templates-only run use the same plan."""
+        templates-only run use the same plan. Watches: the short plan (config.WATCH_SEARCH_PLAN_CATEGORIES)."""
+        if p.get("DDF_CATEGORY") in config.WATCH_SEARCH_PLAN_CATEGORIES:
+            return watch_queries(p["BARCODE"], p["ITEM_DESC"])
         all_queries = build_queries(p["BARCODE"], p["ITEM_DESC"])
         mode = config.CATEGORY_QUERIES_MODE
         if mode == "primary":
@@ -160,6 +162,16 @@ class App(PageScan):
         elif mode == "always":
             all_queries = all_queries + self.ddf_queries(p, all_queries)
         return all_queries
+
+    @staticmethod
+    def google_queries(p, queries, ecosia_down=False) -> list:
+        """Google's searches: a short-plan product (watches) skips the barcode search - Google found
+        almost nothing with it (0.3-1.2 links, review 2026-12-15) - unless Ecosia is down."""
+        if ecosia_down or p.get("DDF_CATEGORY") not in config.WATCH_SEARCH_PLAN_CATEGORIES:
+            return list(queries)
+        bc = search_barcode(p["BARCODE"])
+        rest = [q for q in queries if q != bc]
+        return rest or list(queries)
 
     def links_only(self, p) -> dict:
         """Templates-only run (config.TEMPLATES_ONLY, user 2026-12-15: images frozen): the product's search
@@ -177,7 +189,8 @@ class App(PageScan):
         queries, ranked, _ = self.get_ranked(p, engine, plan)
         if not ranked and engine == "ecosia" and self.google is not None and not self.google.blocked:
             engine = "google"                      # Ecosia found nothing: Google once
-            queries, ranked, _ = self.get_ranked(p, engine, plan, config.GOOGLE_MAX_QUERIES)
+            queries, ranked, _ = self.get_ranked(p, engine, self.google_queries(p, plan, self.ecosia.blocked),
+                                                 config.GOOGLE_MAX_QUERIES)
         if self.engines_all_resting() and not ranked and not hits:
             raise StopRun("both engines blocked")
         seen = {normalize_url(h["url"]) for h in hits}
@@ -306,7 +319,8 @@ class App(PageScan):
         log.info("  Ecosia answer not good enough (%s) - trying Google", why)
         # Ecosia blocked / resting after a robot check: Google is the only engine - it gets every query
         ecosia_down = any(s == "blocked" for k, s in states1.items() if k.startswith("ecosia:"))
-        q2, ranked2, states2 = self.get_ranked(p, "google", all_queries, config.GOOGLE_MAX_QUERIES_ECOSIA_DOWN
+        q2, ranked2, states2 = self.get_ranked(p, "google", self.google_queries(p, all_queries, ecosia_down),
+                                               config.GOOGLE_MAX_QUERIES_ECOSIA_DOWN
                                                if ecosia_down else config.GOOGLE_MAX_QUERIES)
         seen = {normalize_url(r["url"]) for r in ranked1}
         new = [r for r in ranked2 if normalize_url(r["url"]) not in seen]   # pages not opened yet
