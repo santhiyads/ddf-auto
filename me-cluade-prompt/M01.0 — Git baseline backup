@@ -1,0 +1,20 @@
+Before starting architecture cleanup, create a safe Git baseline of the current project.
+
+1. Check the current Git branch, remote, status and uncommitted changes.
+2. Review all modified and untracked files.
+3. Ensure API keys, .env files, cache, output, logs, client data and temporary files are not included in the commit.
+4. Preserve all existing source code, configuration, prompts, tests and documentation, excluding secrets.
+5. Create a baseline branch named baseline/pre-architecture-cleanup.
+6. Commit the current project changes with the message "Baseline before DDF architecture cleanup".
+7. Create an annotated tag named baseline-pre-cleanup-2026-12-17.
+8. Push the baseline branch and tag to the configured remote repository.
+9. Verify that the remote contains the baseline commit.
+10. Create a separate development branch named feature/ddf-architecture-cleanup from the verified baseline.
+
+Do not modify application functionality, delete files, force-push or merge branches.
+
+If sensitive or client files are already tracked, report them before pushing.
+
+Report the branch name, commit hash, tag, push status and verification results.
+
+Stop after completing the baseline backup.

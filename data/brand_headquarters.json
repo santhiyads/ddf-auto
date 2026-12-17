@@ -1,15 +1,57 @@
 {
+ "adidas": {
+  "country": "Germany",
+  "found": "2026-12-11",
+  "quote": "headquartered in Herzogenaurach, Germany",
+  "url": "https://en.wikipedia.org/wiki/Adidas"
+ },
+ "ajmal": {
+  "country": "United Arab Emirates",
+  "found": "2026-12-11",
+  "quote": "Where is Ajmal Perfumes headquartered? Ajmal Perfumes is headquartered in Dubai, United Arab Emirates.",
+  "url": "https://pitchbook.com/profiles/company/436547-17"
+ },
  "baume & mercier": {
   "country": "Switzerland",
   "found": "2026-12-10",
   "quote": "Headquarters Geneva, Switzerland",
   "url": "https://en.wikipedia.org/wiki/Baume_%26_Mercier"
  },
+ "cartier": {
+  "country": "France",
+  "found": "2026-12-14",
+  "quote": "Headquarters Paris, France",
+  "url": "https://en.wikipedia.org/wiki/Cartier_(brand)"
+ },
+ "chloe": {
+  "country": "France",
+  "found": "2026-12-14",
+  "quote": "Headquarters Paris, France",
+  "url": "https://en.wikipedia.org/wiki/Chlo%C3%A9"
+ },
  "chopard": {
   "country": "Switzerland",
   "found": "2026-12-10",
   "quote": "Headquarters Geneva, Switzerland",
   "url": "https://en.wikipedia.org/wiki/Chopard"
+ },
+ "kayali": {
+  "country": "United Arab Emirates",
+  "found": "2026-12-14",
+  "quote": "Headquarters Dubai, United Arab Emirates",
+  "url": "https://en.wikipedia.org/wiki/Kayali_(company)"
+ },
+ "mustela": {
+  "country": "France",
+  "found": "2026-12-14",
+  "quote": "registered office is located at 1 Place des Saisons, 92048 Paris La Défense Cedex (France)",
+  "url": "https://www.mustela.com/en/pages/legal-notice"
+ },
+ "prada": {
+  "country": "Italy",
+  "found": "2026-12-14",
+  "quote": "Headquarters Via Antonio Fogazzaro, 28 20135 Milan Italy",
+  "url": "https://en.wikipedia.org/wiki/Prada"
  },
  "tsar": {
   "country": "China",

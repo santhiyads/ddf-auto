@@ -13,7 +13,7 @@ Docs to read before changing a module:
 - `docs/README_DETAILED.md`: every source file, the workflow diagrams and the config reference.
 - `docs/SYSTEM_DESIGN_WATCHES.md`: the current template flow, with the LLM inputs, prompts and outputs.
 
-Watches is the reference category; Perfume is next.
+Watches is the reference category. **Current work (2026-12-15):** template filling for all 92 templates, images frozen, in 13 milestones with a gate each (automatic checklist → the user's manual check → the user's OK): `docs/milestones_template_92_2026-12-15.md`. Each milestone ends with a report `docs/M<n>_<topic>_<date>.md`.
 
 ## Commands
 
@@ -61,6 +61,7 @@ python tools\make_delivery.py --input <file.xlsx> --template Watches   :: DELIVE
 **Image search flow.** `src/image_search/__init__.py` lists the modules in run order: `run.main` → `product_search.App.process_product` → `page_scan.PageScan.scan_pages`.
 - **`src/search_queries/`** parses `ITEM_DESC` into brand, model code, size and variant, and assigns a DDF category: Template label, then `TEMPLATE_ALIASES`, then description rules, then an Ollama fallback.
 - **`src/search_engines/`:** `ecosia_search` and `google_search` (subclasses of `search_base.BaseSearch`, on `browser_session`) run one query at a time, barcode first, brand site query (`<code> site:<brand site>`) second. The search stops at the first VERIFIED page.
+- **Short search plans** (user 2026-12-15, `config.SHORT_SEARCH_PLANS`: DDF category -> plan; `search_queries/query_list.py`, chosen in `product_search`): at most 4 queries, no quotes, shorthand written out. `watch` / `code` (jewellery, pens, electronics, bags…): barcode → code on the brand site → brand + code → one clean name search. `perfume` / `name` (cosmetics, skincare, food): barcode → name on the brand site → brand + name + type/shade/size → brand + code last (their code is mostly a supplier number). For a short-plan product Google skips the barcode search (unless Ecosia is down, `product_search.google_queries`). Categories not in the dict use the older category plans. `--templates-only` uses the same plan. Reviews: `docs/search_queries_92_templates_2026-12-15.md`.
 - **`image_search/`:** `rank_links` scores the links; `page_reader` and `page_images` read the pages; `verify_image` decides, cheapest check first (code rules → alt/name text → page ceiling → text LLM → vision LLM, `VISION_MODE`).
 - **More photos:** after the winner, `page_scan._photos_from_more_pages` collects HD photos up to `PHOTO_TARGET` (`HD_ONLY`, `HQ_MIN_SIDE`); fewer than `MIN_HD_PHOTOS` (2) runs up to `MORE_PHOTO_SEARCHES` (2) more searches: after a VERIFIED photo, name + barcode first, no `site:` queries, no DDF article number (`temporary_rules.DDF_ARTICLE_NUMBER`) (`page_scan.photo_search_queries`); after a REVIEW photo, the next planned queries. A photo below HD never gets an AI check (`NO_AI_ON_SMALL_IMAGES`). `WATERMARK_CHECK` (off) asks the vision model about the main photo and swaps in a clean HD one; copies go to `images/watermarked/`. No HD photo gives status `LINK_ONLY`. A 429 site is skipped for `RETRY_429_REST_MINUTES` (10), no wait (`RETRY_429_WAIT` 0, `page_images.HOSTS_429`); shops that stamp their photos (`temporary_rules.WATERMARK_PHOTO_HOSTS`) give no photos; a brand page in Chrome gets `BRAND_PAGE_LOAD_TIMEOUT` (60 s).
 
